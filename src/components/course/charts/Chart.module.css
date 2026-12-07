@@ -45,6 +45,12 @@
   dominant-baseline: middle;
 }
 
+/* A bar's label above it, on narrow screens where it won't fit beside it. */
+.barLabelAbove {
+  font-size: 13px;
+  fill: var(--ink);
+}
+
 .tickX {
   text-anchor: middle;
 }

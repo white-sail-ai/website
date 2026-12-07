@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import { formatNumber, type Fmt } from "@/lib/course/format";
 import { linear, nice, seriesColor, ticks } from "./scale";
+import { useChartWidth } from "./useChartWidth";
 import styles from "./Chart.module.css";
 
 export type Axis = { label?: string; fmt?: Fmt; digits?: number; min?: number; max?: number };
@@ -24,9 +25,9 @@ export type XYChartProps = {
   table?: { x: number; values: (number | null)[] }[];
 };
 
-const W = 640;
-// The right margin holds the end labels, which only multi-series charts have.
-const margins = (labelled: boolean) => ({ top: 20, right: labelled ? 96 : 28, bottom: 52, left: 68 });
+// The right margin holds the end labels, which only multi-series charts have, sized to the
+// longest label (about 7 px a character at 12.5 px bold).
+const margins = (labelRoom: number) => ({ top: 20, right: labelRoom ? labelRoom : 24, bottom: 52, left: 68 });
 
 const fmt = (v: number, a: Axis) => formatNumber(v, a.fmt ?? "num", "", a.digits);
 
@@ -39,8 +40,16 @@ export function XYChart({ alt, caption, series, markers = [], xLines = [], yLine
   const id = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<number | null>(null);
+  // Laid out at the container's width, so text keeps its size on a phone.
+  const [plotRef, W] = useChartWidth();
+  const narrow = W < 520;
 
-  const M = margins(series.length > 1 && series.length <= 4);
+  // Direct labels at the line ends for two to four series, when they fit; the legend always names
+  // the series, so a narrow chart or long labels drop them.
+  const longest = Math.max(0, ...series.map((s) => s.label.length));
+  const labelRoom = Math.max(56, Math.ceil(longest * 7.2) + 16);
+  const labelled = series.length > 1 && series.length <= 4 && !narrow && labelRoom <= 170;
+  const M = margins(labelled ? labelRoom : 0);
   const all = series.flatMap((s) => s.points);
   const xs = all.map((p) => p[0]).concat(markers.map((m) => m.x), xLines.map((l) => l.at));
   const ys = all.map((p) => p[1]).concat(markers.map((m) => m.y), yLines.map((l) => l.at));
@@ -50,8 +59,8 @@ export function XYChart({ alt, caption, series, markers = [], xLines = [], yLine
   const H = height;
   const sx = linear(xDomain, [M.left, W - M.right]);
   const sy = linear(yDomain, [H - M.bottom, M.top]);
-  const xt = ticks(xDomain[0], xDomain[1], 6);
-  const yt = ticks(yDomain[0], yDomain[1], 5);
+  const xt = ticks(xDomain[0], xDomain[1], narrow ? 4 : 6);
+  const yt = ticks(yDomain[0], yDomain[1], narrow ? 4 : 5);
   const clampY = (v: number) => Math.max(M.top - 6, Math.min(H - M.bottom + 6, sy(v)));
 
   const path = (pts: [number, number][]) =>
@@ -91,7 +100,7 @@ export function XYChart({ alt, caption, series, markers = [], xLines = [], yLine
     const last = s.points[s.points.length - 1];
     return { i, y: last ? clampY(last[1]) : 0, label: s.label };
   });
-  if (series.length > 1 && series.length <= 4) {
+  if (labelled) {
     ends.sort((a, b) => a.y - b.y);
     for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 15) ends[k].y = ends[k - 1].y + 15;
   }
@@ -110,7 +119,7 @@ export function XYChart({ alt, caption, series, markers = [], xLines = [], yLine
           ))}
         </ul>
       )}
-      <div className={styles.plot}>
+      <div className={styles.plot} ref={plotRef}>
         <svg
           ref={svgRef}
           viewBox={`0 0 ${W} ${H}`}
@@ -176,8 +185,7 @@ export function XYChart({ alt, caption, series, markers = [], xLines = [], yLine
               strokeDasharray={s.dashed ? "6 5" : undefined}
             />
           ))}
-          {series.length > 1 &&
-            series.length <= 4 &&
+          {labelled &&
             ends.map((e) => (
               <text key={`end${e.i}`} x={W - M.right + 8} y={e.y} className={styles.endLabel}>
                 {series[e.i].label}
@@ -186,7 +194,13 @@ export function XYChart({ alt, caption, series, markers = [], xLines = [], yLine
           {markers.map((m) => (
             <g key={`m${m.x}-${m.y}`}>
               <circle cx={sx(m.x)} cy={sy(m.y)} r={5} className={styles.marker} />
-              <text x={sx(m.x) + 9} y={sy(m.y) - 9} className={styles.markerLabel}>
+              {/* Near the right edge, the label goes to the left of its point. */}
+              <text
+                x={sx(m.x) > W - M.right - m.label.length * 7 - 12 ? sx(m.x) - 9 : sx(m.x) + 9}
+                y={sy(m.y) - 9}
+                textAnchor={sx(m.x) > W - M.right - m.label.length * 7 - 12 ? "end" : "start"}
+                className={styles.markerLabel}
+              >
                 {m.label}
               </text>
             </g>

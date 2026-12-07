@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { formatNumber, type Fmt } from "@/lib/course/format";
 import { linear, nice, SERIES, SINGLE, ticks } from "./scale";
+import { useChartWidth } from "./useChartWidth";
 import styles from "./Chart.module.css";
 
 export type Bar = { label: string; value: number | null; group?: string };
@@ -19,7 +20,6 @@ export type BarsChartProps = {
   horizontal?: boolean;
 };
 
-const W = 640;
 
 /**
  * Bars from a single baseline, 4px rounded at the data end, value at the tip, a tooltip on hover and
@@ -35,13 +35,19 @@ export function BarsChart({ alt, caption, bars, fmt = "num", digits, valueLabel,
   const [lo, hi] = nice(Math.min(0, ...values), Math.max(0, ...values));
   const show = (v: number | null) => (v === null ? "[pending]" : formatNumber(v, fmt, "", digits));
   const longest = Math.max(...bars.map((b) => b.label.length));
-  const horiz = horizontal ?? (bars.length > 6 || longest > 12);
+  // Laid out at the container's width, so text keeps its size on a phone.
+  const [wrapRef, W] = useChartWidth();
+  const narrow = W < 520;
+  const horiz = horizontal ?? (bars.length > 6 || longest > 12 || (narrow && bars.length > 3));
+  // On a narrow screen a long label goes above its bar instead of beside it.
+  const above = horiz && narrow && 18 + longest * 7.4 > W * 0.4;
 
   let chart;
   if (horiz) {
-    const left = Math.min(220, 18 + longest * 7.4);
-    const right = 90;
-    const row = 34;
+    const left = above ? 4 : Math.min(220, 18 + longest * 7.4);
+    const right = narrow ? 72 : 90;
+    const row = above ? 52 : 34;
+    const top = above ? 18 : 0;
     const H = bars.length * row + 44;
     const s = linear([lo, hi], [left, W - right]);
     chart = (
@@ -55,7 +61,7 @@ export function BarsChart({ alt, caption, bars, fmt = "num", digits, valueLabel,
           </g>
         ))}
         {bars.map((b, i) => {
-          const y = 12 + i * row;
+          const y = 12 + top + i * row;
           const v = b.value ?? 0;
           const x0 = s(Math.min(0, v));
           const w = Math.max(1, Math.abs(s(v) - s(0)));
@@ -63,9 +69,15 @@ export function BarsChart({ alt, caption, bars, fmt = "num", digits, valueLabel,
           const end = v >= 0 ? x0 + w : x0;
           return (
             <g key={b.label} onPointerEnter={() => setHover(i)} opacity={hover === null || hover === i ? 1 : 0.55}>
-              <text x={left - 10} y={y + 11} className={styles.tickY}>
-                {b.label}
-              </text>
+              {above ? (
+                <text x={left} y={y - 8} className={styles.barLabelAbove}>
+                  {b.label}
+                </text>
+              ) : (
+                <text x={left - 10} y={y + 11} className={styles.tickY}>
+                  {b.label}
+                </text>
+              )}
               <path
                 d={
                   v >= 0
@@ -150,7 +162,9 @@ export function BarsChart({ alt, caption, bars, fmt = "num", digits, valueLabel,
           ))}
         </ul>
       )}
-      <div className={styles.plot}>{chart}</div>
+      <div className={styles.plot} ref={wrapRef}>
+        {chart}
+      </div>
       {caption && <figcaption className={styles.caption}>{caption}</figcaption>}
       <details className={styles.table}>
         <summary>Show the data</summary>

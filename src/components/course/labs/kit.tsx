@@ -202,16 +202,45 @@ export function useDraft(key: string, initial = ""): [string, (text: string) => 
   const [local, setLocal] = useState<string | null>(null);
   const [saved, setSaved] = useState(true);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // Text typed but not yet saved, so leaving the page (or this lab) mid-pause doesn't lose it.
+  const pending = useRef<string | null>(null);
+  const save = useRef(actions.saveDraft);
   const text = local ?? progress.drafts[key]?.text ?? initial;
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    save.current = actions.saveDraft;
+  });
+
+  // The store writes synchronously before its first await, so a save started here lands even as
+  // the page goes away.
+  useEffect(() => {
+    const flush = () => {
+      clearTimeout(timer.current);
+      if (pending.current === null) return;
+      void save.current(key, pending.current);
+      pending.current = null;
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") flush();
+    };
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", onVisibility);
+      flush();
+    };
+  }, [key]);
 
   const update = (next: string) => {
     setLocal(next);
     setSaved(false);
+    pending.current = next;
     clearTimeout(timer.current);
     timer.current = setTimeout(async () => {
-      await actions.saveDraft(key, next);
+      if (pending.current !== next) return;
+      pending.current = null;
+      await save.current(key, next);
       setSaved(true);
     }, 600);
   };

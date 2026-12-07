@@ -1,0 +1,29 @@
+{
+  "title": "Build an option position on AAPL",
+  "estimatedMinutes": 25,
+  "intro": "An option's payoff is a function of the stock price on the expiry date, and every option strategy is a sum of such functions. In this lab you build positions on AAPL from shares, calls and puts, starting from six standard strategies or leg by leg, and read off what each one does: where it breaks even, the most it can make and lose, and what it costs to open. Premiums come from Black-Scholes, using a share price, volatility, rate and expiry you can edit. They start as hypothetical round numbers, not today's market, and you can type your own price for any option. A second line shows the position's model value before expiry, so you can watch time value decay.\n\nThe Python notebook then prices the same kind of option two ways, with the Black-Scholes formula and by Monte Carlo simulation, and uses simulation for a payoff the formula can't handle.",
+  "steps": [
+    "Start with **Covered call**. Before you read the readouts, predict whether the maximum loss is closer to the premium you collect or to the price of the share. Then check **Maximum loss** and the first row of the key-price table, where AAPL falls to $0.",
+    "Switch to **Protective put**. Predict the price below which the profit line goes flat, and how far below zero it sits there. Check your answer against the put's strike and premium in the leg cards.",
+    "Choose **Straddle**. Predict the two break-evens from the strike and the two premiums alone ($$K \\pm (C + P)$$), then compare with the amber dots on the chart.",
+    "With the straddle selected, move **Assumed volatility** from 25% to 40%. Predict whether the break-evens move toward the strike or away from it, then explain why a straddle is a bet on volatility rather than on direction.",
+    "Choose **Collar** and read **Net option premium**. Change the put's strike in leg 2 until the collar costs close to nothing. What did you give up to make the protection cheaper?",
+    "Tick **Show the value before expiry** and slide **Days left on the dashed line** from today to zero. Predict where along the price axis the dashed curve sits furthest above the kinked profit line, and where it sinks fastest as expiry nears. Then read **Theta**: the position's change in value per day at today's price.",
+    "Select **Remove all legs**, then **Add a leg** and set it to **Short (sell)**: a call sold without owning the shares. Why does **Maximum loss** read *Unlimited*, and which single leg would you add to cap it?",
+    "Tick **Set my own price** on any option and raise its premium above the Black-Scholes value. Predict which lines move and which stay put before you look.",
+    "Open the notebook and run it to section 5. Before you run that section, predict how many plain Monte Carlo paths would match the error of 20,000 paths with antithetic variates and a control variate. Then compare with the table."
+  ],
+  "interactive": "option-payoff",
+  "notebook": {
+    "file": "m07-black-scholes-monte-carlo.ipynb",
+    "title": "Black-Scholes vs Monte Carlo pricing",
+    "description": "Implement the Black-Scholes formula, then price the same options by simulating share prices in the risk-neutral world. You will derive why the simulation grows at the risk-free rate rather than the stock's expected return, measure Monte Carlo error and its $$1/\\sqrt{n}$$ convergence, cut it with antithetic variates and a control variate, and price an Asian option, which has no closed form. Then you check put-call parity, solve for implied volatility with a root-finder, see a volatility skew appear from fat-tailed prices, and compare the closed-form Greeks with finite differences. Every number is simulated from stated, hypothetical assumptions with a fixed seed, so it runs offline in seconds.",
+    "data": []
+  },
+  "reflection": [
+    "A covered call and a short put at the same strike draw almost the same profit line. Use put-call parity to explain why, and name one practical difference between holding the two.",
+    "The payoff at expiry doesn't depend on volatility, yet every premium rises with it. Using the idea that the price is an average of the payoff over possible prices, explain why.",
+    "You own AAPL shares and want protection through an earnings announcement. Which preset would you use, and what would you check about implied volatility before you paid for it?",
+    "In the notebook, Monte Carlo and Black-Scholes agree on a European call to within the confidence interval. What does simulation give you that the formula can't, and what does it cost?"
+  ]
+}

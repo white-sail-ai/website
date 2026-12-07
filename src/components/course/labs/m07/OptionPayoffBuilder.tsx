@@ -182,13 +182,15 @@ export default function OptionPayoffBuilder(props: LabProps) {
   type Row = { x: number; notes: string[] };
   const rowMap = new Map<string, Row>();
   const note = (x: number, text: string) => {
-    if (x < lo - 1e-9 || x > hi + 1e-9) return;
+    // $0 is always in the table, even off the chart: it is where stock positions lose (or gain) most.
+    if (x !== 0 && (x < lo - 1e-9 || x > hi + 1e-9)) return;
     const k = x.toFixed(2);
     const row = rowMap.get(k) ?? { x, notes: [] };
     if (!row.notes.includes(text)) row.notes.push(text);
     rowMap.set(k, row);
   };
-  note(lo, "Low end of the chart");
+  note(0, lo > 0 ? "AAPL falls to $0 (off the chart)" : "AAPL falls to $0");
+  if (lo > 0) note(lo, "Low end of the chart");
   for (const l of legs) if (l.instrument !== "stock") note(l.strike, `Strike of the ${l.side} ${l.instrument}`);
   note(spot, SPOT.source ? "Today's price" : "Today's price (assumed)");
   for (const x of bePoints) note(x, "Break-even: profit is zero");
@@ -491,7 +493,7 @@ export default function OptionPayoffBuilder(props: LabProps) {
       )}
 
       {legs.length > 0 && (
-        <LabPanel title="The payoff at key prices" note="The same lines as the chart, at the strikes, the break-evens, today's price and the chart's edges.">
+        <LabPanel title="The payoff at key prices" note="The same lines as the chart, at $0, the strikes, the break-evens, today's price and the chart's edges.">
           <div className={styles.scroll} tabIndex={0} role="region" aria-label="Payoff at key prices">
             <table className={`${styles.table} ${css.keyTable}`}>
               <caption className="sr-only">Payoff and profit at expiry, per share, at key AAPL prices</caption>

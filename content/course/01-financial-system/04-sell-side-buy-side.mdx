@@ -78,7 +78,7 @@ The business model is **issuer pays**: the company or government whose bonds are
 
 **A hypothetical deal.** Every number from here on is an assumption for the example. Apple sells <Calc expr="5e9" fmt="usd-b" digits={0} /> of 10-year notes at their face value through a syndicate of banks. The 10-year Treasury yields 4.25% (check today's on FRED, series DGS10), and investors demand 0.70 percentage points more for Apple's credit risk.
 
-**Step 1: the price.** The bookrunners collect orders. Strong demand lets them settle on a coupon of 4.25% + 0.70% = 4.95%, so Apple pays <Calc expr="5e9 * (4.25% + 0.70%)" fmt="usd-m" digits={1} /> of interest a year.
+**Step 1: the price.** The bookrunners collect orders and, with the book well covered, price the notes at the Treasury yield plus 0.70 points: a coupon of 4.25% + 0.70% = 4.95%. Apple pays <Calc expr="5e9 * (4.25% + 0.70%)" fmt="usd-m" digits={1} /> of interest a year.
 
 **Step 2: the banks' fee.** With a gross spread of 0.45% of the amount raised, the syndicate earns <Calc expr="5e9 * 0.45%" fmt="usd-m" digits={1} />, and Apple receives <Calc expr="5e9 * (1 - 0.45%)" fmt="usd-b" digits={3} />.
 

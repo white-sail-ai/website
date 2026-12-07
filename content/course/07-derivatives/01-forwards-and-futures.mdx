@@ -1,0 +1,188 @@
+---
+id: forwards-and-futures
+title: Forwards and futures
+description: Contracts to trade later at a price fixed today. How no-arbitrage sets the forward price, how futures add an exchange, daily margin and mark-to-market, and how an airline hedges its fuel.
+estimatedMinutes: 12
+order: 1
+---
+
+An airline's treasurer knows that in three months the airline must buy a million gallons of jet fuel (this lesson's numbers are hypothetical). If fuel rises by a fifth, a thin profit margin can become a loss. She can wait and pay whatever fuel costs then, or fix the price today. If she fixes it, at what price, through which contract, and what can still go wrong?
+
+This lesson gives you the simplest derivatives: contracts to trade later at a price agreed now. You'll derive the price that no-arbitrage forces on them, see how a futures exchange makes them safe to trade with strangers through daily margin, and work through the airline's hedge.
+
+## Obligations and options
+
+A <Term>derivative</Term> is a contract whose value depends on the price of something else, called the underlying: a share, a bond, an interest rate, a barrel of oil. Every derivative in this module has one of two shapes.
+
+- An **obligation**: both sides must trade on the agreed terms, whatever happens. Forwards, futures and swaps work this way.
+- An **option**: one side buys the right, but not the duty, to trade, and pays for it up front. [Lesson 2](/learn/derivatives/options-and-payoffs) starts there.
+
+A <Term>forward contract</Term> is the simplest obligation: an agreement today to buy or sell an asset on a set date $$T$$ at a price $$F$$ fixed today, the forward price. The buyer is **long** the forward and the seller is **short**. No money changes hands when they sign. On the delivery date the long pays $$F$$ and receives an asset worth the <Term>spot price</Term> then, $$S_T$$, the price for immediate delivery. So the payoffs are
+
+$$
+\text{payoff}_{\text{long}} = S_T - F, \qquad \text{payoff}_{\text{short}} = F - S_T
+$$
+
+The two sum to zero: every dollar one side gains, the other loses. A forward creates no value; it moves price risk from one party to the other.
+
+<FunctionChart
+  alt="Line chart of the payoff at delivery of a forward agreed at $100, for prices at delivery from $50 to $150. The long's payoff is a straight line from −$50 at a price of $50, through zero at $100, to +$50 at $150. The short's payoff is the mirror image, from +$50 to −$50."
+  caption="Payoff at delivery of a forward agreed at $100. The long gains a dollar for each dollar the price ends above $100 and loses a dollar for each dollar below; the short is the mirror image."
+  x={{ name: "S", min: 50, max: 150, label: "Price at delivery", fmt: "usd" }}
+  y={{ label: "Payoff per unit", fmt: "usd" }}
+  fns={[
+    { expr: "S - 100", label: "Long forward" },
+    { expr: "100 - S", label: "Short forward", dashed: true },
+  ]}
+  markers={[{ x: 100, label: "F = $100" }]}
+/>
+
+The long's payoff is a line of slope one, as if it owned the asset, but it hasn't paid for it yet. A forward lets you buy or sell exposure now and settle the cash later.
+
+## Pricing a forward by no-arbitrage
+
+What should $$F$$ be? A natural guess is the price people expect on the delivery date. That guess is wrong, and the reason is the most important idea in this module. If you can copy a derivative's payoff with assets you can already trade, its price is pinned by theirs. Copying a payoff is called replication. A trade that costs nothing, can never lose and wins in at least some outcomes is an <Term>arbitrage</Term>, and in liquid markets traders compete such trades away. The **no-arbitrage price** is the one that leaves no such trade.
+
+Take an asset that pays no income, with spot price $$S_0$$, and let $$r$$ be the risk-free rate with <Term>continuous compounding</Term>, which you met in [Why finance exists](/learn/financial-system/why-finance-exists).
+
+<Derivation title="The forward price from cash and carry">
+
+Assume you can borrow and lend at $$r$$, sell assets you don't own (<Term>short selling</Term>), and trade without costs or default. Consider the cash-and-carry trade: borrow $$S_0$$, buy the asset, and sell it forward at $$F$$.
+
+| Trade | Cash today | Cash at $$T$$ |
+| --- | --- | --- |
+| Borrow $$S_0$$ at rate $$r$$ | $$+S_0$$ | $$-S_0 e^{rT}$$ |
+| Buy one unit of the asset | $$-S_0$$ | hold it |
+| Sell a forward at $$F$$ | $$0$$ | $$+F$$, deliver the unit |
+| **Total** | $$0$$ | $$F - S_0 e^{rT}$$ |
+
+The position costs nothing and its payoff at $$T$$ is known today. If $$F > S_0 e^{rT}$$, that payoff is a riskless profit, and traders sell forwards until the gap closes. If $$F < S_0 e^{rT}$$, run every trade in reverse: short the asset, lend the $$S_0$$ and buy forward. At $$T$$ you collect $$S_0 e^{rT}$$, pay $$F$$ for the asset and return it. Either way, no arbitrage requires
+
+$$
+F = S_0 e^{rT}
+$$
+
+Now let the asset pay income at a continuous yield $$q$$, such as dividends. Buy only $$e^{-qT}$$ units today and reinvest the income in more units; by $$T$$ you hold exactly one. The outlay is $$S_0 e^{-qT}$$, so the same argument gives
+
+$$
+F = S_0 e^{(r-q)T}
+$$
+
+With annual compounding and dividends whose present value is $$D$$, the equivalent is $$F = (S_0 - D)(1 + r)^T$$.
+
+</Derivation>
+
+The expected future price never appears. The forward price is the cost of buying the asset now and financing it until delivery, less the income it pays meanwhile: the <Term>cost of carry</Term>. A forward price is not a forecast.
+
+Suppose AAPL trades at $200, pays dividends at a yield of 0.5% a year, and the six-month risk-free rate is 4% (round assumptions for the example; AAPL's price on the course's as-of date is <Apple k="market.sharePrice" />). The six-month forward price is $$200\,e^{(0.04 - 0.005) \times 0.5}$$, or <Calc expr="200 * exp((0.04 - 0.005) * 0.5)" fmt="usd-ps" />. If a dealer quoted $206.00, you would sell the forward, borrow <Calc expr="200 * exp(-0.005 * 0.5)" fmt="usd-ps" /> to buy <Calc expr="exp(-0.005 * 0.5)" fmt="num" digits={4} /> of a share, reinvest the dividends, deliver one share for $206 in six months and repay <Calc expr="200 * exp(-0.005 * 0.5) * exp(0.04 * 0.5)" fmt="usd-ps" /> on the loan, locking in <Calc expr="206 - 200 * exp((0.04 - 0.005) * 0.5)" fmt="usd-ps" /> per share.
+
+Commodities add two terms. Storage costs, at a rate $$u$$, add to the carry. A <Term>convenience yield</Term> $$y$$, the benefit of having the physical good on hand when it is scarce, acts like income: $$F = S_0 e^{(r + u - y)T}$$. When financing and storage dominate, forward prices rise with maturity and the <Term>futures curve</Term> is in contango; in a shortage the convenience yield dominates and the curve falls, in backwardation. [Cash, FX and commodities](/learn/markets/cash-fx-commodities) showed what those shapes cost an investor who rolls contracts.
+
+## Futures: forwards you can trade with strangers
+
+A forward is a private, <Term>over-the-counter</Term> contract. That makes it flexible (any size, any date) but leaves each side exposed to <Term>counterparty risk</Term>: by delivery, the losing side may owe a lot and may not pay. A <Term>futures contract</Term> removes most of that risk with three changes.
+
+1. **Standardized and exchange-traded.** The exchange fixes the quantity, quality, delivery dates and place, so every contract is interchangeable and can be traded until expiry. <Verify note="CME Group NYMEX WTI light sweet crude oil futures (CL): contract unit 1,000 barrels; check cmegroup.com contract specifications">The benchmark US crude oil contract, for example, covers 1,000 barrels.</Verify> <Verify note="Most futures positions are closed out before delivery rather than settled by delivering the asset; see Hull, Options, Futures and Other Derivatives, chapter on futures markets">Most positions are closed before delivery by trading the opposite contract.</Verify>
+2. **Cleared.** A <Term>central counterparty</Term> becomes the buyer to every seller and the seller to every buyer, as [Plumbing and rules](/learn/financial-system/plumbing-and-rules) showed, so you never face the stranger on the other side.
+3. **Margined daily.** Each side posts initial <Term>margin</Term>. Every evening the exchange sets a settlement price, and each position is <Term>marked to market</Term>: the day's gain or loss moves in cash between the two sides, and the contract's price resets to the new settlement price. If an account falls below a maintenance level, its holder gets a <Term>margin call</Term> and must restore it to the initial level, or the position is closed.
+
+The total gain or loss on a futures position is the same as on a forward, the change in price times the quantity. Daily settlement changes when it is paid. With interest rates held constant, that timing doesn't change the fair price, so futures and forward prices are equal; when rates move the gap is small.
+
+| | Forward | Futures |
+| --- | --- | --- |
+| Where it trades | over the counter, between two parties | on an exchange |
+| Terms | negotiated: any size, any date | standardized |
+| You face | the other party | the clearing house |
+| Gains and losses paid | once, at delivery | every day, through margin |
+| To exit | negotiate with the counterparty | trade out on the exchange |
+
+<WorkedExample title="Five days of a futures margin account">
+
+A trader buys one crude oil futures contract on 1,000 barrels at $70.00 a barrel. Initial margin is $6,000 and the maintenance level is $4,500 (hypothetical; exchanges set their own and change them). Each day's gain or loss is 1,000 barrels times the change in the settlement price. When the balance falls below $4,500, the trader must pay it back up to $6,000.
+
+| Day | Settlement price | Day's gain or loss | Balance | Margin call | Balance after call |
+| --- | --- | --- | --- | --- | --- |
+| 0 | $70.00 | | | | <Calc expr="6000" fmt="usd" /> |
+| 1 | $69.20 | <Calc expr="1000 * (69.20 - 70.00)" fmt="usd" /> | <Calc expr="6000 + 1000 * (69.20 - 70.00)" fmt="usd" /> | none | <Calc expr="6000 + 1000 * (69.20 - 70.00)" fmt="usd" /> |
+| 2 | $68.10 | <Calc expr="1000 * (68.10 - 69.20)" fmt="usd" /> | <Calc expr="6000 + 1000 * (68.10 - 70.00)" fmt="usd" /> | <Calc expr="6000 - (6000 + 1000 * (68.10 - 70.00))" fmt="usd" /> | <Calc expr="6000" fmt="usd" /> |
+| 3 | $66.40 | <Calc expr="1000 * (66.40 - 68.10)" fmt="usd" /> | <Calc expr="6000 + 1000 * (66.40 - 68.10)" fmt="usd" /> | <Calc expr="6000 - (6000 + 1000 * (66.40 - 68.10))" fmt="usd" /> | <Calc expr="6000" fmt="usd" /> |
+| 4 | $67.50 | <Calc expr="1000 * (67.50 - 66.40)" fmt="usd" /> | <Calc expr="6000 + 1000 * (67.50 - 66.40)" fmt="usd" /> | none | <Calc expr="6000 + 1000 * (67.50 - 66.40)" fmt="usd" /> |
+| 5 | $68.90 | <Calc expr="1000 * (68.90 - 67.50)" fmt="usd" /> | <Calc expr="6000 + 1000 * (68.90 - 66.40)" fmt="usd" /> | none | <Calc expr="6000 + 1000 * (68.90 - 66.40)" fmt="usd" /> |
+
+**Check the total.** The trader put in <Calc expr="6000 + 1000 * (70.00 - 68.10) + 1000 * (68.10 - 66.40)" fmt="usd" /> (the initial margin plus two calls) and has <Calc expr="6000 + 1000 * (68.90 - 66.40)" fmt="usd" /> left, a loss of <Calc expr="6000 + 1000 * (68.90 - 66.40) - (6000 + 1000 * (70.00 - 68.10) + 1000 * (68.10 - 66.40))" fmt="usd" />. That is exactly 1,000 barrels times the fall from $70.00 to $68.90: <Calc expr="1000 * (68.90 - 70.00)" fmt="usd" />.
+
+**What it means.** A forward would show the same loss, but only at delivery. The futures trader had to find <Calc expr="1000 * (70.00 - 68.10) + 1000 * (68.10 - 66.40)" fmt="usd" /> of fresh cash on days 2 and 3, while the position was losing. On day 5 the balance stands <Calc expr="6000 + 1000 * (68.90 - 66.40) - 6000" fmt="usd" /> above the initial margin, and the trader may withdraw that excess.
+
+</WorkedExample>
+
+<EngineersLens title="Merge the diff every night">
+
+A forward is a long-lived feature branch. The two sides drift apart for months and reconcile once, at delivery, when the losing side may owe a lot and may not pay. A futures contract merges to main every night. The clearing house computes the diff (the day's price change times the position), moves cash to settle it, and resets the baseline to the new price. Because each merge is small, a party that disappears can cost the system at most about one day's move, and the margin is sized to cover that.
+
+The analogy breaks on what a merge costs. Settling the diff takes cash, today. A hedger whose position will be right in the end can still be forced out halfway if it can't fund the margin calls, a liquidity risk that a forward, settled once, doesn't carry.
+
+</EngineersLens>
+
+## Hedging with futures: an airline and its fuel
+
+<Term>Hedging</Term> means taking a position that gains when an exposure you already have loses. The airline is naturally short fuel: it must buy it, so it loses when the price rises. To hedge, it goes long futures.
+
+<WorkedExample title="Locking in three months of fuel">
+
+**The assumptions** (all hypothetical). The airline needs 1,000,000 gallons in three months. It hedges with futures on a closely related fuel, each covering 42,000 gallons (<Verify note="CME NYMEX NY Harbor ULSD (heating oil) futures (HO): contract unit 42,000 gallons; check cmegroup.com">the size of the standard US heating oil contract</Verify>), priced at $2.50 a gallon for delivery in three months. Assume jet fuel's price and the futures price end at the same level.
+
+**Step 1: how many contracts.** It needs <Calc expr="1000000 / 42000" fmt="num" digits={1} /> contracts' worth of fuel. Contracts come whole, so it buys 24, covering <Calc expr="24 * 42000" fmt="num" /> gallons.
+
+**Step 2: two outcomes.**
+
+| | Fuel rises to $3.10 | Fuel falls to $1.90 |
+| --- | --- | --- |
+| Cost of 1,000,000 gallons | <Calc expr="1000000 * 3.10" fmt="usd" /> | <Calc expr="1000000 * 1.90" fmt="usd" /> |
+| Gain or loss on 24 contracts | <Calc expr="24 * 42000 * (3.10 - 2.50)" fmt="usd" /> | <Calc expr="24 * 42000 * (1.90 - 2.50)" fmt="usd" /> |
+| Net cost | <Calc expr="1000000 * 3.10 - 24 * 42000 * (3.10 - 2.50)" fmt="usd" /> | <Calc expr="1000000 * 1.90 - 24 * 42000 * (1.90 - 2.50)" fmt="usd" /> |
+| Net cost per gallon | <Calc expr="(1000000 * 3.10 - 24 * 42000 * (3.10 - 2.50)) / 1000000" fmt="usd-ps" digits={4} /> | <Calc expr="(1000000 * 1.90 - 24 * 42000 * (1.90 - 2.50)) / 1000000" fmt="usd-ps" digits={4} /> |
+
+**Step 3: what it means.** Either way the airline pays about $2.50 a gallon. The small gaps come from hedging <Calc expr="24 * 42000 - 1000000" fmt="num" /> gallons more than it needs. The hedge works in both directions: it gives up the saving from falling prices in exchange for protection from rising ones.
+
+</WorkedExample>
+
+Real hedges are messier in two ways. The first is <Term>basis risk</Term>: the fuel you need and the contract you hedge with don't move one for one, and the gap between them, the basis, changes over time. <Verify note="Airlines commonly hedge jet fuel with crude oil or heating oil (ULSD) futures, swaps and options because jet fuel futures trade thinly; check the fuel hedging disclosures in a US airline's 10-K">Airlines often hedge with crude oil or heating oil contracts because jet fuel futures trade thinly.</Verify> The second is funding: if fuel falls, the airline pays variation margin on its losing futures weeks before it saves the money on cheaper fuel. A hedge trades price risk for basis risk and funding risk, and a good hedger sizes all three.
+
+<KeyTakeaways>
+
+- A forward is an obligation to trade at a price fixed today. The long's payoff, $$S_T - F$$, is linear, and the two sides' payoffs sum to zero.
+- No-arbitrage sets the forward price at the cost of carry, $$F = S_0 e^{(r-q)T}$$, not at anyone's forecast. For commodities, add storage and subtract the convenience yield.
+- Futures are standardized, exchange-traded forwards. A clearing house and daily mark-to-market through margin limit counterparty risk to about one day's move.
+- Daily settlement changes when gains and losses are paid, not their total, so a futures position must be funded through its margin calls.
+- A hedge locks in a price in both directions, and swaps price risk for basis risk and funding risk.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A stock that pays no dividends trades at $50. The one-year risk-free rate is 5%, compounded annually. A dealer quotes a one-year forward at $54. What should you do?",
+      options: [
+        { text: "Borrow $50, buy the share and sell the forward, locking in $1.50 a share", correct: true, why: "The no-arbitrage forward price is 50 × 1.05 = $52.50. Selling at $54 and delivering a share that cost $52.50 to buy and finance leaves $1.50 at no risk." },
+        { text: "Buy the forward, since the dealer must expect the price to reach $54", why: "A forward price is the cost of carry, not a forecast. At $54 the forward is too expensive relative to buying the share and financing it, so you should sell it, not buy it." },
+        { text: "Nothing: any forward price near the expected future price is fair", why: "The expected price doesn't enter the forward price. Any quote other than $52.50 can be arbitraged with the share and a loan." },
+      ],
+    },
+    {
+      prompt: "Your long futures position loses money three days running, and your margin account falls below the maintenance level. What happens next?",
+      options: [
+        { text: "You get a margin call and must restore the account to the initial margin, or the position is closed", correct: true, why: "Daily mark-to-market takes each day's loss from your account. Below the maintenance level you must top it up to the initial margin, usually by the next day." },
+        { text: "Nothing until expiry, when the losses are settled", why: "That describes a forward, which settles once at delivery. Futures settle every day." },
+        { text: "The clearing house absorbs the losses until prices recover", why: "The clearing house guarantees the other side against your default, but your losses are yours. It collects them from you daily." },
+      ],
+    },
+    {
+      prompt: "An airline hedges next quarter's fuel with long futures, and fuel prices then fall sharply. Compared with an unhedged competitor, what happens to the airline?",
+      options: [
+        { text: "It pays about its locked-in price, more than the competitor, and paid margin as its futures lost value", correct: true, why: "Its futures lose what it saves on cheaper fuel, so its net cost stays near the hedged price. The losses arrive as daily margin calls, before the fuel is bought." },
+        { text: "It pays the lower market price and also gains on its futures", why: "Long futures lose when prices fall. The hedge works because the futures loss offsets the fuel saving." },
+        { text: "It pays the lower market price, because futures only pay out when prices rise", why: "A futures contract is an obligation, not an option. It pays when prices rise and costs money when they fall." },
+      ],
+    },
+  ]}
+/>

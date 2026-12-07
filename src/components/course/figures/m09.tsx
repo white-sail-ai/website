@@ -34,7 +34,7 @@ export function DataLandscapeMap() {
     { label: "Private-company data", x: 205, y: 270, kind: "private" },
     { label: "Card spend panels", x: 430, y: 270, kind: "alt" },
     { label: "Private fund valuations", x: 205, y: 325, kind: "private" },
-    { label: "Satellite and geolocation", x: 395, y: 325, kind: "alt" },
+    { label: "Satellite and geolocation", x: 425, y: 325, kind: "alt" },
   ];
   const box = (kind: Kind) => (kind === "public" ? styles.box : styles.boxSoft);
   const legend: { label: string; kind: Kind }[] = [
@@ -120,7 +120,7 @@ export function SameYearThreeFilings() {
     { x: 250, k: "A" },
     { x: 380, k: "B" },
     { x: 540, k: "C" },
-    { x: 680, k: "D" },
+    { x: 664, k: "D" },
   ];
   const notes = [
     { x: 20, y: 236, k: "A", t: "nothing for fiscal 2024 yet" },
@@ -299,7 +299,7 @@ export function LookAheadLeak() {
         <Arrow id="m09-lk" />
       </defs>
       {/* What the model was trained on */}
-      <rect x="20" y="40" width="480" height="62" rx="8" className={styles.boxSoft} />
+      <rect x="20" y="40" width="472" height="62" rx="8" className={styles.boxSoft} />
       <text x="40" y="66" className={styles.title}>
         Text the model was trained on
       </text>

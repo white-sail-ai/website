@@ -211,8 +211,9 @@ export function CdsFlows() {
 export function TrancheWaterfall() {
   const tranches = [
     { y: 20, h: 150, title: "Senior tranche ($85)", line: "hit only if losses exceed 15%", note: "paid first, rated highest", cls: styles.box },
-    { y: 176, h: 70, title: "Mezzanine ($10)", line: "absorbs losses from 5% to 15%", note: null, cls: styles.boxSoft },
-    { y: 252, h: 70, title: "Equity ($5)", line: "absorbs the first 5% of losses", note: null, cls: styles.boxSoft },
+    // Heights follow the order of the sizes, not their scale, so the small tranches have room for text.
+    { y: 176, h: 80, title: "Mezzanine ($10)", line: "absorbs losses from 5% to 15%", note: null, cls: styles.boxSoft },
+    { y: 262, h: 60, title: "Equity ($5)", line: "absorbs the first 5% of losses", note: null, cls: styles.boxSoft },
   ];
   return (
     <svg viewBox="0 0 720 340" className={styles.svg} aria-hidden="true">
@@ -233,8 +234,8 @@ export function TrancheWaterfall() {
       <text x="105" y="204" textAnchor="middle" className={styles.text} style={muted}>
         interest and principal
       </text>
-      <path d="M200,170 H326" className={styles.line} markerEnd="url(#m07-tr)" />
-      <text x="263" y="160" textAnchor="middle" className={styles.text}>
+      <path d="M200,130 H326" className={styles.line} markerEnd="url(#m07-tr)" />
+      <text x="263" y="120" textAnchor="middle" className={styles.text}>
         cash
       </text>
 
@@ -255,7 +256,7 @@ export function TrancheWaterfall() {
           )}
         </g>
       ))}
-      <rect x="336" y="258" width="6" height="58" className={styles.accent} />
+      <rect x="336" y="268" width="6" height="48" className={styles.accent} />
 
       {/* Directions: cash top-down, losses bottom-up */}
       <path d="M600,30 V150" className={styles.line} markerEnd="url(#m07-tr)" />

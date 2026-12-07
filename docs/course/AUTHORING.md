@@ -259,6 +259,15 @@ a single series is drawn in navy with no legend; series colors come from the val
 `charts/scale.ts` in a fixed order. `LineChart` points may be numbers for an illustrative series,
 or figure keys/expressions for real data. `fns` may use figure keys as well as the variable.
 
+- A marker's label sits up and to the right of its point. If a line runs through it, add
+  `place: "nw"`, `"se"` or `"sw"` to the marker.
+- Bars that share a label but differ in `group` (FY2024 dividends, FY2024 buybacks) stand side by
+  side under one label, with a legend for the groups.
+- Leave `min` and `max` off an axis unless the chart needs a fixed range: the chart rounds the range
+  out so that both ends carry a tick.
+- Look at every chart at phone width as well as desktop. Charts lay themselves out at the width
+  they're given, and drop end labels and ticks when there isn't room.
+
 ### Diagrams
 
 A diagram is a server component in `src/components/course/figures/mNN.tsx`, exported in that file's
@@ -296,7 +305,11 @@ One entry per term in `content/course/glossary.json`:
 
 When several modules are drafted in parallel, put new terms in
 `docs/course/_staging/glossary-<module id>.json` (an array of entries) instead, and run
-`npm run course:glossary` to merge them.
+`npm run course:glossary -- <module id>` to merge them as each module lands. If two drafts define
+the same term, the first merged is kept, unless the later one comes from the module that teaches it
+(its `module`), which replaces it. Merge modules in order, and check that `glossary.json` alone
+covers every `<Term>` and `related` id of the modules merged so far: a term staged by a later module
+but used by an earlier one has to be merged with the earlier one.
 
 ## Quiz (`quiz.json`)
 

@@ -23,7 +23,7 @@ Under these assumptions every investor holds the same tangency portfolio (two-fu
 
 <Derivation title="The security market line">
 
-Last lesson's first-order condition says the tangency weights satisfy $$\Sigma w = \lambda(\mu - r_f\mathbf 1)$$. With the market portfolio $$w_M$$ as the tangency portfolio, write $$\kappa = 1/\lambda$$, with $$\kappa > 0$$:
+Last lesson's first-order condition says the tangency weights satisfy $$\Sigma w = \lambda(\mu - r_f\mathbf 1)$$ for some $$\lambda > 0$$. With the market portfolio $$w_M$$ as the tangency portfolio, write $$\kappa = 1/\lambda$$:
 
 $$
 \Sigma\,w_M = \frac{1}{\kappa}\,(\mu - r_f\mathbf 1) \quad\Rightarrow\quad \mu - r_f\mathbf{1} = \kappa\,\Sigma w_M
@@ -65,7 +65,7 @@ That is the CAPM: $$\mu_i = r_f + \beta_i(\mu_M - r_f)$$. Plotted against <Term>
   ]}
 />
 
-<Verify note="Graham and Harvey (2001), 'The theory and practice of corporate finance: evidence from the field', Journal of Financial Economics: about three-quarters of surveyed CFOs used CAPM to estimate the cost of equity. Check the paper.">Surveys of chief financial officers have found that most of those who estimate a cost of equity use CAPM to do it</Verify>, largely because it needs only three inputs: a risk-free rate, a beta and an equity risk premium. Beta is the only input specific to the company; the premium moves the answer most and is the hardest to pin down.
+<Verify note="Graham and Harvey (2001), 'The theory and practice of corporate finance: evidence from the field', Journal of Financial Economics: about three-quarters of surveyed CFOs used CAPM to estimate the cost of equity. Check the paper.">Surveys of chief financial officers have found that most of those who estimate a cost of equity use CAPM to do it</Verify>, largely because it needs only three inputs: a risk-free rate, a beta and an equity risk premium. Beta is the only input specific to the company; the premium is the hardest to pin down, and the answer is sensitive to it.
 
 Notice what isn't on the horizontal axis: the asset's own volatility. The model pays for covariance with the market, not for risk in general. In the last lesson's worked example, the quantity $$\rho\sigma_A/\sigma_I$$ that decided whether Apple reduced an index portfolio's risk was exactly Apple's beta against that index. A stock adds to a diversified investor's risk in proportion to its beta, so that is what it must pay for.
 
@@ -111,7 +111,7 @@ $$
 \mu_{\text{Apple}} = 4\% + 1.2 \times 5\%
 $$
 
-which is <Calc expr="4% + 1.2 * 5%" fmt="pct" />. This is the <Term>cost of equity</Term> a valuation would use as the discount rate for Apple's shareholders; Module 4 builds it into the weighted average cost of capital.
+which is <Calc expr="4% + 1.2 * 5%" fmt="pct" />. This is the <Term>cost of equity</Term> a valuation would use as the discount rate for Apple's shareholders; [Cost of capital](/learn/valuation/cost-of-capital) in Module 4 builds it into the weighted average cost of capital.
 
 **Step 2: split the risk.** Assume Apple's volatility is 28% and the market's is 16%. The systematic variance is $$(1.2 \times 0.16)^2$$, so the market explains <Calc expr="(1.2 * 0.16)^2 / 0.28^2" fmt="pct" digits={0} /> of Apple's variance.
 

@@ -132,34 +132,34 @@ $$
 Every frontier portfolio is a combination of the same two vectors. Define four scalars:
 
 $$
-A = \mu^\top\Sigma^{-1}\mu,\quad B = \mu^\top\Sigma^{-1}\mathbf{1},\quad C = \mathbf{1}^\top\Sigma^{-1}\mathbf{1},\quad D = AC - B^2
+A = \mathbf{1}^\top\Sigma^{-1}\mathbf{1},\quad B = \mathbf{1}^\top\Sigma^{-1}\mu,\quad C = \mu^\top\Sigma^{-1}\mu,\quad D = AC - B^2
 $$
 
 ($$D > 0$$ by the Cauchy-Schwarz inequality, since $$\Sigma^{-1}$$ is positive definite.) Substitute $$w^*$$ into the two constraints:
 
 $$
-\lambda A + \gamma B = m, \qquad \lambda B + \gamma C = 1
+\lambda C + \gamma B = m, \qquad \lambda B + \gamma A = 1
 $$
 
 Solve the 2 by 2 system:
 
 $$
-\lambda = \frac{Cm - B}{D}, \qquad \gamma = \frac{A - Bm}{D}
+\lambda = \frac{Am - B}{D}, \qquad \gamma = \frac{C - Bm}{D}
 $$
 
 The minimum variance follows from $$\Sigma w^* = \lambda\mu + \gamma\mathbf 1$$:
 
 $$
-\sigma^2(m) = w^{*\top}\Sigma w^* = \lambda\,w^{*\top}\mu + \gamma\,w^{*\top}\mathbf{1} = \lambda m + \gamma = \frac{Cm^2 - 2Bm + A}{D}
+\sigma^2(m) = w^{*\top}\Sigma w^* = \lambda\,w^{*\top}\mu + \gamma\,w^{*\top}\mathbf{1} = \lambda m + \gamma = \frac{Am^2 - 2Bm + C}{D}
 $$
 
 Completing the square gives the shape:
 
 $$
-\sigma^2(m) = \frac{1}{C} + \frac{C}{D}\left(m - \frac{B}{C}\right)^2
+\sigma^2(m) = \frac{1}{A} + \frac{A}{D}\left(m - \frac{B}{A}\right)^2
 $$
 
-a parabola in $$(m, \sigma^2)$$ and a hyperbola in $$(\sigma, m)$$. Its vertex is the **global minimum-variance portfolio**, at $$m = B/C$$ with variance $$1/C$$ and weights $$w_{\text{mv}} = \Sigma^{-1}\mathbf{1}/C$$.
+a parabola in $$(m, \sigma^2)$$ and a hyperbola in $$(\sigma, m)$$. Its vertex is the **global minimum-variance portfolio**, at $$m = B/A$$ with variance $$1/A$$ and weights $$w_{\text{mv}} = \Sigma^{-1}\mathbf{1}/A$$.
 
 </Derivation>
 
@@ -191,7 +191,7 @@ $$
 w_T = \frac{\Sigma^{-1}(\mu - r_f\mathbf 1)}{\mathbf 1^\top\Sigma^{-1}(\mu - r_f\mathbf 1)}
 $$
 
-(assuming $$r_f < B/C$$, so the denominator is positive). For the risk-return line, let $$H = (\mu - r_f\mathbf 1)^\top\Sigma^{-1}(\mu - r_f\mathbf 1)$$. The constraint gives $$m - r_f = \lambda H$$ and the variance is $$w^{*\top}\Sigma w^* = \lambda^2 H$$, so $$\sigma = (m - r_f)/\sqrt H$$, or
+(assuming $$r_f < B/A$$, the minimum-variance portfolio's expected return, so that the denominator, $$B - A r_f$$, is positive). For the risk-return line, let $$H = (\mu - r_f\mathbf 1)^\top\Sigma^{-1}(\mu - r_f\mathbf 1)$$. The constraint gives $$m - r_f = \lambda H$$ and the variance is $$w^{*\top}\Sigma w^* = \lambda^2 H$$, so $$\sigma = (m - r_f)/\sqrt H$$, or
 
 $$
 m = r_f + \sqrt{H}\,\sigma
@@ -228,7 +228,7 @@ That straight line is the <Term>capital market line</Term> (CML). It starts at t
   ]}
 />
 
-For these inputs the tangency portfolio holds roughly half stocks, a quarter bonds and a quarter asset C. Adding the uncorrelated asset raises the best attainable slope from about 0.25 to about 0.30: more return for each unit of risk, from a holding that is riskier than stocks on its own.
+For these inputs the tangency portfolio holds roughly half stocks, a quarter bonds and a quarter asset C. Adding the uncorrelated asset raises the best attainable slope from <Calc expr="sqrt(((7.5% - 3.5%)^2 * 0.07^2 - 2 * 0.1 * 0.16 * 0.07 * (7.5% - 3.5%) * (4% - 3.5%) + (4% - 3.5%)^2 * 0.16^2) / (0.16^2 * 0.07^2 - (0.1 * 0.16 * 0.07)^2))" fmt="num" digits={3} /> to <Calc expr="sqrt(((7.5% - 3.5%)^2 * 0.07^2 - 2 * 0.1 * 0.16 * 0.07 * (7.5% - 3.5%) * (4% - 3.5%) + (4% - 3.5%)^2 * 0.16^2) / (0.16^2 * 0.07^2 - (0.1 * 0.16 * 0.07)^2) + ((6.5% - 3.5%) / 20%)^2)" fmt="num" digits={3} />: more return for each unit of risk, from a holding that is riskier than stocks on its own. Because asset C is uncorrelated with the others, $$\Sigma^{-1}$$ is block-diagonal and $$H$$ splits into a sum: the squared slope rises by exactly asset C's own squared ratio, $$((6.5\% - 3.5\%)/20\%)^2$$. Uncorrelated sources of return add like perpendicular vectors.
 
 ### How fragile the weights are
 
@@ -252,7 +252,7 @@ Where it breaks: the solver is exact, but its inputs are not. $$\mu$$ and $$\Sig
 
 <WorkedExample title="Apple in an index portfolio">
 
-You hold an index fund and consider moving 10% of it into Apple. **Assume** the index has 16% volatility, Apple 28%, and their correlation is 0.7. (These are round assumptions for the arithmetic; the lab's notebook shows how to estimate them from price data.)
+You hold an index fund and consider moving 10% of it into Apple. **Assume** the index has 16% volatility, Apple 28%, and their correlation is 0.7. (These are round assumptions for the arithmetic, not estimates.)
 
 **Step 1: the portfolio's volatility.** With 90% in the index and 10% in Apple,
 
@@ -278,9 +278,9 @@ which here is <Calc expr="(0.16^2 - 0.7 * 0.16 * 0.28) / (0.16^2 + 0.28^2 - 2 * 
 
 <KeyTakeaways>
 
-- Portfolio variance is a quadratic form, $$w^\top\Sigma w$$. With two assets it is $$w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\rho\sigma_1\sigma_2$$, which is below the weighted average of variances whenever $$\rho < 1$$.
+- Portfolio variance is a quadratic form, $$w^\top\Sigma w$$. With two assets it is $$w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\rho\sigma_1\sigma_2$$, so portfolio volatility is below the weighted average of the volatilities whenever $$\rho < 1$$.
 - Diversification removes each asset's own variance but leaves the average covariance. Correlated risks have a floor; independent ones don't.
-- Minimizing $$w^\top\Sigma w$$ subject to a target return and full investment gives a hyperbolic frontier, $$\sigma^2 = (Cm^2 - 2Bm + A)/D$$, whose vertex is the minimum-variance portfolio.
+- Minimizing $$w^\top\Sigma w$$ subject to a target return and full investment gives a hyperbolic frontier, $$\sigma^2 = (Am^2 - 2Bm + C)/D$$, whose vertex is the minimum-variance portfolio.
 - With a risk-free asset, every efficient portfolio mixes Treasury bills with one tangency portfolio, along the capital market line $$m = r_f + \sqrt H\,\sigma$$.
 - The optimizer is only as good as its inputs, and it amplifies their errors.
 

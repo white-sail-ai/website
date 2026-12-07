@@ -2,7 +2,7 @@
 id: risk-adjusted-performance
 title: Risk-adjusted performance
 description: The Sharpe ratio and how to annualize it, tracking error and the information ratio, why choosing a benchmark is a decision, the Sortino ratio, and why a short track record can't separate skill from luck.
-estimatedMinutes: 14
+estimatedMinutes: 13
 order: 5
 ---
 
@@ -54,6 +54,8 @@ $$
 
 The <Term>information ratio</Term> (IR) is the Sharpe ratio of the active bets: active return per unit of active risk. It is the right measure when the client already holds the benchmark and is paying the manager only for deviating from it, as a pension fund does when it hires a specialist for one slice of its equity allocation.
 
+<Verify note="Richard Grinold, 'The Fundamental Law of Active Management', Journal of Portfolio Management, 1989; see also Grinold and Kahn, Active Portfolio Management. Check the paper.">Richard Grinold's fundamental law of active management</Verify> breaks the information ratio into two parts: approximately, $$\text{IR} \approx \text{IC}\sqrt{\text{BR}}$$. The information coefficient IC is the correlation between a manager's forecasts and what happens, and the breadth BR is the number of independent bets made each year. A manager with a modest IC of 0.05 who makes 100 independent bets a year reaches an IR of <Calc expr="0.05 * sqrt(100)" fmt="num" digits={2} />; the same skill applied to 4 bets a year gives <Calc expr="0.05 * sqrt(4)" fmt="num" digits={2} />. Many small, independent edges add up faster than a few large ones, the square-root law again.
+
 ### Choosing the benchmark is a decision
 
 The benchmark defines what counts as skill, so choosing it is part of the analysis, not a formality. A good benchmark is investable, specified in advance, and matched to the manager's universe and style. Get it wrong and you manufacture or hide alpha. A small-company value manager measured against an index of large companies will look brilliant in years when small and cheap stocks do well and hopeless when they don't, and neither verdict says anything about stock selection; the [factor regressions](/learn/risk-return/capm-and-factors) of the last lesson are the systematic fix. Managers know this, which is why a manager allowed to pick its own benchmark tends to pick an easy one.
@@ -67,6 +69,10 @@ $$
 $$
 
 For roughly symmetric returns it ranks managers much as the Sharpe ratio does. It earns its keep with asymmetric strategies, such as those holding options. Its weakness is statistical: it is estimated from the minority of observations that fall below the target, so it is noisier still.
+
+### Fees and other ratios
+
+Fees come straight out of the numerator. A 2% annual fee (an assumption) on a strategy with 10% volatility lowers its Sharpe ratio by $$2\%/10\% = 0.2$$, which can be most of a good manager's edge, so compute every ratio on returns net of fees. Other ratios swap the denominator. The Treynor ratio divides excess return by beta, the reward per unit of systematic risk, which suits a holding that is a small part of a diversified portfolio. The Calmar ratio divides annual return by maximum drawdown, for investors who care most about the worst fall. Each answers a different question, and none escapes the problem of the next section.
 
 ## Skill or luck?
 
@@ -120,6 +126,8 @@ A manager with a true Sharpe ratio of 0.5, which would be very good, needs about
 />
 
 Two effects make it worse. **Selection**: if 100 managers with no skill each run a test at two standard errors, about <Calc expr="100 * (1 - N(2))" fmt="num" digits={1} /> of them will pass in the positive direction by luck alone, and those are the ones whose records get marketed. **Survivorship**: funds that do badly close, and drop out of the databases used to compute average performance, so the survivors look better than the funds investors actually owned. That is <Term>survivorship bias</Term>, and Module 9 shows how it corrupts backtests too.
+
+Backtests suffer from selection even faster, because trying another variation costs nothing. Test 100 strategies with no real edge on five years of data, and the best of them will typically show a Sharpe ratio near the expected maximum of 100 standard normal draws, about 2.5, times the standard error of $$1/\sqrt 5$$: around <Calc expr="2.5 / sqrt(5)" fmt="num" digits={1} />. A backtested Sharpe ratio means little unless you know how many versions were tried to find it.
 
 <EngineersLens title="A track record is an underpowered A/B test">
 

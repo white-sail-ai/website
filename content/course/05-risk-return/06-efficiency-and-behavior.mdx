@@ -2,7 +2,7 @@
 id: efficiency-and-behavior
 title: Market efficiency and behavioral finance
 description: What the efficient market hypothesis claims and what it doesn't, the joint-hypothesis problem, anomalies, the behavioral biases that move prices, and the limits to arbitrage that let mispricing survive.
-estimatedMinutes: 13
+estimatedMinutes: 12
 order: 6
 ---
 
@@ -54,7 +54,7 @@ Two findings temper the excitement. First, many anomalies shrink once they are p
 - **The <Term>disposition effect</Term>**: selling winners too soon and holding losers too long, a mix of loss aversion and anchoring on the purchase price. <Verify note="Shefrin and Statman (1985) named the disposition effect; Odean (1998), 'Are Investors Reluctant to Realize Their Losses?', Journal of Finance, documented it in brokerage data. Check the papers.">It has been documented in individual brokerage accounts since the late 1990s.</Verify>
 
 <FunctionChart
-  alt="Line chart of a prospect-theory value function, felt value against a gain or loss from minus $100 to plus $100. The curve passes through zero, is concave for gains, reaching about 58 at plus $100, and convex and steeper for losses, reaching about minus 131 at minus $100."
+  alt="Line chart of a prospect-theory value function, felt value against a gain or loss from minus $100 to plus $100. The curve passes through zero, is concave for gains, reaching about 58 at plus $100, and convex and steeper for losses, reaching about minus 129 at minus $100."
   caption="Loss aversion: a $100 loss feels more than twice as bad as a $100 gain feels good (illustrative parameters close to the published estimates: coefficient 2.25, curvature 0.88)."
   x={{ name: "x", min: -100, max: 100, label: "Gain or loss", fmt: "usd" }}
   y={{ label: "Felt value", fmt: "num", digits: 0 }}
@@ -72,6 +72,12 @@ The <Term>limits to arbitrage</Term> are the costs and risks that stop rational 
 - **Implementation costs.** Shorting an overpriced stock means borrowing it, paying a fee and facing the risk that the lender recalls it. Trading costs eat small edges.
 
 The cleanest evidence comes from pairs of securities with fixed claims on the same cash flows. <Verify note="Royal Dutch Petroleum and Shell Transport and Trading: fixed 60/40 claim on the group's cash flows, yet traded for years far from the implied parity. Froot and Dabora (1999), 'How Are Stock Prices Affected by the Location of Trade?', Journal of Financial Economics. Check the paper.">Royal Dutch and Shell, two listed companies with a fixed split of one group's profits, traded for years at prices well away from the ratio that split implied.</Verify> If arbitrage can't close a gap between two claims on identical cash, it can't be relied on to correct subtler errors.
+
+## What this means for an investor
+
+The evidence supports a position between the extremes. Prices are hard to beat, so the default for most money is a low-cost, diversified portfolio, and any active strategy has to clear its costs and the statistics of the last lesson before it earns trust. But prices aren't perfect. Some documented patterns persist because exploiting them means bearing a risk, or a discomfort, that most investors avoid.
+
+If you believe you have an edge, you should be able to say which kind it is. Better information is rarer than it looks, since public data is shared by everyone. Better processing of the same information is possible but competitive. A willingness to bear what others won't, such as holding unloved stocks through years of underperformance or buying in a panic when others must sell, is the most durable. And you should be able to name who is on the other side of your trade, and why they are willing to lose. Module 8 looks at how professional investors answer those questions.
 
 <EngineersLens title="Alpha is signal, the market is noise, and every exploited signal decays">
 

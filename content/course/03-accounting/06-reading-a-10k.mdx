@@ -2,7 +2,7 @@
 id: reading-a-10k
 title: Reading a 10-K
 description: How an annual report on Form 10-K is organized, how to read MD&A, the notes and segment data, where XBRL data comes from, and a guided first pass through Apple's latest filing.
-estimatedMinutes: 17
+estimatedMinutes: 15
 order: 6
 ---
 
@@ -12,7 +12,9 @@ This lesson gives you a map of the 10-K, a method for reading management's discu
 
 ## What a 10-K is
 
-A <Term id="form-10-k">Form 10-K</Term> is the annual report a US public company files with the Securities and Exchange Commission (SEC). It contains the audited financial statements, management's discussion of them and a prescribed set of disclosures about the business, its risks and its governance. Each quarter in between, the company files a <Term id="form-10-q">Form 10-Q</Term>, with condensed financial statements that are reviewed but not audited; material events in between are reported on Form 8-K. <Verify note="SEC Form 10-K and Form 10-Q General Instructions: deadlines for large accelerated filers are 60 days after fiscal year end (10-K) and 40 days after quarter end (10-Q)">A large company must file its 10-K within 60 days of its fiscal year end, and each 10-Q within 40 days of the quarter's end.</Verify>
+A <Term id="form-10-k">Form 10-K</Term> is the annual report a US public company files with the Securities and Exchange Commission (SEC). It contains the audited financial statements, management's discussion of them and a prescribed set of disclosures about the business, its risks and its governance. For each of the first three quarters of its fiscal year it files a <Term id="form-10-q">Form 10-Q</Term>, with condensed financial statements that are reviewed but not audited, and it reports material events between those dates on Form 8-K. <Verify note="SEC Form 10-K and Form 10-Q General Instructions: deadlines for large accelerated filers are 60 days after fiscal year end (10-K) and 40 days after quarter end (10-Q)">A large company must file its 10-K within 60 days of its fiscal year end, and each 10-Q within 40 days of the quarter's end.</Verify>
+
+The 10-K is rarely where the numbers first appear. <Verify note="Form 8-K Item 2.02 (results of operations): companies furnish earnings releases on 8-K; the 10-K typically follows the release by days or weeks">A company usually announces its results in an earnings press release, furnished to the SEC on Form 8-K, and discusses them on a call with analysts the same day; the 10-K follows days or weeks later.</Verify> The release moves the share price. The 10-K adds what the release leaves out: the full notes, the risk factors, the segment detail and the auditor's opinion. Analysts who stop at the release miss most of what they need to judge the numbers.
 
 Many companies also publish a designed "annual report to shareholders" with photographs and a letter from the chief executive. The 10-K is the legal document, and it is the one to read. <Verify note="Sarbanes-Oxley Act sections 302 and 906: CEO and CFO certifications attached to periodic reports">Its chief executive and chief financial officer certify it personally</Verify>, and misstatements carry legal liability. That is why its language is careful, and why changes in that language carry information.
 
@@ -32,7 +34,7 @@ Everything is free on the SEC's EDGAR system. Apple's latest annual report is it
 | 7A. Market risk | Sensitivity to interest rates, currencies and prices | How exposed earnings are to markets |
 | 8. Financial statements | The statements, the notes and the auditor's report | The numbers and the judgments behind them |
 | 9A. Controls and procedures | Management's and the auditor's assessment of internal control | Any material weakness |
-| 10 to 14 | Directors, executive pay, ownership, auditor fees | Usually incorporated from the proxy statement |
+| 10 to 14 | Directors, executive pay, ownership, auditor fees | Pay and governance, usually in the proxy statement |
 | 15. Exhibits | Material contracts, debt agreements, subsidiaries, certifications | Covenants and key contracts |
 
 Few analysts read it front to back. A faster order: the statements in Item 8 to see the numbers, MD&A to learn why they moved, the notes to learn how they were measured, and then Business and Risk factors with specific questions in hand.
@@ -42,7 +44,7 @@ Few analysts read it front to back. A faster order: the statements in Item 8 to 
 <Term id="management-discussion-and-analysis">Management's discussion and analysis</Term> (MD&A) is management's own explanation of the numbers. <Verify note="Regulation S-K Item 303: MD&A must cover results of operations, liquidity and capital resources, and critical accounting estimates">The SEC requires it to cover results of operations, liquidity and capital resources, and critical accounting estimates.</Verify> Three ways to read it well:
 
 - **Decompose every change.** A change in revenue comes from price, volume, mix or currency. Look for which one management names, and whether it puts a number on it. "Higher net sales of iPhone" describes; "higher average selling prices more than offset lower unit sales" explains.
-- **Follow the cash.** The liquidity section says where cash comes from and where it goes: debt maturities, purchase commitments, the buyback program, tax payments. Check each claim against the cash flow statement you learned to read in [the cash flow statement](/learn/accounting/cash-flow-statement).
+- **Follow the cash.** The liquidity section says where cash comes from and where it goes: debt maturities, purchase commitments, the buyback program, tax payments. Check each claim against the [cash flow statement](/learn/accounting/cash-flow-statement).
 - **Find the judgment.** The critical accounting estimates are the numbers that depend most on management's assumptions: revenue allowances, uncertain tax positions, inventory valuation, legal reserves. They are where earnings can bend, and they point you to the red flags of the [next lesson](/learn/accounting/red-flags-and-adjustments).
 
 MD&A is also where companies present adjusted figures that aren't defined by accounting rules. Read them with the GAAP numbers beside them.
@@ -66,7 +68,7 @@ The notes to the financial statements break each single number into its parts an
 - **Stock-based compensation and earnings per share.** Grants, unvested awards and the reconciliation from basic to diluted share counts.
 - **Segment information.** Where the profit is made.
 
-Then read the auditor's report, which sits in Item 8 just before the statements. A clean, or unqualified, opinion says the statements present the company's position fairly in all material respects; a qualified or adverse opinion, or a paragraph doubting that the company can continue as a going concern, is rare and serious. For a large company the auditor also gives an opinion on internal control over financial reporting. <Verify note="PCAOB AS 3101: auditors of large accelerated filers report critical audit matters (from fiscal years ending on or after June 30, 2019; later for other filers)">The report also lists critical audit matters: the areas that involved the auditor's most challenging, subjective or complex judgments.</Verify> Those are the auditor's own map of where the estimates are, and a good list of notes to read twice.
+Then read the auditor's report, which sits in Item 8 with the statements. A clean, or unqualified, opinion says the statements present the company's position fairly in all material respects; a qualified or adverse opinion, or a paragraph doubting that the company can continue as a going concern, is rare and serious. <Verify note="Sarbanes-Oxley section 404(b): auditor attestation on internal control over financial reporting for accelerated and large accelerated filers">For larger companies the auditor also gives an opinion on internal control over financial reporting.</Verify> <Verify note="PCAOB AS 3101: auditors of large accelerated filers report critical audit matters (from fiscal years ending on or after June 30, 2019; later for other filers)">The report also lists critical audit matters: the areas that involved the auditor's most challenging, subjective or complex judgments.</Verify> Those are the auditor's own map of where the estimates are, and a good list of notes to read twice.
 
 ## Segments: where the profit is made
 
@@ -122,7 +124,7 @@ Segments aren't the only breakdown. Apple also reports net sales by product cate
 
 ## Finding things in Apple's filing
 
-Every 10-K puts the same information in the same places. <Verify note="Check these locations against the table of contents and notes of Apple's FY2026 10-K">In Apple's, as in most</Verify>:
+Every 10-K puts the same information in the same places. <Verify note="Check these locations against the table of contents and notes of Apple's FY2026 10-K">In Apple's filing, as in most, this is where to look:</Verify>
 
 | Question | Where to look |
 | --- | --- |
@@ -169,7 +171,7 @@ This course's Apple figures come from there. A script reads Apple's company fact
 <ConceptCheck
   questions={[
     {
-      prompt: "A company's segment operating income adds up to 30% more than its consolidated operating income. What is the most likely explanation?",
+      prompt: "A company's segment sales add up exactly to its total sales, but its segment operating income adds up to 30% more than its consolidated operating income. What is the most likely explanation?",
       options: [
         { text: "Costs such as R&D and corporate overhead are not allocated to the segments", correct: true, why: "Segment profit is measured the way management reviews it, and many companies leave shared costs at the corporate level. The reconciliation in the segment note subtracts them to reach consolidated operating income." },
         { text: "Sales between segments are counted twice", why: "Intersegment sales would inflate segment revenue, and the reconciliation would eliminate them. But a large gap in operating income, with segment sales adding up to the total, points to unallocated costs." },

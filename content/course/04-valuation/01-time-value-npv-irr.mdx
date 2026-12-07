@@ -50,7 +50,7 @@ $$
 
 The result has a reading worth remembering. $$C/r$$ is the value of the payments continuing forever (next section), and $$C/r \cdot (1+r)^{-n}$$ is the value today of the same payments forever starting after period $$n$$, which the annuity doesn't get. An annuity is a perpetuity minus a delayed perpetuity.
 
-The bracketed term divided by $$r$$ is the annuity factor: the present value of $1 a period. At 10% for four years it is <Calc expr="(1 - 1 / 1.1^4) / 10%" fmt="num" digits={4} />, so each dollar of annual savings from the servers is worth about $3.17 today.
+The bracketed term divided by $$r$$ is the annuity factor: the present value of $1 a period. At 10% for four years it is <Calc expr="(1 - 1 / 1.1^4) / 10%" fmt="num" digits={4} />, so each dollar of annual savings from the servers is worth <Calc expr="(1 - 1 / 1.1^4) / 10%" fmt="usd-ps" /> today.
 
 ## Perpetuities, level and growing
 
@@ -95,7 +95,7 @@ This is also called the Gordon growth model. [Lesson 3](/learn/valuation/dcf) us
 
 **The data.** Apple paid dividends of <Apple k="dps.FY2025" /> per share in fiscal 2025 and <Apple k="dps.FY2026" /> in fiscal 2026, growth of <Calc expr="dps.FY2026 / dps.FY2025 - 1" fmt="pct" />.
 
-**Step 1: value the dividend alone.** Assume, for this example only, that shareholders require 8% a year and the dividend grows 4% a year forever. Next year's dividend is $$C = 1.06 \times 1.04$$, so the stream is worth
+**Step 1: value the dividend alone.** Assume, for this example only, that shareholders require 8% a year and the dividend grows 4% a year forever. Next year's dividend is this year's grown by 4%, $$C = C_0 \times 1.04$$, so the stream is worth
 
 $$
 PV = \frac{C_0(1+g)}{r - g}

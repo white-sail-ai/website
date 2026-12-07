@@ -63,6 +63,8 @@ $$
 \sigma_p^2 = \sum_{i}\sum_{j} w_i w_j \Sigma_{ij} = w^\top \Sigma\, w
 $$
 
+Take the three assets in the table later in this lesson: stocks, bonds and an "asset C", with volatilities of 16%, 7% and 20%, where only stocks and bonds are (slightly) correlated. An equal-weighted portfolio's variance is $$\tfrac19$$ times the sum of all nine entries of $$\Sigma$$, or <Calc expr="(0.16^2 + 0.07^2 + 0.2^2 + 2 * 0.1 * 0.16 * 0.07) / 9" fmt="num" digits={4} />: a volatility of <Calc expr="sqrt((0.16^2 + 0.07^2 + 0.2^2 + 2 * 0.1 * 0.16 * 0.07) / 9)" fmt="pct" />, far below the <Calc expr="(16% + 7% + 20%) / 3" fmt="pct" /> average of the three volatilities.
+
 <Derivation title="Diversification leaves the average covariance">
 
 Put $$1/n$$ in each of $$n$$ assets. Of the $$n^2$$ terms in $$w^\top\Sigma w$$, $$n$$ are variances and $$n(n-1)$$ are covariances, each multiplied by $$1/n^2$$:
@@ -163,6 +165,8 @@ a parabola in $$(m, \sigma^2)$$ and a hyperbola in $$(\sigma, m)$$. Its vertex i
 
 The vertex is the <Term>minimum-variance portfolio</Term>: the least risky mix available, chosen without any reference to expected returns. Above it, the upper half of the hyperbola is the <Term>efficient frontier</Term>: for each level of risk, the highest expected return. Every portfolio below it is dominated, since another has the same risk and a higher expected return.
 
+The weights $$w_{\text{mv}} \propto \Sigma^{-1}\mathbf 1$$ have a familiar special case. If the assets are uncorrelated, $$\Sigma$$ is diagonal and each weight is proportional to $$1/\sigma_i^2$$. That is inverse-variance weighting, the same rule that fuses independent noisy sensor readings into the estimate with the least error. Correlations add off-diagonal terms that make the general case less intuitive, and a weight turns negative when one asset is mostly a noisier copy of another, as Apple is of the index in the worked example below.
+
 ## Adding a risk-free asset
 
 Now let investors also lend or borrow at a risk-free rate $$r_f$$, such as a Treasury bill rate.
@@ -224,7 +228,19 @@ That straight line is the <Term>capital market line</Term> (CML). It starts at t
   ]}
 />
 
-For these inputs the tangency portfolio holds roughly half stocks, a quarter bonds and a quarter asset C. Adding the uncorrelated asset raises the best attainable slope from about 0.25 to about 0.30: more return for each unit of risk, from a holding that is riskier than stocks on its own. The [lab](/learn/risk-return/lab) lets you move the inputs and watch the frontier respond, and its notebook builds the frontier from five assets.
+For these inputs the tangency portfolio holds roughly half stocks, a quarter bonds and a quarter asset C. Adding the uncorrelated asset raises the best attainable slope from about 0.25 to about 0.30: more return for each unit of risk, from a holding that is riskier than stocks on its own.
+
+### How fragile the weights are
+
+The curve is robust; the weights behind it are not. Take stocks and bonds alone. With two assets, $$\Sigma^{-1}(\mu - r_f\mathbf 1)$$ can be written out, and the tangency weights are proportional to
+
+$$
+w_S \propto (\mu_S - r_f)\,\sigma_B^2 - (\mu_B - r_f)\,\sigma_{SB}, \qquad w_B \propto (\mu_B - r_f)\,\sigma_S^2 - (\mu_S - r_f)\,\sigma_{SB}
+$$
+
+where $$\sigma_{SB} = \rho\sigma_S\sigma_B$$. With the table's inputs, the tangency portfolio puts <Calc expr="((4% - 3.5%) * 0.16^2 - (7.5% - 3.5%) * 0.1 * 0.16 * 0.07) / ((7.5% - 3.5%) * 0.07^2 - (4% - 3.5%) * 0.1 * 0.16 * 0.07 + (4% - 3.5%) * 0.16^2 - (7.5% - 3.5%) * 0.1 * 0.16 * 0.07)" fmt="pct" digits={0} /> in bonds. Lower the bonds' expected return by a quarter of a percentage point, far less than anyone can estimate it to, and the bond weight falls to <Calc expr="((3.75% - 3.5%) * 0.16^2 - (7.5% - 3.5%) * 0.1 * 0.16 * 0.07) / ((7.5% - 3.5%) * 0.07^2 - (3.75% - 3.5%) * 0.1 * 0.16 * 0.07 + (3.75% - 3.5%) * 0.16^2 - (7.5% - 3.5%) * 0.1 * 0.16 * 0.07)" fmt="pct" digits={0} />. Bonds here earn a thin premium over the risk-free rate, and the optimizer's whole allocation to them hinges on it.
+
+The [lab](/learn/risk-return/lab) lets you move the inputs and watch the frontier respond, and its notebook builds the frontier from five assets.
 
 <EngineersLens title="A portfolio is a weight vector; risk is a quadratic form">
 

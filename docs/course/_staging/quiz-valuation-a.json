@@ -1,0 +1,121 @@
+{
+  "questions": [
+    {
+      "id": "a-growing-perpetuity",
+      "kind": "numeric",
+      "prompt": "A business will generate $50 of free cash flow next year, and that cash flow will grow 2% a year forever. At a 7% discount rate, what is the business worth today?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$714.29"
+        },
+        {
+          "id": "b",
+          "text": "$1,000.00",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "$1,020.00"
+        },
+        {
+          "id": "d",
+          "text": "$555.56"
+        }
+      ],
+      "explanation": "A growing perpetuity is worth next year's cash flow divided by r − g: $$50 / (0.07 - 0.02) = 1{,}000$$. $1,020 grows the $50 by another 2% first, the fencepost error: $50 is already next year's cash flow. $714.29 is 50 / 0.07, a level perpetuity that ignores growth, and $555.56 adds the growth rate to the discount rate instead of subtracting it."
+    },
+    {
+      "id": "a-irr-vs-npv",
+      "kind": "concept",
+      "prompt": "Your cost of capital is 10% and you can fund only one of two projects. Project A has an IRR of 40% and an NPV of $50,000. Project B has an IRR of 22% and an NPV of $200,000. Which should you choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Project B, because it adds the most value today",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Project A, because it earns the higher return on each dollar"
+        },
+        {
+          "id": "c",
+          "text": "Either, because both IRRs beat the 10% cost of capital"
+        }
+      ],
+      "explanation": "Between mutually exclusive projects, choose the higher NPV: B makes the owners $150,000 richer than A does. IRR is a rate, so it ignores scale; A's 40% applies to a much smaller investment. Both projects clearing the 10% hurdle says each is worth doing alone, not which is better when you can do only one."
+    },
+    {
+      "id": "a-wacc",
+      "kind": "numeric",
+      "prompt": "A company's equity has a market value of $600 and a book value of $200. Its debt is worth $400 at both market and book value. The cost of equity is 11%, the pre-tax cost of debt 5% and the tax rate 25%. What is its WACC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8.1%",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "8.6%"
+        },
+        {
+          "id": "c",
+          "text": "6.2%"
+        },
+        {
+          "id": "d",
+          "text": "8.0%"
+        }
+      ],
+      "explanation": "Use market weights and the after-tax cost of debt: equity is 600 / 1,000 = 60% and debt 40%, so $$\\text{WACC} = 0.6 \\times 11\\% + 0.4 \\times 5\\% \\times (1 - 0.25) = 6.6\\% + 1.5\\% = 8.1\\%$$. 8.6% forgets the tax deduction on interest. 6.2% uses book weights, which treat the company as two-thirds debt-financed; book equity says nothing about what shareholders' claims are worth today. 8.0% is the simple average of 11% and 5%."
+    },
+    {
+      "id": "a-dcf-wacc-rise",
+      "kind": "what-if",
+      "prompt": "A business is valued as a growing perpetuity: free cash flow of $100 next year, growing 3% a year forever, discounted at an 8% WACC. If WACC rises by one percentage point to 9%, what happens to its value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It falls by about 1%"
+        },
+        {
+          "id": "b",
+          "text": "It falls by about 11%"
+        },
+        {
+          "id": "c",
+          "text": "It falls by about 17%",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "It falls by 20%"
+        }
+      ],
+      "explanation": "Value is $$100 / (0.08 - 0.03) = 2{,}000$$ before and $$100 / (0.09 - 0.03) = 1{,}666.67$$ after, a fall of about 16.7%. What matters is the gap between WACC and growth, which widens from 5 points to 6. About 11% (8/9) scales value by the ratio of the rates and ignores growth. 20% is the change in the other direction: going from 9% back to 8% raises value by a fifth."
+    },
+    {
+      "id": "a-pe-roe",
+      "kind": "what-if",
+      "prompt": "A company earns a return on equity exactly equal to its 9% cost of equity. It cuts its payout and reinvests more of its earnings, which raises its long-run growth rate. According to the Gordon model, what happens to its forward P/E?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It rises, because earnings now grow faster"
+        },
+        {
+          "id": "b",
+          "text": "It stays at about 11.1x, because the reinvested money earns only the cost of equity",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "It falls, because shareholders receive smaller dividends"
+        }
+      ],
+      "explanation": "With growth paid for by reinvestment, $$g = (1 - b)\\,\\text{ROE}$$ and the forward P/E is $$(1 - g/\\text{ROE})/(r - g)$$. When ROE equals r this reduces to 1/r = 1/0.09, about 11.1x, whatever the growth rate: each reinvested dollar earns exactly what investors could earn elsewhere, so it adds growth but no value. Faster growth raises the multiple only when ROE exceeds the cost of equity; the lower dividend today is exactly offset by the faster growth."
+    }
+  ]
+}

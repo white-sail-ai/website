@@ -17,6 +17,7 @@ In [Lesson 1](/learn/valuation/time-value-npv-irr) the discount rate was "the re
 Two consequences follow.
 
 - **The rate belongs to the risk of the cash flows, not to whoever supplies the money.** A steady, utility-like project inside a technology company should be discounted at a utility-like rate. A company that uses one average rate for every project ends up taking too many risky projects and too few safe ones.
+  Suppose a company that discounts everything at 9% weighs two projects that each promise an IRR of 9%: a safe one that deserves a 6% rate and a risky one that deserves 12%. At the company's single rate both look like zero-NPV projects. At the right rates, the safe one creates value and the risky one destroys it.
 - **Different claims on the same company carry different risk.** Lenders are paid a fixed amount, first; shareholders get whatever is left. So shareholders demand a higher return than lenders from the same business, and the company's cost of capital is a blend of the two.
 
 ## The cost of equity: CAPM in brief
@@ -30,10 +31,26 @@ $$
 It has three inputs.
 
 - The <Term>risk-free rate</Term> $$r_f$$: the yield on government bonds whose maturity roughly matches the cash flows being valued. For a long-lived company, analysts usually take the 10-year US Treasury yield (FRED series DGS10, recorded in the course data as <Macro k="DGS10" />).
-- <Term>Beta</Term>, $$\beta = \operatorname{Cov}(R_i, R_m) / \operatorname{Var}(R_m)$$: how strongly the stock's return moves with the market's. A beta of 1 moves with the market; 1.5 amplifies its moves by half again; 0.5 damps them. It is estimated by regressing the stock's returns on the market's, and different windows, return frequencies and market indexes give different answers, so treat any beta as an estimate with an error bar.
+- <Term>Beta</Term>, $$\beta = \operatorname{Cov}(R_i, R_m) / \operatorname{Var}(R_m)$$: how strongly the stock's return moves with the market's. A beta of 1 moves with the market; 1.5 amplifies its moves by half again; 0.5 damps them.
 - The <Term>equity risk premium</Term> $$E[R_m] - r_f$$: the extra return investors expect from the stock market as a whole over the risk-free rate. Nobody observes it. It is estimated from long histories of returns or backed out of today's prices and forecasts, and careful estimates disagree.
 
 Why beta, and not the stock's total volatility? An investor who holds many stocks diversifies away each company's own surprises: a failed product, a lawsuit, a key hire. What's left is <Term>systematic risk</Term>, the part that hits everything at once, such as recessions and rate shocks. Because diversifiable risk can be shed at no cost, the market pays only for systematic risk, and beta measures how much of it a stock carries. That is the intuition; [Module 5](/learn/risk-return) derives CAPM from portfolio theory and tests it.
+
+In practice beta is estimated as the slope of a regression of the stock's excess returns on the market's:
+
+$$
+R_i - r_f = \alpha + \beta\,(R_m - r_f) + \varepsilon
+$$
+
+Different windows, return frequencies and market indexes give different slopes, and each comes with a standard error large enough that a single stock's beta quoted to two decimals claims more precision than the data holds.
+
+Beta also depends on how a company is financed. Debt ranks ahead of equity, so the same business with more borrowing has riskier shares and a higher equity beta. When you borrow a beta from comparable companies, as you must for a private company or a division, first strip out each peer's leverage to get the beta of its business alone, then add back your company's. With debt assumed riskless, the usual adjustment is
+
+$$
+\beta_E = \beta_A \left[1 + (1 - t)\,\frac{D}{E}\right]
+$$
+
+where $$\beta_A$$ is the asset (unlevered) beta of the business and $$\beta_E$$ the beta of its equity.
 
 ## The cost of debt, after tax
 
@@ -129,7 +146,9 @@ $$
 \frac{dV}{V} = -\frac{d\,\text{WACC}}{\text{WACC} - g}
 $$
 
-With WACC at 9% and growth at 3%, the denominator is 6 points, so a one-point rise in WACC cuts value by about a sixth (exactly <Calc expr="(9% - 3%) / (10% - 3%) - 1" fmt="pct" />) and a one-point fall raises it by <Calc expr="(9% - 3%) / (8% - 3%) - 1" fmt="pct" digits={0} />. A 1% error in next year's cash flow, by contrast, moves value by 1%. The quantity $$1/(\text{WACC} - g)$$, here <Calc expr="1 / (9% - 3%)" fmt="years" />, plays the role a bond's <Term>duration</Term> plays in [Module 2](/learn/markets): a company valued this way behaves like a very long bond.
+With WACC at 9% and growth at 3%, the denominator is 6 points, so the derivative says a one-point rise in WACC cuts value by about a sixth. Because the curve bends, the exact fall is <Calc expr="1 - (9% - 3%) / (10% - 3%)" fmt="pct" />, and a one-point fall in WACC raises value by <Calc expr="(9% - 3%) / (8% - 3%) - 1" fmt="pct" digits={0} />. A 1% error in next year's cash flow, by contrast, moves value by 1%. The quantity $$1/(\text{WACC} - g)$$, here <Calc expr="1 / (9% - 3%)" fmt="years" />, plays the role a bond's <Term>duration</Term> plays in [Module 2](/learn/markets): a company valued this way behaves like a very long bond.
+
+The same arithmetic explains why some stocks are far more sensitive to interest rates than others. A company expected to grow its cash at 5% a year, discounted at 9%, has $$1/(\text{WACC} - g)$$ of 25; a mature one growing at 1% has 12.5. If rates rise and lift both WACCs by one point, the first loses <Calc expr="1 - (9% - 5%) / (10% - 5%)" fmt="pct" digits={0} /> of its value and the second <Calc expr="1 - (9% - 1%) / (10% - 1%)" fmt="pct" digits={0} />, because more of the first company's cash lies far in the future. [Module 6](/learn/macro-rates) follows this through to whole markets.
 
 This is why the weights in the worked example matter. Applied with 2.5% growth, the book-weighted WACC would overstate Apple's value by <Calc expr="(publicFloat / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + publicFloat) * 8.5% + (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + publicFloat) * 4.5% * (1 - effectiveTaxRate.FY2026) - 2.5%) / (equity.FY2026 / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + equity.FY2026) * 8.5% + (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + equity.FY2026) * 4.5% * (1 - effectiveTaxRate.FY2026) - 2.5%) - 1" fmt="pct" digits={0} />.
 

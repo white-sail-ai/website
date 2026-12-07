@@ -2,7 +2,7 @@
 id: capm-and-factors
 title: CAPM, beta and factor models
 description: Deriving the capital asset pricing model from the market portfolio, splitting risk into systematic and idiosyncratic parts, alpha as a regression intercept, and multi-factor models.
-estimatedMinutes: 14
+estimatedMinutes: 13
 order: 4
 ---
 
@@ -65,6 +65,8 @@ That is the CAPM: $$\mu_i = r_f + \beta_i(\mu_M - r_f)$$. Plotted against <Term>
   ]}
 />
 
+<Verify note="Graham and Harvey (2001), 'The theory and practice of corporate finance: evidence from the field', Journal of Financial Economics: about three-quarters of surveyed CFOs used CAPM to estimate the cost of equity. Check the paper.">Surveys of chief financial officers have found that most of those who estimate a cost of equity use CAPM to do it</Verify>, largely because it needs only three inputs: a risk-free rate, a beta and an equity risk premium. Beta is the only input specific to the company; the premium moves the answer most and is the hardest to pin down.
+
 Notice what isn't on the horizontal axis: the asset's own volatility. The model pays for covariance with the market, not for risk in general. In the last lesson's worked example, the quantity $$\rho\sigma_A/\sigma_I$$ that decided whether Apple reduced an index portfolio's risk was exactly Apple's beta against that index. A stock adds to a diversified investor's risk in proportion to its beta, so that is what it must pay for.
 
 ## Systematic and idiosyncratic risk
@@ -88,6 +90,10 @@ $$
 </Figure>
 
 Lesson 3 showed that in a large portfolio each stock's own variance washes out while the covariance with everything else remains. Idiosyncratic risk is exactly what washes out. Since anyone can remove it at almost no cost by holding many stocks, CAPM says the market pays nothing for bearing it. Only systematic risk earns a premium.
+
+### Estimating beta in practice
+
+A beta is a regression estimate, and its value depends on choices: which index stands in for "the market", the return frequency (daily, weekly or monthly) and the window (commonly two to five years). It also has a standard error, about $$\sigma_\varepsilon/(\sigma_M\sqrt{T})$$ for $$T$$ observations. For a stock with 28% volatility, a true beta of 1.2 against a market with 16% volatility, and 60 monthly returns (all assumptions), that is <Calc expr="0.28 / 0.16 * sqrt((1 - (1.2 * 0.16 / 0.28)^2) / 60)" fmt="num" digits={2} />, so a measured 1.2 is consistent with a true beta anywhere from about 0.9 to 1.5. Betas also drift as businesses change, and extreme estimates are partly noise, so estimated betas tend to move toward 1 over time. <Verify note="Blume (1971, 1975) found estimated betas regress toward 1; the common 'adjusted beta' (e.g., Bloomberg's) is 0.67 times raw beta plus 0.33. Check Bloomberg's documentation and Blume (1975), Journal of Finance.">Some data services report an adjusted beta that shrinks the raw estimate toward 1, commonly two-thirds of the raw beta plus one-third.</Verify>
 
 ### Alpha
 

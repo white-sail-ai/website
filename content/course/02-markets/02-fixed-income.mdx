@@ -33,7 +33,7 @@ Apple borrows through two kinds of debt: <Term>commercial paper</Term>, short-te
   ]}
 />
 
-Apple's cash and securities exceed its debt, and it repaid <Apple k="debtRepaid.FY2026" /> of term debt in fiscal 2026 without issuing any. So why borrow at all? For a borrower this safe, debt is cheap and its interest is tax-deductible, so it can be cheaper to fund buybacks partly with bonds than entirely with cash. Module 4 puts a number on that trade-off.
+Apple's cash and securities exceed its debt, and it repaid <Apple k="debtRepaid.FY2026" /> of term debt in fiscal 2026 without issuing any. So why borrow at all? Debt is the cheapest capital a company this safe can raise, far cheaper than equity, and its interest is tax-deductible, so some debt lowers the company's overall cost of capital; Module 4 puts numbers on that. <Verify note="Apple first issued bonds in 2013, partly to fund dividends and buybacks without repatriating cash held overseas, which before the Tax Cuts and Jobs Act of 2017 would have triggered US tax. Check Apple's 10-K filings for 2013 to 2017 and coverage of its April 2013 bond offering.">Apple also began borrowing at a time when much of its cash was held abroad, where bringing it home would have triggered US tax.</Verify>
 
 ## Pricing a bond
 
@@ -120,7 +120,7 @@ $$
 D_{\text{Mac}} = \sum_{t=1}^{T} t\,w_t
 $$
 
-This is **Macaulay duration**: the present-value-weighted average time until the bond's cash arrives, in years.
+This is <Term>Macaulay duration</Term>: the present-value-weighted average time until the bond's cash arrives, in years.
 
 **Step 5: name the result.** Substituting into Step 3,
 
@@ -128,7 +128,7 @@ $$
 D_{\text{mod}} \equiv -\frac{1}{P}\frac{dP}{dy} = \frac{D_{\text{Mac}}}{1+y}
 $$
 
-This is **modified duration**. A first-order Taylor expansion, $$\Delta P \approx \frac{dP}{dy}\Delta y$$, turns it into the rule practitioners use:
+This is <Term>modified duration</Term>. A first-order Taylor expansion, $$\Delta P \approx \frac{dP}{dy}\Delta y$$, turns it into the rule practitioners use:
 
 $$
 \frac{\Delta P}{P} \approx -D_{\text{mod}}\,\Delta y
@@ -138,7 +138,7 @@ With $$m$$ payments a year and $$y$$ quoted as an annual rate, the same steps gi
 
 </Derivation>
 
-Two consequences are worth remembering. A zero-coupon bond has one cash flow, so its weight is 1 at $$T$$ and its Macaulay <Term>duration</Term> is exactly its maturity. And anything that moves cash earlier (a higher coupon, a shorter maturity) shortens duration and makes the bond less sensitive to rates. Desks also quote the dollar change for a one-basis-point move (a basis point is 0.01 percentage point), $$D_{\text{mod}} \times P \times 0.0001$$, called DV01.
+Two consequences are worth remembering. A zero-coupon bond has one cash flow, so its weight is 1 at $$T$$ and its Macaulay duration is exactly its maturity. And anything that moves cash earlier (a higher coupon, a shorter maturity) shortens duration and makes the bond less sensitive to rates. Desks also quote the dollar change for a one-basis-point move (a basis point is 0.01 percentage point), $$D_{\text{mod}} \times P \times 0.0001$$, called DV01.
 
 <WorkedExample title="The duration of the five-year bond">
 
@@ -193,7 +193,7 @@ A borrower with a 2% annual default probability and a 40% recovery rate costs le
 When a company defaults, its <Term>capital structure</Term>, the stack of claims it has issued, decides who gets what. Claims are ranked by <Term>seniority</Term>:
 
 1. **Secured debt**, such as bank loans backed by specific assets, which lenders can seize or sell.
-2. **Senior unsecured debt**, such as most corporate bonds, including Apple's.
+2. **Senior unsecured debt**, such as most corporate bonds, <Verify note="Apple's term debt consists of senior unsecured notes; check the term debt note in Apple's FY2026 10-K.">including Apple's</Verify>.
 3. **Subordinated debt**, which agrees by contract to be paid after senior debt.
 4. **Preferred stock**, then **common stock**, as in the [equity lesson](/learn/markets/equity).
 

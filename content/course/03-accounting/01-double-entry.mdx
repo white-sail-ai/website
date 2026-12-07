@@ -2,7 +2,7 @@
 id: double-entry
 title: Double-entry bookkeeping
 description: Accounting from first principles, with debits and credits as a sign convention, journal entries and the ledger, and the accounting equation as an invariant every entry must preserve.
-estimatedMinutes: 16
+estimatedMinutes: 15
 order: 1
 ---
 
@@ -38,7 +38,7 @@ $$
 \text{Equity} = \text{Contributed capital} + \text{Retained earnings}
 $$
 
-During a period, retained earnings grow by revenue, shrink by expenses, and shrink again by any <Term id="dividend">dividends</Term> paid to owners. Substituting gives the expanded equation that holds at every moment within the period, where $$RE_0$$ is retained earnings at the start of it:
+During a period, retained earnings grow by revenue, shrink by expenses, and shrink again by any <Term id="dividend">dividends</Term> paid to owners. Substituting gives the expanded equation that holds at every moment within the period, where $$RE_0$$ is retained earnings at the start of the period:
 
 $$
 \text{Assets} = \text{Liabilities} + \text{Contributed capital} + RE_0 + \text{Revenue} - \text{Expenses} - \text{Dividends}
@@ -164,7 +164,7 @@ Now regroup the lines by account. The trial balance at month end:
 | Depreciation expense | 500 | |
 | **Total** | **118,500** | **118,500** |
 
-**The investor's answer.** Profit is revenue minus the three expenses: <Calc expr="30000 - 12000 - 8000 - 500" fmt="usd" />, as the founder said. Cash is $75,000, as the founder said. But <Calc expr="50000 + 20000" fmt="usd" /> of that cash came from the founders and the bank, and $12,000 went into equipment. The business itself brought in $25,000 from the retailer and paid out $8,000 in wages: <Calc expr="25000 - 8000" fmt="usd" /> of cash from operations. That is more than its profit only because the $18,000 supplier bill hasn't been paid yet; had Bitwise paid it this month, operating cash would have been <Calc expr="25000 - 8000 - 18000" fmt="usd" />. The three numbers are consistent; they just measure different things.
+**The investor's answer.** Profit is revenue minus the three expenses: <Calc expr="30000 - 12000 - 8000 - 500" fmt="usd" />, as the founder said. Cash is $75,000, as the founder said. But <Calc expr="50000 + 20000" fmt="usd" /> of that cash came from the founders and the bank, and $12,000 went into equipment. The business itself brought in $25,000 from the retailer and paid out $8,000 in wages: <Calc expr="25000 - 8000" fmt="usd" /> of cash from operations. That is more than its profit only because the $18,000 supplier bill hasn't been paid yet; had Bitwise paid it this month, operating cash would have been <Calc expr="25000 - 8000 - 18000" fmt="usd" />. The three numbers are consistent; they measure different things.
 
 </WorkedExample>
 

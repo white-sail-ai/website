@@ -30,7 +30,7 @@ $$
 r = \ln(1 + R) = \ln\!\left(\frac{P_1 + D}{P_0}\right)
 $$
 
-It is the continuously compounded rate that would turn $$P_0$$ into $$P_1 + D$$ over the period, the same idea as <Term>continuous compounding</Term> in [Why finance exists](/learn/financial-system/why-finance-exists). For small returns the two are almost equal, because $$\ln(1+R) \approx R - R^2/2$$. For large ones they diverge: a 10% gain is a log return of <Calc expr="ln(1 + 10%)" fmt="pct" digits={2} />, and a 10% loss is <Calc expr="ln(1 - 10%)" fmt="pct" digits={2} />. Log returns run from minus infinity to plus infinity, symmetric around zero, which makes them friendlier to statistics.
+It is the continuously compounded rate that would turn $$P_0$$ into $$P_1 + D$$ over the period, the same idea as <Term>continuous compounding</Term> in [Why finance exists](/learn/financial-system/why-finance-exists). For small returns the two are almost equal, because $$\ln(1+R) \approx R - R^2/2$$. For large ones they diverge: a 10% gain is a log return of <Calc expr="ln(1 + 10%)" fmt="pct" digits={2} />, and a 10% loss is <Calc expr="ln(1 - 10%)" fmt="pct" digits={2} />. Log returns can take any value from minus to plus infinity, so symmetric distributions such as the normal can describe them, which makes them friendlier to statistics.
 
 Why keep two definitions? Because each one adds up in a place where the other doesn't.
 
@@ -79,6 +79,10 @@ Where it breaks: an amplifier chain carries one signal, but a fund has money flo
 
 </EngineersLens>
 
+### Log returns in models
+
+Because log returns add over time, the standard model of a price treats the log return over any span as the sum of many small, independent shocks. By the central limit theorem that sum is approximately normal, so the log of the price is normal and the price itself is lognormal: it can't go negative, and its distribution is skewed to the right. In continuous time this model is called geometric Brownian motion. It underlies the square-root-of-time rule in the next lesson and option pricing in Module 7. Its weak points are the words "independent" and "normal": real returns have fatter tails and calmer and wilder spells, which the next lesson measures.
+
 ## Annualizing
 
 Returns over different horizons can only be compared once they're on the same clock, almost always a year. The <Term>annualized return</Term> is the constant yearly rate that would produce the same total growth:
@@ -87,7 +91,7 @@ $$
 R_{\text{ann}} = (1 + R_{\text{total}})^{1/T} - 1, \qquad r_{\text{ann}} = \frac{r_{\text{total}}}{T}
 $$
 
-with $$T$$ in years. The second form shows another advantage of logs: annualizing is division. Back to the committee's first fund: 60% over five years is <Calc expr="(1 + 60%)^(1/5) - 1" fmt="pct" digits={2} /> a year, not 12%. Going the other way, 1% a month compounds to <Calc expr="(1 + 1%)^12 - 1" fmt="pct" digits={2} /> a year, not 12%.
+with $$T$$ in years. The second form shows another advantage of logs: annualizing is division. So 60% over five years is <Calc expr="(1 + 60%)^(1/5) - 1" fmt="pct" digits={2} /> a year, not the 12% you get by dividing. Going the other way, 1% a month compounds to <Calc expr="(1 + 1%)^12 - 1" fmt="pct" digits={2} /> a year, not 12%.
 
 ### The arithmetic and geometric means
 
@@ -136,6 +140,14 @@ The term $$\sigma^2/2$$ is called <Term>volatility drag</Term>. It is why an ass
 />
 
 Two consequences recur through the course. A forecast of wealth decades out should compound the geometric mean, not the arithmetic one. And reducing volatility at a fixed arithmetic mean raises long-run growth, which is the case for <Term>diversification</Term> made in Lesson 3.
+
+### Back to the committee
+
+The first fund, as computed above, compounded at <Calc expr="(1 + 60%)^(1/5) - 1" fmt="pct" digits={2} /> a year. The second fund's 12% is an arithmetic average. If its annual volatility was 25% (an assumption; ask the fund for the figure), its compound growth was roughly $$12\% - 0.25^2/2$$ = <Calc expr="12% - 0.25^2 / 2" fmt="pct" digits={2} />, below the first fund's despite the bigger headline. The clean comparison is to ask the second fund for its cumulative return over the same five years and annualize it. Then ask both for their volatility, because growth alone doesn't tell you whether the risk taken to earn it was worth it.
+
+### Excess and real returns
+
+Two more adjustments run through the rest of this module. The **excess return** is the return minus the risk-free rate, $$R - r_f$$: what an investment earned beyond a riskless alternative. Risk premiums, the CAPM and the Sharpe ratio are all stated in excess returns. The **real return** removes inflation $$\pi$$, $$(1 + R)/(1 + \pi) - 1$$, as in [Why finance exists](/learn/financial-system/why-finance-exists): a 7% return with 3% inflation is a real return of <Calc expr="(1 + 7%) / (1 + 3%) - 1" fmt="pct" digits={2} />. In logs both adjustments become exact subtractions, $$\ln(1+R) - \ln(1+\pi)$$, one more reason analysts like them.
 
 <WorkedExample title="Three years of Apple total returns, on a hypothetical price path">
 
@@ -189,7 +201,7 @@ Dividends added about half a percentage point a year; fiscal 2026's dividend yie
       options: [
         { text: "4%", correct: true, why: "Simple returns add across assets: $$0.6 \\times 10\\% + 0.4 \\times (-5\\%) = 4\\%$$." },
         { text: "2.5%", why: "That is the unweighted average of the two returns. Each fund's return counts in proportion to how much of your money it held." },
-        { text: "The weighted average of the log returns, converted back", why: "Log returns don't add across assets, so averaging them gives a slightly wrong answer. Weight the simple returns." },
+        { text: "About 3.7%", why: "That weights the two log returns and converts back. Log returns don't add across assets, so the answer is slightly off; weight the simple returns." },
       ],
     },
   ]}

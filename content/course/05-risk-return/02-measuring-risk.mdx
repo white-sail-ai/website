@@ -18,7 +18,7 @@ $$
 \hat\sigma = \sqrt{\frac{1}{T-1}\sum_{t=1}^{T}(r_t - \bar r)^2}
 $$
 
-Volatility measures the typical size of a surprise, in either direction. It is what you met as the drag term in [Measuring return](/learn/risk-return/measuring-return), and it is the input to almost every model in the rest of this module. It is estimated from daily, weekly or monthly data, then converted to a yearly figure with a rule that is worth deriving, because its assumption is where many risk models go wrong.
+Volatility measures the typical size of a surprise, in either direction. It is the $$\sigma$$ in the volatility drag of [Measuring return](/learn/risk-return/measuring-return), and it is the input to almost every model in the rest of this module. It is estimated from daily, weekly or monthly data, then converted to a yearly figure with a rule that is worth deriving, because its assumption is where many risk models go wrong.
 
 <Derivation title="The square-root-of-time rule">
 
@@ -41,6 +41,10 @@ If returns are autocorrelated, the covariance terms don't vanish. Positive autoc
 </Derivation>
 
 A stock with 1% daily volatility therefore has an annual volatility of about <Calc expr="1% * sqrt(252)" fmt="pct" />, not 252%. The expected return, by contrast, grows linearly with the horizon, $$h\mu$$. Over short horizons the noise, growing as $$\sqrt h$$, swamps the signal, growing as $$h$$; Lesson 5 turns that fact into a warning about short track records.
+
+### Estimating it
+
+An equal-weighted sample over a long window treats a return from three years ago as just as informative as yesterday's, yet volatility changes over time. There are two common fixes. An exponentially weighted moving average updates the estimate each day, $$\sigma_t^2 = \lambda\,\sigma_{t-1}^2 + (1 - \lambda)\,r_{t-1}^2$$, so old returns fade geometrically; <Verify note="J.P. Morgan RiskMetrics Technical Document (1996) used a decay factor of 0.94 for daily data. Check the document.">J.P. Morgan's RiskMetrics used $$\lambda = 0.94$$ for daily data</Verify>, a half-life of about <Calc expr="ln(0.5) / ln(0.94)" fmt="num" digits={0} /> trading days. Or read the market's forecast from option prices: **implied volatility**, which Module 7 derives. Realized volatility measures the past and implied volatility prices the future; they often differ, most of all around earnings announcements and crises.
 
 Volatility's weaknesses are the reasons the other measures exist. It treats a 10% gain as just as "risky" as a 10% loss. It says nothing about the shape of the distribution beyond its width. And it is a property of individual returns, not of the path an investor lives through.
 
@@ -95,6 +99,10 @@ For $$\alpha = 99\%$$, $$z_\alpha \approx 2.326$$; for 95%, $$z_\alpha \approx 1
 
 Both versions share VaR's blind spot: it marks the edge of the tail and is silent about what lies beyond it. Two portfolios can have identical 99% VaR while one loses a little more on its worst days and the other occasionally loses everything. A strategy that sells insurance against rare disasters collects small gains on 99 days out of 100 and looks excellent by VaR until the 100th. VaR can even rise when you diversify, which no sensible risk measure should do.
 
+### Checking a VaR model
+
+A VaR model makes a testable prediction: losses beyond a 99% VaR should occur on about 1% of days, independently of each other, or about 2.5 days in a year of 250 trading days. So count the exceptions. Far more than that means the model understates risk; exceptions that arrive in clusters mean it misses the way volatility bunches up. <Verify note="Basel Committee 'traffic light' backtesting framework for internal VaR models: 250 days of 99% one-day VaR; green zone 0 to 4 exceptions, yellow 5 to 9, red 10 or more, with higher capital multipliers. Check the BCBS 1996 supervisory framework for backtesting.">Bank supervisors use exactly this count: under the Basel backtesting rules, a bank whose model shows five or more exceptions in 250 days faces a higher capital charge.</Verify>
+
 ## Expected shortfall
 
 <Term>Expected shortfall</Term> (ES) answers the follow-up question: when the loss exceeds VaR, how large is it on average? Formally, $$\text{ES}_\alpha = \mathbb{E}[L \mid L > \text{VaR}_\alpha]$$. Because it averages over the whole tail, it sees what VaR misses, and it never penalizes diversification. <Verify note="Basel Committee's Fundamental Review of the Trading Book (FRTB): replaced 99% VaR with 97.5% expected shortfall for market-risk capital. Check the BCBS minimum capital requirements for market risk (January 2019, MAR33).">Bank regulators adopted it for that reason: the Basel Committee's revised market-risk rules replaced 99% VaR with 97.5% expected shortfall as the basis for trading-book capital.</Verify>
@@ -139,7 +147,7 @@ A fund holds $1,000,000 of Apple stock. Options traders' current estimate of App
 
 The normal distribution makes large moves astonishingly rare. A fall of four standard deviations has probability <Calc expr="N(-4)" fmt="num" digits={6} /> under the normal, about once in <Calc expr="1 / N(-4) / 252" fmt="num" digits={0} /> years of trading days. <Verify note="Stylized fact that daily equity index returns have excess kurtosis and many more 4- and 5-sigma days than the normal implies. Check, e.g., Cont (2001), 'Empirical properties of asset returns: stylized facts and statistical issues', Quantitative Finance.">Real daily returns on stock indexes show such moves far more often than that</Verify>. A distribution with more probability in its extremes than the normal, for the same variance, has <Term>fat tails</Term>.
 
-The Student t distribution is the standard model. With three degrees of freedom, rescaled to unit variance, its density is $$f(z) = \tfrac{2}{\pi}(1 + z^2)^{-2}$$. The chart compares it with the normal at the same volatility.
+The Student t distribution is a standard fat-tailed model. With three degrees of freedom, rescaled to unit variance, its density is $$f(z) = \tfrac{2}{\pi}(1 + z^2)^{-2}$$. The chart compares it with the normal at the same volatility.
 
 <FunctionChart
   alt="Line chart of two probability densities with the same variance, for returns from minus 5 to plus 5 standard deviations. The normal density peaks at about 0.40 at zero; the fat-tailed Student t density peaks higher, at about 0.64, is lower than the normal between about 0.6 and 2.8 standard deviations from zero, and is above it in both tails beyond that. A vertical line at minus 2.33 marks the normal 99% VaR."
@@ -190,11 +198,11 @@ Where the analogy breaks: you collect millions of latency samples a day; a portf
 <ConceptCheck
   questions={[
     {
-      prompt: "A desk's one-day 99% VaR is $2 million. Assuming i.i.d. normal returns, what is its 25-day 99% VaR?",
+      prompt: "A desk's one-day 99% VaR is $2,000,000. Assuming i.i.d. normal returns, what is its 25-day 99% VaR?",
       options: [
-        { text: "$10 million", correct: true, why: "VaR scales with volatility, which grows with the square root of the horizon: $2 million times $$\\sqrt{25} = 5$$." },
-        { text: "$50 million", why: "That scales VaR linearly with time. Variance grows linearly with the horizon; volatility, and so VaR, grows with its square root." },
-        { text: "$2 million", why: "Losses over 25 days can be larger than over one day. Under i.i.d. returns the spread of the 25-day return is five times the daily one." },
+        { text: "$10,000,000", correct: true, why: "VaR scales with volatility, which grows with the square root of the horizon: $2,000,000 times $$\\sqrt{25} = 5$$." },
+        { text: "$50,000,000", why: "That scales VaR linearly with time. Variance grows linearly with the horizon; volatility, and so VaR, grows with its square root." },
+        { text: "$2,000,000", why: "Losses over 25 days can be larger than over one day. Under i.i.d. returns the spread of the 25-day return is five times the daily one." },
       ],
     },
     {

@@ -174,7 +174,7 @@ export function OrderBookLadder() {
             <text x={priceX + priceW / 2} y={y + 16} textAnchor="middle" className={styles.text} fontWeight={best ? 700 : 400}>
               {a.price}
             </text>
-            <rect x={askX} y={y} width={w} height={rowH - 4} rx="3" className={styles.boxSoft} />
+            <rect x={askX} y={y} width={w} height={rowH - 4} rx="3" className={styles.box} />
             {f > 0 && <rect x={askX} y={y} width={f} height={rowH - 4} rx="3" className={styles.accent} />}
             <text x={askX + w + 8} y={y + 16} className={styles.text}>
               {fmt(a.size)}
@@ -197,7 +197,7 @@ export function OrderBookLadder() {
             <text x={priceX + priceW / 2} y={y + 16} textAnchor="middle" className={styles.text} fontWeight={best ? 700 : 400}>
               {b.price}
             </text>
-            <rect x={bidEnd - w} y={y} width={w} height={rowH - 4} rx="3" className={styles.boxSoft} />
+            <rect x={bidEnd - w} y={y} width={w} height={rowH - 4} rx="3" className={styles.box} />
             <text x={bidEnd - w - 8} y={y + 16} textAnchor="end" className={styles.text}>
               {fmt(b.size)}
             </text>
@@ -210,7 +210,7 @@ export function OrderBookLadder() {
       <text x="64" y={H - 16} className={styles.text}>
         Taken by a market buy of 6,000 shares
       </text>
-      <rect x="400" y={H - 28} width="16" height="14" rx="2" className={styles.boxSoft} />
+      <rect x="400" y={H - 28} width="16" height="14" rx="2" className={styles.box} />
       <text x="424" y={H - 16} className={styles.text}>
         Resting limit orders, in shares
       </text>

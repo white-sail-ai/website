@@ -2,7 +2,7 @@
 id: linking-the-statements
 title: How the three statements link
 description: The links that make the income statement, balance sheet and cash flow statement one system, one purchase traced through all three, and Apple's fiscal 2026 cash reconciled.
-estimatedMinutes: 17
+estimatedMinutes: 16
 order: 5
 ---
 
@@ -32,7 +32,7 @@ Seven links tie the statements together. Each is a roll-forward of one balance-s
 2. **Net income to operating cash flow.** The indirect method starts the cash flow statement from the same net income and adjusts it to cash.
 3. **Depreciation through all three.** <Term>Depreciation</Term> is an expense on the income statement, an add-back in operating cash flow (no cash left the business when it was booked), and a reduction in net <Term id="property-plant-and-equipment">PP&E</Term> on the balance sheet.
 4. **Capital expenditure to PP&E.** <Term id="capital-expenditure">Capital expenditure</Term> (capex) is an investing outflow and an addition to PP&E. Together with link 3: PP&E at the end equals PP&E at the start, plus capex, minus depreciation, minus anything sold or written down.
-5. **Working capital to operating cash flow.** A rise in receivables or inventory ties up cash and is subtracted; a rise in payables is cash not yet paid out and is added. Each working-capital line in the operating section is the change in one balance-sheet line.
+5. **Working capital to operating cash flow.** A rise in receivables or inventory ties up cash and is subtracted; a rise in payables is cash not yet paid out and is added. Each working-capital line in the operating section is, apart from non-cash movements, the change in one balance-sheet line.
 6. **Debt.** Borrowing is a financing inflow and raises debt; repaying is a financing outflow and lowers it. The interest on the debt is an expense on the income statement.
 7. **Dividends and buybacks.** Both are financing outflows and both reduce equity. Neither touches the income statement: paying the owners is not an expense of the business.
 
@@ -179,7 +179,7 @@ The other links can be tested the same way, and they are more instructive becaus
 
 **Capex and depreciation to PP&E.** Start from net PP&E of <Apple k="ppe.FY2025" />, add capex of <Apple k="capex.FY2026" /> and subtract depreciation and amortization of <Apple k="da.FY2026" />: <Calc expr="ppe.FY2025 + capex.FY2026 - da.FY2026" fmt="usd-b" />. The balance sheet reports <Apple k="ppe.FY2026" />, or <Calc expr="ppe.FY2026 - (ppe.FY2025 + capex.FY2026 - da.FY2026)" fmt="usd-b" /> more. Published totals rarely close this roll-forward. Step 1 of Northwind's trace is one reason: the capex line counts only cash paid, so equipment received but not yet paid for is missing from it. Two more: "depreciation and amortization" can include amortization of assets that aren't PP&E, and assets can arrive through leases or acquisitions without passing through capex. The PP&E note, with gross cost and accumulated depreciation, is where you close the gap.
 
-**Net income to operating cash flow.** Start from net income, add the two largest non-cash charges, D&A and <Term id="stock-based-compensation">stock-based compensation</Term> (<Apple k="sbc.FY2026" />), then apply the four working-capital lines in this course's data. Receivables rose <Apple k="change.receivables.FY2026" /> and vendor non-trade receivables <Apple k="change.vendorReceivables.FY2026" />; inventories rose <Apple k="change.inventory.FY2026" />; all three are subtracted. Payables rose <Apple k="change.payables.FY2026" />, which is added. The result is <Calc expr="netIncome.FY2026 + da.FY2026 + sbc.FY2026 - change.receivables.FY2026 - change.vendorReceivables.FY2026 - change.inventory.FY2026 + change.payables.FY2026" fmt="usd-b" />, against reported operating cash flow of <Apple k="cfo.FY2026" />. The lines not carried here, such as deferred taxes and other operating assets and liabilities, net to <Calc expr="cfo.FY2026 - (netIncome.FY2026 + da.FY2026 + sbc.FY2026 - change.receivables.FY2026 - change.vendorReceivables.FY2026 - change.inventory.FY2026 + change.payables.FY2026)" fmt="usd-b" />, and the operating section lists each one.
+**Working capital to operating cash flow.** [The cash flow statement lesson](/learn/accounting/cash-flow-statement) walked Apple's bridge from net income to operating cash flow line by line. Its working-capital lines should be the changes in the balance-sheet lines, and they nearly are. The cash flow statement shows receivables rising <Apple k="change.receivables.FY2026" fmt="usd-m" />, against <Calc expr="receivables.FY2026 - receivables.FY2025" fmt="usd-m" /> between the two balance sheets; inventories <Apple k="change.inventory.FY2026" fmt="usd-m" /> against <Calc expr="inventory.FY2026 - inventory.FY2025" fmt="usd-m" />; payables <Apple k="change.payables.FY2026" fmt="usd-m" /> against <Calc expr="payables.FY2026 - payables.FY2025" fmt="usd-m" />. Close, not equal, and for the same kind of reason: anything that moves a balance without an operating cash flow stays out of the operating section. Money owed for equipment, as in Northwind's step 1, belongs to investing; currency translation and acquired businesses change balances with no operating cash at all.
 
 </WorkedExample>
 

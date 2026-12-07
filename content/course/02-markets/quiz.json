@@ -1,0 +1,119 @@
+{
+  "passMark": 0.7,
+  "estimatedMinutes": 15,
+  "questions": [
+    {
+      "id": "buyback-eps",
+      "kind": "numeric",
+      "prompt": "A company earns $300 million a year on 150 million shares (EPS of $2.00) and trades at $40. It spends $600 million of spare cash, which was earning 3% after tax, to buy back shares at $40. What is its EPS afterward?",
+      "options": [
+        { "id": "a", "text": "$2.22" },
+        { "id": "b", "text": "$2.09", "correct": true },
+        { "id": "c", "text": "$1.88" },
+        { "id": "d", "text": "$2.00" }
+      ],
+      "explanation": "$600 million buys 15 million shares, leaving 135 million. Net income falls by the interest the cash was earning, 3% of $600 million or $18 million, to $282 million. EPS is $$282 / 135 = 2.09$$. $2.22 forgets the lost interest ($$300/135$$); $1.88 subtracts the interest but forgets that the share count fell. EPS rises because the earnings yield, $$2/40 = 5\\%$$, exceeds the 3% the cash earned."
+    },
+    {
+      "id": "equity-risk-shifting",
+      "kind": "concept",
+      "prompt": "A company is close to defaulting on its debt. Its shareholders favor a risky project that the lenders oppose, even though the project's expected value is slightly negative. Why might shareholders rationally want it?",
+      "options": [
+        { "id": "a", "text": "Their payoff is max(V − D, 0): they keep the upside if it works, and lenders bear most of the loss if it fails", "correct": true },
+        { "id": "b", "text": "Riskier projects always have higher expected returns" },
+        { "id": "c", "text": "Shareholders are paid before lenders if the company defaults" }
+      ],
+      "explanation": "Near default, equity is a claim on value above the debt, with losses capped at zero by limited liability. A gamble adds upside that goes entirely to shareholders, while most of the extra downside falls on lenders. That's why lenders write covenants restricting such behavior. The project's expected value is negative by assumption, so it isn't a higher expected return; and shareholders are paid last, not first."
+    },
+    {
+      "id": "bond-price",
+      "kind": "numeric",
+      "prompt": "A three-year bond pays a 5% annual coupon on a $1,000 face value. Its yield to maturity is 6%. What is its price?",
+      "options": [
+        { "id": "a", "text": "$1,000.00" },
+        { "id": "b", "text": "$1,027.75" },
+        { "id": "c", "text": "$973.27", "correct": true }
+      ],
+      "explanation": "Discount each payment at 6%: $$\\frac{50}{1.06} + \\frac{50}{1.06^2} + \\frac{1{,}050}{1.06^3} = 47.17 + 44.50 + 881.60 = 973.27$$. The bond trades below par because its coupon (5%) is below its yield (6%). $1,000 would be right only if the yield equaled the coupon, and $1,027.75 is the price at a 4% yield: when yield rises, price falls."
+    },
+    {
+      "id": "duration-estimate",
+      "kind": "what-if",
+      "prompt": "A bond trades at $1,050 and has a modified duration of 7.2. If its yield rises by half a percentage point, what does duration predict for its new price?",
+      "options": [
+        { "id": "a", "text": "$1,012.20", "correct": true },
+        { "id": "b", "text": "$1,087.80" },
+        { "id": "c", "text": "$974.40" }
+      ],
+      "explanation": "The percentage change is about $$-D_{\\text{mod}}\\,\\Delta y = -7.2 \\times 0.005 = -3.6\\%$$, so the price falls to about $$1{,}050 \\times 0.964 = 1{,}012.20$$. $1,087.80 has the sign backward (prices fall when yields rise), and $974.40 uses a full one-point move. Convexity would make the true price slightly higher than the duration estimate."
+    },
+    {
+      "id": "waterfall-recovery",
+      "kind": "numeric",
+      "prompt": "After bankruptcy costs, a defaulted company is worth $900 million. It owes $500 million of secured loans, $600 million of senior unsecured bonds and $200 million of subordinated notes. Under strict priority, what fraction of their claim do senior unsecured bondholders recover?",
+      "options": [
+        { "id": "a", "text": "69.2%" },
+        { "id": "b", "text": "66.7%", "correct": true },
+        { "id": "c", "text": "50.0%" }
+      ],
+      "explanation": "Secured lenders are paid in full first, leaving $400 million. Senior unsecured claims are $600 million, so they recover $$400/600 = 66.7\\%$$ and subordinated holders get nothing. 69.2% splits the $900 million pro rata across all $1,300 million of debt, ignoring priority; 50.0% wrongly lumps subordinated notes in with senior bonds."
+    },
+    {
+      "id": "cip-forward",
+      "kind": "numeric",
+      "prompt": "USD/JPY spot is 150 yen per dollar. One-year interest rates are 1% on yen and 5% on dollars. What one-year forward rate does covered interest parity imply?",
+      "options": [
+        { "id": "a", "text": "155.94 yen per dollar" },
+        { "id": "b", "text": "150.00 yen per dollar" },
+        { "id": "c", "text": "144.29 yen per dollar", "correct": true }
+      ],
+      "explanation": "Two riskless paths must pay the same. One dollar invested in dollars grows to $1.05. Converted to 150 yen and invested at 1%, it grows to 151.5 yen, which the forward converts back to $$151.5 / F$$ dollars. Setting $$151.5/F = 1.05$$ gives $$F = 150 \\times 1.01 / 1.05 = 144.29$$. The higher-rate currency, the dollar, buys fewer yen forward. 155.94 inverts the ratio of interest rates, and 150 treats the forward as a forecast equal to spot."
+    },
+    {
+      "id": "backwardation",
+      "kind": "concept",
+      "prompt": "Arbitrage stops a commodity's futures price from rising far above spot plus financing and storage costs. Why doesn't it stop the futures price from falling far below spot?",
+      "options": [
+        { "id": "a", "text": "Exploiting cheap futures means selling the physical commodity, and the people who hold it often need it and won't sell", "correct": true },
+        { "id": "b", "text": "Storage costs turn negative when futures are below spot" },
+        { "id": "c", "text": "Futures prices must equal the expected future spot price, so they can be anywhere" }
+      ],
+      "explanation": "When futures are too expensive, anyone can buy spot, store it and sell futures. When they are too cheap, the arbitrage requires selling or lending the physical commodity, which only holders can do, and holders such as refiners value having it on hand: the convenience yield. Storage costs don't turn negative, and if futures simply equaled expected spot prices, the cost-of-carry upper bound wouldn't hold either."
+    },
+    {
+      "id": "subscription-line",
+      "kind": "what-if",
+      "prompt": "A private equity fund starts borrowing against its investors' commitments to pay for new deals, and calls the capital a year later to repay the loan. Compared with calling capital up front, what happens to the returns it reports?",
+      "options": [
+        { "id": "a", "text": "The IRR rises, while the multiple stays about the same or slips slightly", "correct": true },
+        { "id": "b", "text": "Both the IRR and the multiple rise" },
+        { "id": "c", "text": "The IRR falls, because the borrowing costs interest" }
+      ],
+      "explanation": "IRR is time-sensitive: the same gains earned over a shorter period, measured from when investors actually paid in, mean a higher annual rate. The multiple ignores time, so it barely changes, and the interest on the loan reduces it slightly. The interest cost is small relative to the effect of shortening the holding period, so the IRR still rises. This is why investors ask for both measures."
+    },
+    {
+      "id": "smoothing-volatility",
+      "kind": "numeric",
+      "prompt": "A private fund's reported quarterly return follows r̃(t) = 0.25 r(t) + 0.75 r̃(t − 1), where the true returns r(t) are independent with a quarterly volatility of 10%. What quarterly volatility will the reported returns show?",
+      "options": [
+        { "id": "a", "text": "2.5%" },
+        { "id": "b", "text": "3.8%", "correct": true },
+        { "id": "c", "text": "5.0%" },
+        { "id": "d", "text": "10.0%" }
+      ],
+      "explanation": "Reported volatility is $$\\sqrt{\\alpha/(2-\\alpha)}$$ times true volatility. With $$\\alpha = 0.25$$: $$\\sqrt{0.25/1.75} = 0.378$$, so about 3.8%. 2.5% multiplies by $$\\alpha$$ directly, forgetting that the smoothed series keeps a memory of past returns; 5.0% is the result for $$\\alpha = 0.4$$; 10% assumes smoothing changes nothing. The average return is unchanged, so the Sharpe ratio looks more than twice as good as it is."
+    },
+    {
+      "id": "market-order-slippage",
+      "kind": "numeric",
+      "prompt": "The best bid is $19.98. The ask side holds 300 shares at $20.00, 500 at $20.02 and 1,000 at $20.05. You send a market order to buy 1,200 shares. What is your slippage per share against the midpoint?",
+      "options": [
+        { "id": "a", "text": "$0.025" },
+        { "id": "b", "text": "$0.035", "correct": true },
+        { "id": "c", "text": "$0.033" },
+        { "id": "d", "text": "$0.060" }
+      ],
+      "explanation": "The order fills 300 at $20.00, 500 at $20.02 and 400 at $20.05, costing $24,030, an average of $$24{,}030 / 1{,}200 = 20.025$$. The midpoint is $$(19.98 + 20.00)/2 = 19.99$$, so slippage is $0.035 a share. $0.025 is measured from the best ask and leaves out the half-spread; $0.033 averages the three prices without weighting by shares; $0.060 uses only the last fill."
+    }
+  ]
+}

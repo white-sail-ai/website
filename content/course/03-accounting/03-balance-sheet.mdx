@@ -2,7 +2,7 @@
 id: balance-sheet
 title: The balance sheet
 description: What a company owns, what it owes and what is left for shareholders, read through Apple's balance sheet, covering working capital, PP&E and depreciation, intangibles and goodwill, debt and equity.
-estimatedMinutes: 17
+estimatedMinutes: 16
 order: 3
 ---
 
@@ -60,7 +60,7 @@ Apple's has the same shape, with more lines and larger numbers. In the table bel
   ]}
 />
 
-<Figure caption="Apple's balance sheet at the end of fiscal 2026, drawn to scale. Equity, in amber, funds about a quarter of the assets; operating liabilities fund more than debt does." alt="Diagram of two equal-height stacked columns, drawn to scale, for Apple at the end of fiscal 2026. The left column, assets, is split into current assets (cash and current securities, receivables of both kinds, and inventory with other current assets) and non-current assets (non-current securities, net property, plant and equipment, and other non-current assets). The right column, liabilities and equity, is split into accounts payable, other current liabilities, debt of all maturities, other non-current liabilities and, at the bottom, shareholders' equity, highlighted, which is a little over a quarter of the column. Each segment is labeled with its value.">
+<Figure caption="Apple's balance sheet at the end of fiscal 2026, drawn to scale. Equity, in amber, funds a little over a quarter of the assets; operating liabilities fund more than debt does." alt="Diagram of two equal-height stacked columns, drawn to scale, for Apple at the end of fiscal 2026. The left column, assets, is split into current assets (cash and current securities, receivables of both kinds, and inventory with other current assets) and non-current assets (non-current securities, net property, plant and equipment, and other non-current assets). The right column, liabilities and equity, is split into accounts payable, other current liabilities, debt of all maturities, other non-current liabilities and, at the bottom, shareholders' equity, highlighted, which is a little over a quarter of the column. Each segment is labeled with its value.">
   <AppleBalanceSheetBars />
 </Figure>
 
@@ -68,7 +68,7 @@ Apple's has the same shape, with more lines and larger numbers. In the table bel
 
 The current lines are the ones that turn over within the year:
 
-- **Cash and cash equivalents**: cash plus investments so short and safe they're as good as cash. **Marketable securities** are investments, mostly bonds for a company like Apple, split into current and non-current by when they mature.
+- **Cash and cash equivalents**: cash plus investments so short and safe they're as good as cash. **Marketable securities** are investments that can be sold readily, such as government and corporate bonds, split into current and non-current by when they mature.
 - <Term id="accounts-receivable">Accounts receivable</Term>: money customers owe for goods already delivered, shown net of an allowance for those expected not to pay.
 - <Term>Inventory</Term>: goods and parts not yet sold, at cost.
 - <Term id="accounts-payable">Accounts payable</Term>: money owed to suppliers for goods and services already received.
@@ -156,6 +156,8 @@ That rule is why the most valuable things many companies own aren't on their bal
 ## Debt
 
 Apple borrows in two ways that show on its balance sheet: commercial paper, and term debt, its bonds, split into the part due within a year and the rest. (Module 2 covers bonds as securities.) Its total debt was <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" /> at the end of fiscal 2026, down <Calc expr="1 - (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2024 + termDebtCurrent.FY2024 + termDebtNoncurrent.FY2024)" fmt="pct" /> from fiscal 2024, as Apple repaid more term debt than it issued. Against that it held <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026" fmt="usd-b" /> in cash and marketable securities, <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026)" fmt="usd-b" /> more than its debt.
+
+Not every debt-like obligation is labeled debt. <Verify note="ASC 842 (effective for US public companies from fiscal years beginning after December 15, 2018) puts most leases on the balance sheet as a right-of-use asset and a lease liability">Since 2019, US companies have recorded most leases on the balance sheet, as a right-of-use asset and a matching lease liability</Verify>, and many analysts add lease liabilities to debt when they measure leverage. Pensions, legal settlements and tax liabilities can also behave like debt. At Apple such items sit inside the "other" liability lines, so reading them means going to the footnotes, the subject of [Lesson 6](/learn/accounting/reading-a-10k).
 
 ## Equity
 

@@ -141,7 +141,7 @@ export function CapTableOwnership() {
   const width = 560;
   const barH = 28;
   const gap = 2;
-  const legendX = [150, 252, 380, 450, 550];
+  const legendX = [150, 253, 367, 445, 542];
   return (
     <svg viewBox="0 0 720 236" className={styles.svg} aria-hidden="true">
       {HOLDERS.map((h, i) => (

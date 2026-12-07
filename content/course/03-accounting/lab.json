@@ -1,0 +1,29 @@
+{
+  "title": "Break the ledger",
+  "estimatedMinutes": 30,
+  "intro": "Accounting is a ledger with one invariant: assets equal liabilities plus equity, after every entry. In the first half of this lab you keep the books of Brightwork Robotics, a hypothetical hardware startup, for one year. You post ten transactions as journal entries, from raising money to paying a dividend, and after each one you watch the balance sheet, the income statement and the cash flow statement update together. A check line confirms the invariant and that the cash flow statement ties to the change in cash. Then you break the ledger on purpose, to see what double entry catches and what it lets through.\n\nThe second half moves to real filings: a Python notebook that builds Apple's three statements from the tagged XBRL facts in its 10-Ks, and shows why the same number can have more than one value depending on when you look.",
+  "steps": [
+    "Before you post each transaction, tick the statements you expect to change and say which way cash will move. Count a statement as changed if any line on it moves. Then post it and read the **What to notice** line.",
+    "At **Sell on credit**, find the three cash flow lines that move. Why is cash from operations for the sale zero when net income rose?",
+    "At **Record depreciation** and **Pay a dividend**, predict which statement stays still in each. One is an expense that uses no cash; the other uses cash but is no expense.",
+    "Break it: on a posted entry, turn on break mode and change one side only, or press **Post it one-sided**. Read the check line. By how much is the balance sheet off, and why does the cash flow statement miss by the same amount? Then fix the entry.",
+    "Now change both sides of an entry by the same wrong amount. Do the checks catch it? Write one sentence on what double entry can and can't guarantee.",
+    "After all ten, compare net income with cash from operations, and name the cash flow lines that explain the gap.",
+    "Open the notebook (download it or open it in Colab) and run it top to bottom. In section 2, find the filing whose facts all share one `fy` but cover different periods.",
+    "In section 6, find the year where Apple's balance sheet at first fails to balance, and explain in one sentence why taking each line's latest value broke it.",
+    "In section 7, find the years when Apple returned more cash to shareholders than it generated in free cash flow. Where could the rest have come from?"
+  ],
+  "interactive": "break-the-ledger",
+  "notebook": {
+    "file": "m03-apple-10k.ipynb",
+    "title": "Extract key figures from Apple's 10-K data",
+    "description": "Load Apple's XBRL company facts from its 10-K filings and learn how each fact is tagged: concept, unit, period, form, fiscal year, filing date and accession number. Keep the annual values, deduplicate them (and see why the same number appears in several filings, sometimes changed), then build the income statement, balance sheet and cash flow summary for every fiscal year in the data. Check that assets equal liabilities plus equity, and compute margins, free cash flow and the cash Apple returns to shareholders against the free cash flow it generates. About 15 minutes.",
+    "data": ["aapl_companyfacts_subset.json", "apple_annual.csv"]
+  },
+  "reflection": [
+    "The balance sheet is state; the income statement and the cash flow statement are diffs over a period. Which transaction in the lab changed net income without changing cash, and which changed cash without changing net income?",
+    "The indirect cash flow statement is built from the non-cash accounts. Why does that make it tie to the change in cash only when every entry balances?",
+    "A backtest uses each year's earnings per share as reported today. What could go wrong, and how would the notebook's `as_of()` function fix it?",
+    "If you ran the notebook over thousands of companies, which check would you run on every filing, and what would your pipeline do when it fails?"
+  ]
+}

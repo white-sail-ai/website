@@ -8,7 +8,7 @@ order: 2
 
 Between fiscal 2024 and fiscal 2026, Apple's net income grew by <Calc expr="netIncome.FY2026 / netIncome.FY2024 - 1" fmt="pct" /> and its diluted earnings per share by <Calc expr="eps.diluted.FY2026 / eps.diluted.FY2024 - 1" fmt="pct" />. An analyst deciding whether Apple has become a more profitable business, or only a bigger one with fewer shares, has to take that headline apart: how much came from selling more, how much from fatter margins, how much from a lower tax bill, and how much from a shrinking share count.
 
-This lesson walks down the income statement from revenue to earnings per share, line by line, so you can do that decomposition yourself. Along the way it covers when revenue counts as revenue, what each margin measures, and why the most quoted profit number in finance, EBITDA, appears nowhere in Apple's statements.
+This lesson walks down the income statement from revenue to earnings per share, line by line, so you can do that decomposition yourself. Along the way it covers when revenue counts as revenue, what each margin measures, and why one of the most quoted profit numbers in finance, EBITDA, appears nowhere in Apple's statements.
 
 ## What the income statement measures
 
@@ -60,7 +60,7 @@ Here is Apple's, for its last three fiscal years. Apple's year ends on the last 
   ]}
 />
 
-<Figure caption="Apple's fiscal 2026 income statement as a waterfall: each subtotal is a full bar, and each cost floats down from the subtotal above it." alt="Waterfall diagram of Apple's fiscal 2026 income statement. Net sales is the longest bar. Cost of sales takes away roughly half of it, leaving gross margin. Research and development and selling, general and administrative expenses take smaller amounts, leaving operating income of about a third of net sales. Other income adds a sliver too small to see. Income taxes take about a sixth of pre-tax income, leaving net income, a little over a quarter of net sales. Exact values are in the table above.">
+<Figure caption="Apple's fiscal 2026 income statement as a waterfall: each subtotal is a full bar, and each cost floats down from the subtotal above it." alt="Waterfall diagram of Apple's fiscal 2026 income statement. Net sales is the longest bar. Cost of sales takes away roughly half of it, leaving gross margin. Research and development and selling, general and administrative expenses take smaller amounts, leaving operating income of about a third of net sales. Other income adds a barely visible sliver. Income taxes take about a sixth of pre-tax income, leaving net income, a little over a quarter of net sales. Exact values are in the table above.">
   <AppleIncomeWaterfall />
 </Figure>
 
@@ -131,7 +131,7 @@ Two costs you might look for have no line of their own. <Verify note="Apple's in
 
 ## EBITDA: computed, not reported
 
-<Term>EBITDA</Term>, earnings before interest, taxes, depreciation and amortization, is probably the most quoted profit number in finance, and it appears nowhere in Apple's financial statements. It is a <Term>non-GAAP measure</Term>: a number defined by a company or an analyst, not by accounting standards. <Verify note="SEC Regulation G and Item 10(e) of Regulation S-K require a reconciliation of a non-GAAP measure to the most directly comparable GAAP measure">US rules require a public company that publishes one to reconcile it to the closest standard measure</Verify>. Apple doesn't publish EBITDA, so you compute it:
+<Term>EBITDA</Term>, earnings before interest, taxes, depreciation and amortization, is one of the most quoted profit numbers in finance, and it appears nowhere in Apple's financial statements. It is a <Term>non-GAAP measure</Term>: a number defined by a company or an analyst, not by accounting standards. <Verify note="SEC Regulation G and Item 10(e) of Regulation S-K require a reconciliation of a non-GAAP measure to the most directly comparable GAAP measure">US rules require a public company that publishes one to reconcile it to the closest standard measure</Verify>. Apple's statements don't show it, so you compute it:
 
 $$
 \text{EBITDA} = \text{Operating income} + \text{Depreciation and amortization}

@@ -12,7 +12,7 @@ Every valuation method in this module is a function of a few assumptions, and it
 
 ## Garbage in: assumptions that can't be true
 
-A DCF will compute a value for any inputs. Three kinds of input are wrong often enough to check every time.
+A DCF will compute a value for any inputs. Four kinds of input are wrong often enough to check every time.
 
 **Growth above the economy, forever.** A <Term>terminal value</Term> computed as a <Term>growing perpetuity</Term> assumes the company grows at rate $$g$$ forever. If the economy grows at $$G$$, the company's share of it after $$t$$ years is
 
@@ -26,29 +26,29 @@ which grows without limit whenever $$g > G$$. Take a company that is 1% of the e
 
 **A base year that isn't typical.** A one-stage model scales everything from one year's cash flow, so whatever was unusual about that year is capitalized forever. Apple's free cash flow (cash from operations minus capital expenditure) was <Calc expr="cfo.FY2024 - capex.FY2024" fmt="usd-b" /> in fiscal 2024, <Calc expr="cfo.FY2025 - capex.FY2025" fmt="usd-b" /> in fiscal 2025 and <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" /> in fiscal 2026. Starting from the three-year average instead of the latest year would lower every value built on it by <Calc expr="1 - ((cfo.FY2024 - capex.FY2024) + (cfo.FY2025 - capex.FY2025) + (cfo.FY2026 - capex.FY2026)) / 3 / (cfo.FY2026 - capex.FY2026)" fmt="pct" />. Neither base is correct by default. Working capital swings, tax timing and one-off payments move a single year's cash flow, and the analyst's job is to find out which parts of the latest year will recur before multiplying it by twenty.
 
-**Growth without investment.** The quietest error is a model that grows profits while reinvesting little or nothing. Growth has to be paid for.
+**Growth without investment.** The quietest error is a model that grows profits while reinvesting little or nothing. [Lesson 3](/learn/valuation/dcf) showed that growth has to be paid for: profit grows at $$g = RR \times \text{ROIC}$$, where $$RR$$ is the fraction of after-tax operating profit (NOPAT) reinvested and ROIC is the <Term>return on invested capital</Term> on the new money, so free cash flow is $$\text{NOPAT}\,(1 - g/\text{ROIC})$$. Put that into a growing perpetuity and you learn what growth is worth.
 
-<Derivation title="Growth needs reinvestment">
+<Derivation title="When growth adds value">
 
-Let $$\text{NOPAT}$$ be after-tax operating profit. To grow, the company reinvests a fraction $$\rho$$ of it in new capital, which earns a return equal to its <Term>return on invested capital</Term>, ROIC. Next year's profit rises by $$\rho \cdot \text{NOPAT} \cdot \text{ROIC}$$, so the growth rate is
-
-$$
-g = \rho \cdot \text{ROIC} \quad\Rightarrow\quad \rho = \frac{g}{\text{ROIC}}
-$$
-
-Free cash flow is what is left after reinvesting: $$\text{FCF} = \text{NOPAT}\,(1 - g/\text{ROIC})$$. As a growing perpetuity at discount rate $$r$$:
+Value the company as a growing perpetuity at discount rate $$r > g$$, with free cash flow $$\text{NOPAT}_1 (1 - g/\text{ROIC})$$ next year:
 
 $$
 V = \frac{\text{NOPAT}_1\,(1 - g/\text{ROIC})}{r - g}
 $$
 
-If $$\text{ROIC} = r$$, the numerator becomes $$\text{NOPAT}_1 (r - g)/r$$ and
+Set $$\text{ROIC} = r$$. The numerator becomes $$\text{NOPAT}_1 (r - g)/r$$, the $$r - g$$ cancels, and
 
 $$
 V = \frac{\text{NOPAT}_1}{r}
 $$
 
-whatever $$g$$ is. Growth that earns only the cost of capital adds no value.
+whatever $$g$$ is. Differentiating the general form shows the sign of the effect:
+
+$$
+\frac{\partial V}{\partial g} = \frac{\text{NOPAT}_1}{(r - g)^2}\left(1 - \frac{r}{\text{ROIC}}\right)
+$$
+
+which is positive only when ROIC exceeds $$r$$. Growth that earns less than the cost of capital destroys value, and the faster it comes, the more it destroys.
 
 </Derivation>
 
@@ -98,7 +98,7 @@ With $$r - g$$ = 5 percentage points, raising $$g$$ by half a point raises the v
 
 ## False precision: a range, not a point
 
-A DCF that reports a value per share to the cent claims a precision its inputs can't support. The honest output is a range, with the inputs that drive it named. The tool is the <Term>sensitivity analysis</Term> from [Lesson 3](/learn/valuation/dcf): recompute the value over a grid of the inputs that matter.
+A DCF that reports a value per share to the cent claims a precision its inputs can't support. The honest output is a range, with the inputs that drive it named. The tool is the <Term>sensitivity analysis</Term> from [Lesson 3](/learn/valuation/dcf), which swept WACC and terminal growth through its five-year Apple model. Here the same idea is applied to the simplest possible model, carried all the way to a value per share.
 
 <WorkedExample title="Apple across an assumption grid">
 
@@ -112,9 +112,9 @@ A DCF that reports a value per share to the cent claims a precision its inputs c
 | 8% | <Calc expr="((cfo.FY2026 - capex.FY2026) * 1.02 / (8% - 2%) + cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026) / sharesOutstanding.cover" fmt="usd" /> | <Calc expr="((cfo.FY2026 - capex.FY2026) * 1.03 / (8% - 3%) + cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026) / sharesOutstanding.cover" fmt="usd" /> | <Calc expr="((cfo.FY2026 - capex.FY2026) * 1.04 / (8% - 4%) + cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026) / sharesOutstanding.cover" fmt="usd" /> |
 | 9% | <Calc expr="((cfo.FY2026 - capex.FY2026) * 1.02 / (9% - 2%) + cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026) / sharesOutstanding.cover" fmt="usd" /> | <Calc expr="((cfo.FY2026 - capex.FY2026) * 1.03 / (9% - 3%) + cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026) / sharesOutstanding.cover" fmt="usd" /> | <Calc expr="((cfo.FY2026 - capex.FY2026) * 1.04 / (9% - 4%) + cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026) / sharesOutstanding.cover" fmt="usd" /> |
 
-**Reading the grid.** Inputs that a reasonable analyst could defend produce values from the bottom-left corner to the top-right, a ratio of <Calc expr="((cfo.FY2026 - capex.FY2026) * 1.04 / (7% - 4%) + cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026) / ((cfo.FY2026 - capex.FY2026) * 1.02 / (9% - 2%) + cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026)" fmt="x" /> between them. The corners differ by only two percentage points in each input. Notice the pattern: moving down and to the right, where $$r$$ and $$g$$ rise together and $$r - g$$ stays the same, barely changes the value, while moving toward the top-right corner, where the gap shrinks, changes it a lot.
+**Reading the grid.** Inputs that a reasonable analyst could defend produce values from the bottom-left corner to the top-right, a ratio of <Calc expr="((cfo.FY2026 - capex.FY2026) * 1.04 / (7% - 4%) + cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026) / ((cfo.FY2026 - capex.FY2026) * 1.02 / (9% - 2%) + cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026)" fmt="x" /> between them. The corners differ by only two percentage points in each input. As in Lesson 3's table, moving down and to the right, where $$r$$ and $$g$$ rise together and $$r - g$$ stays the same, barely changes the value, while moving toward the top-right corner, where the gap shrinks, changes it a lot.
 
-**One more input.** Cash from operations adds back <Term>stock-based compensation</Term>, <Apple k="sbc.FY2026" /> in fiscal 2026, as a non-cash expense. But it is paid in shares, which dilute the owners. Treating it as a cost lowers free cash flow, and with it every enterprise value in the grid, by <Calc expr="sbc.FY2026 / (cfo.FY2026 - capex.FY2026)" fmt="pct" />. Either subtract it or count the future dilution; a model that does neither counts it as free.
+**One more input.** As Lesson 3 noted, cash from operations adds back <Term>stock-based compensation</Term>, <Apple k="sbc.FY2026" /> in fiscal 2026, as a non-cash expense, though it is paid in shares that dilute the owners. Treating it as a cost lowers free cash flow, and with it every enterprise value in the grid, by <Calc expr="sbc.FY2026 / (cfo.FY2026 - capex.FY2026)" fmt="pct" />. Either subtract it or count the future dilution; a model that does neither counts it as free.
 
 **What it means.** The grid doesn't say what Apple is worth. It says which questions matter: the long-run growth rate and the discount rate dominate, and any single number from this model should be reported with the grid beside it.
 
@@ -146,7 +146,7 @@ Error propagation is the other half. $$r - g$$ is a small difference between two
 
 Some inputs depend on the output. The <Term>weighted average cost of capital</Term> weights debt and equity at market values, but the equity's value is what the DCF is computing. Diluted shares depend on the share price ([Lesson 5](/learn/valuation/enterprise-to-equity-value)), and an LBO's interest depends on the debt it is repaying ([Lesson 7](/learn/valuation/lbo-basics)).
 
-Each is a fixed-point problem, $$x = f(x)$$. Spreadsheets handle it with iterative calculation, which converges when each pass changes the answer by less than the last (a contraction) and otherwise oscillates or settles on whatever the last edit left behind, with no warning. Better options, in order: a closed form when one exists (the treasury stock method has one), target weights for the capital structure instead of current market weights, or an explicit iteration whose convergence you check. Never let a circular reference sit unexamined in a model someone else will edit.
+Each is a fixed-point problem, $$x = f(x)$$. Spreadsheets handle it with iterative calculation, which converges when each pass changes the answer by less than the last (a contraction), and otherwise oscillates or stops after a fixed number of passes at whatever value it reached, without warning. Better options, in order: a closed form when one exists (the treasury stock method has one), target weights for the capital structure instead of current market weights, or an explicit iteration whose convergence you check. Never let a circular reference sit unexamined in a model someone else will edit.
 
 ## Mismatched cash flows and discount rates
 
@@ -159,9 +159,9 @@ A discount rate is the return required on a particular stream of cash, so every 
 | Nominal (including inflation) | Nominal rate | Value | At a real rate: inflation counted in the cash but not in the rate, so it overvalues |
 | Real (in today's prices) | Real rate | Value | At a nominal rate: it undervalues |
 
-One more mismatch is double counting. If the free cash flow you discount includes interest earned on the company's cash, and the bridge then adds that cash to enterprise value as well, the cash is counted twice; operating cash flows should exclude it. The same trap applies to a subsidiary's income counted in EBITDA and its stake added again in the bridge.
-
 The real-nominal link is the one from [Why finance exists](/learn/financial-system/why-finance-exists): $$1 + i = (1 + r_{\text{real}})(1 + \pi)$$. The same discipline applies to currency (cash flows in euros need a euro discount rate) and to taxes (after-tax cash flows need an after-tax rate). These errors hide well because each piece looks reasonable on its own; they show up when you ask, for every number in the model, whose cash it is and in what units.
+
+One more mismatch is double counting. If the free cash flow you discount includes interest earned on the company's cash, and the bridge then adds that cash to enterprise value as well, the cash is counted twice; operating cash flows should exclude it. The same trap applies to a subsidiary's income counted in EBITDA and its stake added again in the bridge.
 
 ## Anchoring to the price
 

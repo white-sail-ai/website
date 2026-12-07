@@ -2,7 +2,7 @@
 id: red-flags-and-adjustments
 title: Red flags and adjustments
 description: How to judge the quality of reported earnings, with accruals against cash, non-GAAP measures, stock-based compensation, one-off charges, and the patterns that signal revenue pulled forward or costs pushed back.
-estimatedMinutes: 17
+estimatedMinutes: 16
 order: 7
 ---
 
@@ -48,7 +48,7 @@ $$
 NI - \text{CFO} = \Delta W - N
 $$
 
-Accruals are positive when working capital builds up faster than the non-cash charges run. A company with large depreciation and stock-based compensation and stable working capital has negative accruals: its cash flow exceeds its profit. A company whose receivables or inventory balloon has positive accruals, because it is booking profit that hasn't arrived as cash.
+Accruals are positive when the build-up in working capital exceeds the non-cash charges. A company with large depreciation and stock-based compensation and stable working capital has negative accruals: its cash flow exceeds its profit. A company whose receivables or inventory balloon has positive accruals, because it is booking profit that hasn't arrived as cash.
 
 </Derivation>
 
@@ -58,13 +58,13 @@ Accruals are positive when working capital builds up faster than the non-cash ch
 
 **Fiscal 2025.** Accruals were <Calc expr="netIncome.FY2025 - cfo.FY2025" fmt="usd-b" />, and the ratio <Calc expr="(netIncome.FY2025 - cfo.FY2025) / ((totalAssets.FY2025 + totalAssets.FY2024) / 2)" fmt="pct" />: profit and cash almost equal.
 
-**Reading it.** Operating cash flow was <Calc expr="cfo.FY2026 / netIncome.FY2026" fmt="x" digits={2} /> times net income in fiscal 2026 and <Calc expr="cfo.FY2025 / netIncome.FY2025" fmt="x" digits={2} /> in fiscal 2025. On this test Apple's profit is backed by cash. A single year's ratio says little, though; the signal is a ratio that stays high, or climbs, year after year, especially when peers' don't.
+**Reading it.** Operating cash flow was <Calc expr="cfo.FY2026 / netIncome.FY2026" fmt="x" digits={2} /> times net income in fiscal 2026 and <Calc expr="cfo.FY2025 / netIncome.FY2025" fmt="x" digits={2} /> in fiscal 2025. On this test Apple's profit is backed by cash. The derivation explains the fiscal 2026 sign: the two largest non-cash charges, D&A and stock-based compensation, came to <Calc expr="da.FY2026 + sbc.FY2026" fmt="usd-b" />, more than the <Calc expr="change.receivables.FY2026 + change.vendorReceivables.FY2026 + change.inventory.FY2026 - change.payables.FY2026" fmt="usd-b" /> net build-up in receivables, inventory and payables that the [previous lesson](/learn/accounting/linking-the-statements) traced. A single year's ratio says little, though; the signal is a ratio that stays high, or climbs, year after year, especially when peers' don't.
 
 </WorkedExample>
 
 ## Non-GAAP measures and adjusted earnings
 
-A <Term id="non-gaap-measure">non-GAAP measure</Term> is any measure of performance that departs from generally accepted accounting principles: adjusted earnings per share, adjusted <Term>EBITDA</Term>, "organic" growth, and even free cash flow, which no accounting standard defines. Companies use them to show what they consider the underlying business, and some of them do. <Verify note="SEC Regulation G and Regulation S-K Item 10(e): non-GAAP measures must be reconciled to the most directly comparable GAAP measure, which in filings must be presented with equal or greater prominence">SEC rules require a company that presents one to show the most directly comparable GAAP measure and reconcile the two.</Verify> That reconciliation is the most useful table in an earnings release. Read every line of it.
+A <Term id="non-gaap-measure">non-GAAP measure</Term> is any measure of performance that departs from generally accepted accounting principles: adjusted earnings per share, adjusted <Term>EBITDA</Term>, "organic" growth, and even free cash flow, which no accounting standard defines. Companies use them to show what they consider the underlying business, and sometimes they succeed. <Verify note="SEC Regulation G and Regulation S-K Item 10(e): non-GAAP measures must be reconciled to the most directly comparable GAAP measure, which in filings must be presented with equal or greater prominence">SEC rules require a company that presents one to show the most directly comparable GAAP measure and reconcile the two.</Verify> That reconciliation is the most useful table in an earnings release. Read every line of it.
 
 The common add-backs, and the question to ask of each:
 
@@ -88,7 +88,7 @@ A charge labeled one-time that appears every year isn't one-time. Consider a hyp
 
 Over five years the excluded charges add up to <Calc expr="62 / 483" fmt="pct" /> of the adjusted total, and adjusted operating income overstates GAAP by <Calc expr="483 / 421 - 1" fmt="pct" />. An analyst should treat the average charge, about 12 a year, as a cost of running this business and value the company on the GAAP line, or on the adjusted line minus that average.
 
-Real one-offs exist, and adjusting for them is legitimate. Apple's effective tax rate was <Apple k="effectiveTaxRate.FY2024" /> in fiscal 2024, against <Apple k="effectiveTaxRate.FY2025" /> in fiscal 2025 and <Apple k="effectiveTaxRate.FY2026" /> in fiscal 2026. <Verify note="Apple FY2024 10-K, MD&A and income taxes note: one-time income tax charge related to the European Commission's State Aid decision raised the FY2024 effective tax rate">Apple's fiscal 2024 report attributes most of the jump to a one-time tax charge related to a European Commission State Aid decision.</Verify> To estimate normal earnings, an analyst might tax fiscal 2024's pretax income at the following year's rate: net income would have been <Calc expr="pretaxIncome.FY2024 * (1 - effectiveTaxRate.FY2025)" fmt="usd-b" /> instead of the reported <Apple k="netIncome.FY2024" />. What makes the adjustment defensible is that the item didn't recur.
+Real one-offs exist, and adjusting for them is legitimate. Apple's effective tax rate was <Apple k="effectiveTaxRate.FY2024" /> in fiscal 2024, against <Apple k="effectiveTaxRate.FY2025" /> in fiscal 2025 and <Apple k="effectiveTaxRate.FY2026" /> in fiscal 2026. <Verify note="Apple FY2024 10-K, MD&A and income taxes note: one-time income tax charge related to the European Commission's State Aid decision raised the FY2024 effective tax rate">Apple's fiscal 2024 report attributes the high fiscal 2024 rate mainly to a one-time tax charge related to a European Commission State Aid decision.</Verify> To estimate normal earnings, an analyst might tax fiscal 2024's pretax income at the following year's rate: net income would have been <Calc expr="pretaxIncome.FY2024 * (1 - effectiveTaxRate.FY2025)" fmt="usd-b" /> instead of the reported <Apple k="netIncome.FY2024" />. What makes the adjustment defensible is that the item didn't recur. (The cash side of the same charge, paid the following year, appears in [the cash flow statement lesson](/learn/accounting/cash-flow-statement).)
 
 <EngineersLens title="Excluded tests in a CI pipeline">
 
@@ -100,9 +100,9 @@ The analogy breaks in one direction. A flaky test carries no information, so exc
 
 ## Stock-based compensation
 
-<Term id="stock-based-compensation">Stock-based compensation</Term> (SBC) is pay in the form of shares or options. <Verify note="ASC 718: share-based payment awards to employees are measured at grant-date fair value and expensed over the requisite service (vesting) period">The expense is the awards' fair value when granted, spread over the period in which employees earn them.</Verify> It reduces net income like any other wage, but no cash leaves the company, so the cash flow statement adds it back in operating cash flow, which raises operating cash flow and free cash flow.
+<Term id="stock-based-compensation">Stock-based compensation</Term> (SBC) is pay in the form of shares or options. <Verify note="ASC 718: share-based payment awards to employees are measured at grant-date fair value and expensed over the requisite service (vesting) period">The expense is the awards' fair value when granted, spread over the period in which employees earn them.</Verify> It reduces net income like any other wage, but no cash leaves the company, so the cash flow statement adds it back, which raises operating cash flow and free cash flow.
 
-At Apple, SBC was <Apple k="sbc.FY2026" /> in fiscal 2026: <Calc expr="sbc.FY2026 / netIncome.FY2026" fmt="pct" /> of net income and <Calc expr="sbc.FY2026 / revenue.FY2026" fmt="pct" /> of revenue. <Term>Free cash flow</Term>, operating cash flow minus capex, was <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" />, of which SBC's add-back was <Calc expr="sbc.FY2026 / (cfo.FY2026 - capex.FY2026)" fmt="pct" />.
+At Apple, SBC was <Apple k="sbc.FY2026" /> in fiscal 2026 (the [cash flow statement lesson](/learn/accounting/cash-flow-statement) subtracted it from free cash flow): <Calc expr="sbc.FY2026 / netIncome.FY2026" fmt="pct" /> of net income and <Calc expr="sbc.FY2026 / revenue.FY2026" fmt="pct" /> of revenue. <Term>Free cash flow</Term>, operating cash flow minus capex, was <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" />, of which SBC's add-back was <Calc expr="sbc.FY2026 / (cfo.FY2026 - capex.FY2026)" fmt="pct" />.
 
 <BarChart
   alt="Bar chart of Apple's fiscal 2026 net income $132.2B, operating cash flow $145.1B, free cash flow $136.1B, and free cash flow less stock-based compensation $122.3B."
@@ -126,13 +126,23 @@ Is SBC a real cost? Both sides have an argument.
 
 At Apple the data shows buybacks far larger than SBC: <Apple k="buybacks.FY2026" /> against <Apple k="sbc.FY2026" /> in fiscal 2026, and shares outstanding fell <Calc expr="1 - sharesOutstanding.FY2026 / sharesOutstanding.FY2025" fmt="pct" /> over the year. The buybacks did more than offset the year's dilution; that says nothing about whether SBC was a cost, only that Apple paid cash to shrink the share count.
 
+### Earnings per share and the share count
+
+Buybacks raise a related question. Earnings per share is net income divided by shares, so its growth splits into two parts:
+
+$$
+1 + g_{\text{EPS}} = \frac{1 + g_{NI}}{1 + g_{\text{shares}}}
+$$
+
+A company whose net income is flat but whose share count falls 5% a year reports EPS growth of <Calc expr="1 / (1 - 5%) - 1" fmt="pct" /> a year without the business improving at all. Buybacks aren't a red flag; they return cash to owners. But EPS growth that runs persistently ahead of net income growth is coming from the balance sheet, not the business, and buybacks funded with new debt add leverage as well. Compare the two growth rates before crediting management with the EPS line.
+
 ## Pulling revenue forward, pushing costs back
 
-Most earnings manipulation is a timing trick: recognize revenue sooner or expenses later. Since cash can't be moved in time the same way, each trick leaves a mark on the balance sheet and in the gap between profit and cash. The patterns, with hypothetical examples:
+Much earnings management is a matter of timing: recognize revenue sooner or expenses later. Since cash can't be moved in time the same way, each trick leaves a mark on the balance sheet and in the gap between profit and cash. The patterns, with hypothetical examples:
 
 - **Revenue pulled forward.** A company books a sale before it has delivered, ships early, or offers unusually long payment terms at quarter end so customers buy now rather than next quarter. The mark: receivables grow faster than revenue, and days sales outstanding rise. In a subscription business, deferred revenue grows slower than sales or shrinks.
 - **Channel stuffing.** A manufacturer ships its distributors more than end customers are buying, often with generous rights to return unsold goods, and records the shipments as sales. The mark: receivables and distributors' inventory rise, returns rise later, and the next quarter's revenue disappoints.
-- **Capitalizing costs.** Spending that should be an expense is recorded as an asset and expensed slowly through amortization. Some capitalization is required, such as for internally developed software that meets the accounting criteria, which is why the choices matter. The mark: capitalized costs grow faster than revenue, or amortization periods get longer.
+- **Capitalizing costs.** Spending that should be an expense is recorded as an asset and expensed slowly through amortization. <Verify note="ASC 350-40 (internal-use software) and ASC 985-20 (software to be sold): qualifying development costs must be capitalized">Some capitalization is required, such as for software development costs that meet the accounting criteria</Verify>, which is why the judgment calls at the edges matter. The mark: capitalized costs grow faster than revenue, or amortization periods get longer.
 - **Reserves and estimates.** A company over-reserves for warranties or bad debts in a good year and releases the reserves in a bad one, smoothing profit. Extending a machine's estimated useful life cuts depreciation at a stroke. The mark: reserves falling relative to sales, and changes in estimates disclosed in the notes.
 
 The most useful single number for the first two is <Term>days sales outstanding</Term> (DSO), the average number of days customers take to pay:
@@ -173,7 +183,7 @@ Capitalizing costs has a cleaner tell, because it moves spending between section
 | Investing cash flow | 0 | −20 |
 | Free cash flow, if capitalized software counts as capex | −20 | −20 |
 
-Capitalizing raises operating income and operating cash flow, and leaves free cash flow unchanged, as long as you subtract the capitalized spending along with ordinary capex. That makes free cash flow, measured carefully, the hardest number to flatter.
+Capitalizing raises operating income and operating cash flow, and leaves free cash flow unchanged, as long as you subtract the capitalized spending along with ordinary capex. That makes free cash flow, measured carefully, one of the hardest numbers to flatter.
 
 ## An earnings-quality checklist
 

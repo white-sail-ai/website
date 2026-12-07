@@ -1,0 +1,121 @@
+{
+  "questions": [
+    {
+      "id": "a-credit-sale-statements",
+      "kind": "what-if",
+      "prompt": "On the last day of its fiscal year, a company ships goods to a customer for $10,000, payable in 30 days. The goods cost $6,000 and were bought and paid for in an earlier year. Ignoring taxes, what does this sale do to this year's statements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Net income rises $4,000; receivables rise $10,000 and inventory falls $6,000; operating cash flow is unchanged",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Net income rises $4,000 and operating cash flow rises $4,000"
+        },
+        {
+          "id": "c",
+          "text": "Net income rises $10,000 and operating cash flow rises $10,000"
+        },
+        {
+          "id": "d",
+          "text": "Nothing changes until the customer pays"
+        }
+      ],
+      "explanation": "Revenue of $10,000 and cost of goods sold of $6,000 add $4,000 to net income when the goods ship, because revenue is recognized on delivery. No cash moves this year: the indirect method subtracts the $10,000 rise in receivables and adds back the $6,000 fall in inventory, so operating cash flow changes by 4,000 − 10,000 + 6,000 = 0. On the balance sheet, assets rise by a net $4,000 and so does equity. The tempting answer, operating cash flow up $4,000, treats profit as cash; the cash arrives next year, when the receivable is collected."
+    },
+    {
+      "id": "a-inventory-payables-cfo",
+      "kind": "numeric",
+      "prompt": "A company reports net income of $50,000 and depreciation of $8,000. During the year its inventory rises by $12,000, its accounts payable rise by $5,000, and its receivables don't change. What is its operating cash flow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$51,000",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "$75,000"
+        },
+        {
+          "id": "c",
+          "text": "$41,000"
+        },
+        {
+          "id": "d",
+          "text": "$43,000"
+        }
+      ],
+      "explanation": "Start from net income, add back depreciation (an expense that used no cash), subtract the rise in inventory (an asset that absorbed cash) and add the rise in payables (bills booked but not yet paid): 50,000 + 8,000 − 12,000 + 5,000 = $51,000. $75,000 adds the inventory increase, a sign error: a rising asset uses cash. $41,000 subtracts the payables increase, the opposite error. $43,000 forgets that depreciation reduced net income without using cash."
+    },
+    {
+      "id": "a-gross-margin-mix",
+      "kind": "numeric",
+      "prompt": "A company sells hardware at a 40% gross margin and services at a 75% gross margin. Services are 25% of its revenue. What is its overall gross margin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "48.75%",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "57.50%"
+        },
+        {
+          "id": "c",
+          "text": "66.25%"
+        }
+      ],
+      "explanation": "The overall gross margin is a revenue-weighted average of the two: 0.75 × 40% + 0.25 × 75% = 30% + 18.75% = 48.75%. 57.5% averages the two margins as if each business were half of revenue. 66.25% swaps the weights, treating services as 75% of revenue. Because the total is a weighted average, it can rise either because a business's margin improves (rate) or because revenue shifts toward the higher-margin business (mix)."
+    },
+    {
+      "id": "a-misposted-entry",
+      "kind": "concept",
+      "prompt": "A bookkeeper records a $5,000 cash payment to a supplier, for parts bought earlier on credit, as a debit to wage expense instead of a debit to accounts payable. The credit to cash is correct. What is true of the books afterward?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The trial balance still balances, but liabilities are overstated and net income understated by $5,000",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The trial balance is out of balance by $5,000"
+        },
+        {
+          "id": "c",
+          "text": "Cash is overstated by $5,000"
+        },
+        {
+          "id": "d",
+          "text": "Nothing is misstated, because cash fell by the right amount"
+        }
+      ],
+      "explanation": "The entry still has equal debits and credits, so the trial balance passes. But accounts payable still shows the $5,000 that was actually paid, so liabilities are overstated, and wage expense is $5,000 too high, so net income and equity are understated. The two errors offset in the accounting equation. Cash is correct because the credit side was right. Double entry catches entries whose sides don't match, not balanced entries posted to the wrong account."
+    },
+    {
+      "id": "a-negative-cycle-growth",
+      "kind": "what-if",
+      "prompt": "A retailer is paid by customers at the register, holds inventory for 30 days and pays its suppliers after 75 days. Next year its sales double, with the same days and margins. How does the change in its working capital affect next year's operating cash flow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It adds to operating cash flow, because payables grow by more than inventory",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It reduces operating cash flow, because inventory grows with sales"
+        },
+        {
+          "id": "c",
+          "text": "It has no effect, because the number of days is unchanged"
+        }
+      ],
+      "explanation": "With no receivables, the retailer's operating working capital is inventory minus payables. At fixed days both scale with cost of goods sold, and payables (75 days) exceed inventory (30 days), so working capital is negative and doubling sales doubles the negative balance. A rise in payables larger than the rise in inventory adds to operating cash flow: suppliers fund the growth. Inventory does grow, but by less than payables. Fixed days keep the cash conversion cycle at −45 days, yet the balances still scale with sales, and that change is what moves cash."
+    }
+  ]
+}

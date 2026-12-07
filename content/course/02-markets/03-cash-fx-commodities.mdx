@@ -2,7 +2,7 @@
 id: cash-fx-commodities
 title: Cash, FX and commodities
 description: The money markets where companies park and borrow short-term cash, how currencies are quoted and why interest rates pin down currency forwards, and how commodity futures are priced from storage and financing costs.
-estimatedMinutes: 14
+estimatedMinutes: 13
 order: 3
 ---
 
@@ -21,7 +21,7 @@ To an investor, "cash" rarely means banknotes or even a bank deposit. It means s
 
 Money market funds pool investors' cash and hold these instruments. All of them share two properties that make them "cash-like". They are short, so their duration is tiny: by the rule from [Fixed income](/learn/markets/fixed-income), a three-month bill has a modified duration of about 0.25, so a one-point jump in rates costs it about 0.25%. And they are mostly issued by borrowers with little default risk over a few months.
 
-Apple sits on both sides of this market. At the end of fiscal 2026 it held <Apple k="cash.FY2026" /> of cash and cash equivalents and <Apple k="securitiesCurrent.FY2026" /> of marketable securities maturing within a year, and owed <Apple k="commercialPaper.FY2026" /> of commercial paper. Borrowing short while lending short isn't a contradiction: the two portfolios serve different needs and timing, and a borrower as safe as Apple can issue commercial paper at rates close to what its holdings earn.
+Apple sits on both sides of this market. At the end of fiscal 2026 it held <Apple k="cash.FY2026" /> of cash and cash equivalents and <Apple k="securitiesCurrent.FY2026" /> of current (short-term) marketable securities, and owed <Apple k="commercialPaper.FY2026" /> of commercial paper. Borrowing short while lending short isn't a contradiction: the two portfolios serve different needs and timing, and a borrower as safe as Apple can issue commercial paper at rates close to what its holdings earn.
 
 ### How a bill is priced and quoted
 
@@ -53,7 +53,7 @@ That is <Calc expr="20 / 980 * 365 / 182" fmt="pct" digits={3} />.
 
 ## Foreign exchange
 
-<Term>Foreign exchange</Term> (FX) is the market where currencies trade against each other. A quote names two currencies: EUR/USD at 1.10 means one euro (the base currency) costs 1.10 US dollars (the quote currency). If EUR/USD falls to 1.05, the euro has weakened and the dollar strengthened. Dealers quote a bid and an ask; for the most traded pairs the gap is a small fraction of a cent. Rates are quoted to the fourth decimal place, called a pip.
+<Term>Foreign exchange</Term> (FX) is the market where currencies trade against each other. A quote names two currencies: EUR/USD at 1.10 means one euro (the base currency) costs 1.10 US dollars (the quote currency). If EUR/USD falls to 1.05, the euro has weakened and the dollar strengthened. Dealers quote a bid and an ask; for the most traded pairs the gap is a small fraction of a cent. Most rates are quoted to four decimal places, and a move of one unit in the fourth is called a pip.
 
 <Verify note="The FX market is mostly over the counter, dealer-intermediated, and the largest financial market by turnover. Check the BIS Triennial Central Bank Survey of foreign exchange turnover.">FX trades mostly over the counter between banks and their clients, and by daily turnover it is the largest financial market in the world.</Verify> Companies use it to convert revenue and pay suppliers, investors to buy foreign assets, and central banks to manage reserves.
 

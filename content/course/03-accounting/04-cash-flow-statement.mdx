@@ -1,0 +1,253 @@
+---
+id: cash-flow-statement
+title: The cash flow statement
+description: Why profit isn't cash, covering the three sections of the statement, the indirect method from net income to operating cash flow with its sign rules derived, and free cash flow, with Apple's cash flow statement.
+estimatedMinutes: 16
+order: 4
+---
+
+In fiscal 2025, Apple's net income rose <Calc expr="netIncome.FY2025 / netIncome.FY2024 - 1" fmt="pct" />, while the cash its operations generated fell <Calc expr="1 - cfo.FY2025 / cfo.FY2024" fmt="pct" />. If you are valuing Apple on the cash it produces, as Module 4 will, which number do you trust, and what happened in between? An investor who can't answer that can be fooled by any company whose profits run ahead of its cash.
+
+This lesson builds the cash flow statement up from the balance sheet, derives the sign rules that turn net income into operating cash flow, and ends with the number many investors care about most: free cash flow. By the end you'll be able to read Apple's statement and explain its fiscal 2025 puzzle yourself.
+
+## Why profit isn't cash
+
+At the end of [Lesson 1](/learn/accounting/double-entry), the hypothetical Bitwise had earned a profit of $9,500 in its first month, generated $17,000 of cash from operations, and held $75,000 in the bank. Three different numbers, because four kinds of transaction separate profit from cash:
+
+1. **Timing.** Under <Term>accrual accounting</Term>, revenue is booked when earned and costs when incurred, but customers pay later (receivables), goods are bought before they are sold (inventory), suppliers are paid later (payables), and some customers pay in advance (deferred revenue). Together these are <Term>working capital</Term>.
+2. **Non-cash expenses.** <Term>Depreciation</Term> and <Term>amortization</Term> spread the cost of assets bought in earlier periods; <Term>stock-based compensation</Term> pays employees in shares. All reduce profit; none uses cash this period.
+3. **Investment.** A <Term>capital expenditure</Term> uses cash now and reaches profit only gradually, through depreciation.
+4. **Financing.** Borrowing, repaying debt, issuing or buying back shares, and paying dividends all move cash without touching profit.
+
+<Callout type="warning" title="Profit isn't cash">
+
+A company can report rising profits and still run out of money. Fast growth with slow-paying customers ties up cash in receivables and inventory faster than profit replaces it. Lenders are repaid in cash, not profit, which is why credit analysts and buyout funds often read the cash flow statement first.
+
+</Callout>
+
+## Three sections
+
+The <Term>cash flow statement</Term> sorts every movement in cash into three sections, whose totals add up to the change in the cash balance:
+
+- **Operating activities**: cash from running the business, such as collections from customers and payments to suppliers, employees and tax authorities. The total is <Term>operating cash flow</Term> (cash from operations, CFO).
+- **Investing activities**: buying and selling long-lived assets and investments, such as capex, acquisitions, and purchases, sales and maturities of marketable securities.
+- **Financing activities**: dealings with the providers of capital, such as borrowing and repaying debt, issuing and buying back shares, and paying dividends.
+
+Some placements are conventions. <Verify note="US GAAP, ASC 230: interest paid, interest received and dividends received are operating cash flows and dividends paid are financing cash flows; IFRS (IAS 7) permits other classifications">Under US GAAP, interest paid and received and dividends received are operating cash flows, and dividends paid are financing; IFRS lets companies classify some of these differently</Verify>, so check before comparing companies that report under different standards.
+
+Operating cash flow can be presented two ways. The direct method lists cash receipts and payments by type. The indirect method starts from net income and adjusts it. <Verify note="Most US public companies present operating cash flows using the indirect method; check an ASC 230 summary or a survey of filings">Nearly all US companies use the indirect method</Verify>, so it is the one you need to be able to read.
+
+The signs of the three section totals sketch where a company is in its life, a pattern worth recognizing at a glance. These are typical shapes, not rules:
+
+| Stage | Operating | Investing | Financing |
+| --- | --- | --- | --- |
+| Startup | Negative: losses, inventory build | Negative: first equipment | Positive: raising equity |
+| Growth | Small or positive | Heavily negative: building capacity | Positive: raising debt or equity |
+| Mature | Strongly positive | Negative, smaller than operating | Negative: repaying debt, paying out cash |
+| Declining or distressed | Weak or negative | Often positive: selling assets | Repaying lenders, or raising rescue money |
+
+Bitwise's first month is the startup shape with one exception: supplier credit made its operating cash flow positive. Apple, below, is the mature shape.
+
+## The indirect method, derived
+
+The indirect method looks like a list of arbitrary add-backs and subtractions. It isn't: it falls straight out of the accounting equation.
+
+<Derivation title="The cash flow statement from the balance sheet identity">
+
+Take a simplified balance sheet with cash on its own, where every other asset and liability is receivables (AR), inventory (Inv), net PP&E, payables (AP) or debt. Assume no other comprehensive income. Then
+
+$$
+\text{Cash} + \text{AR} + \text{Inv} + \text{PPE} = \text{AP} + \text{Debt} + \text{Equity}
+$$
+
+The identity holds at the start and at the end of the period, so it holds for the changes:
+
+$$
+\Delta\text{Cash} = \Delta\text{AP} + \Delta\text{Debt} + \Delta\text{Equity} - \Delta\text{AR} - \Delta\text{Inv} - \Delta\text{PPE}
+$$
+
+Now explain two of those changes by the period's flows. Net PP&E rises by capex and falls by depreciation:
+
+$$
+\Delta\text{PPE} = \text{Capex} - \text{Dep}
+$$
+
+Equity rises by net income, by stock-based compensation (credited to paid-in capital, with no cash involved) and by shares issued for cash, and falls by dividends and buybacks:
+
+$$
+\Delta\text{Equity} = \text{NI} + \text{SBC} + \text{Issued} - \text{Div} - \text{Buybacks}
+$$
+
+Substitute both and group the terms:
+
+$$
+\Delta\text{Cash} = \underbrace{\text{NI} + \text{Dep} + \text{SBC} - \Delta\text{AR} - \Delta\text{Inv} + \Delta\text{AP}}_{\text{operating}} \;\underbrace{-\,\text{Capex}}_{\text{investing}}\; + \underbrace{\Delta\text{Debt} + \text{Issued} - \text{Div} - \text{Buybacks}}_{\text{financing}}
+$$
+
+That is the cash flow statement. The signs come from the algebra: operating assets sit on the same side of the identity as cash, so their increases enter with a minus; operating liabilities sit on the other side, so their increases enter with a plus. Non-cash expenses lowered net income without lowering cash, so they come back in.
+
+</Derivation>
+
+The same logic covers every line you'll meet:
+
+| Item | Effect on CFO | Why |
+| --- | --- | --- |
+| Depreciation, amortization, SBC | Add back | Expenses that cut net income but used no cash this period |
+| Receivables rise | Subtract | Revenue booked, cash not yet collected |
+| Inventory rises | Subtract | Goods bought but not yet expensed, paid in cash or with a payable |
+| Payables or accrued expenses rise | Add | Costs booked or goods received, cash not yet paid |
+| Deferred revenue rises | Add | Cash collected, revenue not yet booked |
+| Gain on selling an asset | Subtract | The whole sale price is reported in investing |
+
+A fall in any balance reverses its sign. The last row prevents double counting: if a company sells a machine carried at $3,000 for $5,000, the $2,000 gain is in net income, the full $5,000 is in investing, and the gain is subtracted from operating cash flow so it isn't counted twice.
+
+<WorkedExample title="Bitwise's cash flow statement, two ways">
+
+Bitwise's first month, from the entries in [Lesson 1](/learn/accounting/double-entry). All numbers are hypothetical.
+
+| Line | Amount |
+| --- | --- |
+| Net income | 9,500 |
+| Add back depreciation | 500 |
+| Increase in receivables | −5,000 |
+| Increase in inventory | −6,000 |
+| Increase in payables | 18,000 |
+| **Cash from operations** | **17,000** |
+| Equipment purchased | −12,000 |
+| **Cash from investing** | **−12,000** |
+| Shares issued | 50,000 |
+| Bank loan | 20,000 |
+| **Cash from financing** | **70,000** |
+| **Change in cash** | **75,000** |
+
+**Check with the direct method.** The journal has only two operating cash movements: $25,000 collected from the retailer and $8,000 paid in wages, or <Calc expr="25000 - 8000" fmt="usd" />. The two methods agree, as they must: they read the same identity from opposite ends.
+
+**Read the inventory and payables lines together.** Inventory rose by $6,000 and payables by $18,000, a net <Calc expr="18000 - 6000" fmt="usd" />. That is exactly the cost of goods sold, which reduced net income but wasn't paid in cash, because Bitwise hadn't yet paid for any parts.
+
+**Free cash flow** is cash from operations minus capital expenditure: <Calc expr="17000 - 12000" fmt="usd" />. Of the $75,000 in the bank, the business itself produced $5,000 after investing, and only because its supplier was still waiting to be paid.
+
+</WorkedExample>
+
+<EngineersLens title="The indirect method is a diff, not a log">
+
+Imagine you have two snapshots of a database and one summary of the period's activity (net income), but not the transaction log of the one table you care about (cash). You can still diff the snapshots row by row and attribute each change to a cause. That is the indirect method: it recovers the net change in every balance sheet line exactly, but not the gross flows behind it. Receivables rising by $4 could mean $100 billed and $96 collected, or $10 billed and $6 collected. The direct method is the real log; the indirect method is the diff.
+
+Where it breaks: a pure diff would match the snapshots exactly, and the cash flow statement doesn't. Acquisitions, currency moves and non-cash transactions change balance sheet lines without moving cash, so the changes on the statement are not the plain differences between balance sheets. Apple's accounts payable rose by <Calc expr="payables.FY2026 - payables.FY2025" fmt="usd-b" /> between its fiscal 2025 and 2026 balance sheets, while its cash flow statement shows an increase of <Apple k="change.payables.FY2026" />. And the sorting into operating, investing and financing is a convention, not a conservation law.
+
+</EngineersLens>
+
+## Apple's cash flow statement
+
+The table below follows Apple's statement. The data files hold Apple's main lines; the rows marked "remainder" are computed so that each section adds up to the reported total. Signs are from the company's point of view: cash in is positive, cash out negative.
+
+<StatementTable
+  caption="Apple's cash flow statement, fiscal 2024 to 2026"
+  periods={["FY2026", "FY2025", "FY2024"]}
+  rows={[
+    { label: "Net income", expr: "netIncome.{p}" },
+    { label: "Depreciation and amortization", expr: "da.{p}", indent: 1 },
+    { label: "Share-based compensation expense", expr: "sbc.{p}", indent: 1 },
+    { label: "Accounts receivable, net", expr: "-change.receivables.{p}", indent: 1 },
+    { label: "Vendor non-trade receivables", expr: "-change.vendorReceivables.{p}", indent: 1 },
+    { label: "Inventories", expr: "-change.inventory.{p}", indent: 1 },
+    { label: "Accounts payable", expr: "change.payables.{p}", indent: 1 },
+    { label: "Other operating items (remainder)", expr: "cfo.{p} - netIncome.{p} - da.{p} - sbc.{p} + change.receivables.{p} + change.vendorReceivables.{p} + change.inventory.{p} - change.payables.{p}", indent: 1 },
+    { label: "Cash generated by operating activities", expr: "cfo.{p}", bold: true },
+    { label: "Payments for property, plant and equipment", expr: "-capex.{p}", indent: 1 },
+    { label: "Other investing activities (remainder)", expr: "cfi.{p} + capex.{p}", indent: 1 },
+    { label: "Cash generated by/(used in) investing activities", expr: "cfi.{p}", bold: true },
+    { label: "Payments for dividends", expr: "-dividendsPaid.{p}", indent: 1 },
+    { label: "Repurchases of common stock", expr: "-buybacks.{p}", indent: 1 },
+    { label: "Proceeds from issuance of term debt", expr: "debtIssued.{p}", indent: 1 },
+    { label: "Repayments of term debt", expr: "-debtRepaid.{p}", indent: 1 },
+    { label: "Other financing activities (remainder)", expr: "cff.{p} + dividendsPaid.{p} + buybacks.{p} - debtIssued.{p} + debtRepaid.{p}", indent: 1 },
+    { label: "Cash used in financing activities", expr: "cff.{p}", bold: true },
+    { label: "Change in cash, cash equivalents and restricted cash", expr: "cfo.{p} + cfi.{p} + cff.{p}", bold: true },
+  ]}
+/>
+
+Three things stand out.
+
+**Operating cash flow usually runs above net income.** D&A and stock-based compensation together added <Calc expr="da.FY2026 + sbc.FY2026" fmt="usd-b" /> in fiscal 2026. Fiscal 2025 is the exception, and it resolves the opening puzzle. The swing is in the "other operating items" line, which the data files don't break down, but one pair of figures accounts for it. Apple paid <Apple k="taxesPaid.FY2025" /> of income tax in cash that year against a tax expense of <Apple k="incomeTax.FY2025" />, <Calc expr="taxesPaid.FY2025 - incomeTax.FY2025" fmt="usd-b" /> more cash than expense; in fiscal 2024 it had paid <Calc expr="incomeTax.FY2024 - taxesPaid.FY2024" fmt="usd-b" /> less than its expense. <Verify note="Apple FY2025 10-K, income taxes note and supplemental cash flow disclosure: payment in fiscal 2025 of the EU State Aid tax liability recognized in fiscal 2024 (funds previously held in escrow released to Ireland)">Much of the fiscal 2025 excess was the payment of the Irish tax that Apple had expensed in fiscal 2024</Verify>: the expense hit one year's profit, and the cash left in the next. Add the cash taxes back and operating cash flow before tax rose from <Calc expr="cfo.FY2024 + taxesPaid.FY2024" fmt="usd-b" /> to <Calc expr="cfo.FY2025 + taxesPaid.FY2025" fmt="usd-b" />. The business wasn't generating less cash; a tax bill came due.
+
+**Investing cash flow says little about investment in the business.** Capex was modest beside operating cash flow every year. The rest of the investing section, which swings from inflow to outflow, is <Verify note="Apple 10-K cash flow statement: investing activities are dominated by purchases, proceeds from maturities and proceeds from sales of marketable securities">mostly Apple buying, selling and redeeming marketable securities</Verify>: moving its own savings around. For a company with a large securities portfolio, look at capex, not total investing cash flow.
+
+**Cash backs up the profit, over time.** When net income runs ahead of operating cash flow year after year, the profit is made of accruals, such as receivables, inventory and capitalized costs, and accruals are where estimates and aggressive choices live. Over fiscal 2024 to 2026 Apple's operating cash flow was <Calc expr="(cfo.FY2024 + cfo.FY2025 + cfo.FY2026) / (netIncome.FY2024 + netIncome.FY2025 + netIncome.FY2026)" fmt="x" digits={2} /> its net income in total, despite the fiscal 2025 tax payment. [Lesson 7](/learn/accounting/red-flags-and-adjustments) turns this comparison into a measure of earnings quality.
+
+**Financing is where the cash goes.** Dividends and buybacks took <Calc expr="dividendsPaid.FY2026 + buybacks.FY2026" fmt="usd-b" /> in fiscal 2026, and Apple repaid more term debt than it issued in every year shown.
+
+## Free cash flow
+
+<Term>Free cash flow</Term> (FCF) is operating cash flow minus capital expenditure: the cash left after running the business and keeping its asset base up to date. It is what a company can use to repay debt, pay dividends, buy back shares or save, and it is the quantity a discounted cash flow valuation discounts. Like EBITDA, it is a <Term>non-GAAP measure</Term>, and companies define it differently.
+
+<Figure caption="Apple's fiscal 2026 bridge from net income to free cash flow. Non-cash charges add more than working capital and other items take away, and capex is small beside operating cash flow." alt="Waterfall diagram for Apple's fiscal 2026. Net income is the first full bar. Depreciation and amortization and stock-based compensation each add a step of similar size. Working-capital changes and other operating items each take away a smaller step, leaving cash from operations a little above net income. Capital expenditure then takes away a small step, leaving free cash flow, also a little above net income. Exact values are in the table above.">
+  <AppleCashWaterfall />
+</Figure>
+
+<WorkedExample title="Apple's free cash flow, fiscal 2024 to 2026">
+
+**Step 1: FCF.** Operating cash flow minus payments for property, plant and equipment:
+
+| Fiscal year | Free cash flow | FCF margin (of net sales) | FCF as a share of net income |
+| --- | --- | --- | --- |
+| 2024 | <Calc expr="cfo.FY2024 - capex.FY2024" fmt="usd-b" /> | <Calc expr="(cfo.FY2024 - capex.FY2024) / revenue.FY2024" fmt="pct" /> | <Calc expr="(cfo.FY2024 - capex.FY2024) / netIncome.FY2024" fmt="pct" digits={0} /> |
+| 2025 | <Calc expr="cfo.FY2025 - capex.FY2025" fmt="usd-b" /> | <Calc expr="(cfo.FY2025 - capex.FY2025) / revenue.FY2025" fmt="pct" /> | <Calc expr="(cfo.FY2025 - capex.FY2025) / netIncome.FY2025" fmt="pct" digits={0} /> |
+| 2026 | <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" /> | <Calc expr="(cfo.FY2026 - capex.FY2026) / revenue.FY2026" fmt="pct" /> | <Calc expr="(cfo.FY2026 - capex.FY2026) / netIncome.FY2026" fmt="pct" digits={0} /> |
+
+**Step 2: what it paid for.** Dividends plus buybacks were <Calc expr="(dividendsPaid.FY2024 + buybacks.FY2024) / (cfo.FY2024 - capex.FY2024)" fmt="pct" digits={0} /> of free cash flow in fiscal 2024, <Calc expr="(dividendsPaid.FY2025 + buybacks.FY2025) / (cfo.FY2025 - capex.FY2025)" fmt="pct" digits={0} /> in fiscal 2025 and <Calc expr="(dividendsPaid.FY2026 + buybacks.FY2026) / (cfo.FY2026 - capex.FY2026)" fmt="pct" digits={0} /> in fiscal 2026. In the first two years Apple returned more than its free cash flow; the difference came from its savings, as its investing inflows from securities show.
+
+**Step 3: subtract stock pay.** Stock-based compensation is added back in operating cash flow because it uses no cash, but it is a real cost to shareholders, paid in dilution. Treat it as a cost and fiscal 2026 FCF falls from <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" /> to <Calc expr="cfo.FY2026 - capex.FY2026 - sbc.FY2026" fmt="usd-b" />.
+
+**What it means.** Over the three years Apple converted roughly all of its net income into free cash flow, and its free cash flow was about a quarter of its sales or more. Year to year, FCF moves with tax timing and working capital as much as with the business, so judge it over several years.
+
+</WorkedExample>
+
+Four variants come up often, and a number labeled FCF can be any of them:
+
+- **FCF after stock-based compensation**: CFO − capex − SBC, as in Step 3, for investors who treat share-based pay as a cash-equivalent cost.
+- **Free cash flow to equity** (levered FCF): CFO − capex + net borrowing, the cash available to shareholders after debt flows.
+- **Unlevered free cash flow** (free cash flow to the firm): operating income × (1 − tax rate) + D&A − capex − increase in working capital. It is the cash available to all providers of capital before any interest, and it is what Module 4's discounted cash flow model forecasts.
+- **Owner earnings or maintenance FCF**: CFO minus only the capex needed to sustain the business, not grow it. Companies rarely disclose the split, so it is an estimate.
+
+One more check belongs next to any FCF figure: capex against depreciation. Depreciation approximates the historical cost of the assets being used up; capex is what the company actually spent replacing and adding to them. A company whose capex runs well below its D&A for years may be underinvesting, which flatters free cash flow until the assets wear out. Apple's capex was <Calc expr="capex.FY2024 / da.FY2024" fmt="x" digits={2} />, <Calc expr="capex.FY2025 / da.FY2025" fmt="x" digits={2} /> and <Calc expr="capex.FY2026 / da.FY2026" fmt="x" digits={2} /> its D&A in fiscal 2024, 2025 and 2026. A ratio below 1 is a question, not a verdict: D&A also includes amortization of intangibles, and an asset-light company that outsources manufacturing needs less capex than its D&A might suggest. The footnotes say which.
+
+Always check which FCF definition you're looking at; [Lesson 7](/learn/accounting/red-flags-and-adjustments) shows how flattering definitions creep in.
+
+<KeyTakeaways>
+
+- Profit and cash differ because of working-capital timing, non-cash expenses, capital spending and financing flows. A growing, profitable company can still run short of cash.
+- The cash flow statement is the balance sheet identity, differenced: its operating, investing and financing sections add up to the change in cash.
+- The indirect method starts from net income, adds back non-cash expenses, subtracts increases in operating assets and adds increases in operating liabilities. The signs follow from which side of the equation each item sits on.
+- Free cash flow is CFO minus capex. Variants subtract stock-based compensation, add net borrowing, or start from operating income; check the definition.
+- Apple's net income and operating cash flow diverged in fiscal 2025 because of tax timing, not a weaker business. Read several years before drawing a conclusion.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "During the year a company's inventory rises by $40,000, all paid for in cash, and nothing else in working capital changes. How does its operating cash flow compare with its net income (ignoring other adjustments)?",
+      options: [
+        { text: "It is $40,000 lower", correct: true, why: "The goods aren't expensed until they're sold, so net income doesn't reflect them, but the cash has left. The indirect method subtracts the $40,000 increase in inventory." },
+        { text: "It is $40,000 higher", why: "That's the sign for an increase in a liability such as payables. Inventory is an asset; a rise in an asset uses cash." },
+        { text: "It is the same, because inventory isn't an expense", why: "Inventory isn't an expense yet, which is exactly why net income misses it. Cash still went out, so operating cash flow is lower." },
+      ],
+    },
+    {
+      prompt: "A company shortens the assumed useful life of its machines, which adds $1,000 of depreciation this year. Ignoring taxes, what happens to its operating cash flow?",
+      options: [
+        { text: "Nothing", correct: true, why: "Net income falls by $1,000, and the indirect method adds back $1,000 more depreciation. No cash moved; only the timing of an expense changed." },
+        { text: "It falls by $1,000", why: "Depreciation is a non-cash expense. Lower net income is exactly offset by the larger add-back." },
+        { text: "It rises by $1,000", why: "The add-back only reverses the expense; it doesn't create cash. Net income falls by the same $1,000 that is added back." },
+      ],
+    },
+    {
+      prompt: "Which of these is free cash flow in its most common definition?",
+      options: [
+        { text: "Operating cash flow minus capital expenditure", correct: true, why: "This is the cash left after running the business and maintaining or expanding its assets, before any payments to the providers of capital." },
+        { text: "Net income plus depreciation and amortization", why: "This ignores capital spending and working capital entirely, so it can be far from the cash a business really produces." },
+        { text: "Operating cash flow minus dividends paid", why: "Dividends are one use of free cash flow, not a cost of producing it. FCF is measured before payments to shareholders." },
+      ],
+    },
+  ]}
+/>

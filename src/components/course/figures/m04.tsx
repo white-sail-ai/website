@@ -165,7 +165,7 @@ export function WaccBlend() {
 /** Lesson 4: match the multiple's numerator and denominator to the same claimholders. */
 export function MultiplesMatch() {
   return (
-    <svg viewBox="0 0 720 300" className={styles.svg} aria-hidden="true">
+    <svg viewBox="0 0 720 284" className={styles.svg} aria-hidden="true">
       <defs>
         <Arrow id="m04-mm" />
       </defs>
@@ -230,7 +230,7 @@ export function MultiplesMatch() {
         P/E = price ÷ EPS
       </text>
 
-      <text x="360" y="280" textAnchor="middle" className={styles.text} style={mutedFill}>
+      <text x="360" y="266" textAnchor="middle" className={styles.text} style={mutedFill}>
         Mixed pairs, such as price ÷ EBITDA or EV ÷ net income, compare different claims
       </text>
     </svg>

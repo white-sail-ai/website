@@ -7,11 +7,23 @@
 // a WorkedExample, KeyTakeaways and a ConceptCheck), likely single-dollar math, likely hard-coded
 // figures, and module time budgets. Ends with words and minutes per lesson and module.
 //
+// It also compiles every lesson as the site does (MDX syntax, KaTeX), checks that every component a
+// lesson uses exists, and checks $$math$$ in quizzes, labs and concept checks.
+//
+// Glossary terms staged in docs/course/_staging/glossary-*.json count as defined (merge them with
+// `npm run course:glossary` before building). `--only <module id>` reports only that module's
+// problems, for writers working while other modules are mid-edit. `--lessons` lists every lesson.
+//
 // `next build` runs the same content checks (src/lib/course/content.ts and the MDX components), and
 // more, but takes longer; this is the quick loop for writers.
 
 import fs from "node:fs";
 import path from "node:path";
+import { compile } from "@mdx-js/mdx";
+import katex from "katex";
+import rehypeKatex from "rehype-katex";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const DIR = path.join(ROOT, "content/course");
@@ -98,9 +110,11 @@ function frontMatter(raw, file) {
   return { data, body: m[2], offset: raw.length - m[2].length };
 }
 
-function checkQuiz(file, quiz) {
+// A module's quiz has ten questions. A module drafted in two halves stages five per half in
+// docs/course/_staging/quiz-<module id>-<a|b>.json, merged into quiz.json before building.
+function checkQuiz(file, quiz, count = 10, minReasoning = 3) {
   const qs = quiz.questions ?? [];
-  if (qs.length !== 10) err(file, `needs exactly 10 questions, has ${qs.length}`);
+  if (qs.length !== count) err(file, `needs exactly ${count} questions, has ${qs.length}`);
   const ids = new Set();
   qs.forEach((q, i) => {
     const where = `question ${i + 1}${q.id ? ` (${q.id})` : ""}`;
@@ -116,10 +130,13 @@ function checkQuiz(file, quiz) {
     if (oids.size !== (q.options ?? []).length || (q.options ?? []).some((o) => !o.id || !o.text?.trim()))
       err(file, `${where}: every option needs a unique id and text`);
     if (!q.explanation?.trim()) err(file, `${where} has no explanation`);
-    for (const text of [q.prompt, q.explanation, ...(q.options ?? []).map((o) => o.text)]) mathLint(file, text ?? "", where);
+    for (const text of [q.prompt, q.explanation, ...(q.options ?? []).map((o) => o.text)]) {
+      mathLint(file, text ?? "", where);
+      katexLint(file, text, where);
+    }
   });
   const reasoning = qs.filter((q) => q.kind !== "concept").length;
-  if (reasoning < 3) err(file, `needs at least 3 numeric or what-if questions, has ${reasoning}`);
+  if (reasoning < minReasoning) err(file, `needs at least ${minReasoning} numeric or what-if questions, has ${reasoning}`);
 }
 
 // A lone $ followed by a letter or backslash is almost always math written with single dollars,
@@ -130,6 +147,17 @@ function mathLint(file, text, where, base = 0, full = text) {
   while ((m = re.exec(text))) {
     const line = lineOf(full, base + m.index + 1);
     warn(file, `${where ? `${where}: ` : ""}line ${line}: "${text.slice(m.index + 1, m.index + 16).replace(/\n/g, " ")}" looks like single-dollar math; write $$…$$`);
+  }
+}
+
+// $$math$$ in JSON and JavaScript strings is rendered by KaTeX at build time; a LaTeX error fails it.
+function katexLint(file, text, where) {
+  for (const m of String(text ?? "").matchAll(/\$\$([\s\S]+?)\$\$/g)) {
+    try {
+      katex.renderToString(m[1], { throwOnError: true, strict: "ignore" });
+    } catch (e) {
+      err(file, `${where ? `${where}: ` : ""}KaTeX can't render $$${m[1].slice(0, 40)}$$ (${e.message.replace(/^KaTeX parse error: /, "")})`);
+    }
   }
 }
 
@@ -165,7 +193,16 @@ for (const folder of course.modules ?? []) {
   if (fs.existsSync(qfile)) {
     quiz = readJson(qfile);
     if (quiz) checkQuiz(qfile, quiz);
-  } else if (lessons.length) err(qfile, "every module with lessons needs a quiz.json");
+  } else {
+    const stagingDir = path.join(ROOT, "docs/course/_staging");
+    const halves = fs.existsSync(stagingDir) ? fs.readdirSync(stagingDir).filter((n) => n.startsWith(`quiz-${meta.id}-`) && n.endsWith(".json")) : [];
+    for (const name of halves) {
+      const f = path.join(stagingDir, name);
+      const half = readJson(f);
+      if (half) checkQuiz(f, half, 5, 2);
+    }
+    if (lessons.length && !halves.length) err(qfile, "every module with lessons needs a quiz.json");
+  }
 
   const lfile = path.join(DIR, folder, "lab.json");
   let lab = null;
@@ -180,7 +217,10 @@ for (const folder of course.modules ?? []) {
         for (const d of lab.notebook.data ?? [])
           if (!fs.existsSync(path.join(ROOT, "public/notebooks/data", d))) err(lfile, `notebook data public/notebooks/data/${d} does not exist`);
       }
-      for (const text of [lab.intro, ...(lab.steps ?? []), ...(lab.reflection ?? [])]) mathLint(lfile, text ?? "", "");
+      for (const text of [lab.intro, ...(lab.steps ?? []), ...(lab.reflection ?? []), lab.notebook?.description]) {
+        mathLint(lfile, text ?? "", "");
+        katexLint(lfile, text, "");
+      }
     }
   }
   modules.push({ folder, meta, lessons, quiz, lab });
@@ -189,16 +229,35 @@ for (const folder of course.modules ?? []) {
 // ----- Glossary -----
 
 const gfile = path.join(DIR, "glossary.json");
-const glossary = readJson(gfile) ?? [];
+const glossary = (readJson(gfile) ?? []).map((t) => ({ ...t, file: gfile }));
+const STAGING = path.join(ROOT, "docs/course/_staging");
+const staged = [];
+if (fs.existsSync(STAGING))
+  for (const name of fs.readdirSync(STAGING).filter((n) => /^glossary-.*\.json$/.test(n)).sort()) {
+    const file = path.join(STAGING, name);
+    const list = readJson(file);
+    if (list && !Array.isArray(list)) err(file, "must be a JSON array of glossary entries");
+    else for (const t of list ?? []) staged.push({ ...t, file });
+  }
 const gids = new Set();
-for (const t of glossary) {
-  for (const key of ["id", "term", "definition", "module"]) if (!t[key]) err(gfile, `term ${t.id ?? t.term ?? "?"}: missing "${key}"`);
-  if (gids.has(t.id)) err(gfile, `duplicate id "${t.id}"`);
-  if (t.id && !ID.test(t.id)) err(gfile, `id "${t.id}" must be lowercase words joined by hyphens`);
-  if (t.module && !moduleIds.has(t.module)) err(gfile, `term "${t.id}": unknown module "${t.module}"`);
-  gids.add(t.id);
+function checkEntry(t, seen) {
+  for (const key of ["id", "term", "definition", "module"]) if (!t[key]) err(t.file, `term ${t.id ?? t.term ?? "?"}: missing "${key}"`);
+  if (seen.has(t.id)) err(t.file, `duplicate id "${t.id}"`);
+  if (t.id && !ID.test(t.id)) err(t.file, `id "${t.id}" must be lowercase words joined by hyphens`);
+  if (t.module && !moduleIds.has(t.module)) err(t.file, `term "${t.id}": unknown module "${t.module}"`);
+  if (/[*_`$<>]/.test(t.definition ?? "")) warn(t.file, `term "${t.id}": definitions are plain text (no Markdown, math or tags)`);
+  seen.add(t.id);
 }
-for (const t of glossary) for (const r of t.related ?? []) if (!gids.has(r)) err(gfile, `term "${t.id}": related term "${r}" does not exist`);
+for (const t of glossary) checkEntry(t, gids);
+// A staged term may repeat a glossary id (the merge keeps the glossary's); within one file, ids are unique.
+const stagedByFile = new Map();
+for (const t of staged) {
+  if (!stagedByFile.has(t.file)) stagedByFile.set(t.file, new Set());
+  checkEntry(t, stagedByFile.get(t.file));
+}
+for (const t of staged) gids.add(t.id);
+const allTerms = [...glossary, ...staged.filter((t) => !glossary.some((g) => g.id === t.id))];
+for (const t of [...glossary, ...staged]) for (const r of t.related ?? []) if (!gids.has(r)) err(t.file, `term "${t.id}": related term "${r}" does not exist`);
 
 const norm = (s) => s.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim();
 function findTerm(key) {
@@ -207,7 +266,7 @@ function findTerm(key) {
     c = norm(c);
     return c === k || `${c}s` === k || `${c}es` === k || c === k.replace(/s$/, "");
   };
-  return glossary.find((t) => t.id === k) ?? glossary.find((t) => match(t.term) || (t.aliases ?? []).some(match));
+  return allTerms.find((t) => t.id === k) ?? allTerms.find((t) => match(t.term) || (t.aliases ?? []).some(match));
 }
 
 // ----- Routes, for link checking -----
@@ -244,11 +303,51 @@ function words(body) {
   return (t.match(/[A-Za-z0-9][A-Za-z0-9’'$%.,-]*/g) ?? []).length;
 }
 
+// Components a lesson may use: src/components/course/mdx/components.tsx, plus every diagram exported in
+// a figures/mNN.tsx `figures` object.
+const KNOWN = new Set(
+  [...fs.readFileSync(path.join(ROOT, "src/components/course/mdx/components.tsx"), "utf8").matchAll(/^\s{4}([A-Z]\w*)[,:]/gm)].map((m) => m[1]),
+);
+const FIGDIR = path.join(ROOT, "src/components/course/figures");
+for (const name of fs.readdirSync(FIGDIR).filter((n) => /^m\d\d[a-z]?\.tsx$/.test(n))) {
+  const src = fs.readFileSync(path.join(FIGDIR, name), "utf8");
+  const obj = src.match(/export const figures\s*=\s*\{([^}]*)\}/);
+  if (!obj) err(path.join(FIGDIR, name), "needs `export const figures = { … }`");
+  else for (const n of obj[1].split(",").map((x) => x.split(":")[0].trim()).filter(Boolean)) KNOWN.add(n);
+}
+const compileOptions = {
+  remarkPlugins: [remarkGfm, [remarkMath, { singleDollarTextMath: false }]],
+  rehypePlugins: [[rehypeKatex, { strict: "ignore" }]],
+};
+
 const report = [];
 for (const m of modules) {
   const rows = [];
   for (const l of m.lessons) {
     const { file, raw, body, offset } = l;
+    const bodyLine = lineOf(raw, offset) - 1;
+    // Compile as the site does: MDX syntax and KaTeX errors, with the line in the file.
+    try {
+      const out = await compile(body, compileOptions);
+      for (const msg of out.messages.filter((x) => x.source === "rehype-katex"))
+        err(file, `${msg.line ? `line ${msg.line + bodyLine}: ` : ""}KaTeX can't render this math (${String(msg.cause?.message ?? msg.reason).replace(/^KaTeX parse error: /, "")})`);
+    } catch (e) {
+      const line = e.line ?? e.place?.line ?? e.place?.start?.line;
+      err(file, `${line ? `line ${line + bodyLine}: ` : ""}does not compile: ${String(e.reason ?? e.message).split("\n")[0]}`);
+    }
+    for (const c of body.matchAll(/<([A-Z][A-Za-z0-9]*)[\s/>]/g))
+      if (!KNOWN.has(c[1])) err(file, `line ${lineOf(raw, offset + c.index)}: no component <${c[1]}> (see docs/course/AUTHORING.md, or export the diagram in its figures object)`);
+    // $$math$$ inside concept-check strings
+    for (const cc of body.matchAll(/<ConceptCheck[\s\S]*?\/>/g))
+      for (const str of cc[0].matchAll(/"((?:[^"\\]|\\.)*)"/g)) {
+        let text;
+        try {
+          text = JSON.parse(`"${str[1]}"`);
+        } catch {
+          continue;
+        }
+        katexLint(file, text, `line ${lineOf(raw, offset + cc.index + str.index)}`);
+      }
     // <Term>…</Term> and <Term id="…">
     for (const t of raw.matchAll(/<Term(?:\s+id="([^"]+)")?\s*>([\s\S]*?)<\/Term>/g)) {
       const key = t[1] ?? t[2].replace(/<[^>]+>/g, "");
@@ -321,8 +420,29 @@ void figureValue;
 finish();
 
 function finish() {
-  for (const w of warnings) console.log(`warning  ${w}`);
-  for (const e of errors) console.log(`error    ${e}`);
-  console.log(`\n${errors.length} errors, ${warnings.length} warnings`);
-  process.exit(errors.length ? 1 : 0);
+  let shownErrors = errors;
+  let shownWarnings = warnings;
+  const only = process.argv[process.argv.indexOf("--only") + 1];
+  if (process.argv.includes("--only") && only) {
+    const m = modules.find((x) => x.meta.id === only);
+    if (!m) {
+      console.log(`--only: no module "${only}"`);
+      process.exit(1);
+    }
+    const nn = String(m.meta.number).padStart(2, "0");
+    const mine = (msg) =>
+      msg.startsWith(`content/course/${m.folder}/`) ||
+      msg.startsWith(`docs/course/_staging/glossary-${only}`) ||
+      msg.startsWith(`docs/course/_staging/quiz-${only}`) ||
+      msg.startsWith(`src/components/course/figures/m${nn}.tsx`) ||
+      msg.startsWith(`src/components/course/labs/m${nn}/`) ||
+      msg.startsWith(`public/notebooks/m${nn}-`);
+    shownErrors = errors.filter(mine);
+    shownWarnings = warnings.filter(mine);
+    console.log(`Only ${only}: ${errors.length - shownErrors.length} errors and ${warnings.length - shownWarnings.length} warnings elsewhere are hidden.`);
+  }
+  for (const w of shownWarnings) console.log(`warning  ${w}`);
+  for (const e of shownErrors) console.log(`error    ${e}`);
+  console.log(`\n${shownErrors.length} errors, ${shownWarnings.length} warnings`);
+  process.exit(shownErrors.length ? 1 : 0);
 }

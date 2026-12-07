@@ -39,7 +39,22 @@ function rehypeHeadingIds() {
   };
 }
 
-const katexOptions = { strict: "ignore" as const, throwOnError: true, output: "htmlAndMathml" as const };
+const katexOptions = { strict: "ignore" as const, output: "htmlAndMathml" as const };
+
+type Message = { source?: string | null; reason: string; line?: number | null; cause?: unknown };
+/**
+ * rehype-katex records a LaTeX error as a message on the file and renders it in red; this runs after
+ * it and fails the build instead, so a broken equation can't ship.
+ */
+function rehypeKatexStrict() {
+  return (_tree: unknown, file: { messages: Message[] }) => {
+    const m = file.messages.find((x) => x.source === "rehype-katex");
+    if (m) {
+      const cause = m.cause instanceof Error ? m.cause.message : "";
+      throw new Error(`${m.line ? `line ${m.line}: ` : ""}${m.reason}${cause ? ` (${cause})` : ""}`);
+    }
+  };
+}
 
 // Finance prose is full of dollar amounts, so a single $ is just a dollar sign. Math is written with
 // double dollars: $$r$$ inline, or $$ on lines of its own for a displayed equation.
@@ -50,7 +65,7 @@ export async function renderMdx(source: string, components: MDXComponents, file 
     const { default: Content } = await evaluate(source, {
       ...runtime,
       remarkPlugins: [remarkGfm, math],
-      rehypePlugins: [[rehypeKatex, katexOptions], rehypeHeadingIds],
+      rehypePlugins: [[rehypeKatex, katexOptions], rehypeKatexStrict, rehypeHeadingIds],
     });
     return <Content components={components} />;
   } catch (error) {
@@ -70,7 +85,7 @@ export async function Md({ source, inline = false }: { source: string; inline?: 
     ...runtime,
     format: "md",
     remarkPlugins: [remarkGfm, math],
-    rehypePlugins: [[rehypeKatex, katexOptions]],
+    rehypePlugins: [[rehypeKatex, katexOptions], rehypeKatexStrict],
   });
   return <Content components={inline ? inlineComponents : {}} />;
 }

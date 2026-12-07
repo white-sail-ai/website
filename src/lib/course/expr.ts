@@ -65,12 +65,16 @@ export function tokenize(src: string): Token[] {
   return tokens;
 }
 
-/** Every name an expression refers to (excluding functions), for validation. */
+/** Constants the evaluator knows, which are not figure keys. */
+const CONSTANTS = new Set(["pi", "e"]);
+
+/** Every name an expression refers to (excluding functions and constants), for validation. */
 export function namesIn(src: string): string[] {
   const tokens = tokenize(src);
   return tokens
     .filter((t, i) => t.type === "name" && !(tokens[i + 1]?.type === "op" && tokens[i + 1].value === "("))
-    .map((t) => t.value as string);
+    .map((t) => t.value as string)
+    .filter((n) => !CONSTANTS.has(n));
 }
 
 /**

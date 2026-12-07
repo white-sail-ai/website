@@ -1,0 +1,197 @@
+---
+id: yield-curve
+title: The yield curve
+description: The term structure of interest rates, the forward rates it locks in, the expectations hypothesis derived from rolling versus holding, the term premium, and what an inverted curve has and hasn't signaled.
+estimatedMinutes: 12
+order: 3
+---
+
+A corporate treasurer needs to borrow for two years. She can issue a two-year note at 4.5% a year, or borrow for one year at 4% and refinance next year at whatever the one-year rate is then (both rates are assumptions for this lesson). The one-year loan is cheaper today. Is it cheaper overall?
+
+The answer is written in the yield curve, if you know how to read it. This lesson gives you that: what the curve plots, the forward rates it lets you lock in, the theory that links its slope to expected policy, the premium that theory leaves out, and what an inverted curve has and hasn't told investors in the past.
+
+## The term structure
+
+The <Term>yield curve</Term> plots the yields on one issuer's bonds, usually the government's, against their time to maturity. Using the government removes default risk, so what's left is the pure price of time, maturity by maturity.
+
+To be precise, the curve that matters is the <Term>term structure</Term> of **spot rates**: $$y_n$$ is the annual yield on a zero-coupon bond that pays one dollar in $$n$$ years, so its price is
+
+$$
+P_n = \frac{1}{(1 + y_n)^n}
+$$
+
+A coupon bond is a bundle of zeros, one per payment, so its yield to maturity (from [Fixed income](/learn/markets/fixed-income)) is a blend of the spot rates for each payment date. Spot rates are the cleaner building block, and this lesson uses them throughout.
+
+The curve takes a few shapes. **Normal**: upward sloping, long rates above short. **Flat**. **Inverted**: short rates above long. **Humped**: rising, then falling.
+
+<LineChart
+  alt="Illustrative line chart of two yield curves against years to maturity from 3 months to 30 years. The normal curve rises from 3.0% at 3 months to 3.4% at 2 years, 4.2% at 10 years and 4.6% at 30 years. The inverted curve starts at 5.3% at 3 months, falls to 4.8% at 2 years and 4.2% at 10 years, and ends at 4.2% at 30 years."
+  caption="Illustrative, not real data: a normal (upward-sloping) curve and an inverted one. The shape matters more than the level: it encodes where markets expect short rates to go, plus a premium for bearing duration risk."
+  x={{ label: "Years to maturity", fmt: "num", digits: 0 }}
+  y={{ label: "Yield", fmt: "pct", digits: 1 }}
+  series={[
+    { label: "Normal", points: [[0.25, 0.030], [0.5, 0.031], [1, 0.032], [2, 0.034], [3, 0.0355], [5, 0.038], [7, 0.040], [10, 0.042], [20, 0.045], [30, 0.046]] },
+    { label: "Inverted", points: [[0.25, 0.053], [0.5, 0.0528], [1, 0.0515], [2, 0.048], [3, 0.046], [5, 0.0435], [7, 0.0425], [10, 0.042], [20, 0.0425], [30, 0.042]] },
+  ]}
+/>
+
+The most watched summary of the shape is the gap between the 10-year and 2-year Treasury yields. In the course data, the 10-year yields <Macro k="DGS10" /> and the 2-year <Macro k="DGS2" />, a spread of <Calc expr="macro.DGS10 - macro.DGS2" fmt="pp" digits={2} />. <Verify note="FRED series T10Y2Y is the 10-year minus 2-year Treasury constant-maturity spread; T10Y3M is the 10-year minus 3-month spread. Check fred.stlouisfed.org.">FRED publishes this spread daily as series T10Y2Y, and the 10-year minus 3-month spread as T10Y3M.</Verify>
+
+## Forward rates: what the curve locks in
+
+Back to the treasurer. Whatever she decides, the curve already contains a rate for the second year, and anyone can lock it in today.
+
+<Figure caption="Two ways to invest (or borrow) for two years. Holding a two-year bond earns the two-year rate for both years. Rolling one-year bonds earns today's one-year rate, then whatever next year's one-year rate turns out to be. The forward rate is the second-year rate that makes the two paths equal, and it can be locked in today." alt="Diagram with a timeline from today to one year to two years. Top row, hold: one arrow spanning both years at the 2-year rate. Middle row, roll: an arrow for year one at today's 1-year rate, known today, then an arrow for year two at next year's 1-year rate, unknown today. Bottom row, lock: a dashed arrow for year two only, the forward rate, agreed today.">
+  <RollVersusHold />
+</Figure>
+
+<Derivation title="The one-year forward rate from two spot rates">
+
+Let $$y_1$$ and $$y_2$$ be today's one- and two-year spot rates, and let $$f$$ be the rate for a one-year loan starting in one year, agreed today.
+
+**Construct it.** Borrow $$1/(1+y_1)$$ dollars for one year and invest the same amount for two years. Today the two cancel: zero cost. In one year you repay $$1$$. In two years you collect $$(1+y_2)^2/(1+y_1)$$. You have, in effect, lent one dollar from year 1 to year 2 at a rate fixed today. Reverse every trade and you have borrowed at that rate instead.
+
+**Read off the rate.** The implied one-year rate from year 1 to year 2 is
+
+$$
+1 + f = \frac{(1 + y_2)^2}{1 + y_1}
+$$
+
+**Why it must hold.** If someone offered a forward loan at a different rate, you could take the cheaper side and build the other from spot bonds, locking in a riskless profit. So no arbitrage pins $$f$$ to the spot curve. The same step works for any maturity:
+
+$$
+(1 + y_n)^n = (1 + y_{n-1})^{n-1}\,(1 + f_{n-1,n})
+$$
+
+Each spot rate compounds the one before it with one more forward rate, so the spot curve and the forward curve carry the same information.
+
+</Derivation>
+
+With $$y_1 = 4\%$$ and $$y_2 = 4.5\%$$, the forward rate is
+
+$$
+f = \frac{1.045^2}{1.04} - 1
+$$
+
+or <Calc expr="1.045^2 / 1.04 - 1" fmt="pct" digits={2} />. That is the treasurer's breakeven: rolling is cheaper only if next year's one-year rate comes in below about 5%. Roughly, the two-year rate is the average of 4% and the forward, so the forward sits as far above the two-year rate as the one-year rate sits below it.
+
+## The expectations hypothesis
+
+The forward rate is fixed by arbitrage. What next year's one-year rate will actually be is not; nobody can lock that in. The <Term>expectations hypothesis</Term> connects the two with one assumption.
+
+<Derivation title="The long rate as an average of expected short rates">
+
+**Assume** investors care only about expected returns, not risk. Then holding a two-year bond and rolling one-year bonds must offer the same *expected* payoff, or investors would all pile into one:
+
+$$
+(1 + y_2)^2 = (1 + y_1)\,\big(1 + E[r_{1,2}]\big)
+$$
+
+where $$E[r_{1,2}]$$ is the one-year rate investors expect to prevail in one year.
+
+**Compare with the forward.** The no-arbitrage identity says $$(1+y_2)^2 = (1+y_1)(1+f)$$. Together they give $$f = E[r_{1,2}]$$: under this hypothesis, forward rates are the market's forecasts of future short rates.
+
+**Extend to $$n$$ years.** Chaining the argument year by year (and ignoring small terms that come from the uncertainty of future rates),
+
+$$
+(1 + y_n)^n = (1 + y_1)\,\big(1 + E[r_{1,2}]\big)\cdots\big(1 + E[r_{n-1,n}]\big)
+$$
+
+so $$1 + y_n$$ is the geometric mean of expected one-year rates. Taking logs and using $$\ln(1 + x) \approx x$$ for small rates:
+
+$$
+y_n \approx \frac{1}{n}\sum_{t=0}^{n-1} E[r_{t,t+1}]
+$$
+
+**The long rate is the average of expected short rates.**
+
+</Derivation>
+
+This turns the curve into a forecast of policy. Short rates are set by the central bank, so an upward-sloping curve says markets expect the policy rate to rise; an inverted one, that they expect cuts. It also explains how forward guidance works ([Central banks](/learn/macro-rates/central-banks)): change what markets expect of future short rates and long rates move today.
+
+## The term premium
+
+The hypothesis has a hole: investors do care about risk. A two-year bond held for one year has an unknown sale price, which falls if rates rise, the duration risk of [Fixed income](/learn/markets/fixed-income). A long bond also loses real value if inflation surprises upward. Investors demand pay for these risks, the <Term>term premium</Term>:
+
+$$
+f = E[r] + \text{term premium}
+$$
+
+So a forward rate overstates the expected future rate by the premium. If the forward is 5.0% and the market's true expectation for next year's rate is 4.5%, the premium is about half a point, and a borrower who rolls short debt expects to save that half point a year, in exchange for bearing the risk that rates jump.
+
+The premium can't be observed; it is estimated with models, and it moves. QE aims to compress it by taking duration out of private hands. <Verify note="Model-based estimates such as the New York Fed's Adrian-Crump-Moench (ACM) 10-year term premium (FRED series THREEFYTP10) were negative for long stretches of the late 2010s and 2020-2021. Check newyorkfed.org.">Some model estimates of the 10-year term premium were negative for long stretches of the late 2010s (FRED series THREEFYTP10 is one such estimate)</Verify>, which would happen if investors valued long bonds as a hedge, since they tend to rise in value when the economy and stocks fall. The practical consequence: the slope of the curve is expected rate changes *plus* a premium, and you can't read one without a view on the other.
+
+<EngineersLens title="The yield is your average speed; the forward rate is the speedometer">
+
+With continuous compounding the analogy is exact. A zero-coupon bond's price is $$P(T) = e^{-y(T)\,T}$$, and the instantaneous forward rate $$f(t)$$ is the rate that applies at each future instant, so $$y(T)\,T = \int_0^T f(t)\,dt$$. The spot yield is the average of the forward curve over the trip; the forward is its derivative:
+
+$$
+f(T) = \frac{d}{dT}\big[y(T)\,T\big] = y(T) + T\,y'(T)
+$$
+
+When the curve slopes up ($$y' > 0$$) the forwards sit above it, like a car accelerating, whose current speed exceeds its average so far. When it inverts, the forwards drop below.
+
+Where it breaks: a speedometer reports what is happening. The forward curve reports what the market will pay to lock in, which is its forecast plus a risk premium. Reading forwards as forecasts is like trusting a speedometer that adds a varying, unobservable offset.
+
+</EngineersLens>
+
+## Inversion and what it has signaled
+
+An <Term>inverted yield curve</Term> says, under the expectations hypothesis, that markets expect short rates to fall. Central banks usually cut when the economy weakens, so an inversion is a bet on a slowdown. And the inversion itself bites: high short rates squeeze anyone who borrows short, while lower long rates mean banks, which borrow short and lend long, earn less on new loans and lend less.
+
+<Verify note="Inversions of the 10-year minus 3-month Treasury spread preceded each US recession since the late 1960s, with lead times of roughly 6 to 24 months; the New York Fed publishes a recession-probability model based on it (Estrella and Mishkin 1996; Estrella and Trubin 2006). Check newyorkfed.org.">In the United States, an inversion of the 10-year minus 3-month spread has preceded every recession since the late 1960s, usually by somewhere between six months and two years, and the New York Fed publishes a recession probability based on it.</Verify> <Verify note="The 10-year minus 2-year spread inverted in mid-2022 and stayed inverted until about September 2024, the longest inversion on record; check whether the NBER has dated a US recession after it. Check FRED T10Y2Y and nber.org.">Then the curve inverted in 2022 and stayed inverted for about two years, the longest stretch on record, and through at least 2024 no recession followed.</Verify>
+
+Treat the signal with an engineer's skepticism. Its track record rests on a handful of recessions, a sample far too small for confident statistics. The term premium, which central bank bond buying has pushed around, can flatten or invert the curve without any change in expected policy. And a signal everyone watches can change the behavior it predicts. An inversion is evidence that markets expect easier policy ahead; it is not a timer.
+
+## Apple's choice between short and long debt
+
+<WorkedExample title="Roll commercial paper or issue term debt?">
+
+**The decision.** Apple borrows in two ways. <Term>Commercial paper</Term>, short-term IOUs that mature within months, must be rolled over continually at whatever short rates prevail. Term debt, mostly bonds, locks in a rate for years. At the end of fiscal 2026 it had <Apple k="commercialPaper.FY2026" /> of commercial paper and <Calc expr="termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" /> of term debt, so <Calc expr="(termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026)" fmt="pct" digits={0} /> of its borrowing was long term.
+
+**Step 1: the breakeven.** Take the curve from the opening (4% for one year, 4.5% for two). Issuing two-year debt locks in the forward rate for year 2, <Calc expr="1.045^2 / 1.04 - 1" fmt="pct" digits={2} />. Rolling costs 4% now and an unknown rate later.
+
+**Step 2: the cost per $1,000 borrowed.** Locked in for two years, compounded interest is <Calc expr="1000 * (1.045^2 - 1)" fmt="usd" digits={2} />. Rolled, if next year's one-year rate turns out to be 4.5%, it is <Calc expr="1000 * (1.04 * 1.045 - 1)" fmt="usd" digits={2} />; if it jumps to 6%, <Calc expr="1000 * (1.04 * 1.06 - 1)" fmt="usd" digits={2} />.
+
+**Step 3: the decision rule.** Roll if you expect next year's rate to be below the forward and can bear the risk of being wrong; lock in if you can't. Under the pure expectations hypothesis the two are equal on average. With a positive term premium, rolling is cheaper on average and the premium is what you pay for certainty. A company with Apple's cash can afford the risk of rolling more easily than a thinly capitalized borrower, for whom a refinancing at the wrong moment can be fatal.
+
+</WorkedExample>
+
+<KeyTakeaways>
+
+- The yield curve plots yields against maturity. Spot (zero-coupon) rates are the building blocks; coupon-bond yields blend them.
+- Forward rates follow from spot rates by no-arbitrage: $$1 + f = (1+y_2)^2/(1+y_1)$$. Anyone can lock them in today.
+- The expectations hypothesis adds one assumption, that investors care only about expected return, and makes forwards forecasts and long rates averages of expected short rates.
+- In reality forwards include a term premium, pay for duration and inflation risk. The curve's slope is expected policy plus that premium.
+- An inverted curve signals that markets expect rate cuts, and it has often preceded US recessions, but on a small sample and with a long, variable lead. Evidence, not a timer.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "The one-year spot rate is 3% and the two-year spot rate is 4%. What one-year rate, starting in one year, can you lock in today?",
+      options: [
+        { text: "About 5.0%", correct: true, why: "1 + f = 1.04² / 1.03 = 1.0501, so f ≈ 5.01%. The two-year rate is roughly the average of 3% and the forward, so the forward must be about 5%." },
+        { text: "About 4.0%", why: "That is the two-year rate itself. The forward is the second year's rate, which has to be higher to pull the two-year average up to 4% from a first year at 3%." },
+        { text: "About 3.5%", why: "That averages the two spot rates. The forward is the marginal rate for year two, not an average." },
+      ],
+    },
+    {
+      prompt: "Under the expectations hypothesis, what does an inverted yield curve say?",
+      options: [
+        { text: "Markets expect short-term rates to fall", correct: true, why: "If long rates are averages of expected short rates, long rates below short rates mean expected future short rates are below today's." },
+        { text: "Markets expect inflation to rise", why: "Rising expected inflation would push expected short rates, and so long yields, up. An inversion points the other way." },
+        { text: "Long bonds are riskier than short ones", why: "Under the expectations hypothesis risk doesn't enter at all. Risk shows up in the term premium, which usually steepens the curve rather than inverting it." },
+      ],
+    },
+    {
+      prompt: "The forward rate for next year is 5%, and you are confident the one-year rate next year will be 4.5%. You need to borrow for two years. On expectation, which costs less?",
+      options: [
+        { text: "Borrowing for one year and rolling over", correct: true, why: "Locking in two years pays the forward for year two, 5%. Rolling pays the expected 4.5%. The half-point gap is the term premium you would pay for certainty." },
+        { text: "Borrowing for two years now", why: "That locks in 5% for the second year, above the 4.5% you expect. It is the right choice only if you value certainty more than the expected half point." },
+        { text: "They cost the same, by no-arbitrage", why: "No-arbitrage ties the forward to today's spot rates, not to the rate that will actually prevail. Your forecast and the forward can differ." },
+      ],
+    },
+  ]}
+/>

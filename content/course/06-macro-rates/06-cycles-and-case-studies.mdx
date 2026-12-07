@@ -1,0 +1,142 @@
+---
+id: cycles-and-case-studies
+title: Cycles and case studies
+description: The business and credit cycles, the leverage arithmetic that turns a downturn into a crisis, and three episodes traced from decision to mechanism to asset prices: 2008, 2020 and the 2022 rate shock.
+estimatedMinutes: 11
+order: 6
+---
+
+An expansion is in its eighth year. Credit is cheap, lenders are competing to lend, and the investment committee's portfolio companies are adding debt to fund buybacks and acquisitions. Someone at the table asks whether it is time to cut risk. Cycles turn, but nobody can say when, and cutting too early has a cost of its own.
+
+What you can know is the machinery: how expansions build fragility and how busts unwind it. This lesson gives you the business and credit cycles, the leverage arithmetic that turns a downturn into a crisis, and three recent episodes, each traced the same way: the decisions that set it up, the mechanism that spread it, and what happened to asset prices.
+
+## The business cycle
+
+Economies don't grow in a straight line. The <Term>business cycle</Term> is the recurring pattern of expansion, peak, contraction and trough around the long-run trend. A contraction that is deep and broad enough is a <Term>recession</Term>. <Verify note="The NBER Business Cycle Dating Committee defines a recession as a significant decline in economic activity spread across the economy, lasting more than a few months; it dates peaks and troughs, usually many months after the fact; two consecutive quarters of falling real GDP is a common rule of thumb, not the official US definition. FRED USREC marks NBER recessions. Check nber.org.">In the United States, recessions are dated by a committee of the National Bureau of Economic Research, which looks for a significant, broad decline in activity lasting more than a few months, and usually announces its dates many months after the fact. The common rule of thumb, two quarters of falling real GDP, is not the official definition.</Verify>
+
+Markets don't wait for the committee. Prices are forecasts, so they move on expectations of the cycle rather than its official dates. <Verify note="Stylized facts: equity markets have tended to peak before recessions begin and bottom before they end; credit spreads widen and government bond yields fall during recessions as central banks cut. Check historical S&P 500, NBER dates and FRED spread series (e.g. BAMLH0A0HYM2).">Stocks have tended to fall before recessions start and to bottom before they end; credit spreads widen and government bond yields fall as central banks cut.</Verify> Lesson 1's indicators, read with their revisions in mind, are how investors try to place themselves in the cycle; Lesson 3's yield curve is one of the few that has looked ahead.
+
+## The credit cycle and the arithmetic of leverage
+
+Running alongside the business cycle is the <Term>credit cycle</Term>. In good times, asset prices rise, collateral is worth more, recent losses are few, and lenders compete by loosening terms. Borrowers add <Term>leverage</Term>, and the borrowed money buys more assets, which pushes their prices up further. The loop is self-reinforcing on the way up, and it runs as hard in reverse.
+
+<Derivation title="How leverage scales returns, and losses">
+
+Let a fund hold assets $$A$$ funded with debt $$D$$ and equity $$E = A - D$$, and define leverage as $$\lambda = A/E$$. Over a period the assets return $$r_A$$ and the debt costs $$r_D$$. The equity holders keep what's left:
+
+$$
+r_E = \frac{A\,r_A - D\,r_D}{E} = \lambda\, r_A - (\lambda - 1)\, r_D
+$$
+
+since $$D/E = \lambda - 1$$. Leverage multiplies the asset return and subtracts the cost of the borrowing. At $$\lambda = 10$$, a 6% asset return with debt at 4% becomes a <Calc expr="10 * 6% - 9 * 4%" fmt="pct" digits={0} /> return on equity. A 5% *fall* in the assets becomes <Calc expr="10 * (-5%) - 9 * 4%" fmt="pct" digits={0} />.
+
+**The wipe-out point.** Equity is gone when the asset loss equals equity: $$A\,|r_A| = E$$, or a fall of $$1/\lambda$$. At 25 times leverage, a <Calc expr="1 / 25" fmt="pct" digits={0} /> fall in asset values is enough.
+
+</Derivation>
+
+Leverage also depends on what lenders will allow. A lender of short-term secured funding, in a <Term>repurchase agreement</Term> for example, lends less than the collateral is worth; the gap is the <Term>haircut</Term>. With a haircut $$h$$, every dollar of assets needs $$h$$ dollars of the borrower's own money, so leverage can't exceed $$1/h$$. When haircuts rise in a panic, maximum leverage falls, and borrowers must sell.
+
+<WorkedExample title="A leveraged fund in a margin spiral">
+
+**Start.** A fund has 10 of its own money (in millions of dollars, hypothetical). Lenders apply a 5% haircut, so it can hold up to <Calc expr="10 / 5%" fmt="num" digits={0} /> of bonds, at leverage of <Calc expr="1 / 5%" fmt="x" digits={0} />.
+
+**Step 1: a small price fall.** The bonds fall 2%. The loss is <Calc expr="200 * 2%" fmt="num" digits={0} />, so equity drops to <Calc expr="10 - 200 * 2%" fmt="num" digits={0} /> and the bonds are worth <Calc expr="200 * (1 - 2%)" fmt="num" digits={0} />.
+
+**Step 2: lenders get nervous.** They raise the haircut to 10%. Six of equity now supports at most <Calc expr="(10 - 200 * 2%) / 10%" fmt="num" digits={0} /> of bonds.
+
+**Step 3: forced selling.** The fund must sell <Calc expr="200 * (1 - 2%) - (10 - 200 * 2%) / 10%" fmt="num" digits={0} /> of its <Calc expr="200 * (1 - 2%)" fmt="num" digits={0} />, or <Calc expr="1 - ((10 - 200 * 2%) / 10%) / (200 * (1 - 2%))" fmt="pct" digits={0} /> of its holdings, into a falling market. A 2% price move forced a sale of most of the portfolio.
+
+**What it means.** If many funds hold similar assets and face the same lenders, their sales push prices down further, which causes new losses and higher haircuts, and the loop runs again. That is <Term>deleveraging</Term> as a system: no single fund made a large mistake, yet together they turned a 2% dip into a crash.
+
+</WorkedExample>
+
+<Figure caption="The deleveraging spiral. Each step feeds the next: falling prices cut equity and raise haircuts, lower leverage limits force sales, and forced sales push prices down again. Central banks break the loop by lending against collateral or buying assets." alt="Diagram of a loop of four boxes connected by arrows running clockwise. Top left: asset prices fall. Top right: losses cut equity and lenders raise haircuts. Bottom right: leverage limits fall, forcing sales. Bottom left: fire sales push prices lower, which feeds back to the first box. In the center: positive feedback, each round triggers the next. Below the loop, a note: circuit breaker, central bank lending and asset purchases.">
+  <LeverageSpiral />
+</Figure>
+
+The same loop runs through funding as well as collateral. An institution that funds long-term assets with short-term borrowing, the <Term>maturity transformation</Term> of [Why finance exists](/learn/financial-system/why-finance-exists), can face a <Term>bank run</Term> whether its lenders are depositors or money-market investors who decline to roll over their loans. Hence the central bank's role as <Term>lender of last resort</Term>: lending to solvent institutions against good collateral cuts the loop before fire sales do.
+
+<EngineersLens title="A deleveraging spiral is a retry storm">
+
+When a service slows, clients time out and retry, the retries add load, the service slows further, and more clients retry. Each client behaves sensibly; together they turn a blip into an outage. A margin spiral has the same structure: each fund's sale is a rational response to its own margin call, and the sales are the load that triggers the next round of calls. The ingredients match too: a shared resource (market liquidity), tight coupling (common lenders and similar holdings) and a positive feedback path.
+
+The remedies carry over partly. Exponential backoff has no equivalent, because a fund facing a margin call has hours, not the option to wait. Circuit breakers do: a central bank lending freely against collateral, or buying the assets everyone is selling, takes load off the system. The new failure mode is moral hazard: if the breaker always trips, clients learn to run hotter.
+
+</EngineersLens>
+
+## Three case studies
+
+Each episode below follows the same pattern: decisions that set it up, a mechanism that spread it, and the effect on asset prices.
+
+<Figure caption="Three episodes, each read as decision, mechanism and effect on asset prices. Dates and details are in the text." alt="Diagram with three columns under a timeline labeled 2008, 2020 and 2022, and three rows: decision, mechanism and prices. 2008: lenders and banks loaded up on mortgage leverage; house prices fell and funding runs hit leveraged firms; stocks and credit crashed while Treasuries rallied. 2020: lockdowns, then zero rates, quantitative easing and fiscal aid; a dash for cash, then a policy backstop; a crash, then a fast recovery, with yields falling. 2022: the Fed hiked fast to fight high inflation; every discount rate rose at once; stocks and bonds fell together.">
+  <CrisisTimeline />
+</Figure>
+
+### 2008: housing, leverage and funding runs
+
+**Decisions.** <Verify note="Pre-2008: expansion of subprime and other nontraditional mortgages, securitization into mortgage-backed securities and CDOs, and high leverage at investment banks and other institutions funded with short-term repo and commercial paper. Check the Financial Crisis Inquiry Commission report (2011).">Through the mid-2000s, lenders extended mortgages to riskier borrowers on looser terms, the loans were packaged into securities through <Term>securitization</Term>, and banks and broker-dealers held large amounts of these securities, funded with short-term borrowing at high leverage.</Verify>
+
+**Mechanism.** <Verify note="US house prices peaked around 2006 and fell sharply through 2009 (S&P CoreLogic Case-Shiller, FRED CSUSHPINSA); Bear Stearns was sold to JPMorgan with Fed support in March 2008; Lehman Brothers filed for bankruptcy on September 15, 2008; the Reserve Primary Fund 'broke the buck' the next day. Check the FCIC report and federalreserve.gov.">House prices peaked around 2006 and began to fall. Defaults rose, mortgage securities lost value, and lenders raised haircuts or stopped lending against them. Bear Stearns was rescued in March 2008; Lehman Brothers failed in September 2008, and a large money market fund's losses on Lehman debt set off a run on money funds.</Verify> The margin spiral above, run at the scale of the financial system.
+
+**Response.** <Verify note="The Fed cut the federal funds target to a range of 0 to 0.25% in December 2008, created emergency lending facilities and began large-scale asset purchases in November 2008; Congress passed the Emergency Economic Stabilization Act (TARP) in October 2008. Check federalreserve.gov and treasury.gov.">The Fed cut its policy rate to near zero by December 2008, lent to banks and other markets through emergency facilities and began <Term>quantitative easing</Term>; Congress funded a program to recapitalize banks.</Verify>
+
+**Asset prices.** <Verify note="S&P 500 fell by more than half from its October 2007 peak to its March 2009 low; investment-grade and high-yield credit spreads reached record levels in late 2008; Treasury yields fell; the dollar strengthened in late 2008. Check S&P index data, FRED BAMLH0A0HYM2, DGS10 and DTWEXBGS.">US stocks lost more than half their value from the 2007 peak to the 2009 low. Credit spreads widened to records, Treasury yields fell as investors fled to safety, and the dollar rose.</Verify> The lesson: leverage, short-term funding and hard-to-value assets together make a run possible.
+
+### 2020: a pandemic shock and an overwhelming response
+
+**Decisions.** <Verify note="Widespread lockdowns and business closures to slow the spread of COVID-19 began in March 2020 in the US and many other countries. Check contemporary sources.">In March 2020, governments closed large parts of their economies to slow the spread of COVID-19.</Verify>
+
+**Mechanism.** Income stopped for many households and businesses at once, and investors rushed to raise cash. <Verify note="The 'dash for cash' in March 2020: investors sold even US Treasuries, market liquidity deteriorated, and credit spreads widened sharply. Check Federal Reserve and BIS analyses of March 2020.">In the scramble even US Treasuries, normally the safest asset, were sold, liquidity in the Treasury market deteriorated, and credit spreads widened sharply.</Verify>
+
+**Response.** <Verify note="The Fed cut the federal funds target range to 0 to 0.25% on March 15, 2020, announced open-ended asset purchases on March 23, 2020, and created facilities to buy corporate bonds; dollar swap lines were expanded; Congress passed the CARES Act on March 27, 2020. Check federalreserve.gov and congress.gov.">Within two weeks the Fed cut its rate to near zero, promised to buy Treasuries and mortgage securities in whatever amounts were needed, and announced that it would buy corporate bonds, while Congress passed a fiscal package of unprecedented size.</Verify>
+
+**Asset prices.** <Verify note="The S&P 500 fell about a third from February 19 to March 23, 2020, and regained its prior high in August 2020; corporate credit spreads narrowed after the Fed's March 23 announcement; the 10-year Treasury yield reached record lows in 2020. Check S&P index data and FRED DGS10, BAMLC0A0CM.">US stocks fell about a third in roughly a month, then recovered to new highs within about five months. Spreads narrowed once the Fed said it would buy corporate bonds, and long-term Treasury yields hit record lows.</Verify> With real rates pushed down, the long-duration growth stocks of [Lesson 4](/learn/macro-rates/rates-and-valuations) led the recovery. The lesson: a fast, overwhelming backstop can stop a spiral, and markets price the policy response before the economy recovers.
+
+### 2022: the rate shock
+
+**Decisions.** <Verify note="US CPI inflation reached about 9% year over year in June 2022, the highest since the early 1980s (FRED CPIAUCSL). The FOMC raised the target range from 0–0.25% in March 2022 to 4.25–4.5% by December 2022, including four consecutive 0.75-point increases (June, July, September, November), and began QT in June 2022. Check bls.gov and federalreserve.gov.">With US inflation at its highest in about four decades, the Fed began raising rates in March 2022 and moved faster than at any time in decades, in several steps of three-quarters of a point, taking its policy rate from near zero to above 4% within the year while it shrank its balance sheet.</Verify>
+
+**Mechanism.** Every discount rate rose at once, and real rates rose with them, so there was no growth cushion of the kind Lesson 4 described. Long-duration assets fell most. And because the shock was inflation, bonds offered no shelter: the same rise in rates that hit stocks hit bonds.
+
+**Asset prices.** <Verify note="In calendar 2022 the S&P 500 total return was about −18% and the Bloomberg US Aggregate bond index about −13%, a rare year in which both fell by double digits; growth and technology stocks fell more than value stocks; the dollar strengthened. Check index provider data and FRED DTWEXBGS.">In 2022, both US stocks and the broad US bond market fell by double digits, a rare joint decline. Growth and technology stocks fell further than the market, and the dollar rose.</Verify> <Verify note="Silicon Valley Bank failed on March 10, 2023, after losses on long-duration securities bought when rates were low, and a rapid run by largely uninsured depositors. Check FDIC and Federal Reserve reviews (April 2023).">The aftershock came in March 2023, when Silicon Valley Bank failed: it had bought long-term bonds when rates were low, rising rates cut their value, and its largely uninsured depositors ran.</Verify> Duration from [Fixed income](/learn/markets/fixed-income) met the bank run from Module 1. The lesson: when inflation is the problem, central banks tighten into weakness, and stocks and bonds can fall together.
+
+Apple sat on the safe side of each episode's mechanism: with more cash and securities than debt ([The players](/learn/financial-system/the-players)), it was a lender to the system rather than a borrower who could be run on. Its exposure ran through the discount rate and through demand, not through funding.
+
+<KeyTakeaways>
+
+- The business cycle moves through expansion, peak, contraction and trough; markets trade on expectations of it, so prices tend to turn before the official dates.
+- The credit cycle amplifies it: rising prices raise collateral values and loosen lending, and the loop reverses in a bust.
+- Leverage multiplies returns, $$r_E = \lambda r_A - (\lambda - 1) r_D$$, and a fall of $$1/\lambda$$ in asset values wipes out equity. Rising haircuts force sales that push prices down again: a deleveraging spiral.
+- 2008 was leverage and short-term funding meeting falling house prices; 2020 a sudden stop met by an overwhelming policy backstop; 2022 a rate shock driven by inflation, in which stocks and bonds fell together.
+- Read any crisis the same way: what decisions built the fragility, what mechanism spread it, and which assets' discount rates, cash flows or funding it hit.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A fund runs at 20 times leverage. Roughly how large a fall in its assets' value wipes out its equity?",
+      options: [
+        { text: "5%", correct: true, why: "Equity is 1/20 of assets, so a loss of 1/20, or 5%, of asset value uses it up. Leverage turns a modest price move into a total loss." },
+        { text: "20%", why: "That would be the answer at 5 times leverage. At 20 times, equity is only 5% of assets." },
+        { text: "50%", why: "That would require leverage of 2. Highly leveraged funds have far less room." },
+      ],
+    },
+    {
+      prompt: "Why did US stocks and bonds both fall in 2022, when bonds usually cushion stock losses?",
+      options: [
+        { text: "The shock was inflation, so central banks raised rates and higher discount rates hit both", correct: true, why: "In a growth scare, rates fall and bonds rally while stocks drop. An inflation shock pushes rates up, which lowers the value of every long-duration asset at once." },
+        { text: "Credit spreads widened sharply, as in 2008", why: "Spreads did widen somewhat, but the main driver was the rise in risk-free rates, which hit government bonds and stocks alike." },
+        { text: "Investors sold everything to raise cash, as in March 2020", why: "A dash for cash is brief and is usually met by central bank buying. In 2022 the central bank itself was tightening, all year." },
+      ],
+    },
+    {
+      prompt: "In a margin spiral, which intervention breaks the loop most directly?",
+      options: [
+        { text: "A central bank lending freely against the collateral that is being sold", correct: true, why: "Lending against the assets replaces the funding that lenders withdrew, so holders don't have to dump assets into a falling market. That removes the feedback path." },
+        { text: "Raising the policy rate to restore confidence", why: "Higher rates lower asset values and raise funding costs, which feeds the spiral rather than stopping it." },
+        { text: "Requiring funds to raise haircuts on their own borrowing", why: "Higher haircuts lower maximum leverage and force more sales: they are the spiral's mechanism, not its cure." },
+      ],
+    },
+  ]}
+/>

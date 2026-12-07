@@ -123,6 +123,8 @@
   background: rgb(26 50 99 / 0.07);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.875em;
+  /* Long identifiers (XBRL tags such as us-gaap:RevenueFromContract…) wrap instead of widening the page. */
+  overflow-wrap: anywhere;
 }
 
 .prose pre {
@@ -138,6 +140,7 @@
 .prose pre code {
   padding: 0;
   background: none;
+  overflow-wrap: normal;
 }
 
 .prose hr {

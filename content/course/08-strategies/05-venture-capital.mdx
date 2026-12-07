@@ -1,0 +1,196 @@
+---
+id: venture-capital
+title: Venture capital
+description: Early stage versus growth; why venture returns follow a power law and why the mean is driven by the top outcome; portfolio construction, follow-ons and pro rata rights; the VC method and dilution; what investors look for; and what a VC needed to believe about early Apple.
+estimatedMinutes: 12
+order: 5
+---
+
+A seed fund of <Calc expr="50e6" fmt="usd-m" /> (a hypothetical fund) is offered <Calc expr="1e6" fmt="usd-m" /> of a two-founder startup at a post-money valuation of <Calc expr="10e6" fmt="usd-m" />. Most companies at this stage fail, so the partners don't spend long on whether this one will succeed. They ask whether, if it does, it could become large enough to return the whole fund, and whether they could keep their share as it grows.
+
+This lesson applies the template to venture capital: why its returns follow a power law and what that does to every decision, how funds build portfolios and price rounds, and what a VC would have needed to believe about Apple in the 1970s.
+
+## Early stage and growth
+
+<Term>Venture capital</Term> buys minority stakes, usually as <Term>preferred stock</Term>, in young private companies. Early-stage investors, at the seed round and Series A, take product and market risk: will anyone want this, and is the market large? Later-stage and <Term>growth equity</Term> investors back companies with proven products and substantial revenue, and take execution risk: can the business scale efficiently? Moving from early to growth, checks get larger, fewer companies fail, and the multiple each investment must aim for falls. Growth investors can underwrite revenue, margins and unit economics much as a public-market analyst would, and they often protect the downside with terms such as a <Term>liquidation preference</Term>. Early-stage investors have little to underwrite except people, a product and a market.
+
+## Thesis
+
+Technology shifts create new markets, and a few companies capture most of the value in each. Owning a meaningful share of one of them, bought early and cheaply, pays for every failure in the portfolio. The whole strategy follows from the shape of the distribution of outcomes, which is often modeled as a <Term>power law</Term>.
+
+<Derivation title="Why the top outcome drives the mean">
+
+**Assumption.** Among companies that return something, the multiple $$X$$ on the money invested follows a Pareto distribution with minimum $$x_m$$ and tail index $$\alpha > 1$$:
+
+$$
+P(X > x) = \left(\frac{x_m}{x}\right)^{\alpha}, \qquad f(x) = \frac{\alpha\, x_m^{\alpha}}{x^{\alpha + 1}}, \qquad x \ge x_m
+$$
+
+**Step 1: the mean.**
+
+$$
+\mathbb{E}[X] = \int_{x_m}^{\infty} x\, f(x)\, dx = \alpha x_m^{\alpha} \int_{x_m}^{\infty} x^{-\alpha}\, dx = \frac{\alpha\, x_m}{\alpha - 1}
+$$
+
+The integral converges only for $$\alpha > 1$$; at or below 1 the mean is infinite.
+
+**Step 2: the part of the mean above a threshold $$t$$.**
+
+$$
+\int_{t}^{\infty} x\, f(x)\, dx = \frac{\alpha\, x_m^{\alpha}\, t^{1-\alpha}}{\alpha - 1} \quad\Rightarrow\quad \frac{\text{mean from } X > t}{\mathbb{E}[X]} = \left(\frac{x_m}{t}\right)^{\alpha - 1}
+$$
+
+**Step 3: in terms of the top share of companies.** The fraction of companies above $$t$$ is $$q = (x_m/t)^{\alpha}$$, so $$x_m/t = q^{1/\alpha}$$, and the share of total value produced by the top fraction $$q$$ of outcomes is
+
+$$
+S(q) = q^{\,1 - 1/\alpha}
+$$
+
+As $$\alpha$$ falls toward 1, the exponent falls toward zero and $$S(q)$$ approaches 1 for any $$q$$: a vanishing sliver of companies produces almost all the value.
+
+</Derivation>
+
+<FunctionChart
+  alt="Line chart of the share of total value produced by the top fraction of outcomes, for the top 0% to 50%, under three Pareto tail indexes. With a tail index of 1.1, the top 1% of outcomes produce about 66% of all value and the top 10% about 81%. With 1.5, the top 10% produce about 46%. With 3, a light tail, the top 10% produce about 22%."
+  caption="Share of total value from the top fraction of outcomes, S(q) = q^(1 − 1/α). The heavier the tail, the more the best few outcomes decide the total."
+  x={{ name: "q", min: 0, max: 0.5, label: "Top fraction of outcomes", fmt: "pct", digits: 0 }}
+  y={{ label: "Share of total value", fmt: "pct", digits: 0 }}
+  fns={[
+    { expr: "q^(1 - 1 / 1.1)", label: "Tail index 1.1 (very heavy)" },
+    { expr: "q^(1 - 1 / 1.5)", label: "Tail index 1.5" },
+    { expr: "q^(1 - 1 / 3)", label: "Tail index 3 (light)" },
+  ]}
+  markers={[{ x: 0.1, label: "Top 10%" }]}
+/>
+
+Two consequences shape everything a venture fund does. First, missing the one great company costs more than backing ten failures, since a failure loses at most 1x. Second, a fund's result is closer to a draw from the distribution of its best outcome than to the average outcome, so luck plays a large part in any one fund's return.
+
+<WorkedExample title="A twenty-company portfolio">
+
+**The assumptions** (an illustration, not data). A fund puts $1 into each of 20 companies. Ten fail, five return their money, three return 3x, one returns 10x and one returns 50x.
+
+| Outcome | Companies | Multiple | Returned |
+| --- | --- | --- | --- |
+| Fail | 10 | 0x | $0 |
+| Return the money | 5 | 1x | $5 |
+| Modest success | 3 | 3x | $9 |
+| Good success | 1 | 10x | $10 |
+| Outlier | 1 | 50x | $50 |
+| **Total** | **20** | | **<Calc expr="0 + 5 + 9 + 10 + 50" fmt="usd" />** |
+
+**Step 1: the fund's multiple.** <Calc expr="0 + 5 + 9 + 10 + 50" fmt="usd" /> back on $20 is <Calc expr="(0 + 5 + 9 + 10 + 50) / 20" fmt="x" digits={2} /> before fees, and the outlier produced <Calc expr="50 / (0 + 5 + 9 + 10 + 50)" fmt="pct" digits={0} /> of it.
+
+**Step 2: remove the outlier.** If that one company had failed, the fund would return <Calc expr="(0 + 5 + 9 + 10) / 20" fmt="x" digits={2} />. Lose the 10x as well and it returns <Calc expr="(5 + 9) / 20" fmt="x" digits={2} />, less than the money invested.
+
+**What it means.** Half the companies failed in both versions. What separated a good fund from a poor one was a single company, one in twenty.
+
+</WorkedExample>
+
+<EngineersLens title="Venture returns are a disk full of files">
+
+Run a disk-usage report on a large file system and a few files hold most of the bytes; deleting the thousand smallest frees almost nothing, and missing one huge file throws the total off completely. File sizes, like venture outcomes, are heavy-tailed, so the sum is dominated by the maximum. Optimizing the median file is pointless. What matters is never missing the large ones.
+
+The analogy breaks in three places. You can't see a company's size before you invest; you are choosing files blind. You have only twenty or thirty of them per fund, so the sample maximum swings wildly from fund to fund. And the investor's own money and help change the outcome, which a file's size never does.
+
+</EngineersLens>
+
+## Edge
+
+- **Access.** The best companies can choose their investors, so a firm's brand and network decide which deals it sees and wins. <Verify note="Kaplan and Schoar (2005), 'Private Equity Performance: Returns, Persistence, and Capital Flows', Journal of Finance, found that returns of successive funds raised by the same venture firm are persistent; later studies (e.g., Harris et al.) find persistence weaker for buyout funds than for venture funds">Studies have found that venture firms whose earlier funds did well tend to do well again</Verify>, which is consistent with access mattering.
+- **Selection.** Judging founders and markets with little data, and being willing to back ideas that look wrong to most people, since a consensus idea is priced as one.
+- **Help.** Recruiting, introductions to customers and later investors, and advice. It is hard to measure, and every firm claims it.
+
+## Data used
+
+Little of it is hard data. Investors look at the founders' records; for companies with a product, usage, growth and retention by monthly cohort; for companies with revenue, unit economics such as <Term>customer acquisition cost</Term> and <Term>lifetime value</Term>; estimates of the <Term>total addressable market</Term>; references from customers and former colleagues; technical diligence; and alternative signals such as web traffic, app downloads and hiring.
+
+## Decision process
+
+### From first meeting to term sheet
+
+Firms source thousands of companies a year and invest in a handful. A partner takes a promising company through a team meeting, diligence and an investment committee, and a term sheet sets the price, the investor's rights and the size of the round. The question the committee asks first is the one from the opening: if this works, can our stake return the fund?
+
+### What investors look for
+
+Partners differ in emphasis, but the questions recur:
+
+- **Team.** Can these founders build the product, hire people better than themselves and keep going when the plan fails?
+- **Market.** Is it large, or could it become large? A great company in a small market can't return the fund.
+- **Product and traction.** Does anyone want it? Early on that means usage and retention; later, revenue growth and efficiency.
+- **Why now.** What changed, in technology, cost or regulation, that makes this possible today and wasn't before?
+- **Terms.** At this price and with this much dilution ahead, can the stake be large enough?
+
+### Pricing: the VC method and dilution
+
+[Private and startup valuation](/learn/valuation/private-and-startup-valuation) derived the <Term>venture capital method</Term>: if the company would be worth $$V_T$$ at exit in the success case, the investor targets a multiple $$M$$, and it expects to keep a fraction $$\rho$$ of its stake through later rounds, then the <Term>post-money valuation</Term> it can pay is
+
+$$
+\text{POST} = \frac{\rho\, V_T}{M}
+$$
+
+The retention $$\rho$$ is the product of the <Term>dilution</Term> in each later round. If three more rounds each sell 20% of the company to new investors, an early investor keeps $$0.8^3$$, or <Calc expr="0.8^3" fmt="pct" />, of its original percentage.
+
+### Portfolio construction, follow-ons and pro rata
+
+A fund decides how many companies to back, how large its first checks are, and how much to hold back for <Term id="follow-on-investment">follow-on investments</Term> in later rounds. Reserves serve the power law: they let the fund buy more of the companies that are working. A <Term>pro rata right</Term> lets an investor buy enough of each new round to keep its percentage, so its stake in a winner isn't diluted away. Too many companies spreads the fund thin; too few cuts the chance of holding the outlier at all.
+
+## Typical return profile
+
+Venture returns are a power law at two levels. Within a fund, a few companies produce most of the value. Across funds, outcomes are widely dispersed, because each fund's result depends on whether it held an outlier. Cash flows trace a <Term>J-curve</Term>: capital goes out for years before exits bring it back, <Verify note="Venture funds typically have a ten-year term with optional extensions, and many run longer; check fund documents or industry sources such as the ILPA or Cambridge Associates">over a fund life of about ten years, often extended</Verify>. Returns are measured as a <Term>multiple on invested capital</Term> and an <Term>internal rate of return</Term> on those cash flows, and they depend on whether markets are open for IPOs and acquisitions when the winners are ready to sell.
+
+## Apple through this lens
+
+Apple is a famous outcome, so it is easy to read its history backward. The useful exercise is to read it forward.
+
+<WorkedExample title="What a VC needed to believe about early Apple">
+
+**The facts.** <Verify note="Apple was founded on April 1, 1976 by Steve Jobs, Steve Wozniak and Ronald Wayne, incorporated as Apple Computer, Inc. in January 1977, introduced the Apple II in 1977, and went public in December 1980; check Apple's corporate history and the 1980 IPO prospectus">Apple was founded in 1976, incorporated in 1977, launched the Apple II that year, and went public in December 1980.</Verify> <Verify note="Mike Markkula invested in and joined Apple in 1977; venture investors including Arthur Rock and Venrock invested before the 1980 IPO; check Apple histories and the IPO prospectus">Its early money came from an individual investor who joined the company and later from venture investors.</Verify>
+
+**Step 1: what had to be true.** An investor at the start needed to believe that personal computers would become a mass market rather than a hobby; that this team could design, make and distribute them at scale; that the company could hold off far larger rivals; and that public markets would one day buy the shares.
+
+**Step 2: the return-the-fund test** (hypothetical numbers). A fund of <Calc expr="100e6" fmt="usd-m" /> buys 10% of a company and expects later rounds to halve its stake, leaving 5% at exit. For that one stake to return the whole fund, the company must be worth <Calc expr="100e6 / (10% * 50%)" fmt="usd-b" /> at exit. Each partner asks the question about every company: is there a plausible path to that size?
+
+**Step 3: the tail, seen afterward.** Apple's fiscal 2026 net sales were <Apple k="revenue.FY2026" />, and the market value of its publicly held shares was <Apple k="publicFloat" /> in March 2026. Outcomes of that size are what make the power law's mean what it is.
+
+**Step 4: the trap.** Studying winners teaches the wrong lesson. <Verify note="Many personal-computer makers of the late 1970s and early 1980s failed, were acquired or left the market; check histories of the early personal computer industry">Many companies of the same era had founders, products and markets that looked as promising, and are gone.</Verify> Looking only at those that survived is <Term>survivorship bias</Term>. The forward question is never "will this be Apple?" but "if it is, do we own enough of it?"
+
+</WorkedExample>
+
+<KeyTakeaways>
+
+- Early-stage investors take product and market risk and need a few large winners; growth investors take execution risk, see fewer failures and accept lower multiples.
+- Under a power law the share of value from the top fraction $$q$$ of outcomes is $$q^{1-1/\alpha}$$; with a heavy tail the best company or two decide the fund.
+- So a VC asks first whether a company could return the fund, and reserves money for follow-ons and pro rata rights to keep its share of the winners.
+- The VC method prices a round from the exit value, the target multiple and the expected dilution: $$\text{POST} = \rho V_T / M$$.
+- Reading Apple's history backward is survivorship bias; the forward question is what an investor had to believe, and whether a stake could be big enough if it came true.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A venture partner proposes backing 8 companies instead of 25, with larger checks, to cut the number of failures. Under a power law, what is the main risk?",
+      options: [
+        { text: "The fund is less likely to hold the rare outlier that produces most of the value", correct: true, why: "With a heavy tail the fund's return depends on its best company. Fewer shots lower the chance of catching one, whatever happens to the failure rate." },
+        { text: "Failures will cost more, because each loses more than 1x", why: "A failed investment loses at most what was put in. The problem is fewer chances at the top outcome, not bigger losses on failures." },
+        { text: "There is no real risk, because a smaller portfolio can be monitored more closely", why: "Closer monitoring may help each company, but it doesn't change the arithmetic: a fund's mean is driven by an outcome it may now miss." },
+      ],
+    },
+    {
+      prompt: "A fund expects to own 4% of a company at exit, after dilution. For that stake alone to return the whole fund, how much must the company be worth at exit?",
+      options: [
+        { text: "25 times the size of the fund", correct: true, why: "The stake must be worth the whole fund, so the company must be worth the fund divided by 4%, which is 25 times the fund." },
+        { text: "4 times the size of the fund", why: "That treats a 4% stake as if it were a 4x multiple. A 4% stake is a small slice of the company, so the company must be far larger than the fund." },
+        { text: "250 times the size of the fund", why: "That divides by 0.4% rather than 4%, an error of a factor of ten." },
+      ],
+    },
+    {
+      prompt: "Why do venture funds hold back part of their capital for follow-on investments and negotiate pro rata rights?",
+      options: [
+        { text: "To keep or raise their ownership in the companies that are working, as later rounds dilute them", correct: true, why: "The power law makes winners worth far more than everything else. Reserves and pro rata rights let the fund keep a meaningful share of them." },
+        { text: "To rescue failing companies so that fewer investments go to zero", why: "Supporting a struggling company is sometimes done, but cutting the loss rate isn't the goal. Under a power law, more money in the winners matters more." },
+        { text: "Because regulators require funds to keep reserves", why: "Reserves are the fund's own portfolio-construction choice, set by its strategy and partnership agreement rather than by a regulator." },
+      ],
+    },
+  ]}
+/>

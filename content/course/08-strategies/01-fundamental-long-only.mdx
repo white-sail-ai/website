@@ -1,0 +1,174 @@
+---
+id: fundamental-long-only
+title: Fundamental long-only investing
+description: Quality, value and growth at a reasonable price; holding periods, concentration and benchmark-relative risk; the process from screen to sell; and what each style sees in Apple's numbers.
+estimatedMinutes: 12
+order: 1
+---
+
+A portfolio manager runs a fund of large US stocks that is judged against the S&P 500. <Verify note="Apple has been one of the largest constituents of the S&P 500 by index weight in recent years; check the current weight on S&P Dow Jones Indices' factsheet or an S&P 500 ETF's holdings page">Apple is one of the largest weights in that index</Verify>, so owning none of it would be one of the biggest bets in her portfolio, not the absence of one. Should she hold more Apple than the index does, the same, or less?
+
+The answer depends less on Apple than on what kind of investor she is. This lesson applies Module 8's template (thesis, edge, data, decision process, return profile, Apple) to the most familiar form of active management, and shows how three of its styles read the same company.
+
+## Owning, relative to a benchmark
+
+A <Term>long-only</Term> fund buys shares and holds them; it doesn't sell short and borrows little or nothing. Most long-only money, in mutual funds and pension and endowment mandates, is run against a <Term>benchmark</Term>: the index the client could own through an <Term>index fund</Term> for a small fraction of the fee. So what the manager really sells is the difference between her portfolio and the index.
+
+Write $$w_i$$ for stock $$i$$'s weight in the portfolio, $$b_i$$ for its weight in the benchmark, and $$a_i = w_i - b_i$$ for its <Term>active weight</Term>: positive for an overweight, negative for an underweight.
+
+<Derivation title="Active return, and what the long-only rule does to it">
+
+The portfolio returns $$R_p = \sum_i w_i r_i$$ and the benchmark returns $$R_b = \sum_i b_i r_i$$, so the active return is
+
+$$
+R_p - R_b = \sum_i (w_i - b_i)\, r_i = \sum_i a_i\, r_i
+$$
+
+Both sets of weights sum to one, so $$\sum_i a_i = 0$$: every overweight is paid for by underweights elsewhere.
+
+Long-only means $$w_i \ge 0$$, so
+
+$$
+a_i = w_i - b_i \ge -b_i
+$$
+
+The largest possible underweight in a stock is its benchmark weight. Overweights have no such limit, other than the fund's own concentration rules.
+
+</Derivation>
+
+The asymmetry is large. Suppose a company is 0.05% of the index (an assumption), the manager is sure it will halve, and the rest of the index is flat. Selling all of it adds <Calc expr="0.05% * 50%" fmt="pp" digits={3} /> to her active return. A 3-point overweight in a stock she expects to rise 50% adds <Calc expr="3% * 50%" fmt="pp" />. So long-only managers express almost all their skill through what they own.
+
+Two other choices shape a long-only fund. **Holding periods** run to years, because the thesis concerns cash flows that change slowly, and turnover costs money and taxes. **Concentration** ranges from 20 or 30 stocks to several hundred. More concentration means more <Term>tracking error</Term>, the volatility of the active return ([Module 5](/learn/risk-return/risk-adjusted-performance) defines it), and a wider spread of outcomes around the benchmark.
+
+<EngineersLens title="A portfolio is the benchmark plus a diff">
+
+Treat the benchmark as the main branch and the portfolio as main plus a diff. The client can check out main for almost nothing; the manager is paid only for the diff, the vector of active weights. The long-only rule says no entry can delete more than main contains: you can remove a line, but you can't write a negative one. So negative views are clipped at the benchmark weight, and most of the diff's information lives in its additions.
+
+The analogy breaks at review time. A code diff is judged line by line, on its merits. A portfolio diff is judged as a whole, by its result after fees, over periods so short that luck dominates.
+
+</EngineersLens>
+
+## Thesis
+
+The shared thesis: a share is a claim on a business's future cash, and over horizons longer than most traders care about, the market sometimes misprices that claim. The three main styles differ in which mispricing they hunt.
+
+### Quality
+
+<Term>Quality investing</Term> buys businesses with high, stable returns on capital, little debt and a durable advantage over rivals. Its thesis is that the market underestimates how long great businesses stay great: competition erodes most high returns, and prices assume it will, but a few companies defend theirs for decades. The risk is paying a high multiple for durability that doesn't last.
+
+### Value
+
+<Term>Value investing</Term> buys companies that look cheap relative to their earnings, cash flow or assets. Its thesis is behavioral: investors extrapolate bad news, so disappointing companies' shares fall below what the businesses are worth. <Verify note="The 'margin of safety' idea is Benjamin Graham's (Security Analysis, 1934, with David Dodd; The Intelligent Investor, 1949); check the books">The founding idea, Benjamin Graham's "margin of safety", is to buy so far below a conservative estimate of value that errors in the estimate still leave a profit.</Verify> The risk is the value trap: a stock that is cheap because the business really is shrinking.
+
+### Growth at a reasonable price
+
+<Term>Growth investing</Term> buys companies expected to grow much faster than the economy and accepts high multiples to own them. <Term>GARP</Term>, growth at a reasonable price, sits between growth and value: it wants growth, but only at a multiple the growth justifies. A common yardstick is the <Term id="price-earnings-to-growth-ratio">PEG ratio</Term>, the <Term id="price-to-earnings-ratio">price-to-earnings ratio</Term> divided by the expected annual earnings growth $$G$$, written in percent (25 for 25%):
+
+$$
+\text{PEG} = \frac{P/E}{G}
+$$
+
+A stock on 40 times earnings growing 32% a year has a PEG of <Calc expr="40 / 32" fmt="num" digits={2} />; one on 15 times growing 5% has a PEG of <Calc expr="15 / 5" fmt="num" digits={1} />, so the lower multiple is the more expensive per unit of growth. <Verify note="The PEG ratio, and the rule of thumb that a PEG near 1 is fair, are popularly associated with Peter Lynch (One Up on Wall Street, 1989); check the book">A PEG near 1 is a popular rule of thumb for "reasonable"</Verify>, but the ratio is crude: it ignores how long the growth lasts, how much capital it consumes and the level of interest rates.
+
+## Edge
+
+A fundamental investor's edge comes from three places:
+
+- **Depth.** Knowing a business better than the price does: its unit economics, its competitors, which line of the 10-K matters.
+- **Horizon.** Much of the market is judged quarterly and trades on next quarter's numbers. An owner who can wait three years can buy a temporary problem that others are forced to sell.
+- **Temperament.** Buying on bad news and holding through a drawdown is easy to describe and hard to do with clients watching.
+
+None is guaranteed. <Verify note="S&P Dow Jones Indices SPIVA scorecards: most actively managed US large-cap funds underperform the S&P 500 over 10- and 15-year periods after fees; check the latest SPIVA U.S. Scorecard">Most active large-cap funds trail their benchmarks over long periods after fees</Verify>, as you saw in [Market efficiency and behavioral finance](/learn/risk-return/efficiency-and-behavior). A credible edge is specific: "I know this about the business, the price doesn't reflect it, and here is how I'll know if I'm wrong."
+
+## Data used
+
+Mostly public and low-frequency: annual and quarterly reports (see [Reading a 10-K](/learn/accounting/reading-a-10k)), earnings calls, industry statistics, consensus estimates, valuation multiples, and conversations with management, customers and suppliers. Larger funds add <Term>alternative data</Term> such as card-spending panels and web traffic. What they may not use is <Term>material nonpublic information</Term>: trading on it is illegal. The edge is in interpretation, not access.
+
+## Decision process
+
+<Figure caption="The fundamental long-only process. Each step narrows the field or tests the thesis; the dashed lines are the feedback that keeps the portfolio honest." alt="Diagram of six steps in two rows. Top row, left to right: 1, screen, thousands of stocks down to a few dozen to study; 2, research the business, its rivals, management and the 10-K; 3, model and value, forecasting the cash flows and comparing value with price. An arrow runs down to the bottom row, which runs right to left: 4, size the position by conviction, downside, liquidity and active weight; 5, monitor whether the thesis is intact and watch what would break it; 6, sell discipline: thesis broken, value reached, or a better idea. A dashed arrow from monitor back up to research is labeled new facts reopen the thesis. A dashed arrow from sell back up to screen is labeled cash goes to the next idea.">
+  <LongOnlyProcess />
+</Figure>
+
+1. **Screen.** Filters cut thousands of stocks to a few dozen: return on capital and margins for quality, multiples for value, growth and PEG for GARP. Ideas also come from reading and from the rivals and suppliers of companies already owned.
+2. **Research.** How does the business make money, what could break it, and who runs it?
+3. **Model and value.** Forecast the cash flows and value them with a DCF and comparables ([Module 4](/learn/valuation)). The output is a thesis, not a number: what must be true for the stock to be worth more than its price.
+4. **Size the position.** Weight rises with conviction and with upside relative to downside, and falls with illiquidity and with correlation to existing holdings. What counts is the active weight: 4% in a stock with a 3% index weight is a modest bet; 4% in one with a 0.1% weight is a large one.
+5. **Monitor.** Track the few facts, chosen in advance, that would prove the thesis wrong, so news is judged against the thesis rather than the purchase price.
+6. **Sell discipline.** Sell when the thesis breaks, when the price reaches the estimated value, or when a new idea offers more return for the same risk. The third is the one most often skipped: every holding competes for capital with the best idea the fund doesn't own.
+
+## Typical return profile
+
+Most of a long-only fund's return comes from the market: its <Term>beta</Term> is close to 1. What the manager adds or subtracts is the active return, which is small next to the market's swings and slow to prove. In [Risk-adjusted performance](/learn/risk-return/risk-adjusted-performance) you saw that a ratio estimated from $$n$$ years of returns has a standard error of about $$1/\sqrt{n}$$. A manager with a genuinely good <Term>information ratio</Term> of 0.5 (an assumption) needs about $$4/0.5^2$$, or <Calc expr="4 / 0.5^2" fmt="num" />, years of returns before her record is two standard errors from zero.
+
+So long stretches of underperformance are normal even for skilled managers, and styles take turns: value, quality and growth each lag the others for years at a time. Fees are lower than a hedge fund's, and capacity is large, because the strategy trades slowly in liquid stocks.
+
+## Apple through this lens
+
+Three long-only investors read Apple's fiscal 2026 10-K and look for different things.
+
+<WorkedExample title="Quality, value and GARP read Apple's numbers">
+
+<StatementTable
+  caption="Apple: the figures a long-only investor checks first"
+  periods={["FY2026", "FY2025", "FY2024"]}
+  rows={[
+    { label: "Net sales", k: "revenue", bold: true },
+    { label: "Gross margin", expr: "grossProfit.{p} / revenue.{p}", fmt: "pct" },
+    { label: "Operating margin", expr: "operatingIncome.{p} / revenue.{p}", fmt: "pct" },
+    { label: "Free cash flow (operating cash flow less capex)", expr: "cfo.{p} - capex.{p}" },
+    { label: "Free cash flow as a share of net income", expr: "(cfo.{p} - capex.{p}) / netIncome.{p}", fmt: "pct", digits: 0 },
+    { label: "Capital expenditure as a share of sales", expr: "capex.{p} / revenue.{p}", fmt: "pct" },
+    { label: "Share buybacks", k: "buybacks" },
+    { label: "Diluted earnings per share ($)", k: "eps.diluted", fmt: "usd-ps" },
+  ]}
+/>
+
+**The quality investor** starts with returns. Gross margin rose from <Calc expr="grossProfit.FY2024 / revenue.FY2024" fmt="pct" /> to <Calc expr="grossProfit.FY2026 / revenue.FY2026" fmt="pct" /> in two years, and operating margin from <Calc expr="operatingIncome.FY2024 / revenue.FY2024" fmt="pct" /> to <Calc expr="operatingIncome.FY2026 / revenue.FY2026" fmt="pct" />. Capital spending was only <Calc expr="capex.FY2026 / revenue.FY2026" fmt="pct" /> of sales, and <Term>free cash flow</Term> was <Calc expr="(cfo.FY2026 - capex.FY2026) / netIncome.FY2026" fmt="pct" digits={0} /> of net income, so the profits arrive as cash. <Term>Return on invested capital</Term> is so high that its value depends mostly on the definition ([Key ratios](/learn/accounting/key-ratios)). Services, with a gross margin of <Calc expr="1 - costOfSales.services.FY2026 / revenue.services.FY2026" fmt="pct" digits={0} /> against <Calc expr="1 - costOfSales.products.FY2026 / revenue.products.FY2026" fmt="pct" digits={0} /> for products, add recurring revenue. Apple passes every quality screen; her questions are about durability: <Verify note="Regulatory and legal challenges to App Store rules and fees in the US and EU (for example the EU Digital Markets Act and US antitrust litigation); check the Risk Factors and Legal Proceedings sections of Apple's FY2026 10-K">regulators and courts in several jurisdictions are challenging the App Store's rules and fees</Verify>, and services margins depend on them.
+
+**The value investor** starts with the price. At the share price on the course data's as-of date (<Apple k="market.sharePrice" />), Apple trades at <Calc expr="market.sharePrice / eps.diluted.FY2026" fmt="x" /> its fiscal 2026 diluted earnings. A dated proxy comes from the 10-K itself: the public float, worth <Apple k="publicFloat" /> in March 2026, is <Calc expr="publicFloat / netIncome.FY2026" fmt="x" /> fiscal 2026 net income, a free-cash-flow yield of about <Calc expr="(cfo.FY2026 - capex.FY2026) / publicFloat" fmt="pct" />. The float excludes insiders' shares and predates the year end, so it is rough ([Relative valuation](/learn/valuation/relative-valuation) explains why). On these measures Apple isn't cheap; a classic value investor would wait for a large fall in the price.
+
+**The GARP investor** asks whether growth pays for the multiple. Diluted EPS rose <Calc expr="eps.diluted.FY2026 / eps.diluted.FY2025 - 1" fmt="pct" digits={0} /> in fiscal 2026, on revenue growth of <Calc expr="revenue.FY2026 / revenue.FY2025 - 1" fmt="pct" digits={0} /> and a diluted share count that buybacks cut by <Calc expr="1 - shares.weightedDiluted.FY2026 / shares.weightedDiluted.FY2025" fmt="pct" />. On the float proxy, the PEG using last year's growth is about <Calc expr="(publicFloat / netIncome.FY2026) / ((eps.diluted.FY2026 / eps.diluted.FY2025 - 1) * 100)" fmt="num" digits={1} />. But the ratio needs the next five years' growth, not last year's. Revenue grew only <Calc expr="revenue.FY2025 / revenue.FY2024 - 1" fmt="pct" digits={0} /> the year before, and <Verify note="Apple's FY2024 results included a one-time income tax charge related to the European Commission's State Aid decision; check the income taxes note in Apple's FY2024 or FY2025 10-K">fiscal 2024's earnings were depressed by a one-time tax charge</Verify>, which flatters any growth rate measured from it. Whether Apple is a GARP stock turns on one forecast: is fiscal 2026 a new trend or a strong product cycle?
+
+</WorkedExample>
+
+The quality investor would probably own Apple, perhaps overweight. The value investor would probably be underweight, which for a stock this large in the index is itself a big active bet. The GARP investor's answer depends on a growth forecast she must defend. The module's lab, [Same company, five investors](/learn/strategies/lab), asks you to write this view in your own words, along with four other investors'.
+
+<KeyTakeaways>
+
+- A long-only manager is paid for the difference from a benchmark. Because no weight can go below zero, the largest underweight in any stock is its index weight, so skill shows mostly in what the fund owns.
+- Quality buys durable high returns on capital and pays up for them; value buys cheapness and risks value traps; GARP buys growth only at a multiple the growth justifies.
+- The edge is depth, horizon and temperament, and it must be specific: most active funds trail their benchmarks after fees.
+- The process runs screen, research, model, size, monitor, sell. The sell discipline, including selling for a better idea, is the step most often skipped.
+- Apple passes every quality test, isn't cheap on any value measure, and is a GARP stock only if its recent growth continues.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A company earns a 40% return on invested capital, has no net debt and trades at 35 times earnings. Which long-only investor is most likely to own it?",
+      options: [
+        { text: "A quality investor", correct: true, why: "High, durable returns on capital and a clean balance sheet are what quality investors pay for. They accept a high multiple if they believe the returns will last longer than the price assumes." },
+        { text: "A value investor", why: "Thirty-five times earnings isn't cheap on any value measure. A value investor would wait for the price to fall, however good the business." },
+        { text: "None of them: long-only investors need a stock to be cheap", why: "Only value investors insist on cheapness. Quality and growth investors pay high multiples for businesses they expect to compound." },
+      ],
+    },
+    {
+      prompt: "A GARP screen keeps stocks with a PEG below 1.5. Stock A trades at 30 times earnings, with expected growth of 25% a year; stock B trades at 12 times, with expected growth of 4%. Which pass?",
+      options: [
+        { text: "A only", correct: true, why: "A's PEG is 30 / 25 = 1.2 and B's is 12 / 4 = 3.0. A's higher multiple is more than paid for by its growth." },
+        { text: "B only", why: "B has the lower P/E, which is what a value screen looks at. Per unit of growth it is the more expensive stock." },
+        { text: "Both", why: "B's PEG is 3.0, twice the limit. A low multiple doesn't make a stock reasonable if it barely grows." },
+      ],
+    },
+    {
+      prompt: "A stock the fund owns has risen to the manager's estimate of its value, and nothing about the business has changed. What does a sell discipline say?",
+      options: [
+        { text: "Sell or trim, and move the money to an idea with a higher expected return", correct: true, why: "At fair value the expected return is only the market's. The thesis was that price was below value; that gap has closed, so the reward for the active bet has been collected." },
+        { text: "Keep it, because the thesis is still intact", why: "The business may be fine, but the thesis was about the price. An intact business at fair value is no longer a reason for an overweight." },
+        { text: "Buy more, because the rise confirms the thesis", why: "The rise shows the thesis paid off, not that more is to come. Adding at fair value raises risk without raising expected return." },
+      ],
+    },
+  ]}
+/>

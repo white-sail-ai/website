@@ -1,0 +1,181 @@
+---
+id: thematic-and-macro
+title: Global macro and thematic investing
+description: Two top-down strategies. Global macro trades rates, currencies, commodities and indexes against what prices already assume, and lives on asymmetric payoffs; thematic investing buys secular trends and risks paying for a story everyone knows. Apple's exposure to rates, the dollar and China.
+estimatedMinutes: 12
+order: 3
+---
+
+Suppose futures prices imply that the Federal Reserve will cut its <Term>policy rate</Term> twice over the next year (a hypothetical market). A macro portfolio manager believes inflation is falling faster than anyone expects and that it will cut four times. She could buy two-year Treasury notes, sell the dollar, buy gold or buy long-duration growth stocks. Each trade wins if she is right. They differ in how much they win, how much they lose if she is wrong, and what else they bet on along the way.
+
+This lesson applies the template to the two strategies that start from the world rather than from a company. It gives you the arithmetic of asymmetric trades, a test for whether a trend is already in the price, and a macro reading of Apple.
+
+## Top-down, not bottom-up
+
+A fundamental stock picker works bottom-up, from one company to a portfolio. Macro and thematic investors work top-down, from a view of the economy or a long-term trend to positions. <Term>Global macro</Term> funds trade the economy's own prices: interest rates, currencies, commodities and stock indexes across countries, mostly through <Term id="futures-contract">futures</Term>, swaps, forwards and <Term id="option">options</Term>, usually with <Term>leverage</Term>. <Term>Thematic investing</Term> buys the companies expected to benefit from a trend that will play out over a decade or more, such as an aging population, electrification or automation, and is usually long-only.
+
+## Thesis
+
+### Global macro
+
+Every bond yield, exchange rate and futures price embeds a consensus forecast of growth, inflation and policy. The two-year Treasury yield, for instance, is close to the average policy rate the market expects over the next two years plus a small <Term>term premium</Term> ([The yield curve](/learn/macro-rates/yield-curve) derives this). A macro investor forms her own forecast and trades the gap. She doesn't need to forecast the economy better than everyone on every question; she needs to be right where the price is wrong, and paid well when she is. [Module 6](/learn/macro-rates) supplies the machinery: what [central banks](/learn/macro-rates/central-banks) do, how [rates flow into valuations](/learn/macro-rates/rates-and-valuations), and how currencies and capital flows respond.
+
+<EngineersLens title="Macro is system identification on the controller">
+
+Module 6 modeled the central bank as a feedback controller: inflation is the measured variable, the policy rate the actuator. A macro investor's job is system identification. She estimates the controller's reaction function from what it has done and said, predicts its next output, and compares that with the output the market has priced.
+
+The analogy breaks in two places. The controller knows it is being modeled and shapes expectations on purpose, through <Term>forward guidance</Term>, so its behavior changes with the observers. And the market's own estimate is already in the price, so a correct model earns nothing unless it differs from everyone else's.
+
+</EngineersLens>
+
+### Thematic
+
+The thesis has two parts, and both must hold. The trend is real and lasts, and the companies you buy capture its profits rather than passing them on to customers or losing them to competitors. The second part is where most themes fail: a trend that everyone can see is also in everyone's prices.
+
+## Edge
+
+### Macro: the shape of the payoff
+
+Macro investors are wrong often. Their edge lies less in a high hit rate than in choosing trades where being wrong costs little and being right pays a lot.
+
+<Derivation title="How often a trade must be right">
+
+A trade gains $$G$$ with probability $$p$$ and loses $$L$$ otherwise. Its expected profit is
+
+$$
+\mathbb{E}[\Pi] = pG - (1 - p)L
+$$
+
+which is positive when $$p\,(G + L) > L$$, that is, when
+
+$$
+p > p^{*} = \frac{L}{G + L}
+$$
+
+With $$G = L$$ the trade must be right more than half the time. With $$G = 3L$$ it needs to be right only more than <Calc expr="1 / (3 + 1)" fmt="pct" digits={0} /> of the time.
+
+</Derivation>
+
+<FunctionChart
+  alt="Line chart of expected profit per dollar risked against the probability of being right, from 0% to 100%, for three payoffs: win 1, win 2 and win 3 for every 1 lost. The lines cross zero at 50%, about 33% and 25%. At a 40% hit rate, the win-1 trade expects to lose 20 cents per dollar risked, the win-2 trade to make 20 cents and the win-3 trade to make 60 cents."
+  caption="Expected profit per dollar risked. The bigger the payoff when right, the lower the hit rate a trade needs to be worth making."
+  x={{ name: "p", min: 0, max: 1, label: "Probability of being right", fmt: "pct", digits: 0 }}
+  y={{ label: "Expected profit per $1 risked", fmt: "usd-ps" }}
+  fns={[
+    { expr: "p * 1 - (1 - p)", label: "Win $1 for every $1 lost" },
+    { expr: "p * 2 - (1 - p)", label: "Win $2 for every $1 lost" },
+    { expr: "p * 3 - (1 - p)", label: "Win $3 for every $1 lost" },
+  ]}
+  markers={[{ x: 0.5, label: "50%" }]}
+/>
+
+Asymmetry has to come from the structure of the trade, not from hope. Options build it in by contract ([Options and payoffs](/learn/derivatives/options-and-payoffs)). Some markets offer it: a currency that a central bank holds within a narrow band can move only a little in one direction, but a long way if the band breaks. <Verify note="In September 1992 the UK left the European Exchange Rate Mechanism after failing to defend sterling's band; George Soros's Quantum Fund was among the speculators that had sold sterling. Check histories of 'Black Wednesday' (16 September 1992); do not quote a profit figure without a source">The best-known example is sterling in 1992, when speculators sold the pound until the UK left the European exchange-rate mechanism.</Verify> And positioning creates it: when the market prices an outcome as near certain, a bet against it is cheap.
+
+### Thematic: early, and selective
+
+The thematic investor's edge is seeing a trend before it is consensus, mapping its value chain to find the companies whose profits depend on it but whose prices don't yet show it, and refusing to overpay when they do.
+
+## Data used
+
+**Macro:** official statistics such as GDP, inflation and payrolls ([Module 6](/learn/macro-rates/gdp-inflation-employment)), central bank statements and minutes, yield curves and futures-implied policy paths, exchange rates, commodity inventories, trade and capital flows, surveys of business activity, and positioning data such as <Verify note="The CFTC's weekly Commitments of Traders report shows futures and options positions by trader category; check cftc.gov">the US futures regulator's weekly report of who holds which futures</Verify>.
+
+**Thematic:** adoption curves, industry capital spending plans, patents, regulation, and the segment data in company filings that show how much of each company's revenue the theme actually touches.
+
+## Decision process
+
+A macro trade goes through six steps:
+
+1. **A view** of the economy: growth, inflation, the policy path, a country's balance of payments.
+2. **What is priced.** Read the market's forecast from futures, the yield curve or forward exchange rates.
+3. **The gap.** Trade only where the view differs from the price by enough to pay for being wrong.
+4. **The instrument.** Choose the cleanest, most liquid expression with the best asymmetry and the least unwanted exposure. For the opening example, two-year notes track the expected policy path closely; growth stocks also carry earnings risk and the <Term>equity risk premium</Term>.
+5. **The size**, set by risk: how far the position can move against the fund before the view is shown to be wrong, and how volatile it is.
+6. **The exit**, decided in advance: when the gap closes, or when the facts disprove the view.
+
+A thematic portfolio follows a parallel path: define the theme, map the value chain, pick the beneficiaries, and then check what is priced. The last step is the one that separates a good theme from a good investment.
+
+<WorkedExample title="Right theme, wrong price">
+
+**The assumptions** (hypothetical). Everyone agrees on a theme. A company at its center trades at 50 times earnings. Its earnings then grow 20% a year for five years, exactly as hoped, and by then the theme is mature and the stock trades at 25 times earnings, a typical multiple for a company growing at an ordinary pace.
+
+**Step 1: the investor's return.** The price is earnings times the multiple, so over five years it changes by $$1.2^5 \times 25/50$$, which is <Calc expr="1.2^5 * 25 / 50" fmt="x" digits={2} />, an annual return of <Calc expr="(1.2^5 * 25 / 50)^(1/5) - 1" fmt="pct" />. The theme delivered everything promised; the investor earned a fraction of the earnings growth.
+
+**Step 2: what the price required.** To earn a hypothetical required return of 8% a year with the multiple falling to 25, earnings would have to grow at $$1.08 \times 2^{1/5} - 1$$ a year, or <Calc expr="1.08 * 2^(1/5) - 1" fmt="pct" />, for five years. The price had already assumed an excellent outcome and asked for a better one.
+
+**What it means.** A theme's return depends on growth relative to what the price assumes, not on growth itself. <Verify note="The Nasdaq Composite peaked in March 2000 and fell by roughly three quarters by October 2002; check Nasdaq or FRED (NASDAQCOM)">The internet changed the economy as its promoters said it would, yet investors who bought internet stocks at the peak in March 2000 lost most of their money over the next two and a half years.</Verify>
+
+</WorkedExample>
+
+## Typical return profile
+
+**Macro** returns are lumpy: long flat stretches, a few large winning trades, and losses when policy surprises go the wrong way. They are often weakly correlated with stocks, and <Verify note="Some global macro and managed-futures funds posted gains in 2008 while equities fell sharply; check hedge fund index data such as HFRI Macro or Credit Suisse Global Macro for 2008">some macro funds have made money in years when stock markets fell hard</Verify>, which is much of their appeal to investors who already own a lot of equities. Leverage is high, so risk limits and stop-losses do most of the work.
+
+**Thematic** returns rise and fall with the theme's popularity. Theme stocks tend to be fast-growing companies whose value lies in distant cash flows, so they are long-duration assets that suffer most when interest rates rise ([why long-duration growth stocks are hit hardest](/learn/macro-rates/rates-and-valuations)). Booms and busts are common, and a theme can be right for twenty years and still lose money for those who bought at the wrong time.
+
+## Apple through this lens
+
+A macro fund rarely trades Apple itself, but Apple is a macro asset in two ways. <Verify note="Apple is among the largest constituents by weight of the S&P 500 and Nasdaq-100; check index factsheets">It is one of the largest weights in the major US stock indexes</Verify>, so its results move the indexes macro funds do trade. And its 10-K is a quarterly reading on the dollar, Chinese demand and consumer spending across the world.
+
+<WorkedExample title="Apple's exposure to the dollar, China and rates">
+
+<LineChart
+  alt="Line chart of Apple's net sales by geographic segment for fiscal 2024 to 2026, each indexed to 100 in fiscal 2024. The Americas rise to about 107 and then 119; Europe to about 110 and 126; Rest of Asia Pacific to about 110 and 130. Greater China falls to about 96 in fiscal 2025 and then rises to about 123 in fiscal 2026."
+  caption="Apple's net sales by segment, indexed to fiscal 2024 = 100. Greater China is the one that swings."
+  x={{ label: "Fiscal year", fmt: "year" }}
+  y={{ label: "Net sales, fiscal 2024 = 100", fmt: "num", digits: 0 }}
+  series={[
+    { label: "Americas", points: [[2024, 100], [2025, "100 * revenue.americas.FY2025 / revenue.americas.FY2024"], [2026, "100 * revenue.americas.FY2026 / revenue.americas.FY2024"]] },
+    { label: "Europe", points: [[2024, 100], [2025, "100 * revenue.europe.FY2025 / revenue.europe.FY2024"], [2026, "100 * revenue.europe.FY2026 / revenue.europe.FY2024"]] },
+    { label: "Greater China", points: [[2024, 100], [2025, "100 * revenue.greaterChina.FY2025 / revenue.greaterChina.FY2024"], [2026, "100 * revenue.greaterChina.FY2026 / revenue.greaterChina.FY2024"]] },
+    { label: "Rest of Asia Pacific", points: [[2024, 100], [2025, "100 * revenue.restOfAsiaPacific.FY2025 / revenue.restOfAsiaPacific.FY2024"], [2026, "100 * revenue.restOfAsiaPacific.FY2026 / revenue.restOfAsiaPacific.FY2024"]] },
+  ]}
+/>
+
+**Step 1: the dollar.** Of fiscal 2026 net sales of <Apple k="revenue.FY2026" />, <Apple k="revenue.unitedStates.FY2026" /> came from the United States, so <Calc expr="1 - revenue.unitedStates.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> came from abroad, much of it priced in other currencies. When the dollar strengthens against other currencies (its <Term>exchange rate</Term> rises), each euro or yen of sales buys fewer dollars unless Apple raises local prices. <Verify note="Apple's 10-K (Quantitative and Qualitative Disclosures About Market Risk, and the financial instruments note) describes hedging foreign currency exposure with forwards, options and other instruments; check the FY2026 10-K">Apple hedges part of this exposure with currency derivatives</Verify>, which delays the effect rather than removing it.
+
+**Step 2: China.** Greater China brought in <Apple k="revenue.greaterChina.FY2026" />, <Calc expr="revenue.greaterChina.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> of the total, with an operating margin of <Calc expr="operatingIncome.greaterChina.FY2026 / revenue.greaterChina.FY2026" fmt="pct" digits={0} /> before unallocated costs. It is also the most volatile segment: sales changed by <Calc expr="revenue.greaterChina.FY2025 / revenue.greaterChina.FY2024 - 1" fmt="pct" /> in fiscal 2025 and <Calc expr="revenue.greaterChina.FY2026 / revenue.greaterChina.FY2025 - 1" fmt="pct" /> in fiscal 2026. And China is a supply exposure as well as a demand one: <Verify note="Apple's 10-K risk factors state that substantially all of its manufacturing is performed by outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam; check the FY2026 10-K">much of Apple's manufacturing is done by partners in China</Verify>, so trade policy between the US and China reaches both its sales and its costs.
+
+**Step 3: rates.** At the end of fiscal 2026 Apple held <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026" fmt="usd-b" /> of cash and marketable securities against <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" /> of debt, so higher rates raise its net interest income slightly. The larger effect runs through the discount rate on its long stream of future cash: [Module 6](/learn/macro-rates/rates-and-valuations) works out how much its value moves for a one-point change.
+
+**What it means.** A macro investor long the dollar, or short Chinese consumer demand, already owns an Apple-shaped exposure through any index position, and may hedge it. A thematic investor finds Apple in several themes but, at its size, as the incumbent rather than the discovery: whatever the theme adds is a small part of a very large company.
+
+</WorkedExample>
+
+<KeyTakeaways>
+
+- Macro and thematic investing are top-down: they start from the economy or a long-term trend, not from a company.
+- Prices embed a consensus forecast. A macro investor profits only from the gap between her view and that forecast, so the first question is always what is already priced.
+- A trade that gains $$G$$ or loses $$L$$ is worth making if it is right more than $$L/(G+L)$$ of the time. Macro edge lives in asymmetric payoffs as much as in forecasting.
+- A theme's return depends on growth relative to what the price assumes. Paying for a story everyone knows can turn a correct forecast into a poor investment.
+- Apple is a macro asset: most of its sales come from outside the United States, Greater China is its most volatile segment, and its value is sensitive to the discount rate.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A macro trade loses $1 if wrong and gains $4 if right. What is the lowest probability of being right at which it is worth taking?",
+      options: [
+        { text: "Just over 20%", correct: true, why: "Expected profit is 4p − (1 − p), which is positive when p is above 1 / (4 + 1) = 20%." },
+        { text: "Just over 25%", why: "That is 1/4, the loss divided by the gain. The break-even is the loss divided by the gain plus the loss: 1/5." },
+        { text: "Just over 50%", why: "A 50% hit rate is the break-even only when gains and losses are the same size." },
+      ],
+    },
+    {
+      prompt: "Everyone agrees that a theme will grow fast, and a company at its center trades at a very high multiple. Its earnings then grow exactly as everyone expected. What return should a buyer have expected?",
+      options: [
+        { text: "Roughly the return the price implied, not the earnings growth rate", correct: true, why: "If the outcome matches what was priced, the investor earns about the discount rate embedded in the price. Excess return needs growth above expectations." },
+        { text: "The earnings growth rate, since the earnings grew as forecast", why: "That holds only if the multiple stays constant. High multiples usually fall as growth slows, which eats into the return." },
+        { text: "Nothing, because the theme was already known", why: "Being known doesn't make an investment worthless. It sets the price so that the expected return is ordinary, not zero." },
+      ],
+    },
+    {
+      prompt: "A manager expects faster rate cuts than the market prices. Why might she prefer two-year Treasury notes to long-duration growth stocks to express the view?",
+      options: [
+        { text: "The notes track the expected policy path closely, while the stocks also carry earnings and equity risk", correct: true, why: "A clean instrument pays off from the view itself. Growth stocks could fall on bad earnings even if the rate view is right." },
+        { text: "Growth stocks don't respond to interest rates", why: "They respond strongly: they are long-duration assets. The problem is everything else they respond to as well." },
+        { text: "Notes always offer the more asymmetric payoff", why: "Asymmetry depends on what is priced and on the instrument's structure. The case for notes here is clean exposure, not guaranteed asymmetry." },
+      ],
+    },
+  ]}
+/>

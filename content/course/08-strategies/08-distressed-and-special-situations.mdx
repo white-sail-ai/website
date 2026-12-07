@@ -1,0 +1,167 @@
+---
+id: distressed-and-special-situations
+title: Distressed and special situations
+description: How distressed investors buy the claim that becomes the owner (restructuring in and out of court, the fulcrum security, recovery analysis), plus spin-offs, activism and merger arbitrage, and why Apple isn't a candidate.
+estimatedMinutes: 13
+order: 8
+---
+
+A struggling building-products distributor has seen its EBITDA fall by a third, and its debt now trades at three very different prices: the first-lien loan at 85 cents on the dollar, the senior unsecured notes at 30 and the subordinated notes at 5. A distressed-debt fund has one question. If the company restructures, which of those claims ends up owning it, and is that claim cheap?
+
+This lesson gives you the tools to answer: how restructurings work, how to find the claim where the company's value runs out (the fulcrum security), and how to turn a range of values into a recovery for each claim. It also covers special situations, which trade on corporate events rather than distress, and asks what would have to happen before a distressed investor looked at Apple.
+
+## Two strategies built on events
+
+<Term>Distressed debt</Term> is the debt of a company in or close to default, trading far below its face value because the market doubts it will be paid in full. <Term>Special situations</Term>, or event-driven investing, is the broader family of strategies that profit from a specific corporate event: a restructuring, a spin-off, a takeover, an activist campaign. Both replace the question "is this a good company?" with "what will this event do to the value of this particular claim, and when?"
+
+## Thesis
+
+### Distressed: buy the claim that becomes the owner
+
+Holders of troubled debt are often forced or eager to sell: <Verify note="Many funds and vehicles (investment-grade bond funds, insurers under capital rules, CLOs with limits on CCC-rated holdings) must sell or are penalized for holding downgraded or defaulted debt; check CLO indenture practice and insurer risk-based capital rules">many bond funds, insurers and loan vehicles have rules that push them to sell debt once it is downgraded or defaults</Verify>, so prices can fall below what the claims will recover. A restructuring will turn one class of creditors into the new owners, and an investor who buys that class cheaply, and helps steer the process, ends up owning a repaired business for less than it is worth.
+
+### How a restructuring works, in brief
+
+**Out of court,** the company negotiates with its creditors: longer maturities for a higher rate (an amend-and-extend), or new securities worth less than the old ones (an exchange offer). That is fast and cheap but needs consent, and <Verify note="Under the US Trust Indenture Act, section 316(b), changing a bond's core payment terms (principal, interest, maturity) generally requires each affected holder's consent, which lets holdouts block out-of-court bond restructurings; check the statute and the Marblegate decisions">changing a bond's payment terms generally needs the consent of every affected holder</Verify>, so holdouts can block a deal or free-ride on everyone else's concessions.
+
+**In court,** <Verify note="Chapter 11 of the US Bankruptcy Code: automatic stay (section 362); debtor-in-possession financing with priority (section 364); plan of reorganization with classes of claims; a class accepts with at least two-thirds in amount and more than half in number of claims voting (section 1126(c)); confirmation over a dissenting class ('cramdown') if fair and equitable (section 1129(b)); check the Code or a restructuring primer">a US company can file for <Term>Chapter 11</Term>. An automatic stay stops creditors from seizing assets. New <Term>debtor-in-possession financing</Term>, which ranks ahead of existing debt, keeps the business running during the case. The company proposes a plan of reorganization that sorts claims into classes, and each class votes: it accepts if holders of at least two-thirds of the amount and more than half the number of claims voting say yes. The court can confirm a plan over a dissenting class if the plan treats it fairly.</Verify>
+
+The baseline for fair treatment is the <Term>absolute priority rule</Term> from [Fixed income](/learn/markets/fixed-income): no junior class receives anything until every senior class is paid in full. Plans often deviate by negotiation, such as a small "gift" to an out-of-the-money class to buy its votes. Most plans cancel the old shares and hand the new equity to one class of creditors: the one in which the value runs out.
+
+### Special situations: buy the event
+
+- **Spin-offs.** In a <Term>spin-off</Term> a parent distributes a division's shares to its own shareholders as a new listed company. Many new holders never chose it and sell, and <Verify note="Evidence that spun-off companies have outperformed after separation, attributed partly to selling by parent shareholders and index funds that don't want or can't hold the new company (e.g. Cusatis, Miles and Woolridge 1993; McConnell and Ovtchinnikov 2004); results vary by period">some studies found that spun-off companies went on to outperform, an effect attributed partly to that selling</Verify>.
+- **Activism.** An <Term id="activist-investing">activist investor</Term> buys a minority stake and campaigns for change: a sale, a breakup, buybacks, new directors. It seeks a buyout fund's control by persuasion instead of purchase. <Verify note="US investors acquiring more than 5% of a class of a listed company's voting shares with intent to influence control must file Schedule 13D, within five business days under SEC amendments effective 2024; check sec.gov">In the US, an investor that crosses 5% of a company's shares with an intent to influence it must disclose its stake within days on Schedule 13D.</Verify>
+- **Merger arbitrage.** After a takeover is announced, the target trades below the offer price because the deal might fail. A <Term>merger arbitrage</Term> fund buys the target (in a stock deal, shorting the acquirer too) and earns the gap if the deal closes. Suppose the offer is $26, the target trades at $24, and it would fall back to $18 if the deal broke (all assumptions). Ignoring time value, the price implies a probability $$p$$ of closing from $$24 = 26p + 18(1 - p)$$: $$p = (24 - 18)/(26 - 18)$$, or <Calc expr="(24 - 18) / (26 - 18)" fmt="pct" digits={0} />. The bet is that the true probability is higher; the payoff, a small gain usually and a large loss occasionally, has the shape of selling insurance.
+
+## Edge
+
+- **Legal and process skill.** Recoveries are decided by credit agreements, bond indentures and a court process. Reading which assets secure which loan, or which debts may be added ahead of yours, is most of the work.
+- **Valuation under stress.** Estimating what a business is worth when customers, suppliers and staff are deciding whether to leave.
+- **Willingness to own what others must sell.** The forced selling in the thesis is the source of the discount.
+- **Activity.** A distressed fund can join the creditors' committee, provide the debtor-in-possession loan, negotiate the plan and take board seats. It isn't a price-taker in the way a bondholder in a healthy company is.
+- **Patience.** Restructurings take months or years, and the claims are illiquid along the way.
+
+## Data used
+
+- **Documents:** credit agreements and indentures (security, covenants, what new debt may rank ahead), the full capital structure and maturity schedule, and, once the case starts, court filings: the company's first-day declaration, the disclosure statement, the plan.
+- **Cash:** the 13-week cash flow forecast that every distressed company and its lenders live by, and the liquidity it leaves.
+- **Prices:** quotes for each loan and bond, and credit default swaps where they trade.
+- **Value evidence:** comparable companies, precedent restructurings in the sector, recovery rates by seniority, appraisals of the collateral.
+
+## Decision process
+
+The process has two steps: estimate the value of the business in a restructuring, then run that value through the waterfall to see what each claim recovers, and compare each recovery with the claim's price.
+
+### Finding the fulcrum
+
+The <Term>fulcrum security</Term> is the most senior class that isn't paid in full at the estimated value. Everything above it is covered; everything below it gets nothing; it receives whatever is left, usually as the new equity. That makes it the claim that controls the restructuring and the one most sensitive to the value estimate.
+
+<WorkedExample title="The distributor's waterfall">
+
+**Assumptions** (all hypothetical, $ millions). EBITDA has fallen from 150 to 100. The company owes 500 of first-lien loans (a revolving credit line and a term loan, secured on its assets), 300 of senior unsecured notes and 150 of subordinated notes: 950 in all, 9.5x its current EBITDA. In a restructuring the business is valued at 6.5x EBITDA, <Calc expr="6.5 * 100" />, and the costs of the restructuring (advisers, court) are 30, paid first.
+
+**Step 1: run the waterfall.** Value available after costs: <Calc expr="650 - 30" />.
+
+- First-lien loans: owed 500, paid 500, a recovery of 100%. Value left: <Calc expr="620 - 500" />.
+- Senior unsecured notes: owed 300, paid 120, a recovery of <Calc expr="120 / 300" fmt="pct" digits={0} />. Value left: 0.
+- Subordinated notes: owed 150, paid nothing. Old equity: nothing.
+
+**Step 2: name the fulcrum.** The senior notes are the first class not paid in full, so they are the fulcrum. A typical plan leaves the first-lien loans in place and gives the noteholders 100% of the new equity, worth 620 − 500 = 120, or 40 cents per dollar of notes.
+
+**Step 3: compare with prices.** The notes trade at 30 against a recovery of 40, a gain of <Calc expr="40 / 30 - 1" fmt="pct" digits={0} /> if the value estimate is right. The first lien at 85 earns <Calc expr="100 / 85 - 1" fmt="pct" digits={1} /> plus interest unless value after costs falls below 500. The subordinated notes at 5 are an option on a higher value, or on a gift.
+
+**Step 4: the upside, which only the fulcrum has.** Suppose EBITDA recovers to 120 within two years at the same 6.5x. The business is worth <Calc expr="6.5 * 120" />, the noteholders' equity <Calc expr="6.5 * 120 - 500" />, or <Calc expr="(6.5 * 120 - 500) / 300 * 100" digits={1} /> cents per dollar of notes bought at 30: <Calc expr="(6.5 * 120 - 500) / 300 / 0.30" fmt="x" digits={2} />, an IRR of <Calc expr="((6.5 * 120 - 500) / 300 / 0.30)^(1/2) - 1" fmt="pct" digits={0} />. The first lien still gets par.
+
+</WorkedExample>
+
+<Figure caption="The distributor's capital structure in a restructuring, in $ millions. Value fills the claims from the most senior down; it runs out inside the senior notes, which are the fulcrum and become the new owners." alt="Diagram of a capital structure as a vertical stack, most senior at the top: restructuring costs of 30, first-lien loans of 500, senior unsecured notes of 300, subordinated notes of 150, and old equity at the bottom. A bar beside it shows enterprise value of 650. Value fills the stack from the top and runs out partway through the senior notes. Recoveries: costs 100%, first lien 100%, senior notes 120 of 300 or 40%, marked as the fulcrum, subordinated notes 0%, old equity wiped out.">
+  <FulcrumWaterfall />
+</Figure>
+
+### Recovery analysis
+
+Nobody knows the value of a business in restructuring, so a careful investor runs the waterfall across a range. With the same claims and costs:
+
+| Enterprise value | First lien | Senior notes | Subordinated notes | Old equity | Fulcrum |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| <Calc expr="450" /> | <Calc expr="(450 - 30) / 500" fmt="pct" digits={0} /> | 0% | 0% | 0 | First lien |
+| <Calc expr="550" /> | 100% | <Calc expr="(550 - 30 - 500) / 300" fmt="pct" digits={0} /> | 0% | 0 | Senior notes |
+| <Calc expr="650" /> | 100% | <Calc expr="(650 - 30 - 500) / 300" fmt="pct" digits={0} /> | 0% | 0 | Senior notes |
+| <Calc expr="750" /> | 100% | <Calc expr="(750 - 30 - 500) / 300" fmt="pct" digits={0} /> | 0% | 0 | Senior notes |
+| <Calc expr="850" /> | 100% | 100% | <Calc expr="(850 - 30 - 800) / 150" fmt="pct" digits={0} /> | 0 | Subordinated notes |
+
+Across a wide band of values the notes stay the fulcrum, and their recovery swings from 7% to 73%. That swing is why distressed investors fight over the fulcrum, and why each class argues for the value that suits it: senior lenders for a low one, junior classes for a high one.
+
+<EngineersLens title="The fulcrum is the only tranche with a gradient">
+
+In [Fixed income](/learn/markets/fixed-income) each claim's payoff was a clipped ReLU of the firm's value $$V$$: a claim of size $$F$$ behind claims totaling $$A$$ receives $$\min(\max(V - A, 0), F)$$. Take the derivative with respect to $$V$$. It is zero for claims above the value (already saturated at $$F$$) and for claims below it (still at zero), and one for exactly one claim: the fulcrum. Every marginal dollar of value, and every argument about value, lands there. That is why the fulcrum behaves like equity even though it is called debt.
+
+The analogy breaks in two places. Priority isn't enforced like a sort order: plans are negotiated, and gifts and settlements move value across the boundaries. And $$V$$ is not an input read from a sensor. It is an estimate that the classes argue over, and the court picks one.
+
+</EngineersLens>
+
+## Typical return profile
+
+Distressed returns are lumpy, slow and cyclical. A position can sit for a year or more while a case proceeds, and its value moves in jumps when a plan is filed, a valuation is ruled on or the company emerges. The opportunity set swells when <Verify note="Corporate default rates rise sharply in recessions (e.g. 2001-02, 2008-09, 2020); check Moody's or S&P annual default studies">default rates jump in recessions</Verify> and shrinks in good years, so distressed funds often raise money in calm times to deploy it in bad ones. Senior secured claims bought near par behave like high-yield loans; fulcrum claims behave like equity in a levered, damaged business, with wide outcomes. Special situations differ by event: merger arbitrage makes many small gains and occasional large losses, activism is concentrated in a few campaigns.
+
+## Apple through this lens
+
+Distressed investors start with three numbers for any company, and the hypothetical distributor shows them:
+
+- **Liquidity runway:** cash plus undrawn credit lines, divided by monthly cash burn. With 25 of cash and 35 undrawn on its revolver, burning 5 a month, the distributor has <Calc expr="(25 + 35) / 5" fmt="num" /> months.
+- **The maturity wall:** debt coming due within a year or two, against that liquidity. If its 300 of notes mature in 18 months, the distributor must refinance at 9.5x leverage, which no lender will offer, so the restructuring starts before the notes are due.
+- **Covenant headroom:** how far EBITDA can fall before a maintenance covenant trips. At leverage of 5.0x under a 6.5x cap, EBITDA can fall $$1 - 5.0/6.5$$, or <Calc expr="1 - 5 / 6.5" fmt="pct" digits={0} />, before a breach hands control to the lenders.
+
+<WorkedExample title="Apple on the distressed investor's three tests">
+
+**Runway.** Apple burns no cash: operating cash flow in fiscal 2026 was <Apple k="cfo.FY2026" />. Cash alone, <Apple k="cash.FY2026" />, covered the debt due within a year, <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026" fmt="usd-b" /> of commercial paper and current term debt, <Calc expr="cash.FY2026 / (commercialPaper.FY2026 + termDebtCurrent.FY2026)" fmt="x" /> over.
+
+**Maturities.** Cash and marketable securities of <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026" fmt="usd-b" /> covered all of its debt, <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" />, <Calc expr="(cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026)" fmt="x" digits={2} /> over. Debt was <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (operatingIncome.FY2026 + da.FY2026)" fmt="x" digits={2} /> EBITDA, against the distributor's 9.5x.
+
+**Covenants.** <Verify note="Investment-grade corporate bonds, including Apple's notes, generally carry no financial maintenance covenants, only limited covenants such as restrictions on liens and on mergers; check the indenture and prospectus supplements for Apple's notes on SEC EDGAR">Like most investment-grade bonds, Apple's carry no financial maintenance covenants to trip.</Verify> Its senior unsecured rating is <Apple k="market.creditRating" />.
+
+**Verdict.** On every test Apple is the opposite of a candidate: an <Term>investment-grade</Term> company with net cash.
+
+</WorkedExample>
+
+What would have to change? Operating cash flow would have to collapse and stay down while Apple borrowed heavily, say to keep buying back shares, until its cash was gone and its leverage high, and then lenders would have to refuse to refinance it. Long before that it would be downgraded to high yield. The value of the exercise is the checklist, not the verdict: runway, maturities and covenant headroom can be computed for any company from its filings, quarter by quarter.
+
+<KeyTakeaways>
+
+- Distressed investors buy the debt of troubled companies below what it will recover, aiming for the class that a restructuring turns into the owner. Special-situations investors trade on events: spin-offs, activism, takeovers.
+- Restructurings happen out of court, by consent, or in Chapter 11, where classes vote on a plan and the absolute priority rule is the baseline for fairness.
+- The fulcrum security is the most senior class not paid in full at the estimated value. It usually receives the new equity, and it is the only claim whose recovery moves dollar for dollar with value.
+- Run the waterfall across a range of values: recoveries above the fulcrum barely move, those below stay at zero, and the fulcrum's swing is where the risk and the opportunity are.
+- For any company, watch liquidity runway, the maturity wall and covenant headroom. Apple passes all three by a wide margin, which is why it is a supplier of capital, not a restructuring candidate.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A company's value after restructuring costs is $400M. It owes $250M of first-lien loans, $200M of second-lien loans and $150M of unsecured notes. Which class is the fulcrum security?",
+      options: [
+        { text: "The second-lien loans", correct: true, why: "First lien takes 250, leaving 150 for the second lien's 200: a 75% recovery. It is the most senior class not paid in full, so it is the fulcrum, and it would usually receive the new equity." },
+        { text: "The first-lien loans", why: "They are paid in full, so extra value doesn't change their recovery. The fulcrum is the first class that isn't covered." },
+        { text: "The unsecured notes", why: "At $400M nothing reaches them. They would become the fulcrum only if the value rose above $450M." },
+      ],
+    },
+    {
+      prompt: "Why does the fulcrum class usually end up owning the reorganized company?",
+      options: [
+        { text: "Classes above it are paid in full and classes below get nothing, so the residual value, the new equity, goes to it", correct: true, why: "Under absolute priority the seniors are covered by cash or reinstated debt, the juniors are out of the money, and what remains is the equity of the reorganized business." },
+        { text: "Courts give control to whichever creditors hold the most debt", why: "Control follows the waterfall, not the size of the claim. A large class that is paid in full gets its money back, not the company." },
+        { text: "The fulcrum is always the most junior debt", why: "It can be any class, including a first-lien loan when value is low. It is defined by where the value runs out." },
+      ],
+    },
+    {
+      prompt: "A takeover offer is $50 a share. The target trades at $46 and would fall to $36 if the deal broke. Ignoring time value, what probability of completion does the price imply?",
+      options: [
+        { text: "About 71%", correct: true, why: "Solve 46 = 50p + 36(1 − p): p = (46 − 36) / (50 − 36) = 10 / 14, about 71%." },
+        { text: "About 92%", why: "That is the price divided by the offer, 46 / 50. It ignores where the price would fall if the deal failed." },
+        { text: "About 29%", why: "That is the implied probability that the deal fails, 1 − 71%." },
+      ],
+    },
+  ]}
+/>

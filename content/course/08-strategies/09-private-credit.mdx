@@ -1,0 +1,196 @@
+---
+id: private-credit
+title: Private credit
+description: Direct lending and unitranche loans to mid-market companies; maintenance and incurrence covenants; the yield build-up from base rate, spread and discount; expected loss and the spread a lender needs; why the market grew, its risks, and how Apple's borrowing differs.
+estimatedMinutes: 13
+order: 9
+---
+
+A direct-lending fund is offered a five-year loan of <Calc expr="150e6" fmt="usd-m" /> to a testing and inspection company that a buyout fund is acquiring. The company earns <Calc expr="30e6" fmt="usd-m" /> of EBITDA, so the loan is 5.0x EBITDA. It is priced at the benchmark short-term rate plus 5.75%, issued at 98 cents on the dollar, with a covenant capping leverage at 6.5x. The fund's credit committee wants three numbers before it says yes: what the loan yields, how much it should expect to lose to defaults, and how far EBITDA can fall before the covenant trips.
+
+This lesson gives you all three, through the module's template: the lender's thesis and edge, the data it reads, how it decides, and what its returns look like. It ends by contrasting the testing company's loan with the way Apple borrows.
+
+## What private credit lends
+
+<Term>Private credit</Term> is lending by non-bank investors, mostly funds, that negotiate loans directly with borrowers and hold them rather than selling them on. Its largest part is <Term>direct lending</Term>: senior loans, secured on the borrower's assets, to mid-market companies, most of them owned by buyout funds. The loans pay a floating rate, a benchmark plus a fixed spread. In the US the benchmark is now usually <Verify note="SOFR (the Secured Overnight Financing Rate, published by the New York Fed) replaced USD LIBOR as the standard benchmark for US floating-rate loans, with LIBOR's USD panel ending in June 2023; check newyorkfed.org and the ARRC">SOFR, the Secured Overnight Financing Rate, which replaced LIBOR</Verify>.
+
+## Thesis
+
+Lend to companies that banks no longer serve well, at a higher spread than comparable public debt pays, in exchange for three things the lender gives up or provides: liquidity (the loan can't be sold easily), simplicity (each loan is negotiated) and, for the borrower, certainty and speed. Keep losses low through seniority, security, covenants and close monitoring, and hold to maturity.
+
+### Why the market grew
+
+<Verify note="Drivers of private credit's growth after 2008: higher bank capital and liquidity requirements under Basel III; the 2013 US Interagency Guidance on Leveraged Lending, which discouraged banks from loans above roughly 6x leverage; bank consolidation and retreat from mid-market lending; demand from buyout sponsors for speed and certainty; investor demand for floating-rate yield in a low-rate decade. Check Federal Reserve, IMF Global Financial Stability Report (April 2024) and BIS analyses of private credit">After 2008, rules on bank capital and liquidity made holding risky corporate loans more expensive for banks, and US regulators' 2013 guidance discouraged them from lending at high multiples of EBITDA. Banks moved away from lending to and holding mid-market loans. Buyout funds, growing fast, wanted lenders who could commit quickly and certainly, without a syndication that might fail, and pension funds and insurers wanted floating-rate income when bond yields were low. Funds stepped into the gap.</Verify>
+
+### The unitranche
+
+A buyout used to be financed with layers: a cheaper senior loan and a more expensive junior one, each with its own lenders and documents. A <Term>unitranche</Term> loan replaces the layers with one loan, one set of documents and one blended rate, often from a single lender or a small club. <Verify note="Unitranche lenders often divide the loan among themselves into 'first-out' and 'last-out' pieces through an agreement among lenders, invisible to the borrower; check a law-firm or rating-agency primer on unitranche structures">The lenders may still split it privately into a first-out and a last-out piece, with different rates and priority, through an agreement the borrower never sees.</Verify> The borrower pays a little more than the senior rate and gets speed and a single counterparty.
+
+## Edge
+
+- **Origination.** Buyout funds do many deals and return to lenders who closed quickly and were reasonable in a bad quarter. Relationships with sponsors are the deal flow.
+- **Underwriting and documents.** The loan is negotiated, so the lender writes its own protections: security, covenants, limits on what the borrower may do.
+- **Information.** A direct lender receives monthly accounts and talks to management. A bondholder in a public company reads quarterly filings.
+- **Control in stress.** With one lender or a small club at the table, a problem is fixed by amendment in weeks; a bond held by thousands can't be renegotiated that way.
+- **Matched capital.** Closed-end funds, insurers and other long-term holders can carry loans they can't sell.
+
+## Data used
+
+The borrower's quality-of-earnings report and monthly accounts; the sponsor's model and value creation plan, read skeptically; the collateral; quarterly compliance certificates once the loan is made; the forward curve for the base rate; pricing on comparable loans; default and recovery histories by sector and seniority; and the sponsor's own record of supporting its companies in bad times.
+
+## Decision process
+
+### Covenants: the lender's early warning
+
+[LBO basics](/learn/valuation/lbo-basics) introduced <Term>covenants</Term>, conditions written into a loan. A maintenance covenant is tested every quarter whether or not the borrower does anything, typically a maximum ratio of debt to EBITDA. An incurrence covenant is tested only when the borrower acts, for example to borrow more or pay a dividend. Maintenance covenants give a direct lender its seat at the table: a breach lets it reprice the loan, demand fresh equity from the sponsor or, in the end, take control, before the company runs out of cash.
+
+The lender sets a maintenance covenant with a cushion. If debt $$D$$ is fixed and the cap is $$L_{\max}$$ times EBITDA, a breach happens when EBITDA falls to $$D/L_{\max}$$. With leverage today of $$L = D/\text{EBITDA}$$, the fall it can absorb is
+
+$$
+\text{cushion} = 1 - \frac{D / L_{\max}}{\text{EBITDA}} = 1 - \frac{L}{L_{\max}}
+$$
+
+For the testing company, $$1 - 5.0/6.5$$, or <Calc expr="1 - 5 / 6.5" fmt="pct" digits={0} />: EBITDA can fall by about a quarter before the lender gets a say. <Verify note="Maintenance covenants in direct-lending loans are commonly set with an EBITDA cushion of roughly 25% to 35% to the sponsor's base case; check direct-lending market commentary (e.g. law-firm deal surveys, Proskauer or Lincoln International private credit reports)">Cushions of 25% to 35% are common in direct lending.</Verify>
+
+### The yield build-up
+
+A floating-rate loan's yield has three layers: the base rate, the spread, and fees. The most common fee is an <Term>original issue discount</Term> (OID): the lender pays less than face value at the start (here 98) and is repaid 100, so the 2-point discount is extra return.
+
+<WorkedExample title="What the testing company's loan yields">
+
+**Assumptions.** The base rate stays at 4.0% (an assumption for the example; check today's SOFR on FRED, series SOFR). Spread 5.75%. OID of 2 points. The loan has a five-year maturity, but <Verify note="Leveraged-loan market convention quotes yields assuming the loan is repaid after about three years (yield to three-year), because most loans are refinanced or repaid early; check LCD or a leveraged-loan primer">lenders conventionally assume it will be repaid after about three years, because most such loans are refinanced early</Verify>.
+
+**Step 1: the coupon.** 4.0% + 5.75% = <Calc expr="4% + 5.75%" fmt="pct" digits={2} /> a year on the face value.
+
+**Step 2: the quick yield.** Spread the 2 points of OID over three years and add them: <Calc expr="4% + 5.75% + 2% / 3" fmt="pct" digits={2} />. This is how loans are usually quoted.
+
+**Step 3: the exact yield.** The precise answer is the discount rate at which three years of coupons plus the 100 repaid at the end are worth the 98 paid, the <Term>yield to maturity</Term> of [Fixed income](/learn/markets/fixed-income) with annual payments:
+
+$$
+98 = \sum_{t=1}^{3} \frac{9.75}{(1+y)^t} + \frac{100}{(1+y)^3}
+$$
+
+Solving numerically gives $$y \approx 10.56\%$$. Check: at that rate the right-hand side is <Calc expr="9.75 / 1.1056 + 9.75 / 1.1056^2 + 109.75 / 1.1056^3" digits={2} />. The quick method is close; it understates slightly because it ignores that the discount is earned on 98, not 100.
+
+</WorkedExample>
+
+<Term>Floating rates</Term> move interest-rate risk from the lender to the borrower. If SOFR rises, the lender's income rises with it, and the borrower's interest bill rises too. That shows up in the borrower's interest coverage, which is the lender's next problem:
+
+<FunctionChart
+  alt="Line chart of the testing company's EBITDA divided by its interest bill, as the base rate rises from 0% to 6%, with 150 of debt at the base rate plus 5.75% and EBITDA of 30. Coverage falls from about 3.5x at a 0% base rate to about 2.6x at 2%, 2.1x at 4%, 1.9x at 5% and 1.7x at 6%."
+  caption="Interest coverage of the hypothetical testing company as the base rate rises. The lender earns more; the same loan to the same business gets riskier."
+  x={{ name: "s", min: 0, max: 0.06, label: "Base rate", fmt: "pct", digits: 0 }}
+  y={{ label: "EBITDA / interest", fmt: "x", digits: 1, min: 0 }}
+  fns={[{ expr: "30 / (150 * (s + 5.75%))", label: "Interest coverage" }]}
+  markers={[{ x: 0.02, label: "2%" }, { x: 0.05, label: "5%" }]}
+/>
+
+### Expected loss and the spread a lender needs
+
+[Fixed income](/learn/markets/fixed-income) gave the expected yearly loss on a loan as the <Term>probability of default</Term> times the share lost when default happens, the <Term>loss given default</Term>, which is one minus the recovery rate: $$EL = p \times (1 - R)$$. It is worth seeing why that is also, almost exactly, the spread that just breaks even.
+
+<Derivation title="The break-even spread">
+
+A lender can earn the risk-free rate $$r_f$$ for one year, or lend at rate $$y$$ to a borrower who defaults with probability $$p$$. If it defaults, the lender recovers a fraction $$R$$ of what it is owed. Assume the lender cares only about expected value. The two are equally good when
+
+$$
+(1 - p)(1 + y) + p\,R\,(1 + y) = 1 + r_f
+$$
+
+Collect the terms in $$1 + y$$:
+
+$$
+(1 + y)\,\bigl(1 - p(1 - R)\bigr) = 1 + r_f \quad\Rightarrow\quad 1 + y = \frac{1 + r_f}{1 - p(1 - R)}
+$$
+
+For small $$p(1 - R)$$, $$1/(1 - x) \approx 1 + x$$, and dropping the product of two small terms leaves
+
+$$
+y - r_f \approx p\,(1 - R) = EL
+$$
+
+The spread that only breaks even equals the expected loss. Anything above it pays for bearing the risk that losses come in bad years, for illiquidity and for the lender's own costs.
+
+</Derivation>
+
+Suppose the testing company has a 2.5% annual chance of default and the lender would recover 60% (assumptions). Expected loss is <Calc expr="2.5% * (1 - 60%)" fmt="pct" digits={2} /> a year. With $$r_f$$ at 4.0%, the exact break-even rate from the derivation is <Calc expr="(1 + 4%) / (1 - 2.5% * (1 - 60%)) - 1" fmt="pct" digits={2} />, a spread of <Calc expr="(1 + 4%) / (1 - 2.5% * (1 - 60%)) - 1 - 4%" fmt="pct" digits={2} />. The 5.75% on offer leaves about <Calc expr="5.75% - 2.5% * (1 - 60%)" fmt="pp" digits={2} /> above expected loss to pay for illiquidity, for losses arriving in clusters, for the fund's fees, and as profit.
+
+Now the what-if. In a recession, suppose the default probability doubles to 5% and recovery falls to 45%, because collateral is worth less when everyone is selling. Expected loss becomes <Calc expr="5% * (1 - 45%)" fmt="pct" digits={2} />, almost three times as much. The spread was fixed when the loan was made.
+
+<Figure caption="The hypothetical loan's yield, built up and then spent. Left: base rate, spread and the discount amortized over three years. Right: the same yield as what it pays for: the risk-free rate, the expected loss, and the compensation left for risk, illiquidity, fees and profit." alt="Two stacked bars of the same height, 10.42%. The left bar: base rate 4.00%, spread 5.75%, original issue discount spread over three years 0.67%. The right bar: risk-free rate 4.00%, expected loss of 2.5% default probability times 40% loss, 1.00%, and the remaining 5.42% for bearing risk, illiquidity, the fund's fees and profit.">
+  <YieldBuildUp />
+</Figure>
+
+## Typical return profile
+
+Direct lending returns are mostly income: steady quarterly interest that rises and falls with the base rate, with losses that arrive in clusters when the economy turns. The payoff is concave. The best case is being repaid with interest; the worst is losing the loss-given-default share of principal. Reported returns look smoother still, because the loans don't trade and are valued by <Term>mark-to-model</Term>; [Public vs. private markets](/learn/markets/public-vs-private) shows how much volatility that hides.
+
+The risks follow from the structure:
+
+- **Illiquidity.** The loans can't be sold quickly at a fair price. <Verify note="Some semi-liquid private credit vehicles (non-traded BDCs and interval funds) limit redemptions to a percentage of assets per quarter and can gate withdrawals; check SEC filings of non-traded BDCs">Funds that promise investors periodic withdrawals can limit, or gate, them when many investors ask at once.</Verify>
+- **Mark-to-model.** The value of a stressed loan is an estimate, often made by the manager that earns fees on it.
+- **Rate shocks.** The chart above: higher base rates raise the lender's income and erode the borrower's coverage, turning interest-rate risk into credit risk.
+- **Loosening terms.** <Verify note="As competition among direct lenders and with the syndicated loan market has grown, some larger direct-lending deals have been made with fewer or looser maintenance covenants (covenant-lite) and more payment-in-kind (PIK) interest; check Moody's, Fitch or IMF analyses of private credit">As competition among lenders grows, some loans are made with looser covenants and with interest that may be paid in kind.</Verify> <Term>Payment-in-kind</Term> interest is added to the loan instead of paid in cash, and a borrower switching to it is an early sign of stress.
+
+<EngineersLens title="A loan is a small premium against a rare large loss">
+
+A lender's payoff is the payoff of an insurer: collect a premium (the spread) every quarter, and occasionally pay a large claim (the loss given default). Expected loss is the mean of a highly skewed distribution, most of whose mass sits at zero. That makes the track record treacherous. A portfolio with a 2.5% default rate per loan per year can go several good years with almost no defaults, and the sample mean of a skewed variable is a poor estimator of its tail. A few calm years of data say little about a recession, the way a service that hasn't failed in staging tells you little about its behavior at peak load.
+
+Where the analogy breaks: an insurer can't stop the hurricane, but a lender with maintenance covenants can act before the loss, taking a seat at the table while the business still has value. Covenants make the payoff less like a pure short put and more like one with an early-warning trigger.
+
+</EngineersLens>
+
+## Apple through this lens
+
+Apple doesn't borrow from private credit funds. It borrows in the public bond market and through commercial paper, and the contrast shows what private credit is for.
+
+| | Apple | The testing company |
+| --- | --- | --- |
+| Lender | thousands of bond and commercial-paper investors | one direct lender or a small club |
+| Security | unsecured | secured on all assets |
+| Rate | <Verify note="Apple's term debt consists mostly of fixed-rate notes, with some floating-rate notes historically; check the debt footnote of Apple's FY2026 10-K">mostly fixed coupons</Verify> | floating, base rate + 5.75% |
+| Covenants | no financial maintenance covenants | maximum leverage, tested quarterly |
+| Debt / EBITDA | <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (operatingIncome.FY2026 + da.FY2026)" fmt="x" digits={2} /> | 5.00x |
+| Credit rating | <Apple k="market.creditRating" /> | unrated |
+| In a bad quarter | nothing is tested | the lender gets a call |
+
+At the end of fiscal 2026 Apple owed <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" />, including <Apple k="commercialPaper.FY2026" /> of commercial paper, against <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026" fmt="usd-b" /> of cash and marketable securities. It is a lender too: much of that portfolio is other issuers' debt. Everything private credit sells to the testing company (speed, certainty, confidentiality, a lender who will negotiate) is worth little to a borrower that can raise money from the whole public market at a spread a mid-market company never sees. Private credit exists for borrowers that the public market can't price cheaply: too small, too levered, too private.
+
+<KeyTakeaways>
+
+- Direct lenders make senior, secured, floating-rate loans to mid-market companies, mostly sponsor-owned, often as a single unitranche loan, and hold them to maturity.
+- The market grew as banks stepped back after 2008 and as buyout funds valued speed and certainty. Lenders are paid for illiquidity, complexity and the certainty they give borrowers.
+- Yield = base rate + spread + fees; an OID adds roughly its points divided by the expected life. The exact yield is the discount rate that equates the cash flows with the price paid.
+- Expected loss = probability of default × loss given default, and the break-even spread is about equal to it. The rest of the spread pays for risk, illiquidity and costs, and expected loss can triple in a recession.
+- The main risks are illiquidity, model-based marks, rate shocks that erode borrowers' coverage, and loosening terms. Apple borrows unsecured in public markets with no maintenance covenants: the opposite profile.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A loan pays a base rate of 5% plus a 6% spread and is issued at 97. Using the usual three-year convention, what is its approximate yield?",
+      options: [
+        { text: "About 12%", correct: true, why: "5% + 6% + 3 points / 3 years = 12%. The discount is earned over the loan's expected life, not in one year." },
+        { text: "About 14%", why: "That adds the whole 3-point discount as if it were earned in one year." },
+        { text: "About 11%", why: "That forgets the discount. Paying 97 for a claim on 100 is extra return." },
+      ],
+    },
+    {
+      prompt: "A borrower's EBITDA falls 30% in a downturn. It borrows nothing new and pays no dividends. Which covenant can trip?",
+      options: [
+        { text: "A maintenance covenant capping debt to EBITDA", correct: true, why: "Maintenance covenants are tested every quarter regardless of what the borrower does, so falling EBITDA alone can breach one." },
+        { text: "An incurrence covenant on new borrowing", why: "Incurrence covenants are tested only when the borrower takes an action such as borrowing more. A borrower that does nothing can't trip one." },
+        { text: "Neither, because covenants test only interest payments", why: "Covenants commonly test leverage and coverage ratios, not only whether interest is paid. That is what lets a lender act before a payment is missed." },
+      ],
+    },
+    {
+      prompt: "A portfolio of loans has a 3% annual default probability and a 60% recovery rate. What is the expected loss per year?",
+      options: [
+        { text: "1.2%", correct: true, why: "Expected loss = 3% × (1 − 60%) = 1.2%. The lender loses 40% of the loan in a default that happens 3% of the time." },
+        { text: "1.8%", why: "That multiplies by the recovery rate (60%) instead of the loss given default (40%)." },
+        { text: "3.0%", why: "That assumes nothing is recovered in a default. Secured lenders usually recover a large share." },
+      ],
+    },
+  ]}
+/>

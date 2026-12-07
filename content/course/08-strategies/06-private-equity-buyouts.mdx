@@ -1,0 +1,159 @@
+---
+id: private-equity-buyouts
+title: Private equity and buyouts
+description: How a buyout fund decides, from the value creation plan (operations, add-ons, multiple arbitrage, leverage) to why the mid-market differs from mega-buyouts, how limited partners see the returns, and why no fund could buy Apple.
+estimatedMinutes: 13
+order: 6
+---
+
+A mid-market buyout firm is looking at a family-owned maker of industrial packaging with <Calc expr="20e6" fmt="usd-m" /> of EBITDA. The founder wants to retire, a banker is running a small auction, and the firm thinks it can win at 8 times EBITDA. It also thinks that in five years, with a new finance team, two smaller competitors bolted on and a bigger, better-run business to sell, a buyer would pay 10 times. Should it believe its own plan, and which parts of the plan does it actually control?
+
+This lesson describes the buyout fund through the module's template: thesis, edge, data, decision process and returns. It recaps the deal math from Module 4, adds the view the fund's own investors see, and ends with a company no buyout fund can buy.
+
+## The deal math, recapped
+
+A buyout fund is a <Term>private equity</Term> fund that buys control of mature companies, mostly with borrowed money: a <Term>leveraged buyout</Term> (LBO). The fund, the sponsor, writes the equity check; the company borrows the rest against its own cash flows. [LBO basics](/learn/valuation/lbo-basics) derived the sponsor's gain, with $$m$$ the EV/EBITDA multiple and $$D$$ net debt at entry (0) and exit (T):
+
+$$
+E_T - E_0 = m_0\,(\text{EBITDA}_T - \text{EBITDA}_0) + (m_T - m_0)\,\text{EBITDA}_T + (D_0 - D_T)
+$$
+
+The business earns more, the market pays a higher multiple for it, or its cash repays debt. Leverage isn't a fourth source: it makes each dollar of gain or loss larger relative to a smaller check.
+
+## Thesis
+
+Buy control of a business whose cash flows are steady enough to carry debt, at a price that doesn't already assume the improvements; make them over <Verify note="Typical holding periods of buyout-backed companies, roughly three to seven years with a median around five; check PitchBook or Preqin holding-period data">roughly three to seven years</Verify>; sell to a buyer who pays for the better business.
+
+The thesis is written down as a <Term>value creation plan</Term>: specific changes, each with an owner, a date and an expected effect on EBITDA, cash or the exit price. It pulls four levers.
+
+1. **Operational improvement.** Pricing, a real sales team, better purchasing, fewer sites, less inventory, faster collection: the first term of the equation, and the cash behind the third.
+2. **Add-on acquisitions.** Buy smaller competitors and fold them into the first company, the platform. <Verify note="Smaller private companies are generally acquired at lower EV/EBITDA multiples than larger ones in the same industry (the size discount); check precedent-transaction data by deal size, e.g. PitchBook or GF Data">Small companies usually sell at lower multiples than larger ones in the same industry</Verify>, so an <Term>add-on acquisition</Term> bought below the platform's multiple creates value the day it closes. A platform plus many add-ons is called buy-and-build.
+3. **Multiple arbitrage.** Sell at a higher multiple than you paid, because the business is now bigger, more diversified and less dependent on its founder. <Term>Multiple arbitrage</Term> is the equation's second term, and the lever the sponsor controls least: the exit multiple also depends on interest rates and the market in the year of sale.
+4. **Leverage.** Debt shrinks the equity check, and the business's cash repays it. It creates no value in the business; it concentrates gains and losses on a smaller base.
+
+<WorkedExample title="A value creation plan, in numbers">
+
+**Assumptions** (all hypothetical, $ millions). The packaging company is bought at 8.0x EBITDA of 20, an enterprise value of <Calc expr="8 * 20" />, with 4.5x EBITDA of debt, <Calc expr="4.5 * 20" />, so the fund invests <Calc expr="8 * 20 - 4.5 * 20" />. Organic EBITDA growth is 5% a year, and a purchasing and pricing program adds 3 a year by year 3. In year 2 the platform buys two competitors with combined EBITDA of 10 at 6.0x, <Calc expr="6 * 10" />, paid with 30 of new debt and 30 of new equity. Cash flow after interest repays 50 of debt over five years ([LBO basics](/learn/valuation/lbo-basics) builds such a schedule). Exit is after five years at 10.0x.
+
+**Step 1: the exit.** Year-5 EBITDA is <Calc expr="20 * 1.05^5" digits={1} /> from the platform, plus 3 from the program, plus 10 from the add-ons: <Calc expr="20 * 1.05^5 + 3 + 10" digits={1} />. At 10.0x the company sells for <Calc expr="10 * (20 * 1.05^5 + 3 + 10)" digits={1} />. Debt is 90 + 30 − 50 = 70, so the fund receives <Calc expr="10 * (20 * 1.05^5 + 3 + 10) - 70" digits={1} /> for the 100 it put in: a MOIC of <Calc expr="(10 * (20 * 1.05^5 + 3 + 10) - 70) / 100" fmt="x" digits={2} />. With 70 invested at the start and 30 in year 2, the IRR is about 29.1%: discounting the flows at that rate gives an NPV of <Calc expr="-70 - 30 / 1.2907^2 + (10 * (20 * 1.05^5 + 3 + 10) - 70) / 1.2907^5" digits={1} />.
+
+**Step 2: where the gain of <Calc expr="10 * (20 * 1.05^5 + 3 + 10) - 70 - 100" digits={1} /> came from.** Operations at the entry multiple, 8.0 × (<Calc expr="20 * 1.05^5 + 3" digits={1} /> − 20) = <Calc expr="8 * (20 * 1.05^5 + 3 - 20)" digits={1} />. Add-ons worth 8.0 × 10 = 80 at the platform's multiple, for a cost of 60: <Calc expr="8 * 10 - 60" digits={1} />. Two turns of multiple expansion on the whole exit EBITDA: <Calc expr="(10 - 8) * (20 * 1.05^5 + 3 + 10)" digits={1} />. Debt repaid: 50.0.
+
+**Step 3: what the committee should notice.** The add-on arbitrage and the re-rating supply <Calc expr="(8 * 10 - 60 + (10 - 8) * (20 * 1.05^5 + 3 + 10)) / (10 * (20 * 1.05^5 + 3 + 10) - 70 - 100)" fmt="pct" digits={0} /> of the gain, and the re-rating is the part no one controls. Exit at 8.0x and the fund receives <Calc expr="8 * (20 * 1.05^5 + 3 + 10) - 70" digits={1} />, a MOIC of <Calc expr="(8 * (20 * 1.05^5 + 3 + 10) - 70) / 100" fmt="x" digits={2} />. A plan that works without the re-rating is a plan about the business; one that needs it is a bet on the market.
+
+</WorkedExample>
+
+<Figure caption="Where the equity gain comes from in the hypothetical packaging buyout, in $ millions. Operations and debt paydown are the sponsor's work; the add-on arbitrage and the re-rating depend on prices it doesn't set." alt="Waterfall chart in millions of dollars. Equity invested of 100 (70 at entry and 30 for add-ons). Operational improvement adds 68.2, add-ons bought below the platform's multiple add 20.0, multiple expansion from 8x to 10x adds 77.1, and debt repaid from cash flow adds 50.0, for exit equity of 315.3, a 3.15x MOIC.">
+  <ValueCreationBridge />
+</Figure>
+
+## Edge
+
+- **Control.** A shareholder can vote and sell. A sponsor appoints the board, hires the chief executive, sets pay and decides every capital allocation question.
+- **Information.** Before it buys, it runs <Term>due diligence</Term>, with access to management, contracts and monthly accounts that no public investor gets.
+- **Alignment.** Managers usually invest alongside the fund and share heavily in the upside.
+- **Patience.** Its <Term>limited partners</Term> commit capital for about a decade ([The asset-management chain](/learn/financial-system/asset-management-chain)), so a three-year project needn't answer to a quarterly share price.
+
+### Where the edge is largest: the mid-market
+
+The <Term>mid-market</Term> is the band of companies too large for small-business finance and too small for the public markets or the largest funds; <Verify note="Definitions of the US middle market vary by provider (by revenue, EBITDA or deal size; e.g. PitchBook, GF Data, the National Center for the Middle Market); check the definition used by any statistic you cite">data providers draw its lines differently, by revenue, EBITDA or deal size</Verify>. It differs from the mega-buyout in four ways:
+
+- **Sourcing.** Many mid-market companies are founder-owned and selling to an institution for the first time. Large deals are intermediated: run as auctions by investment banks. In the mid-market a fund that has known an owner for years can sometimes buy without a full auction, a proprietary deal with less competition on price. <Verify note="Claim that most mid-market deals still involve an intermediary or a limited auction, and that fully proprietary deals are a minority; check survey data from PitchBook, Axial or GF Data">Even so, most mid-market deals still involve a banker and some competition.</Verify>
+- **Operational upside.** A first professional owner can add what large companies already have: monthly reporting, pricing discipline, a sales process, a second layer of management.
+- **Room for multiple arbitrage.** Lower entry multiples and the chance to sell a bigger, more institutional company make the second lever more available, though no more controllable.
+- **Leverage.** Smaller companies borrow less per dollar of EBITDA, from direct lenders rather than through <Term id="syndicated-loan">syndicated loans</Term> and high-yield bonds ([Private credit](/learn/strategies/private-credit)). Those loans more often carry maintenance <Term>covenants</Term>, so a bad year reaches the lenders sooner.
+
+Against that, mid-market companies often depend on a few customers or one key person and are more fragile in a recession.
+
+<EngineersLens title="Read access versus write access">
+
+Every strategy in this module optimizes an objective under constraints. A public investor's decision variable is a portfolio weight; the company is an input it can only observe. It has read access. A buyout fund's decision variables include the company itself: prices, costs, managers, acquisitions, capital structure. It has write access, and its objective is equity value at a fixed horizon, subject to covenants and a fund that must return cash within its life.
+
+The analogy breaks in two places. Writes are slow and noisy: customers, competitors and employees react to every change, so the plan never runs as specified. And the final state isn't scored by your own code: the exit multiple is read from someone else's model, in a market you don't control.
+
+</EngineersLens>
+
+## Data used
+
+Private, mostly unstructured and specific to one company: the opposite of a [quant fund's](/learn/strategies/quant-and-algorithmic) data.
+
+- **The seller's material:** the banker's information memorandum, then a data room of monthly accounts, revenue by customer and product, contracts and employee data ([Mergers and acquisitions](/learn/strategies/mergers-and-acquisitions) follows the documents in order).
+- **Third-party diligence:** a <Term>quality of earnings report</Term> testing the EBITDA the price rests on; commercial diligence on the market and customers; legal, tax and IT reviews.
+- **Market evidence:** <Term id="precedent-transaction">precedent transactions</Term> and listed comparables for entry and exit multiples; lenders' terms for how much debt the business can carry.
+- **After closing:** monthly KPIs and quarterly covenant tests.
+
+What's missing is a daily price: until the fund sells, the company's value is a model.
+
+## Decision process
+
+The fund sees hundreds of companies a year and buys a handful ([The investment process](/learn/strategies/investment-process) walks the funnel). Its <Term>investment committee</Term> approves a package, not just a price: the plan, base, upside and downside cases, a maximum bid, the financing, and an exit thesis naming who will buy the company in five years. <Verify note="Common underwriting targets for buyout deals: gross IRR of about 20% or more and gross MOIC of about 2.5x or more; check practitioner sources or fund presentations">Many funds underwrite to a gross IRR of 20% or more and a MOIC of 2.5x or more</Verify>, and a careful committee wants that with the exit multiple equal to the entry multiple.
+
+After closing, the plan becomes a 100-day plan tracked at monthly board meetings. The <Term>exit</Term>, planned from the day the fund buys, is usually a sale to a corporate buyer, to another fund (a <Term>secondary buyout</Term>) or through an IPO.
+
+## Typical return profile
+
+Deal outcomes are skewed, though much less than in [venture capital](/learn/strategies/venture-capital): cash-generative businesses rarely go to zero, but leverage lets a bad deal lose all the equity. The fund's investors see returns differently from the deal team:
+
+- **The J-curve.** Fees and capital calls come before any sale, so the LP's cumulative cash flow dips before it recovers: the <Term>J-curve</Term> of [Alternatives](/learn/markets/alternatives).
+- **Fees and carry.** The <Term>general partner</Term> takes a management fee and <Term>carried interest</Term> ([The asset-management chain](/learn/financial-system/asset-management-chain) works the waterfall). If fees take 20 of every 100 committed, the other 80 makes 2.5x, and carry is 20% of the profit with the hurdle cleared (all assumptions), the fund returns <Calc expr="80 * 2.5" />, of which LPs receive <Calc expr="80 * 2.5 - 0.2 * (80 * 2.5 - 100)" />: <Calc expr="(80 * 2.5 - 0.2 * (80 * 2.5 - 100)) / 100" fmt="x" digits={2} /> on 2.5x deals.
+- **IRR and MOIC.** IRR rewards a fast exit and MOIC ignores time ([Time value, NPV and IRR](/learn/valuation/time-value-npv-irr)), so funds report both.
+- **Smoothness that isn't real.** Unsold companies are valued by <Term>mark-to-model</Term>, so reported returns are smoothed and lagged ([Public vs. private markets](/learn/markets/public-vs-private)). Levered equity is riskier than its quarterly marks suggest.
+
+<Verify note="The spread between top- and bottom-quartile buyout fund returns is wide, much wider than among public equity managers; check Cambridge Associates, Burgiss/MSCI or PitchBook benchmark data">The gap between the best and worst buyout funds is much wider than between public equity managers</Verify>, so for an LP, choosing the GP matters more than choosing the asset class.
+
+## Apple through this lens
+
+A buyout fund looks at Apple and sees a superb business it can't buy. The obstacle is size.
+
+<WorkedExample title="Could a buyout fund buy Apple?">
+
+**Step 1: the price.** Apple's 10-K reports the market value of shares held by non-affiliates, its <Term>public float</Term>: <Apple k="publicFloat" />, a lower bound on the value of all its equity. Add a 25% premium for control (an assumption) and the price is about <Calc expr="1.25 * publicFloat" fmt="usd-t" />.
+
+**Step 2: the debt.** Fiscal 2026 EBITDA was operating income of <Apple k="operatingIncome.FY2026" /> plus depreciation and amortization of <Apple k="da.FY2026" />: <Calc expr="operatingIncome.FY2026 + da.FY2026" fmt="usd-b" />. At 6.0x, the Module 4 distributor's leverage, the debt is <Calc expr="6 * (operatingIncome.FY2026 + da.FY2026)" fmt="usd-t" />. <Verify note="The largest leveraged buyout financings on record are in the tens of billions of dollars; check PitchBook LCD or press coverage of the largest LBOs">The largest buyout financings ever arranged have been in the tens of billions of dollars</Verify>.
+
+**Step 3: the equity check.** Even crediting Apple's net cash of <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026" fmt="usd-b" /> toward the price, the sponsor would need <Calc expr="1.25 * publicFloat - 6 * (operatingIncome.FY2026 + da.FY2026) - (cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026)" fmt="usd-t" /> of equity. <Verify note="The largest buyout funds ever raised hold roughly 20 to 30 billion dollars each (e.g. Blackstone Capital Partners VIII, CVC Capital Partners IX); check fund-size rankings from PitchBook or Private Equity International. The comparison assumes no single fund exceeds about 34 billion dollars">The largest buyout funds ever raised hold a few tens of billions of dollars each, so the check would take more than a hundred of them.</Verify>
+
+**Step 4: the exit.** Even with the money, the thesis fails at the last step: the only buyer for a company that size is the public market, which owns it today.
+
+</WorkedExample>
+
+What a buyout investor would still learn from Apple is its cash conversion, because debt is serviced from cash. In fiscal 2026, operating cash flow less capital spending was <Calc expr="(cfo.FY2026 - capex.FY2026) / (operatingIncome.FY2026 + da.FY2026)" fmt="pct" digits={0} /> of EBITDA, with capital spending only <Calc expr="capex.FY2026 / revenue.FY2026" fmt="pct" /> of revenue. Subtract stock-based compensation, which a private owner would have to replace with cash or equity, and it is <Calc expr="(cfo.FY2026 - capex.FY2026 - sbc.FY2026) / (operatingIncome.FY2026 + da.FY2026)" fmt="pct" digits={0} />, against the 60% the Module 4 distributor converted. Low capital intensity and high conversion are what a sponsor hunts for in companies a thousand times smaller.
+
+<KeyTakeaways>
+
+- A buyout fund buys control of a cash-generative business, executes a value creation plan over a few years and sells. Its gain comes from EBITDA growth, a change in the multiple and debt paydown, with leverage magnifying all three.
+- The plan pulls four levers: operations, add-on acquisitions, multiple arbitrage and leverage. The sponsor controls operations and cash; the market sets the exit multiple, so a sound deal works without expansion.
+- The edge is control, private information, aligned management and patient capital. It is largest in the mid-market, with more operational upside and less competition, but scarcer leverage and more fragile companies.
+- Limited partners see net returns after fees and carry, a J-curve, smoothed model-based marks and wide dispersion between managers.
+- No fund could buy Apple: the equity check and the debt would each dwarf anything raised or lent before. Its cash conversion is still the template a sponsor looks for.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A buyout plan reaches a 3.0x MOIC. Of the gain, a third comes from EBITDA growth, a sixth from debt paydown and half from selling at 11x after buying at 8x. What is the committee's main concern?",
+      options: [
+        { text: "Half the return depends on an exit multiple the fund can't control", correct: true, why: "The re-rating depends on rates and market conditions in the year of sale. A careful committee wants the deal to work with the exit multiple equal to the entry multiple and treats expansion as upside." },
+        { text: "Debt paydown is too small a share of the gain", why: "Paydown is driven by the business's cash flow and is part of a healthy plan, but a smaller share isn't the risk. The risk is the half that rests on the market." },
+        { text: "EBITDA growth should never be part of a buyout thesis", why: "Growing EBITDA is the lever the sponsor controls best. It is the part of the plan a committee trusts most." },
+      ],
+    },
+    {
+      prompt: "Why do mid-market buyouts often have more operational upside than buyouts of very large companies?",
+      options: [
+        { text: "The fund is often the first professional owner, so basic systems such as monthly reporting, pricing discipline and a management layer are still missing", correct: true, why: "Large companies already have these. Installing them in a founder-run business can move EBITDA materially, which is the mid-market sponsor's main operational lever." },
+        { text: "Mid-market companies can borrow more per dollar of EBITDA", why: "The reverse is usually true: smaller companies carry less debt relative to EBITDA, from a narrower set of lenders." },
+        { text: "Mid-market companies are less risky, so improvements are more certain", why: "They are usually more fragile, with customer concentration and key-person risk. The upside comes from what's missing, not from lower risk." },
+      ],
+    },
+    {
+      prompt: "What stops a buyout fund from taking Apple private?",
+      options: [
+        { text: "The size of the equity check and of the debt, each far beyond what funds have raised or lenders have arranged", correct: true, why: "Even at 6x EBITDA of debt, the remaining equity would take more than a hundred of the largest buyout funds, and the debt alone would dwarf any LBO financing on record." },
+        { text: "Its cash flow is too weak to service acquisition debt", why: "Apple converts most of its EBITDA into free cash flow. Cash generation is the one part of the LBO test it passes easily." },
+        { text: "Its large cash balance makes leverage pointless", why: "Net cash would reduce the amount a buyer must raise, not prevent the deal. The obstacle is the scale of the price." },
+      ],
+    },
+  ]}
+/>

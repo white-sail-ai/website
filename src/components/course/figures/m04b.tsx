@@ -185,4 +185,107 @@ export function CapTableOwnership() {
   );
 }
 
-export const figures = { EvToEquityBridge, CapTableOwnership };
+/* ----- Lesson 7: where an LBO's equity value comes from (hypothetical deal) ----- */
+
+/**
+ * The lesson's buyout, from its stated assumptions: EBITDA 50 ($M), bought at 10x with 6x debt at
+ * 9%, 60% of EBITDA converted to cash before interest, every spare dollar repaying debt, exit in year 5.
+ */
+function lbo(growth: number, exitMultiple: number) {
+  const ebitda0 = 50;
+  const entryMultiple = 10;
+  const debt0 = 6 * ebitda0;
+  let debt = debt0;
+  for (let t = 1; t <= 5; t++) debt = debt * 1.09 - 0.6 * ebitda0 * (1 + growth) ** t;
+  const ebitda5 = ebitda0 * (1 + growth) ** 5;
+  const entry = entryMultiple * ebitda0 - debt0;
+  const steps = [
+    entryMultiple * (ebitda5 - ebitda0), // EBITDA growth at the entry multiple
+    (exitMultiple - entryMultiple) * ebitda5, // change in the multiple
+    debt0 - debt, // debt paydown
+  ];
+  const exit = entry + steps[0] + steps[1] + steps[2];
+  return { entry, steps, exit, moic: exit / entry, irr: (exit / entry) ** (1 / 5) - 1 };
+}
+
+const signed = (v: number) => (Math.round(v) === 0 ? "0" : `${v > 0 ? "+" : "−"}${Math.abs(Math.round(v))}`);
+const pct1 = (v: number) => `${v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(1)}%`;
+
+/** Two waterfalls on one scale: entry equity, the three drivers, exit equity; base case and downside. */
+export function LboValueBridge() {
+  const cases = [
+    { title: "Base case", sub: "EBITDA +8% a year, exit at 10x", ...lbo(0.08, 10) },
+    { title: "Downside", sub: "EBITDA −4% a year, exit at 8x", ...lbo(-0.04, 8) },
+  ];
+  const base = 290;
+  const scale = 200 / 520; // pixels per $ million
+  const y = (v: number) => base - v * scale;
+  const w = 24;
+  const labels = [
+    ["Entry", "equity"],
+    ["EBITDA", "change"],
+    ["Multiple", "change"],
+    ["Debt", "paydown"],
+    ["Exit", "equity"],
+  ];
+  const stepFill = [BLUE, ORANGE, TEAL];
+  return (
+    <svg viewBox="0 0 720 340" className={styles.svg} aria-hidden="true">
+      <line x1="360" x2="360" y1="12" y2="322" stroke="var(--rule)" strokeWidth="1" />
+      {cases.map((c, p) => {
+        const px = p * 360;
+        const cx = (k: number) => px + 45 + k * 66;
+        const bars: { from: number; to: number; fill: string; text: string }[] = [
+          { from: 0, to: c.entry, fill: "var(--navy)", text: String(Math.round(c.entry)) },
+        ];
+        let level = c.entry;
+        c.steps.forEach((s, k) => {
+          bars.push({ from: level, to: level + s, fill: stepFill[k], text: signed(s) });
+          level += s;
+        });
+        bars.push({ from: 0, to: c.exit, fill: "var(--navy)", text: String(Math.round(c.exit)) });
+        return (
+          <g key={c.title}>
+            <text x={px + 20} y="28" className={styles.title}>
+              {c.title}: {c.moic.toFixed(2)}x MOIC, {pct1(c.irr)} IRR
+            </text>
+            <text x={px + 20} y="48" className={styles.muted}>
+              {c.sub}
+            </text>
+            <line x1={px + 15} x2={px + 345} y1={base} y2={base} stroke="var(--muted)" strokeWidth="1" />
+            {bars.map((b, k) => {
+              const top = y(Math.max(b.from, b.to));
+              const h = Math.max(2, Math.abs(b.to - b.from) * scale);
+              return (
+                <g key={labels[k].join(" ")}>
+                  <rect x={cx(k) - w / 2} y={Math.min(top, base - 2)} width={w} height={h} rx="3" fill={b.fill} />
+                  {k < bars.length - 1 && (
+                    <line
+                      x1={cx(k) + w / 2}
+                      x2={cx(k + 1) - w / 2}
+                      y1={y(b.to)}
+                      y2={y(b.to)}
+                      stroke="var(--muted)"
+                      strokeWidth="1"
+                    />
+                  )}
+                  <text x={cx(k)} y={top - 7} textAnchor="middle" className={styles.text}>
+                    {b.text}
+                  </text>
+                  <text x={cx(k)} y={base + 20} textAnchor="middle" className={styles.text}>
+                    {labels[k][0]}
+                  </text>
+                  <text x={cx(k)} y={base + 37} textAnchor="middle" className={styles.text}>
+                    {labels[k][1]}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export const figures = { EvToEquityBridge, CapTableOwnership, LboValueBridge };

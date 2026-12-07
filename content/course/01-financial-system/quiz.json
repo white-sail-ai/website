@@ -36,6 +36,17 @@
       "explanation": "The present value scales by $$1.04^{30} / 1.06^{30} \\approx 3.243 / 5.743 \\approx 0.565$$, a fall of about 43.5%. A two-point change in rate is compounded over 30 years, which is why long-dated cash is so sensitive to discount rates."
     },
     {
+      "id": "bank-run",
+      "kind": "what-if",
+      "prompt": "Rumors spread that a sound bank has made bad loans, and many depositors withdraw at once. Why can this sink the bank even if its loans are fine?",
+      "options": [
+        { "id": "a", "text": "Deposit insurance requires the bank to repay every depositor on the same day" },
+        { "id": "b", "text": "Its loans are long-term and hard to sell quickly, while its deposits can be withdrawn on demand", "correct": true },
+        { "id": "c", "text": "Banks must keep all deposits invested in stocks, which fall when depositors leave" }
+      ],
+      "explanation": "This is the cost of maturity transformation. The bank funds 30-year mortgages with deposits that can leave today; if too many leave at once it must sell loans in a hurry at a loss, or stop paying. Deposit insurance exists to make such runs less likely, not to cause them."
+    },
+    {
       "id": "carry",
       "kind": "numeric",
       "prompt": "A $100 million venture fund eventually returns $300 million. The general partner's carried interest is 20% of the profit. Ignoring fees and any hurdle, how much carry does the GP earn?",
@@ -47,15 +58,26 @@
       "explanation": "Carry is a share of profit, not of everything returned. Profit is $300 million − $100 million = $200 million, and 20% of that is $40 million. $60 million wrongly takes 20% of the whole $300 million; $20 million is 20% of the original capital."
     },
     {
-      "id": "buy-side",
-      "kind": "concept",
-      "prompt": "Which of these is on the buy side?",
+      "id": "aum-fee-incentive",
+      "kind": "what-if",
+      "prompt": "An asset manager is paid 1% of the assets it manages each year, whatever its performance. Which behavior does this fee most directly reward?",
       "options": [
-        { "id": "a", "text": "An investment bank's equity research department" },
-        { "id": "b", "text": "A pension fund's in-house equity team", "correct": true },
-        { "id": "c", "text": "A market maker" }
+        { "id": "a", "text": "Gathering and keeping assets", "correct": true },
+        { "id": "b", "text": "Earning the highest return per unit of risk" },
+        { "id": "c", "text": "Trading as little as possible" }
       ],
-      "explanation": "The buy side manages money and buys securities to earn a return for its clients or beneficiaries: pension funds, mutual funds, hedge funds, endowments. Bank research and market makers are sell side: they sell services (ideas, execution, liquidity) to the buy side."
+      "explanation": "A fee on assets grows with the size of the fund, so the manager is paid most for attracting money and not losing clients. Good performance helps only indirectly, by attracting assets. This is why a fund's incentives and its clients' interests can drift apart."
+    },
+    {
+      "id": "secondary-market",
+      "kind": "concept",
+      "prompt": "You buy 100 Apple shares through a brokerage app. Who receives your money?",
+      "options": [
+        { "id": "a", "text": "Apple, which uses it to fund the business" },
+        { "id": "b", "text": "The exchange where the trade happens" },
+        { "id": "c", "text": "The investor who sold you the shares", "correct": true }
+      ],
+      "explanation": "Buying existing shares is a secondary-market trade: the cash goes to the seller. Apple receives money only when it sells newly issued shares or bonds, in the primary market. The exchange and broker earn fees, not the purchase price."
     },
     {
       "id": "market-maker-spread",
@@ -71,7 +93,7 @@
     {
       "id": "clearing-house",
       "kind": "concept",
-      "prompt": "What does a central clearing house do after two firms agree a trade?",
+      "prompt": "Two firms agree a trade and submit it to a clearing house that acts as a central counterparty (CCP). What does the CCP do?",
       "options": [
         { "id": "a", "text": "It becomes the buyer to the seller and the seller to the buyer, so neither is exposed to the other's default", "correct": true },
         { "id": "b", "text": "It matches the buy and sell orders at the best price" },
@@ -80,37 +102,15 @@
       "explanation": "Clearing puts a well-capitalized central counterparty between the two sides and collects margin from both, so one firm's failure doesn't cascade to everyone it traded with. Matching orders is the exchange's job; safekeeping is the custodian's."
     },
     {
-      "id": "bank-run",
-      "kind": "what-if",
-      "prompt": "Rumors spread that a sound bank has made bad loans, and many depositors withdraw at once. Why can this sink the bank even if its loans are fine?",
+      "id": "netting",
+      "kind": "numeric",
+      "prompt": "Three banks clear their payments through a central counterparty. Today A owes B $50 million, B owes C $30 million and C owes A $20 million. After multilateral netting, how much is paid in to the CCP in total?",
       "options": [
-        { "id": "a", "text": "Deposit insurance requires the bank to repay every depositor on the same day" },
-        { "id": "b", "text": "Its loans are long-term and hard to sell quickly, while its deposits can be withdrawn on demand", "correct": true },
-        { "id": "c", "text": "Banks must keep all deposits invested in stocks, which fall when depositors leave" }
+        { "id": "a", "text": "$100 million" },
+        { "id": "b", "text": "$30 million", "correct": true },
+        { "id": "c", "text": "$60 million" }
       ],
-      "explanation": "This is the cost of maturity transformation. The bank funds 30-year mortgages with deposits that can leave today; if too many leave at once it must sell loans in a hurry at a loss, or stop paying. Deposit insurance exists to make such runs less likely, not to cause them."
-    },
-    {
-      "id": "secondary-market",
-      "kind": "concept",
-      "prompt": "You buy 100 Apple shares through a brokerage app. Who receives your money?",
-      "options": [
-        { "id": "a", "text": "Apple, which uses it to fund the business" },
-        { "id": "b", "text": "The exchange where the trade happens" },
-        { "id": "c", "text": "The investor who sold you the shares", "correct": true }
-      ],
-      "explanation": "Buying existing shares is a secondary-market trade: the cash goes to the seller. Apple receives money only when it sells newly issued shares or bonds, in the primary market. The exchange and broker earn fees, not the purchase price."
-    },
-    {
-      "id": "aum-fee-incentive",
-      "kind": "what-if",
-      "prompt": "An asset manager is paid 1% of the assets it manages each year, whatever its performance. Which behavior does this fee most directly reward?",
-      "options": [
-        { "id": "a", "text": "Gathering and keeping assets" , "correct": true },
-        { "id": "b", "text": "Earning the highest return per unit of risk" },
-        { "id": "c", "text": "Trading as little as possible" }
-      ],
-      "explanation": "A fee on assets grows with the size of the fund, so the manager is paid most for attracting money and not losing clients. Good performance helps only indirectly, by attracting assets. This is why a fund's incentives and its clients' interests can drift apart."
+      "explanation": "Net each bank's position, received minus paid: A is +20 − 50 = −30, B is +50 − 30 = +20 and C is +30 − 20 = +10. The positions sum to zero. Only A is a net payer, so A pays the CCP $30 million, and the CCP pays B $20 million and C $10 million. $100 million is the gross total of the three payments before netting; $60 million adds up every net position, counting the money paid out by the CCP as well as the money paid in."
     }
   ]
 }

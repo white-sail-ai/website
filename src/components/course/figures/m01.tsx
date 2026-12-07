@@ -150,11 +150,11 @@ export function PlayersMap() {
         return (
           <g key={m.t}>
             <rect x="240" y={y} width="240" height="60" rx="8" className={styles.boxSoft} />
-            <rect x="240" y={y} width="6" height="60" className={styles.accent} />
-            <text x="363" y={y + 25} textAnchor="middle" className={styles.title}>
+            <rect x="245" y={y + 12} width="5" height="36" className={styles.accent} />
+            <text x="365" y={y + 25} textAnchor="middle" className={styles.title}>
               {m.t}
             </text>
-            <text x="363" y={y + 45} textAnchor="middle" className={styles.text} style={mutedFill}>
+            <text x="365" y={y + 45} textAnchor="middle" className={styles.text} style={mutedFill}>
               {m.d}
             </text>
             <path d={`M190,${y + 30} H236`} className={styles.line} markerEnd="url(#m01-pm)" />
@@ -186,9 +186,9 @@ export function DollarChain() {
     { t: ["Startup"], cut: ["spends it on", "people, compute"] },
     { t: ["Payroll"], cut: ["pays another", "engineer"] },
   ];
-  const w = 120;
-  const gap = 27;
-  const x0 = 6;
+  const w = 124;
+  const gap = 23;
+  const x0 = 4;
   return (
     <svg viewBox="0 0 720 215" className={styles.svg} aria-hidden="true">
       <defs>
@@ -344,7 +344,7 @@ export function TradeLifecycle() {
         return (
           <g key={s.t}>
             <rect x={x} y="12" width={w} height="116" rx="8" className={styles.box} />
-            <rect x={x} y="12" width={w} height="6" className={styles.accent} />
+            <rect x={x + 12} y="20" width={w - 24} height="4" className={styles.accent} />
             <text x={cx} y="42" textAnchor="middle" className={styles.title}>
               {s.t}
             </text>

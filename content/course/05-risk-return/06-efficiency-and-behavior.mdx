@@ -1,0 +1,134 @@
+---
+id: efficiency-and-behavior
+title: Market efficiency and behavioral finance
+description: What the efficient market hypothesis claims and what it doesn't, the joint-hypothesis problem, anomalies, the behavioral biases that move prices, and the limits to arbitrage that let mispricing survive.
+estimatedMinutes: 13
+order: 6
+---
+
+An engineer with a taste for data finds that a simple rule, buying the stocks that rose most over the past year, would have beaten the market across decades of history. Before she puts her savings into it, two questions need answers. If the pattern is real, why hasn't competition traded it away? And if it is just pay for some hidden risk, is it a risk she wants?
+
+This lesson gives you the frameworks behind both questions: the efficient market hypothesis and the exact claim it makes, the reason no test can settle it on its own, the anomalies that challenge it, the psychology that behavioral finance offers as an explanation, and the limits to arbitrage that let mispricing last.
+
+## The efficient market hypothesis
+
+The <Term>efficient market hypothesis</Term> (EMH) says that prices fully reflect the available information. The argument is competitive, not mystical. If public information predicted that a stock would rise, traders would buy it now, pushing the price up until the predictable excess return was gone. What is left to move prices is news, which is unpredictable by definition, so price changes beyond the required return should be close to unpredictable too.
+
+<Verify note="Eugene Fama, 'Efficient Capital Markets: A Review of Theory and Empirical Work', Journal of Finance, 1970, set out the weak, semi-strong and strong forms; Fama shared the 2013 Nobel Memorial Prize with Hansen and Shiller. Check the paper and the Nobel Prize website.">Eugene Fama's 1970 review organized the hypothesis into three forms</Verify>, by what "available information" includes:
+
+<Figure caption="The three forms of market efficiency are nested: each includes the information sets inside it, and each rules out profiting from a wider kind of analysis." alt="Diagram of three nested boxes. The innermost, the weak form, says past prices and trading volume are in the price, so chart patterns and trend rules earn no excess return; it rules out technical analysis. Around it, the semi-strong form says all public information is in the price, so filings, news and analysts' reports earn no excess return; it rules out fundamental analysis. The outer box, the strong form, says all information, public and private, is in the price, so not even insiders earn excess returns; it rules out insider profits.">
+  <EfficiencyLevels />
+</Figure>
+
+The strong form is clearly false, which is why trading on <Term>material nonpublic information</Term> is illegal: insiders could otherwise profit from it. The live debate is about the weak and semi-strong forms.
+
+### What it claims, and what it doesn't
+
+The EMH claims that **no strategy using a given information set earns a risk-adjusted excess return, in expectation, after costs**. Every qualifier matters. It doesn't claim:
+
+- **That prices are always right.** It claims errors are unpredictable, not absent. A price can be far from fundamental value as long as no one can tell in which direction.
+- **That no one beats the market.** In any large group, some managers will beat it by luck, as the last lesson's arithmetic showed. The claim concerns expected excess returns.
+- **That prices can't swing widely.** Large moves are consistent with efficiency if large news arrived.
+- **That efficiency is free.** <Verify note="Sanford Grossman and Joseph Stiglitz, 'On the Impossibility of Informationally Efficient Markets', American Economic Review, 1980. Check the paper.">Sanford Grossman and Joseph Stiglitz showed in 1980 that perfectly efficient markets are impossible</Verify>: if prices already reflected everything, no one would pay to gather information, and then prices couldn't reflect it. Markets must be inefficient enough to pay the people who make them efficient.
+
+The strongest practical evidence for efficiency is how hard it is to beat. <Verify note="S&P Dow Jones Indices SPIVA scorecards: a majority of actively managed US equity funds underperform their benchmarks over 10- and 15-year horizons. Check the latest SPIVA U.S. Scorecard.">Year after year, most actively managed equity funds trail their benchmarks over long horizons once fees are deducted</Verify>, which is why the low-cost <Term>index fund</Term> became the default for most savers.
+
+## The joint-hypothesis problem
+
+To test efficiency you need to know what return the market should deliver, and that takes a model of expected returns, such as CAPM or a factor model. An "abnormal" return is always abnormal relative to a model. So every test is a test of two hypotheses at once: that the market is efficient, and that the model is right. If a strategy earns a positive alpha, either prices are wrong or the model omits a risk the strategy is being paid to bear, and the data can't say which. This is the <Term>joint-hypothesis problem</Term>, and it is why the debate between efficient-market and behavioral economists has lasted for decades.
+
+## Anomalies
+
+An <Term>anomaly</Term> is a pattern in returns that the standard risk model doesn't explain. The best known are the factors of [CAPM, beta and factor models](/learn/risk-return/capm-and-factors): value, size, low beta, and the engineer's discovery from the opening, momentum. <Verify note="Momentum: Jegadeesh and Titman (1993), 'Returns to Buying Winners and Selling Losers', Journal of Finance. Post-earnings-announcement drift: Ball and Brown (1968) and Bernard and Thomas (1989). Check the papers.">Momentum was documented in US stocks in 1993, and the post-earnings-announcement drift, in which prices keep moving in the direction of an earnings surprise for weeks after the announcement, goes back to the late 1960s.</Verify>
+
+Two findings temper the excitement. First, many anomalies shrink once they are published. <Verify note="McLean and Pontiff (2016), 'Does Academic Research Destroy Stock Return Predictability?', Journal of Finance: anomaly returns are about 26% lower out of sample and about 58% lower after publication. Check the paper.">A study of nearly a hundred published anomalies found their returns substantially lower after publication than in the original samples</Verify>, consistent with investors trading them away. Second, many were never real. <Verify note="Harvey, Liu and Zhu (2016), '... and the Cross-Section of Expected Returns', Review of Financial Studies: hundreds of factors published; argue for a t-statistic hurdle of about 3. Check the paper.">Researchers have proposed hundreds of return-predicting factors, and a widely cited critique argues that, given how many have been tried, a new one should clear a much higher statistical bar than the conventional two standard errors.</Verify> That is the multiple-testing problem from [Risk-adjusted performance](/learn/risk-return/risk-adjusted-performance), applied to a whole field.
+
+## Behavioral finance
+
+<Term>Behavioral finance</Term> explains anomalies through predictable errors in how people process information and make choices. Five recur:
+
+- **<Term>Overconfidence</Term>**: overestimating the precision of your own information, which leads to too much trading. <Verify note="Barber and Odean (2000), 'Trading Is Hazardous to Your Wealth', Journal of Finance: households that traded most earned the lowest net returns. Check the paper.">A study of tens of thousands of brokerage accounts found that the households that traded most earned the lowest net returns.</Verify>
+- **<Term>Loss aversion</Term>**: losses hurt more than equal gains please. It is the core of prospect theory, <Verify note="Kahneman and Tversky, 'Prospect Theory', Econometrica, 1979; Tversky and Kahneman (1992), 'Advances in Prospect Theory', Journal of Risk and Uncertainty, estimated a loss-aversion coefficient of about 2.25 and curvature of about 0.88. Check the papers.">introduced by Daniel Kahneman and Amos Tversky in 1979; their 1992 estimates put the loss-aversion coefficient around 2.25 and the curvature around 0.88</Verify>.
+- **<Term>Anchoring</Term>**: estimates stick to an arbitrary starting point, such as the price you paid or a stock's recent high, and adjust too little from it.
+- **<Term>Herding</Term>**: following what others do, sometimes rationally (others may know something) and sometimes from career risk, since a professional who is wrong with the crowd is judged less harshly than one who is wrong alone.
+- **The <Term>disposition effect</Term>**: selling winners too soon and holding losers too long, a mix of loss aversion and anchoring on the purchase price. <Verify note="Shefrin and Statman (1985) named the disposition effect; Odean (1998), 'Are Investors Reluctant to Realize Their Losses?', Journal of Finance, documented it in brokerage data. Check the papers.">It has been documented in individual brokerage accounts since the late 1990s.</Verify>
+
+<FunctionChart
+  alt="Line chart of a prospect-theory value function, felt value against a gain or loss from minus $100 to plus $100. The curve passes through zero, is concave for gains, reaching about 58 at plus $100, and convex and steeper for losses, reaching about minus 131 at minus $100."
+  caption="Loss aversion: a $100 loss feels more than twice as bad as a $100 gain feels good (illustrative parameters close to the published estimates: coefficient 2.25, curvature 0.88)."
+  x={{ name: "x", min: -100, max: 100, label: "Gain or loss", fmt: "usd" }}
+  y={{ label: "Felt value", fmt: "num", digits: 0 }}
+  fns={[{ expr: "pow(max(x, 0), 0.88) - 2.25 * pow(max(-x, 0), 0.88)", label: "Value function" }]}
+/>
+
+Biases alone don't move prices. If irrational investors misprice a stock, rational ones should buy what is cheap and sell what is dear until the error disappears. Behavioral finance needs a second leg: a reason they can't.
+
+## Limits to arbitrage
+
+The <Term>limits to arbitrage</Term> are the costs and risks that stop rational traders from correcting mispricing. <Verify note="Andrei Shleifer and Robert Vishny, 'The Limits of Arbitrage', Journal of Finance, 1997. Check the paper.">Andrei Shleifer and Robert Vishny set out the argument in 1997.</Verify>
+
+- **Fundamental risk.** A mispriced stock has no perfect substitute to hedge against, so betting on its correction exposes you to its company news as well.
+- **Noise-trader risk.** Mispricing can get worse before it corrects. An arbitrageur running other people's money faces redemptions and margin calls exactly when the opportunity is largest, and may be forced to close at a loss.
+- **Implementation costs.** Shorting an overpriced stock means borrowing it, paying a fee and facing the risk that the lender recalls it. Trading costs eat small edges.
+
+The cleanest evidence comes from pairs of securities with fixed claims on the same cash flows. <Verify note="Royal Dutch Petroleum and Shell Transport and Trading: fixed 60/40 claim on the group's cash flows, yet traded for years far from the implied parity. Froot and Dabora (1999), 'How Are Stock Prices Affected by the Location of Trade?', Journal of Financial Economics. Check the paper.">Royal Dutch and Shell, two listed companies with a fixed split of one group's profits, traded for years at prices well away from the ratio that split implied.</Verify> If arbitrage can't close a gap between two claims on identical cash, it can't be relied on to correct subtler errors.
+
+<EngineersLens title="Alpha is signal, the market is noise, and every exploited signal decays">
+
+Treat a trading strategy as a predictor: alpha is the signal, and the market's unexplained variance is the noise. Two properties make this the hardest prediction problem you'll meet. It is **adversarial**, like spam or fraud detection: other well-funded people are searching for the same signals. And it is **non-stationary in response to you**: when you trade on a signal, your buying moves the price that created it. Every exploited signal decays, and the better the signal, the faster the crowd finds it. The published-anomaly evidence above is that decay, measured.
+
+Where it breaks: a spam filter's adversary is trying to evade you, while most market participants are only competing with you. And not every persistent pattern is a decaying signal. If a premium is pay for a risk that hurts in bad times, it can persist indefinitely, because someone has to be paid to bear it. Deciding which kind of pattern you've found is the joint-hypothesis problem again.
+
+</EngineersLens>
+
+<WorkedExample title="Alpha or factor? The joint hypothesis in numbers">
+
+All figures are hypothetical. A strategy earned 11% a year over 20 years, with a market beta of 1.0. The market returned 8% and Treasury bills 3%.
+
+**Step 1: alpha under CAPM.** Expected return is $$3\% + 1.0 \times (8\% - 3\%)$$, so alpha is <Calc expr="11% - (3% + 1.0 * (8% - 3%))" fmt="pp" />.
+
+**Step 2: alpha under a model with value.** Suppose the strategy also loads 0.6 on a value factor that returned 4% a year. Expected return becomes $$3\% + 5\% + 0.6 \times 4\%$$, so alpha is <Calc expr="11% - (3% + 1.0 * (8% - 3%) + 0.6 * 4%)" fmt="pp" />.
+
+**Step 3: read it both ways.** If the value premium is pay for bearing risk, the market is efficient and the strategy is mostly a value fund. If it is a persistent mispricing from investors' over-reaction, the strategy is exploiting an inefficiency. Same data, opposite conclusions.
+
+**The same logic for Apple.** Apple's diluted earnings per share rose from <Apple k="eps.diluted.FY2025" /> in fiscal 2025 to <Apple k="eps.diluted.FY2026" /> in fiscal 2026, an increase of <Calc expr="eps.diluted.FY2026 / eps.diluted.FY2025 - 1" fmt="pct" />. <Verify note="Apple announces quarterly and annual results in an earnings press release (furnished on Form 8-K) before it files the 10-K or 10-Q. Check Apple's investor relations site and EDGAR filing dates for FY2026.">Apple publishes its annual results in an earnings release before it files the 10-K.</Verify> The semi-strong form says that by the time you read the growth in the filing, the price already reflects it. Any profit from that number has to come from knowing what the market expected and how it will react, not from the number itself.
+
+</WorkedExample>
+
+<KeyTakeaways>
+
+- The efficient market hypothesis says no strategy using a given information set earns risk-adjusted excess returns in expectation, after costs. It doesn't say prices are always right or that no one beats the market.
+- Every test of efficiency is also a test of a model of expected returns: the joint-hypothesis problem. A positive alpha means either mispricing or a missing risk factor.
+- Anomalies such as momentum, value and post-earnings drift exist, but many shrink after publication and many published factors are statistical flukes.
+- Behavioral finance explains anomalies with predictable biases (overconfidence, loss aversion, anchoring, herding, the disposition effect) plus limits to arbitrage that stop rational traders from correcting them.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A researcher finds that a strategy earns a significant positive alpha against the three-factor model. Under the joint-hypothesis problem, what can she conclude?",
+      options: [
+        { text: "Either the market is inefficient or the model is missing a risk the strategy is paid for", correct: true, why: "Alpha is measured relative to a model of expected returns. A nonzero alpha rejects the combination of efficiency and that model, not efficiency alone." },
+        { text: "The market is inefficient", why: "That would follow only if the three-factor model were known to be the correct model of expected returns, which no one knows." },
+        { text: "The result must be a statistical fluke", why: "It may be, and multiple testing makes that likelier, but a significant alpha can also reflect real mispricing or an omitted risk factor." },
+      ],
+    },
+    {
+      prompt: "Which outcome is consistent with the semi-strong form of market efficiency?",
+      options: [
+        { text: "A fund that trades on public news beats its benchmark for five years, then trails it for five", correct: true, why: "Efficiency predicts no expected excess return, not that every fund matches the market. Streaks of good and bad luck are what you'd expect." },
+        { text: "Stocks reliably drift for weeks after earnings surprises, in the direction of the surprise", why: "A predictable drift after public news is exactly what the semi-strong form rules out. It is a well-known anomaly." },
+        { text: "Executives earn excess returns trading their own company's stock on unreleased results", why: "That concerns private information, so it bears on the strong form, which it contradicts. The semi-strong form makes no claim about nonpublic information." },
+      ],
+    },
+    {
+      prompt: "An investor holds two stocks: one is up 30% since purchase, the other down 30%. She needs cash and sells the winner, keeping the loser because 'it will come back'. Which bias is this?",
+      options: [
+        { text: "The disposition effect", correct: true, why: "Selling winners and holding losers, anchored on the purchase price and avoiding the pain of realizing a loss, is the disposition effect." },
+        { text: "Herding", why: "Herding is copying what others do. Nothing here involves other investors; the choice is driven by her own purchase prices." },
+        { text: "Overconfidence", why: "Overconfidence shows up as excessive trading on overrated information. The tell here is the asymmetry between treating gains and losses." },
+      ],
+    },
+  ]}
+/>

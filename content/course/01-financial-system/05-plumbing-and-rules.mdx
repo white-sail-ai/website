@@ -1,0 +1,142 @@
+---
+id: plumbing-and-rules
+title: Plumbing and rules
+description: What happens after a trade (exchanges, clearing houses, settlement and custody), who regulates what in the US, the UK and Israel, and how the 2008 crisis rewrote the rules.
+estimatedMinutes: 12
+order: 5
+---
+
+<Verify note="Lehman Brothers Holdings filed for Chapter 11 bankruptcy on September 15, 2008">In September 2008, Lehman Brothers filed for bankruptcy</Verify> with trades open against firms all over the world. Each of those firms had to answer one question fast: which of our trades with Lehman are still good? The answer depended less on the trades than on the pipes they ran through.
+
+This lesson follows a trade from execution to custody, shows what each stage protects you from, and explains who writes the rules in the US, the UK and Israel and how 2008 changed them. By the end you'll be able to say which of those trades were safe, and why.
+
+## The life of a trade
+
+<Figure caption="The four stages after two parties agree a trade. Each is run by a different institution and removes a different risk." alt="Diagram. Four boxes in a row joined by arrows. One, execute: an exchange or dealer matches the trade, in seconds. Two, clear: the central counterparty novates, nets and takes margin, the same day. Three, settle: cash is exchanged for securities, delivery versus payment, on the next business day. Four, hold: a custodian keeps the assets and pays income, until they are sold.">
+  <TradeLifecycle />
+</Figure>
+
+**Execution.** An <Term>exchange</Term> is a regulated marketplace that lists securities, matches buy and sell orders and publishes the resulting prices; [Module 2](/learn/markets) opens up its matching engine. It earns listing fees from issuers, trading fees from brokers and, increasingly, fees for its market data. Many bonds, currencies and swaps instead trade <Term>over the counter</Term> (OTC): agreed directly between a dealer and a client, with no exchange in the middle.
+
+**Clearing.** Between agreeing a trade and completing it, someone has to work out who owes what and make sure it gets paid. For most exchange trades, and increasingly for OTC ones, that is a clearing house, the subject of the next section.
+
+**Settlement.** <Term>Settlement</Term> is the exchange of cash for securities that completes the trade. <Verify note="US equities and most corporate and municipal bonds moved to T+1 settlement on May 28, 2024 (SEC rule 15c6-1 amendments)">In the US, most stock and bond trades settle one business day after the trade date, a convention called T+1.</Verify> Ownership is recorded electronically at a <Term>central securities depository</Term> (<Verify note="The Depository Trust Company (DTC), part of DTCC, is the US central securities depository for equities and corporate bonds">the Depository Trust Company, in the US</Verify>), and settlement is <Term>delivery versus payment</Term>: the securities move only if the cash moves at the same moment, so neither side can deliver its half and not receive the other.
+
+**Custody.** A <Term>custodian</Term>, usually a large bank, holds securities for their owners: it keeps the records, settles their trades, and collects dividends and coupons. Client assets are held separately from the custodian's own, so if the custodian or the fund manager fails, the securities still belong to the investors. The manager decides what to buy; the custodian holds it. Neither alone can walk off with the assets, a separation of duties any engineer who has designed access controls will recognize. The same idea protects you as a retail investor: <Verify note="US: broker-dealers must segregate customer securities (SEC Customer Protection Rule 15c3-3), and SIPC protects customers of failed member brokers up to $500,000, including $250,000 in cash; check sipc.org">a US broker must keep customers' securities separate from its own, and if it fails, the Securities Investor Protection Corporation steps in to return them, covering up to $500,000 per customer if some are missing.</Verify> That protects you against the broker's failure, not against a fall in prices.
+
+## Clearing houses
+
+A <Term>clearing house</Term> that guarantees trades is a <Term>central counterparty</Term> (CCP). It does four things.
+
+1. **Novation.** Once it accepts a trade, the CCP replaces the contract between the two firms with two new ones: it becomes the buyer to the seller and the seller to the buyer. After this <Term>novation</Term>, each firm's <Term>counterparty risk</Term>, the risk that the other side fails to pay, is to the CCP rather than to the other firm.
+2. **Netting.** Because every member faces the same counterparty, all of a member's obligations can be offset into one amount. <Term>Netting</Term> is what shrinks thousands of payments into a few.
+3. **Margin.** The CCP collects collateral, called <Term>margin</Term>, from both sides. Initial margin is posted up front and sized to cover the losses the CCP could suffer while closing out a defaulter's positions. Variation margin is paid every day as positions gain or lose value: if your position loses $2 today, you pay the CCP $2 and it passes the $2 to the member on the other side. Losses are settled as they happen and never pile up. [Module 7](/learn/derivatives) shows margin at work in futures.
+4. **Default management.** If a member fails, the CCP takes over its positions, hedges them and auctions them to other members, and covers any loss through a fixed sequence of resources, the <Term>default waterfall</Term>.
+
+<Verify note="Typical order of a CCP default waterfall (defaulter's initial margin, defaulter's default fund contribution, CCP 'skin in the game', non-defaulting members' default fund contributions, then assessments on members and remaining CCP capital); check CPMI-IOSCO Principles for Financial Market Infrastructures and a CCP rulebook such as LCH's or CME's">A typical waterfall uses, in order: the defaulter's own margin; the defaulter's contribution to a shared default fund; a slice of the CCP's own capital, its "skin in the game"; the surviving members' default fund contributions; and finally extra calls on the surviving members.</Verify> Suppose (all numbers hypothetical) a defaulter's positions lose $100 when closed out, and it had posted $60 of margin and $15 to the default fund, with $10 of CCP capital next in line. Those cover <Calc expr="60 + 15 + 10" fmt="usd" />; the surviving members' fund pays the last <Calc expr="100 - (60 + 15 + 10)" fmt="usd" />. The defaulter pays first, so every member has a reason to keep its own risk in check.
+
+<Figure caption="Six firms trading bilaterally need a link, a legal agreement and a credit exposure for every pair. Through a central counterparty each needs one." alt="Diagram. Left: six firms, A to F, arranged in a circle, with a line between every pair, 15 links in all; each pair is exposed to the other. Right: the same six firms around a central counterparty, each joined only to the CCP in the middle, 6 links in all; each firm faces only the CCP.">
+  <BilateralVsCleared />
+</Figure>
+
+<EngineersLens title="From N squared links to N">
+
+With $$N$$ firms trading bilaterally, every pair needs its own legal agreement, collateral arrangement and credit check: up to $$N(N-1)/2$$ relationships. Twenty dealers means <Calc expr="20 * 19 / 2" fmt="num" />. Route every trade through a hub and the count drops to $$N$$, here 20, and netting collapses each firm's many flows into one number. It is the move you make when you replace a full mesh of point-to-point integrations with a message broker.
+
+The analogy breaks at the hub. A message broker that goes down takes every integration with it, and a CCP is the same: it concentrates the system's counterparty risk in one place, and if it fails, everyone fails together. That is why CCPs are among the most tightly regulated firms in finance, why their margin models are conservative and why the waterfall exists. Netting through a hub also needs a standard contract the CCP can value every day, so bespoke trades stay bilateral.
+
+</EngineersLens>
+
+<WorkedExample title="Netting four dealers' payments">
+
+Four dealers owe each other the payments below today (hypothetical, in $ millions).
+
+| Payer | Payee | Amount |
+| --- | --- | --- |
+| A | B | 100 |
+| B | A | 25 |
+| B | C | 70 |
+| C | D | 50 |
+| D | A | 40 |
+| A | C | 30 |
+| B | D | 20 |
+
+**Gross.** Paid one by one, that is <Calc expr="100 + 25 + 70 + 50 + 40 + 30 + 20" fmt="num" /> million in seven payments, each a chance for something to go wrong.
+
+**Bilateral netting.** Only A and B owe each other, so they can offset: A pays B <Calc expr="100 - 25" fmt="num" />. The total falls to <Calc expr="(100 - 25) + 70 + 50 + 40 + 30 + 20" fmt="num" /> million.
+
+**Multilateral netting through a CCP.** Add up each dealer's position, received minus paid:
+
+- A: −100 + 25 − 30 + 40 = <Calc expr="-100 + 25 - 30 + 40" fmt="num" />
+- B: +100 − 25 − 70 − 20 = <Calc expr="100 - 25 - 70 - 20" fmt="num" />
+- C: +70 + 30 − 50 = <Calc expr="70 + 30 - 50" fmt="num" />
+- D: +50 + 20 − 40 = <Calc expr="50 + 20 - 40" fmt="num" />
+
+The positions sum to zero, as they must: every dollar paid is a dollar received. A pays the CCP 65 and B pays 15; the CCP pays C 50 and D 30. Two payments in, totaling <Calc expr="65 + 15" fmt="num" /> million, and two out replace seven payments totaling <Calc expr="100 + 25 + 70 + 50 + 40 + 30 + 20" fmt="num" /> million. The dealers' payment obligations shrink by <Calc expr="1 - (65 + 15) / (100 + 25 + 70 + 50 + 40 + 30 + 20)" fmt="pct" digits={0} />, and each dealer depends on one counterparty instead of up to three.
+
+</WorkedExample>
+
+## Who writes the rules
+
+Regulators do three kinds of job. **Conduct** regulation protects investors: disclosure, fair dealing, no fraud or market manipulation. <Term>Prudential regulation</Term> keeps institutions solvent and liquid, through rules on capital, liquidity and risk. And since 2008, regulators also watch for <Term>systemic risk</Term>: the chance that one firm's failure spreads through the whole system. A <Term>securities regulator</Term> is mainly a conduct regulator for securities markets.
+
+| Regulator | Country | Oversees | Leaves to others |
+| --- | --- | --- | --- |
+| Securities and Exchange Commission (SEC) | US | <Verify note="SEC remit: securities exchanges, public-company disclosure, broker-dealers, investment advisers and funds, securities clearing agencies; created by the Securities Exchange Act of 1934">exchanges, public companies' disclosure, broker-dealers, investment advisers and funds</Verify> | <Verify note="US bank supervision by the Federal Reserve, OCC and FDIC; futures and most swaps by the CFTC">bank safety (the Federal Reserve, OCC and FDIC); futures and most swaps (the CFTC)</Verify> |
+| Financial Conduct Authority (FCA) | UK | <Verify note="FCA remit: conduct of financial firms and markets, listing rules, prudential supervision of firms not covered by the PRA; established April 2013">conduct of financial firms and markets, and the solvency of firms the PRA doesn't cover</Verify> | <Verify note="Prudential Regulation Authority, part of the Bank of England, supervises banks, insurers and major investment firms">banks' and insurers' solvency (the Prudential Regulation Authority, part of the Bank of England)</Verify> |
+| Israel Securities Authority (ISA) | Israel | <Verify note="ISA remit under the Securities Law, 1968: securities markets and the Tel Aviv Stock Exchange, public-company disclosure, mutual funds, investment advisers and portfolio managers; check isa.gov.il">securities markets and the Tel Aviv Stock Exchange, public companies' disclosure, mutual funds and investment advisers</Verify> | <Verify note="Israeli banks supervised by the Banking Supervision Department of the Bank of Israel; insurers and pension funds by the Capital Market, Insurance and Savings Authority">banks (the Bank of Israel's Supervisor of Banks); insurers and pension funds (the Capital Market, Insurance and Savings Authority)</Verify> |
+
+The pattern is the same in all three countries: a securities regulator for markets and disclosure, and separate prudential supervisors for banks and insurers. When you work out who regulates a firm, ask which job you mean. Some rules are also enforced one level down: <Verify note="FINRA is a self-regulatory organization overseen by the SEC that registers, examines and disciplines US broker-dealers and licenses their registered representatives; check finra.org">in the US, FINRA, an industry-funded body overseen by the SEC, licenses brokers' staff and examines their firms.</Verify>
+
+## How 2008 changed the rules
+
+The crisis exposed three weaknesses, and each produced a reform.
+
+**Opaque bilateral derivatives.** Many swaps were private OTC contracts between two firms, so no one could see the whole web of who owed what. <Verify note="AIG sold large amounts of credit default swap protection, was hit by collateral calls as ratings and prices fell, and received a US government rescue in September 2008; check the Financial Crisis Inquiry Commission report">AIG had sold <Term id="credit-default-swap">credit default swap</Term> protection on a vast scale without enough collateral, and needed a government rescue when it couldn't meet collateral calls.</Verify> The response was central clearing. <Verify note="G20 Pittsburgh summit, September 2009: standardized OTC derivatives to be cleared through central counterparties by end-2012; implemented in the US by Title VII of the Dodd-Frank Act (July 2010) and in the EU by EMIR (2012)">G20 leaders agreed in 2009 that standardized <Term id="interest-rate-swap">swaps</Term> should be cleared through CCPs; the US wrote this into the Dodd-Frank Act of 2010 and the EU into its EMIR regulation of 2012.</Verify> <Verify note="Margin requirements for non-centrally cleared derivatives (BCBS-IOSCO framework, phased in from 2016)">Swaps that stay uncleared now face their own margin rules</Verify>, which makes clearing the cheaper choice for anything standard.
+
+**Thin capital and short-term funding.** Banks had too little loss-absorbing equity and relied on funding that vanished overnight. <Verify note="Basel III, agreed by the Basel Committee in 2010 and phased in over the following decade: higher and better-quality capital, a leverage ratio, the Liquidity Coverage Ratio (30-day stress) and the Net Stable Funding Ratio">The Basel III standards, agreed in 2010, raised the amount and quality of bank capital, added a cap on total leverage, and introduced two liquidity rules: enough liquid assets to survive 30 days of stress, and stable funding for long-term assets.</Verify>
+
+**Nobody knew if banks could survive a bad year.** Regulators began running <Term id="stress-test">stress tests</Term>: they set out a severe scenario and check whether each large bank would keep enough capital. <Verify note="The Federal Reserve's 2009 Supervisory Capital Assessment Program (SCAP), followed by annual stress tests of large banks (CCAR from 2011 and Dodd-Frank Act stress tests)">In the US, the first ran in 2009, and large banks now face one every year.</Verify>
+
+**Banks gambling for themselves.** The <Term>Volcker rule</Term> <Verify note="Section 619 of the Dodd-Frank Act; applies to banking entities (insured depository institutions and their affiliates); final rule adopted December 2013, full conformance required by July 2015">(part of the Dodd-Frank Act) restricts banks that take insured deposits, and their affiliates, from trading securities for their own profit and limits their stakes in hedge funds and private equity funds.</Verify>
+
+The trade-off is still debated. <Verify note="Post-2008 migration of lending and market-making from banks to non-bank lenders and funds (private credit, hedge funds, principal trading firms); check FSB Global Monitoring Report on Non-Bank Financial Intermediation">Banks became safer, but some lending and trading moved to less regulated firms such as private credit funds</Verify>, which [Module 8](/learn/strategies) covers. Now look back at the opening: trades Lehman had cleared through a CCP were taken over and closed out under the CCP's rules, while bilateral trades became claims in a bankruptcy. <Verify note="LCH.Clearnet managed the default of Lehman's cleared interest-rate swap portfolio in 2008 within Lehman's initial margin; Lehman's bilateral derivative claims were resolved in bankruptcy over several years">Lehman's cleared swaps were wound down within weeks using its own margin; many bilateral claims took years to settle.</Verify> That contrast is why clearing became the rule.
+
+<KeyTakeaways>
+
+- A trade passes through execution (exchange or dealer), clearing (CCP), settlement (delivery versus payment at a depository) and custody, and each stage removes a different risk.
+- A CCP novates trades, nets obligations, collects initial and variation margin, and covers a default through a waterfall in which the defaulter pays first.
+- Central clearing turns up to N(N−1)/2 bilateral exposures into N, and netting shrinks the money in motion, at the cost of concentrating risk in the CCP.
+- Securities regulators (the SEC, FCA, ISA) police conduct and disclosure; prudential supervisors keep banks and insurers solvent.
+- After 2008: central clearing of standardized swaps, more and better bank capital and liquidity, annual stress tests and the Volcker rule.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "Three firms owe each other: X owes Y $30, Y owes Z $30, and Z owes X $30. After multilateral netting through a CCP, how much money changes hands?",
+      options: [
+        { text: "$0", correct: true, why: "Each firm pays $30 and receives $30, so every net position is zero and nothing needs to move. Netting removes the circle entirely." },
+        { text: "$30", why: "That would be one payment surviving the netting, but every firm is owed exactly what it owes, so none does." },
+        { text: "$90", why: "$90 is the gross total, paid one by one. Netting offsets what each firm owes against what it is owed." },
+      ],
+    },
+    {
+      prompt: "A clearing member defaults and closing out its positions loses money. Which resource does the CCP use first?",
+      options: [
+        { text: "The defaulting member's own margin", correct: true, why: "The defaulter pays first: its margin, then its default fund contribution. Only then does the CCP use its own capital and the surviving members' contributions." },
+        { text: "The surviving members' default fund contributions", why: "Those come later in the waterfall, after the defaulter's resources and a slice of the CCP's capital. Using them first would make every member pay for the riskiest one." },
+        { text: "A government guarantee", why: "The waterfall is designed so that members and the CCP absorb losses without public money." },
+      ],
+    },
+    {
+      prompt: "Regulators require standardized swaps to be centrally cleared. Which risk falls, and which new one is created?",
+      options: [
+        { text: "Counterparty risk between dealers falls; risk becomes concentrated in the CCP", correct: true, why: "Each dealer now faces the CCP instead of many other dealers, and margin covers most losses. But the CCP becomes a single point of failure, which is why it is tightly regulated and holds a default waterfall." },
+        { text: "Market risk falls, because cleared swaps can't lose value", why: "A cleared swap gains and loses value exactly as an uncleared one does. Clearing changes who you are exposed to, not the price risk itself." },
+        { text: "All risk disappears, because the CCP guarantees every trade", why: "The guarantee is only as good as the CCP's margin and waterfall. The risk is moved and pooled, not removed." },
+      ],
+    },
+  ]}
+/>

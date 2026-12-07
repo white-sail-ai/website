@@ -384,8 +384,8 @@ export default function FrontierExplorer(props: LabProps) {
         </ul>
         {!now.ok && (
           <p className={styles.alert} role="alert">
-            <strong>Impossible correlations. </strong>
-            {added && !baseBroken
+            <strong>{now.reason === "not-positive-definite" ? "Impossible correlations. " : "No frontier to draw. "}</strong>
+            {added && !baseBroken && now.reason === "not-positive-definite"
               ? `No set of returns can have correlation ${corrText(nx.rho)} with each of the other assets, given how they correlate with one another: the covariance matrix is not positive definite, so some mix of the assets would have negative variance. Move the new asset's correlation closer to zero.`
               : now.detail}
           </p>

@@ -6,9 +6,9 @@ estimatedMinutes: 14
 order: 3
 ---
 
-Apple's treasury team ended fiscal 2026 with <Calc expr="cash.FY2026 + securitiesCurrent.FY2026" fmt="usd-b" /> in cash and short-term securities, and the company earned <Calc expr="1 - revenue.unitedStates.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> of its revenue outside the United States. Every quarter the team decides where to park that cash for a few months, and how much of the foreign revenue to protect against a stronger dollar.
+Apple's treasury team ended fiscal 2026 with <Calc expr="cash.FY2026 + securitiesCurrent.FY2026" fmt="usd-b" /> in cash and short-term securities, and the company earned <Calc expr="1 - revenue.unitedStates.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> of its revenue outside the United States. Its treasurers have to decide where to park that cash for a few months at a time, and how much of the foreign revenue to protect against a stronger dollar.
 
-This lesson covers the three asset classes behind those decisions, plus the one a manufacturer or a fund adds next: money markets, where cash earns a return without taking much risk; foreign exchange, where interest rates and currency prices are tied together by arbitrage; and commodities, which, unlike every other asset in this module, pay no cash flows at all.
+This lesson covers the asset classes behind those decisions: money markets, where cash earns a return without taking much risk; foreign exchange, where interest rates and currency prices are tied together by arbitrage; and commodities, which, unlike every other asset in this module, pay no cash flows at all.
 
 ## Cash: the money markets
 
@@ -53,7 +53,7 @@ That is <Calc expr="20 / 980 * 365 / 182" fmt="pct" digits={3} />.
 
 ## Foreign exchange
 
-<Term>Foreign exchange</Term> (FX) is the market where currencies trade against each other. A quote names two currencies: EUR/USD at 1.10 means one euro (the base currency) costs 1.10 US dollars (the quote currency). If EUR/USD falls to 1.05, the euro has weakened and the dollar strengthened. Dealers quote a bid and an ask, often a few hundredths of a cent apart for the most traded pairs; the fourth decimal place is called a pip.
+<Term>Foreign exchange</Term> (FX) is the market where currencies trade against each other. A quote names two currencies: EUR/USD at 1.10 means one euro (the base currency) costs 1.10 US dollars (the quote currency). If EUR/USD falls to 1.05, the euro has weakened and the dollar strengthened. Dealers quote a bid and an ask; for the most traded pairs the gap is a small fraction of a cent. Rates are quoted to the fourth decimal place, called a pip.
 
 <Verify note="The FX market is mostly over the counter, dealer-intermediated, and the largest financial market by turnover. Check the BIS Triennial Central Bank Survey of foreign exchange turnover.">FX trades mostly over the counter between banks and their clients, and by daily turnover it is the largest financial market in the world.</Verify> Companies use it to convert revenue and pay suppliers, investors to buy foreign assets, and central banks to manage reserves.
 
@@ -69,27 +69,27 @@ The carry trade above is unhedged: the investor doesn't know the exchange rate a
 
 <Derivation title="Covered interest parity">
 
-Let $$S$$ be today's spot rate in dollars per euro, $$F$$ the one-year forward rate (agreed today, exchanged in a year), and $$i_\$$$ and $$i_€$$ the one-year interest rates. Start with one dollar and compare two riskless paths to dollars in a year.
+Let $$S$$ be today's spot rate in dollars per euro, $$F$$ the one-year forward rate (agreed today, exchanged in a year), and $$i_{\text{USD}}$$ and $$i_{\text{EUR}}$$ the one-year interest rates on dollars and euros. Start with one dollar and compare two riskless paths to dollars in a year.
 
 **Path A: stay in dollars.** Invest at the dollar rate:
 
 $$
-1 \;\longrightarrow\; 1 + i_\$
+1 \;\longrightarrow\; 1 + i_{\text{USD}}
 $$
 
 **Path B: go through euros.** Convert to $$1/S$$ euros, invest at the euro rate, and sell the proceeds forward at $$F$$:
 
 $$
-1 \;\longrightarrow\; \frac{1}{S} \;\longrightarrow\; \frac{1 + i_€}{S} \;\longrightarrow\; \frac{F\,(1 + i_€)}{S}
+1 \;\longrightarrow\; \frac{1}{S} \;\longrightarrow\; \frac{1 + i_{\text{EUR}}}{S} \;\longrightarrow\; \frac{F\,(1 + i_{\text{EUR}})}{S}
 $$
 
 Every rate on both paths is known today, so both paths are riskless. If they paid different amounts, you could borrow along the cheaper path and invest along the dearer one for a riskless profit. So in equilibrium they pay the same:
 
 $$
-1 + i_\$ = \frac{F\,(1 + i_€)}{S} \quad\Longrightarrow\quad F = S\,\frac{1 + i_\$}{1 + i_€}
+1 + i_{\text{USD}} = \frac{F\,(1 + i_{\text{EUR}})}{S} \quad\Longrightarrow\quad F = S\,\frac{1 + i_{\text{USD}}}{1 + i_{\text{EUR}}}
 $$
 
-This is <Term>covered interest parity</Term>. Taking logs and using $$\ln(1+x) \approx x$$, the forward premium is approximately the rate gap: $$F/S - 1 \approx i_\$ - i_€$$.
+This is <Term>covered interest parity</Term>. Taking logs and using $$\ln(1+x) \approx x$$, the forward premium is approximately the rate gap: $$F/S - 1 \approx i_{\text{USD}} - i_{\text{EUR}}$$.
 
 </Derivation>
 
@@ -139,7 +139,7 @@ $$
 
 or <Calc expr="10% * (revenue.FY2026 - revenue.unitedStates.FY2026)" fmt="usd-b" />, which is <Calc expr="10% * (1 - revenue.unitedStates.FY2026 / revenue.FY2026)" fmt="pct" /> of total revenue.
 
-**Step 3: why the real effect is smaller.** Three things soften the blow. Some non-US sales are priced in dollars. Some costs are paid in the same foreign currencies, so they fall too (a natural hedge). And <Verify note="Apple's 10-K (Item 7A and the financial instruments note) describes using foreign currency forwards and options to hedge revenue and other exposures. Check the FY2026 10-K.">Apple hedges part of its exposure with currency forwards and options</Verify>, which lock in rates for a while. Over longer periods, the company can also raise local prices.
+**Step 3: why the real effect is smaller.** Costs paid in the same foreign currencies fall too, a natural hedge. <Verify note="Apple's 10-K (Item 7A and the financial instruments note) describes using foreign currency forwards and options to hedge revenue and other exposures. Check the FY2026 10-K.">Apple hedges part of its exposure with currency forwards and options</Verify>, which lock in rates for a while. And over longer periods, the company can raise local prices.
 
 **What it means.** For a global company, a move in the dollar is a revenue shock no one in the company caused. When you read a 10-K, look for growth "in constant currency" next to reported growth: the gap is the currency effect. Module 6 connects these moves to interest rates and capital flows.
 
@@ -184,8 +184,8 @@ The shape matters to anyone holding futures, because a futures price converges t
 
 - Money-market instruments (Treasury bills, commercial paper, CDs, repo) are short and high quality, so they barely move with rates. Quote conventions differ: convert yields to the same basis before comparing.
 - An FX quote such as EUR/USD 1.10 prices the base currency in the quote currency. A carry trade earns the interest-rate gap if the exchange rate doesn't move against it, and is exposed to sudden reversals.
-- Covered interest parity, $$F = S(1 + i_\$)/(1 + i_€)$$, follows from arbitrage: a fully hedged foreign deposit earns the domestic rate.
-- About two-thirds of Apple's revenue is earned outside the US, so a stronger dollar cuts reported revenue unless hedges, local costs or price changes offset it.
+- Covered interest parity, $$F = S(1 + i_{\text{USD}})/(1 + i_{\text{EUR}})$$, follows from arbitrage: a fully hedged foreign deposit earns the domestic rate.
+- Apple earns <Calc expr="1 - revenue.unitedStates.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> of its revenue outside the US, so a stronger dollar cuts reported revenue unless hedges, local costs or price changes offset it.
 - Commodities pay no cash flows. Futures prices are capped by spot plus financing and storage; the futures curve is in contango or backwardation, and that shape decides whether rolling futures costs or earns money.
 
 </KeyTakeaways>

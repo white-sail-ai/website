@@ -1,0 +1,184 @@
+---
+id: risk-adjusted-performance
+title: Risk-adjusted performance
+description: The Sharpe ratio and how to annualize it, tracking error and the information ratio, why choosing a benchmark is a decision, the Sortino ratio, and why a short track record can't separate skill from luck.
+estimatedMinutes: 14
+order: 5
+---
+
+An endowment is choosing between two managers. Over the past five years one returned 12% a year with 20% volatility; the other returned 8% a year with 8% volatility. The first made more money. Which should the endowment hire, and do five years of returns tell it anything at all?
+
+This lesson gives you the standard tools for that decision and their limits: the Sharpe ratio and how it scales with time, tracking error and the information ratio, the choice of benchmark, the Sortino ratio, and a derivation of how much data it takes before a track record means anything.
+
+## The Sharpe ratio
+
+Raw return can't rank managers, because anyone can raise expected return by taking more risk. The <Term>Sharpe ratio</Term>, <Verify note="William F. Sharpe, 'Mutual Fund Performance', Journal of Business, 1966, introduced the reward-to-variability ratio. Check the paper.">which William Sharpe introduced in 1966 as the "reward-to-variability ratio"</Verify>, scales the excess return by the risk taken to earn it:
+
+$$
+\text{SR} = \frac{\mu_p - r_f}{\sigma_p}
+$$
+
+Geometrically it is the slope of the line from the risk-free rate to the portfolio in the volatility-return plane, which is why the tangency portfolio of [Diversification and the efficient frontier](/learn/risk-return/diversification-and-the-frontier), the point where that slope peaks, is the maximum-Sharpe portfolio.
+
+Its key property is that leverage doesn't change it. Put a fraction $$k$$ of your capital in a portfolio and the rest in Treasury bills (or borrow, if $$k > 1$$): the excess return becomes $$k(\mu_p - r_f)$$ and the volatility $$k\sigma_p$$, so the ratio is unchanged. If you can borrow and lend at close to the risk-free rate, the right decision is to pick the highest-Sharpe portfolio and then set its risk with leverage, not to pick the portfolio whose raw risk happens to suit you.
+
+<Derivation title="Annualizing a Sharpe ratio">
+
+Suppose excess returns over each short period (a month, say) are i.i.d. with mean $$\mu$$ and standard deviation $$\sigma$$, and there are $$q$$ periods in a year. Over a year, means add and so do variances:
+
+$$
+\mu_{\text{year}} = q\,\mu, \qquad \sigma_{\text{year}} = \sqrt{q}\,\sigma
+$$
+
+so
+
+$$
+\text{SR}_{\text{year}} = \frac{q\,\mu}{\sqrt{q}\,\sigma} = \sqrt{q}\;\text{SR}_{\text{period}}
+$$
+
+A monthly Sharpe ratio is multiplied by $$\sqrt{12}$$, a daily one by about $$\sqrt{252}$$. The same assumption as the square-root-of-time rule in [Measuring risk](/learn/risk-return/measuring-risk) does the work, and it fails the same way.
+
+</Derivation>
+
+A fund averaging 0.6% a month over cash with 4% monthly volatility has a monthly Sharpe ratio of <Calc expr="0.6% / 4%" fmt="num" digits={2} /> and an annual one of <Calc expr="0.6% / 4% * sqrt(12)" fmt="num" digits={2} />.
+
+The assumption matters in practice. Returns that are positively autocorrelated, such as those of an illiquid fund whose holdings are revalued slowly and smoothly, have a measured volatility below their true risk, and multiplying by $$\sqrt{q}$$ inflates the Sharpe ratio further. A strategy that sells insurance against rare crashes has a high Sharpe ratio until the crash, because volatility ignores the shape of the tail ([Measuring risk](/learn/risk-return/measuring-risk) again). The Sharpe ratio is a summary of the first two moments, and it is only as good as they are.
+
+## Benchmarks, tracking error and the information ratio
+
+Most professional managers aren't hired to beat cash. They are hired to beat a <Term>benchmark</Term>: an index or portfolio that represents what the client would hold without them. Performance is then measured on the **active return**, $$R_p - R_b$$, and its volatility, the <Term>tracking error</Term>:
+
+$$
+\text{TE} = \sigma(R_p - R_b), \qquad \text{IR} = \frac{\mathbb{E}[R_p - R_b]}{\text{TE}}
+$$
+
+The <Term>information ratio</Term> (IR) is the Sharpe ratio of the active bets: active return per unit of active risk. It is the right measure when the client already holds the benchmark and is paying the manager only for deviating from it, as a pension fund does when it hires a specialist for one slice of its equity allocation.
+
+### Choosing the benchmark is a decision
+
+The benchmark defines what counts as skill, so choosing it is part of the analysis, not a formality. A good benchmark is investable, specified in advance, and matched to the manager's universe and style. Get it wrong and you manufacture or hide alpha. A small-company value manager measured against an index of large companies will look brilliant in years when small and cheap stocks do well and hopeless when they don't, and neither verdict says anything about stock selection; the [factor regressions](/learn/risk-return/capm-and-factors) of the last lesson are the systematic fix. Managers know this, which is why a manager allowed to pick its own benchmark tends to pick an easy one.
+
+## Downside risk: the Sortino ratio
+
+Volatility penalizes upside surprises as much as downside ones. The <Term>Sortino ratio</Term> replaces it with the downside deviation, which counts only returns below a target $$\tau$$ (often zero or the risk-free rate):
+
+$$
+\text{Sortino} = \frac{\mu_p - \tau}{\sqrt{\mathbb{E}\big[\min(R_p - \tau,\,0)^2\big]}}
+$$
+
+For roughly symmetric returns it ranks managers much as the Sharpe ratio does. It earns its keep with asymmetric strategies, such as those holding options. Its weakness is statistical: it is estimated from the minority of observations that fall below the target, so it is noisier still.
+
+## Skill or luck?
+
+Every one of these ratios is estimated from a finite sample, and the sample is usually small. How precisely can a track record pin down a Sharpe ratio?
+
+<Derivation title="The standard error of an estimated Sharpe ratio">
+
+Let $$T$$ per-period excess returns be i.i.d. normal with mean $$\mu$$ and standard deviation $$\sigma$$, so the true per-period ratio is $$\text{SR} = \mu/\sigma$$. The estimate is $$\widehat{\text{SR}} = \bar x/s$$, the sample mean over the sample standard deviation. For normal data:
+
+$$
+\operatorname{Var}(\bar x) = \frac{\sigma^2}{T}, \qquad \operatorname{Var}(s) \approx \frac{\sigma^2}{2T}, \qquad \bar x \text{ and } s \text{ independent}
+$$
+
+Linearize $$\bar x/s$$ around $$(\mu, \sigma)$$ (the delta method):
+
+$$
+\widehat{\text{SR}} - \text{SR} \approx \frac{\bar x - \mu}{\sigma} - \frac{\mu}{\sigma^2}\,(s - \sigma)
+$$
+
+The two terms are independent, so their variances add:
+
+$$
+\operatorname{Var}(\widehat{\text{SR}}) \approx \frac{1}{\sigma^2}\cdot\frac{\sigma^2}{T} + \frac{\mu^2}{\sigma^4}\cdot\frac{\sigma^2}{2T} = \frac{1 + \text{SR}^2/2}{T}
+$$
+
+Now annualize. With $$q$$ periods a year and $$n$$ years, $$T = qn$$ and $$\text{SR}_{\text{year}} = \sqrt q\,\text{SR}$$, so
+
+$$
+\operatorname{SE}(\widehat{\text{SR}}_{\text{year}}) \approx \sqrt{q}\,\sqrt{\frac{1 + \text{SR}^2/2}{qn}} = \sqrt{\frac{1 + \text{SR}^2/2}{n}} \approx \frac{1}{\sqrt{n}}
+$$
+
+since the per-period ratio is small. The precision depends on the number of years, not on how often you sample within them.
+
+</Derivation>
+
+The standard error of an annual Sharpe ratio is about $$1/\sqrt{n}$$ after $$n$$ years. To be about two standard errors from zero, the estimate $$S$$ needs $$S\sqrt{n} \ge 2$$, or
+
+$$
+n \ge \frac{4}{S^2}
+$$
+
+A manager with a true Sharpe ratio of 0.5, which would be very good, needs about <Calc expr="4 / 0.5^2" fmt="num" digits={0} /> years of data before the track record distinguishes it from zero. Most careers, and most fund lifetimes, are shorter.
+
+<FunctionChart
+  alt="Line chart of the years of returns needed for a Sharpe ratio to be two standard errors from zero, against the true annual Sharpe ratio from 0.25 to 1.5. The requirement is 4 divided by the Sharpe ratio squared: 64 years at 0.25, 16 years at 0.5, 4 years at 1.0 and about 1.8 years at 1.5."
+  caption="Years of data needed before a track record distinguishes a Sharpe ratio from zero at about two standard errors: four divided by the Sharpe ratio squared."
+  x={{ name: "S", min: 0.25, max: 1.5, label: "True annual Sharpe ratio", fmt: "num", digits: 2 }}
+  y={{ label: "Years of track record needed", fmt: "num", digits: 0 }}
+  fns={[{ expr: "4 / S^2", label: "Years needed" }]}
+  markers={[{ x: 0.5, label: "Sharpe 0.5: 16 years" }, { x: 1, label: "Sharpe 1.0: 4 years" }]}
+/>
+
+Two effects make it worse. **Selection**: if 100 managers with no skill each run a test at two standard errors, about <Calc expr="100 * (1 - N(2))" fmt="num" digits={1} /> of them will pass in the positive direction by luck alone, and those are the ones whose records get marketed. **Survivorship**: funds that do badly close, and drop out of the databases used to compute average performance, so the survivors look better than the funds investors actually owned. That is <Term>survivorship bias</Term>, and Module 9 shows how it corrupts backtests too.
+
+<EngineersLens title="A track record is an underpowered A/B test">
+
+The Sharpe ratio is a signal-to-noise ratio: mean over standard deviation. Judging a manager from a track record is an A/B test of "this manager" against "cash", and the derivation above is the familiar result that the standard error of a mean shrinks as $$1/\sqrt{n}$$. A test with an effect size of 0.5 standard deviations per unit needs about 16 units of sample to reach significance; here the unit is a year, and nothing can speed up the calendar. Sampling daily instead of monthly gives you more rows but not more independent information about the mean.
+
+Where it breaks: an A/B test assumes the treatment effect is stable while you collect data. A manager's edge isn't. Markets adapt, strategies get crowded, and people change jobs, so by the time 16 years have accumulated, the effect you were measuring may be gone. And you can't randomize or rerun history; there is one path, and everyone is looking at it.
+
+</EngineersLens>
+
+<WorkedExample title="Choosing between the two managers">
+
+All figures are hypothetical. Manager A returned 12% a year with 20% volatility; Manager B returned 8% with 8% volatility. Treasury bills returned 4%.
+
+**Step 1: Sharpe ratios.** A: $$(12\% - 4\%)/20\%$$ = <Calc expr="(12% - 4%) / 20%" fmt="num" digits={2} />. B: $$(8\% - 4\%)/8\%$$ = <Calc expr="(8% - 4%) / 8%" fmt="num" digits={2} />. B earned more per unit of risk.
+
+**Step 2: lever B to A's risk.** Hold 2.5 times B, borrowing the extra 1.5 at 4%. Volatility rises to $$2.5 \times 8\%$$ = 20%, the same as A, and the expected return becomes $$4\% + 2.5 \times (8\% - 4\%)$$ = <Calc expr="4% + 2.5 * (8% - 4%)" fmt="pct" />, more than A's 12%. (This assumes the endowment can borrow at close to the bill rate.)
+
+**Step 3: against a benchmark.** Suppose A runs a large-company equity mandate whose benchmark returned 10% a year, with a tracking error of 5%. Its information ratio is $$(12\% - 10\%)/5\%$$ = <Calc expr="(12% - 10%) / 5%" fmt="num" digits={2} />.
+
+**Step 4: is any of it real?** After five years, the standard error of an annual Sharpe ratio estimated from monthly returns is about $$\sqrt{(1 + \text{SR}_m^2/2)/5}$$ with $$\text{SR}_m = 0.5/\sqrt{12}$$, or <Calc expr="sqrt((1 + (0.5 / sqrt(12))^2 / 2) / 5)" fmt="num" digits={2} /> for B. B's ratio of 0.50 is about <Calc expr="0.5 / sqrt((1 + (0.5 / sqrt(12))^2 / 2) / 5)" fmt="num" digits={1} /> standard errors from zero, and the 0.10 gap between A and B is far smaller than the noise.
+
+**What it means.** On these numbers B is the better risk-adjusted bet, but five years can't establish that either manager has skill. The decision has to lean on evidence other than the track record: the process, the people, the source of the edge and the fees.
+
+</WorkedExample>
+
+<KeyTakeaways>
+
+- The Sharpe ratio, excess return over volatility, is unchanged by leverage. Choose the highest-Sharpe portfolio, then set its risk with borrowing or lending.
+- Under i.i.d. returns a Sharpe ratio annualizes with $$\sqrt q$$. Smoothed or autocorrelated returns and option-like payoffs make it look better than it is.
+- The information ratio is active return over tracking error, the Sharpe ratio of the bets against a benchmark. Choosing the benchmark decides what counts as skill.
+- An annual Sharpe ratio estimated from $$n$$ years has a standard error of about $$1/\sqrt n$$, so distinguishing a true ratio $$S$$ from zero takes about $$4/S^2$$ years.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A strategy's monthly excess returns average 0.5% with a monthly standard deviation of 3%. Assuming i.i.d. returns, what is its annual Sharpe ratio?",
+      options: [
+        { text: "About 0.58", correct: true, why: "The monthly ratio is 0.5/3, about 0.167. Means scale with 12 and volatility with $$\\sqrt{12}$$, so the annual ratio is $$0.167 \\times \\sqrt{12} \\approx 0.58$$." },
+        { text: "About 2.0", why: "That multiplies the monthly ratio by 12, as if volatility grew linearly with time. It grows with the square root." },
+        { text: "About 0.17", why: "That is the monthly ratio, not annualized. Over a year the mean grows faster than the volatility." },
+      ],
+    },
+    {
+      prompt: "A manager reports a Sharpe ratio of 1.0 over three years. Roughly how confident can you be that the true ratio is above zero?",
+      options: [
+        { text: "Not very: the standard error is about 0.58, so the estimate is less than two standard errors from zero", correct: true, why: "The standard error of an annual Sharpe ratio is about $$1/\\sqrt{3} \\approx 0.58$$. An estimate of 1.0 is about 1.7 standard errors from zero, and selection of the best records makes it weaker still." },
+        { text: "Very: a Sharpe ratio of 1.0 is exceptional", why: "It would be exceptional if it were the true value. Three years of data can't pin it down that precisely." },
+        { text: "Very, if the returns were measured daily", why: "Sampling more often within the same three years adds rows, not information about the mean. Precision depends on the length of the record." },
+      ],
+    },
+    {
+      prompt: "A small-company value fund beat the S&P 500 by four percentage points a year for three years, in a period when small and value stocks did well. What is the best next step in judging its skill?",
+      options: [
+        { text: "Measure it against a benchmark or factor model that matches its style", correct: true, why: "Against a large-company index, the fund's style exposure shows up as outperformance. A matched benchmark or a regression on size and value factors separates style from selection." },
+        { text: "Compute its information ratio against the S&P 500", why: "The ratio would still be measured against a benchmark that doesn't fit the fund's universe, so it would mostly reflect the style tilt." },
+        { text: "Conclude it has skill, since it beat the market for three straight years", why: "Three good years in a period that favored its style say little about stock selection, and three years is far too short to separate skill from luck." },
+      ],
+    },
+  ]}
+/>

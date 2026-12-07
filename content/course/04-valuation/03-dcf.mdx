@@ -1,0 +1,199 @@
+---
+id: dcf
+title: Discounted cash flow
+description: Forecast free cash flow from its drivers, add a terminal value, discount at WACC and build the sensitivity table every DCF needs. Worked on Apple, including how much of the value sits in the terminal value.
+estimatedMinutes: 18
+order: 3
+---
+
+In fiscal 2026 Apple's operations generated <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" /> more cash than it spent on equipment and facilities. A portfolio manager deciding whether to own the stock wants to know what the business that produces this cash is worth, independently of what other investors happen to be paying for it today. If her number is well above the market's, she buys; if it is well below, she sells or stays away.
+
+A <Term>discounted cash flow</Term> (DCF) model gives her that number: forecast the cash, add a value for everything after the forecast, and discount it all at the cost of capital. This lesson builds one for Apple, shows where its value actually comes from (mostly not the years you forecast), and builds the sensitivity table that keeps the answer honest.
+
+## A DCF in one equation
+
+$$
+EV = \sum_{t=1}^{N} \frac{FCF_t}{(1+\text{WACC})^t} + \frac{TV_N}{(1+\text{WACC})^N}, \qquad TV_N = \frac{FCF_{N+1}}{\text{WACC} - g}
+$$
+
+The model has two stages. The **explicit forecast** covers the first $$N$$ years, typically five to ten: long enough for the company to settle into a steady state. The <Term>terminal value</Term> $$TV_N$$ stands in for every year after that, as a growing perpetuity from [Lesson 1](/learn/valuation/time-value-npv-irr). The discount rate is the WACC of [Lesson 2](/learn/valuation/cost-of-capital).
+
+The answer is an <Term>enterprise value</Term>: the value of the operating business to all its investors, lenders and shareholders together. That follows from the inputs: the cash flows are those available to both groups, and WACC is their blended required return. [Lesson 5](/learn/valuation/enterprise-to-equity-value) turns it into a value per share.
+
+## What you forecast: free cash flow
+
+The cash flow a DCF discounts is unlevered <Term>free cash flow</Term>: what the operations produce after taxes and after the investment needed to keep the business running and growing, before any payment to lenders or shareholders.
+
+$$
+FCF = \underbrace{EBIT\,(1 - t)}_{\text{after-tax operating profit}} + D\&A - \text{capex} - \Delta NWC
+$$
+
+Each term is there for a reason.
+
+- **EBIT(1 − t)** is <Term>operating income</Term>, taxed as if the company had no debt. Interest isn't subtracted, because the cost of debt is already in WACC; subtracting it here as well would charge for the same money twice.
+- **+ D&A**: depreciation and amortization are expenses that use no cash this year, so they are added back.
+- **− capex**: <Term>capital expenditure</Term>, cash spent on long-lived assets, is a real outflow that the income statement spreads over many years.
+- **− ΔNWC**: growth ties up cash in <Term>working capital</Term> (receivables and inventory, net of payables). An increase is a use of cash.
+
+A common shortcut is cash from operations minus capex, the free cash flow you met in [Module 1](/learn/financial-system/why-finance-exists). It differs from the definition above in two ways. Cash from operations is measured after interest paid and received, which for Apple is small: its other income and expense, which includes interest, was <Apple k="otherIncome.FY2026" /> against operating income of <Apple k="operatingIncome.FY2026" />. And cash from operations adds back <Term>stock-based compensation</Term>, <Apple k="sbc.FY2026" /> in fiscal 2026, which costs shareholders real value through dilution even though no cash leaves the company. A careful analyst subtracts it, which would bring Apple's base-year free cash flow down to <Calc expr="cfo.FY2026 - capex.FY2026 - sbc.FY2026" fmt="usd-b" />. This lesson uses the shortcut and says so; [Lesson 8](/learn/valuation/where-valuations-go-wrong) returns to the choice.
+
+### Forecast the drivers, not the line items
+
+Revenue, margins and reinvestment drive free cash flow, so forecast those and let the cash follow. Revenue comes from quantities you can reason about: units, prices, segments. Apple reports products (<Apple k="revenue.products.FY2026" /> in fiscal 2026) and services (<Apple k="revenue.services.FY2026" />) separately, and [Module 3](/learn/accounting) shows how different their margins are. Margins come from competition and scale. Reinvestment comes from growth, because growth has to be paid for.
+
+That last link is the consistency check most often skipped.
+
+<Derivation title="Growth has to be paid for: g = RR × ROIC">
+
+Let $$NOPAT_t$$ be after-tax operating profit in year $$t$$. Suppose the company reinvests a fraction $$RR$$ of it (net of depreciation) and earns a <Term>return on invested capital</Term> of ROIC on the new money, while the existing business keeps earning what it did. Next year's profit is
+
+$$
+NOPAT_{t+1} = NOPAT_t + \text{ROIC} \times RR \times NOPAT_t
+$$
+
+so profit grows at $$g = RR \times \text{ROIC}$$. Free cash flow is the profit not reinvested:
+
+$$
+FCF_t = NOPAT_t\,(1 - RR) = NOPAT_t \left(1 - \frac{g}{\text{ROIC}}\right)
+$$
+
+</Derivation>
+
+A forecast with fast growth and little reinvestment is assuming a very high return on new capital, and should say so. The same applies to the terminal value: perpetual growth needs perpetual reinvestment.
+
+### The mid-year convention, in brief
+
+The formula above assumes each year's cash arrives on the last day of the year. In fact it arrives throughout the year, on average about half a year earlier. The mid-year convention discounts year $$t$$'s cash for $$t - 0.5$$ years instead of $$t$$, which multiplies the whole value by $$(1 + \text{WACC})^{0.5}$$: about <Calc expr="1.085^0.5 - 1" fmt="pct" /> more at an 8.5% WACC. It is a small, defensible refinement. Check which convention a model uses before comparing two models.
+
+## The terminal value
+
+There are two ways to value "everything after year $$N$$."
+
+**Gordon growth.** $$TV_N = FCF_N (1+g)/(\text{WACC} - g)$$, the growing perpetuity of Lesson 1, with its conditions: $$g < \text{WACC}$$, and next year's cash flow in the numerator. Add one more: $$g$$ can't exceed the long-run nominal growth of the whole economy, or the company would eventually outgrow it. So terminal growth rates are small, a few percent at most.
+
+**Exit multiple.** $$TV_N = \text{multiple} \times EBITDA_N$$, using a multiple at which similar companies trade today ([Lesson 4](/learn/valuation/relative-valuation)). It is quick and anchored in market prices, but it imports today's market mood into the value of a year that is far away, and it hides growth and return assumptions inside one number.
+
+The two methods should agree, so convert each into the other. If a Gordon terminal value implies an EBITDA multiple unlike anything trading today, or an exit multiple implies perpetual growth faster than the economy, one of the assumptions is wrong.
+
+## Apple: a five-year DCF
+
+<WorkedExample title="Apple's enterprise value, with labeled assumptions">
+
+**The starting point.** Fiscal 2026 free cash flow is cash from operations, <Apple k="cfo.FY2026" />, minus capital expenditure, <Apple k="capex.FY2026" />: <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" />. (The data records capital expenditure as a positive payment, so it is subtracted.)
+
+**The assumptions,** chosen to illustrate, not to forecast:
+
+- Free cash flow grows 5% a year for five years. For context, revenue grew <Calc expr="revenue.FY2025 / revenue.FY2024 - 1" fmt="pct" /> in fiscal 2025 and <Calc expr="revenue.FY2026 / revenue.FY2025 - 1" fmt="pct" /> in fiscal 2026; one strong year is not a trend for a company this size.
+- WACC is 8.5%, close to the <Calc expr="publicFloat / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + publicFloat) * (4% + 1.0 * 4.5%) + (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + publicFloat) * 4.5% * (1 - effectiveTaxRate.FY2026)" fmt="pct" /> that Lesson 2 built from its assumptions.
+- Free cash flow grows 2.5% a year forever after year 5.
+
+**Step 1: forecast and discount.** End-of-year convention:
+
+| Year | Free cash flow | Discount factor at 8.5% | Present value |
+| --- | --- | --- | --- |
+| 1 (FY2027) | <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^1" fmt="usd-bn" /> | <Calc expr="1 / 1.085^1" fmt="num" digits={4} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^1 / 1.085^1" fmt="usd-bn" /> |
+| 2 (FY2028) | <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^2" fmt="usd-bn" /> | <Calc expr="1 / 1.085^2" fmt="num" digits={4} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^2 / 1.085^2" fmt="usd-bn" /> |
+| 3 (FY2029) | <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^3" fmt="usd-bn" /> | <Calc expr="1 / 1.085^3" fmt="num" digits={4} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^3 / 1.085^3" fmt="usd-bn" /> |
+| 4 (FY2030) | <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^4" fmt="usd-bn" /> | <Calc expr="1 / 1.085^4" fmt="num" digits={4} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^4 / 1.085^4" fmt="usd-bn" /> |
+| 5 (FY2031) | <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^5" fmt="usd-bn" /> | <Calc expr="1 / 1.085^5" fmt="num" digits={4} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^5 / 1.085^5" fmt="usd-bn" /> |
+| Terminal value, at the end of year 5 | <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^5 * (1 + 2.5%) / (8.5% - 2.5%)" fmt="usd-bn" /> | <Calc expr="1 / 1.085^5" fmt="num" digits={4} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^5 * (1 + 2.5%) / ((8.5% - 2.5%) * (1 + 8.5%)^5)" fmt="usd-bn" /> |
+| **Enterprise value** | | | **<Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8.5%)) * (1 - (1.05 / (1 + 8.5%))^5) / (1 - (1.05 / (1 + 8.5%))) + 1.05^5 * (1 + 2.5%) / ((8.5% - 2.5%) * (1 + 8.5%)^5))" fmt="usd-bn" />** |
+
+**Step 2: the terminal value.** At the end of year 5 it is
+
+$$
+TV_5 = \frac{FCF_5 \times 1.025}{0.085 - 0.025}
+$$
+
+If EBITDA grows at the same 5% from its fiscal 2026 level (operating income plus depreciation and amortization), this terminal value is <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^5 * (1 + 2.5%) / (8.5% - 2.5%) / ((operatingIncome.FY2026 + da.FY2026) * 1.05^5)" fmt="x" /> year-5 EBITDA: a multiple to check against comparable companies in Lesson 4.
+
+**Step 3: add up.** Enterprise value is <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8.5%)) * (1 - (1.05 / (1 + 8.5%))^5) / (1 - (1.05 / (1 + 8.5%))) + 1.05^5 * (1 + 2.5%) / ((8.5% - 2.5%) * (1 + 8.5%)^5))" fmt="usd-t" />, or <Calc expr="((cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8.5%)) * (1 - (1.05 / (1 + 8.5%))^5) / (1 - (1.05 / (1 + 8.5%))) + 1.05^5 * (1 + 2.5%) / ((8.5% - 2.5%) * (1 + 8.5%)^5))) * 1.085^0.5" fmt="usd-t" /> with the mid-year convention.
+
+**What it means.** <Calc expr="((cfo.FY2026 - capex.FY2026) * 1.05^5 * (1 + 2.5%) / ((8.5% - 2.5%) * (1 + 8.5%)^5)) / ((cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8.5%)) * (1 - (1.05 / (1 + 8.5%))^5) / (1 - (1.05 / (1 + 8.5%))) + 1.05^5 * (1 + 2.5%) / ((8.5% - 2.5%) * (1 + 8.5%)^5)))" fmt="pct" digits={0} /> of the value comes from the terminal value: from year 6 onward, which nobody forecast in any detail. The five years that got all the modeling contribute <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / 1.085) * (1 - (1.05 / 1.085)^5) / (1 - 1.05 / 1.085))" fmt="usd-b" />. Apple also holds more cash and marketable securities (<Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026" fmt="usd-b" />) than debt (<Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" />); Lesson 5 adds that to reach the value of the shares.
+
+</WorkedExample>
+
+<BarChart
+  alt="Bar chart of the present value of each part of the Apple DCF at an 8.5% WACC, 5% growth for five years and 2.5% terminal growth. Five bars for years 1 to 5 are each slightly shorter than the one before. The sixth bar, the present value of the terminal value, is more than three times as tall as the five yearly bars added together, and is about three quarters of the total."
+  caption="Where the value in the Apple DCF comes from. The terminal value, everything after year 5, outweighs the five forecast years combined. Assumptions as in the worked example."
+  fmt="usd-bn"
+  digits={0}
+  bars={[
+    { label: "Year 1", expr: "(cfo.FY2026 - capex.FY2026) * 1.05 / 1.085" },
+    { label: "Year 2", expr: "(cfo.FY2026 - capex.FY2026) * 1.05^2 / 1.085^2" },
+    { label: "Year 3", expr: "(cfo.FY2026 - capex.FY2026) * 1.05^3 / 1.085^3" },
+    { label: "Year 4", expr: "(cfo.FY2026 - capex.FY2026) * 1.05^4 / 1.085^4" },
+    { label: "Year 5", expr: "(cfo.FY2026 - capex.FY2026) * 1.05^5 / 1.085^5" },
+    { label: "Terminal value", expr: "(cfo.FY2026 - capex.FY2026) * 1.05^5 * (1 + 2.5%) / ((8.5% - 2.5%) * (1 + 8.5%)^5)" },
+  ]}
+/>
+
+## Sensitivity: the table every DCF needs
+
+A single number from a DCF claims a precision it doesn't have. The standard output is a <Term>sensitivity analysis</Term>: the value recomputed over a grid of the two inputs that move it most, WACC and terminal growth, with everything else held at the base case. Here is Apple's enterprise value, in the example above, with the base case in bold:
+
+| WACC (down), terminal growth (across) | 1.5% | 2.0% | 2.5% | 3.0% | 3.5% |
+| --- | --- | --- | --- | --- | --- |
+| **7.5%** | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 7.5%)) * (1 - (1.05 / (1 + 7.5%))^5) / (1 - (1.05 / (1 + 7.5%))) + 1.05^5 * (1 + 1.5%) / ((7.5% - 1.5%) * (1 + 7.5%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 7.5%)) * (1 - (1.05 / (1 + 7.5%))^5) / (1 - (1.05 / (1 + 7.5%))) + 1.05^5 * (1 + 2%) / ((7.5% - 2%) * (1 + 7.5%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 7.5%)) * (1 - (1.05 / (1 + 7.5%))^5) / (1 - (1.05 / (1 + 7.5%))) + 1.05^5 * (1 + 2.5%) / ((7.5% - 2.5%) * (1 + 7.5%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 7.5%)) * (1 - (1.05 / (1 + 7.5%))^5) / (1 - (1.05 / (1 + 7.5%))) + 1.05^5 * (1 + 3%) / ((7.5% - 3%) * (1 + 7.5%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 7.5%)) * (1 - (1.05 / (1 + 7.5%))^5) / (1 - (1.05 / (1 + 7.5%))) + 1.05^5 * (1 + 3.5%) / ((7.5% - 3.5%) * (1 + 7.5%)^5))" fmt="usd-t" digits={2} /> |
+| **8.0%** | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8%)) * (1 - (1.05 / (1 + 8%))^5) / (1 - (1.05 / (1 + 8%))) + 1.05^5 * (1 + 1.5%) / ((8% - 1.5%) * (1 + 8%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8%)) * (1 - (1.05 / (1 + 8%))^5) / (1 - (1.05 / (1 + 8%))) + 1.05^5 * (1 + 2%) / ((8% - 2%) * (1 + 8%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8%)) * (1 - (1.05 / (1 + 8%))^5) / (1 - (1.05 / (1 + 8%))) + 1.05^5 * (1 + 2.5%) / ((8% - 2.5%) * (1 + 8%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8%)) * (1 - (1.05 / (1 + 8%))^5) / (1 - (1.05 / (1 + 8%))) + 1.05^5 * (1 + 3%) / ((8% - 3%) * (1 + 8%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8%)) * (1 - (1.05 / (1 + 8%))^5) / (1 - (1.05 / (1 + 8%))) + 1.05^5 * (1 + 3.5%) / ((8% - 3.5%) * (1 + 8%)^5))" fmt="usd-t" digits={2} /> |
+| **8.5%** | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8.5%)) * (1 - (1.05 / (1 + 8.5%))^5) / (1 - (1.05 / (1 + 8.5%))) + 1.05^5 * (1 + 1.5%) / ((8.5% - 1.5%) * (1 + 8.5%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8.5%)) * (1 - (1.05 / (1 + 8.5%))^5) / (1 - (1.05 / (1 + 8.5%))) + 1.05^5 * (1 + 2%) / ((8.5% - 2%) * (1 + 8.5%)^5))" fmt="usd-t" digits={2} /> | **<Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8.5%)) * (1 - (1.05 / (1 + 8.5%))^5) / (1 - (1.05 / (1 + 8.5%))) + 1.05^5 * (1 + 2.5%) / ((8.5% - 2.5%) * (1 + 8.5%)^5))" fmt="usd-t" digits={2} />** | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8.5%)) * (1 - (1.05 / (1 + 8.5%))^5) / (1 - (1.05 / (1 + 8.5%))) + 1.05^5 * (1 + 3%) / ((8.5% - 3%) * (1 + 8.5%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8.5%)) * (1 - (1.05 / (1 + 8.5%))^5) / (1 - (1.05 / (1 + 8.5%))) + 1.05^5 * (1 + 3.5%) / ((8.5% - 3.5%) * (1 + 8.5%)^5))" fmt="usd-t" digits={2} /> |
+| **9.0%** | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9%)) * (1 - (1.05 / (1 + 9%))^5) / (1 - (1.05 / (1 + 9%))) + 1.05^5 * (1 + 1.5%) / ((9% - 1.5%) * (1 + 9%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9%)) * (1 - (1.05 / (1 + 9%))^5) / (1 - (1.05 / (1 + 9%))) + 1.05^5 * (1 + 2%) / ((9% - 2%) * (1 + 9%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9%)) * (1 - (1.05 / (1 + 9%))^5) / (1 - (1.05 / (1 + 9%))) + 1.05^5 * (1 + 2.5%) / ((9% - 2.5%) * (1 + 9%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9%)) * (1 - (1.05 / (1 + 9%))^5) / (1 - (1.05 / (1 + 9%))) + 1.05^5 * (1 + 3%) / ((9% - 3%) * (1 + 9%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9%)) * (1 - (1.05 / (1 + 9%))^5) / (1 - (1.05 / (1 + 9%))) + 1.05^5 * (1 + 3.5%) / ((9% - 3.5%) * (1 + 9%)^5))" fmt="usd-t" digits={2} /> |
+| **9.5%** | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9.5%)) * (1 - (1.05 / (1 + 9.5%))^5) / (1 - (1.05 / (1 + 9.5%))) + 1.05^5 * (1 + 1.5%) / ((9.5% - 1.5%) * (1 + 9.5%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9.5%)) * (1 - (1.05 / (1 + 9.5%))^5) / (1 - (1.05 / (1 + 9.5%))) + 1.05^5 * (1 + 2%) / ((9.5% - 2%) * (1 + 9.5%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9.5%)) * (1 - (1.05 / (1 + 9.5%))^5) / (1 - (1.05 / (1 + 9.5%))) + 1.05^5 * (1 + 2.5%) / ((9.5% - 2.5%) * (1 + 9.5%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9.5%)) * (1 - (1.05 / (1 + 9.5%))^5) / (1 - (1.05 / (1 + 9.5%))) + 1.05^5 * (1 + 3%) / ((9.5% - 3%) * (1 + 9.5%)^5))" fmt="usd-t" digits={2} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9.5%)) * (1 - (1.05 / (1 + 9.5%))^5) / (1 - (1.05 / (1 + 9.5%))) + 1.05^5 * (1 + 3.5%) / ((9.5% - 3.5%) * (1 + 9.5%)^5))" fmt="usd-t" digits={2} /> |
+
+Four things to read from it.
+
+- **The range is wide.** One point either way on two inputs takes value from <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9.5%)) * (1 - (1.05 / (1 + 9.5%))^5) / (1 - (1.05 / (1 + 9.5%))) + 1.05^5 * (1 + 1.5%) / ((9.5% - 1.5%) * (1 + 9.5%)^5))" fmt="usd-t" /> to <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 7.5%)) * (1 - (1.05 / (1 + 7.5%))^5) / (1 - (1.05 / (1 + 7.5%))) + 1.05^5 * (1 + 3.5%) / ((7.5% - 3.5%) * (1 + 7.5%)^5))" fmt="usd-t" />: the best corner is <Calc expr="((cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 7.5%)) * (1 - (1.05 / (1 + 7.5%))^5) / (1 - (1.05 / (1 + 7.5%))) + 1.05^5 * (1 + 3.5%) / ((7.5% - 3.5%) * (1 + 7.5%)^5))) / ((cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9.5%)) * (1 - (1.05 / (1 + 9.5%))^5) / (1 - (1.05 / (1 + 9.5%))) + 1.05^5 * (1 + 1.5%) / ((9.5% - 1.5%) * (1 + 9.5%)^5)))" fmt="x" /> the worst. Any single cell is a point estimate inside that range, not the answer.
+- **The diagonal is flat-ish.** Moving down and to the right (WACC and growth rising together) changes value much less than moving across, because the terminal value depends on their difference.
+- **Optimism leans on the far future.** The terminal value's share of the total runs from <Calc expr="((cfo.FY2026 - capex.FY2026) * 1.05^5 * (1 + 1.5%) / ((9.5% - 1.5%) * (1 + 9.5%)^5)) / ((cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9.5%)) * (1 - (1.05 / (1 + 9.5%))^5) / (1 - (1.05 / (1 + 9.5%))) + 1.05^5 * (1 + 1.5%) / ((9.5% - 1.5%) * (1 + 9.5%)^5)))" fmt="pct" digits={0} /> in the bottom-left corner to <Calc expr="((cfo.FY2026 - capex.FY2026) * 1.05^5 * (1 + 3.5%) / ((7.5% - 3.5%) * (1 + 7.5%)^5)) / ((cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 7.5%)) * (1 - (1.05 / (1 + 7.5%))^5) / (1 - (1.05 / (1 + 7.5%))) + 1.05^5 * (1 + 3.5%) / ((7.5% - 3.5%) * (1 + 7.5%)^5)))" fmt="pct" digits={0} /> in the top-right.
+- **Near-term growth matters less than the rate.** One more point of WACC cuts value by <Calc expr="-(((cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 9.5%)) * (1 - (1.05 / (1 + 9.5%))^5) / (1 - (1.05 / (1 + 9.5%))) + 1.05^5 * (1 + 2.5%) / ((9.5% - 2.5%) * (1 + 9.5%)^5))) / ((cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8.5%)) * (1 - (1.05 / (1 + 8.5%))^5) / (1 - (1.05 / (1 + 8.5%))) + 1.05^5 * (1 + 2.5%) / ((8.5% - 2.5%) * (1 + 8.5%)^5))) - 1)" fmt="pct" digits={0} />; one more point of growth in each of the five forecast years adds only <Calc expr="((cfo.FY2026 - capex.FY2026) * ((1.06 / 1.085) * (1 - (1.06 / 1.085)^5) / (1 - 1.06 / 1.085) + 1.06^5 * (1 + 2.5%) / ((8.5% - 2.5%) * 1.085^5))) / ((cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8.5%)) * (1 - (1.05 / (1 + 8.5%))^5) / (1 - (1.05 / (1 + 8.5%))) + 1.05^5 * (1 + 2.5%) / ((8.5% - 2.5%) * (1 + 8.5%)^5))) - 1" fmt="pct" digits={0} />. Hours spent refining next year's revenue buy less precision than minutes spent on the discount rate.
+
+<EngineersLens title="A DCF is a function; sweep it like hyperparameters">
+
+Strip away the spreadsheet and a DCF is a function of a handful of parameters: base cash flow, growth for each forecast year, WACC and terminal growth. Treat it the way you'd treat a model with hyperparameters. Sweep one input at a time to rank them by influence; sweep the important pairs on a grid; and report the region of plausible outputs, not one cell. The table above is a two-dimensional grid search, and the finding is the one a sweep usually gives: the output is very sensitive to two parameters and much less to the rest.
+
+The analogy also names the main danger. Search a grid long enough and you can find a cell that gives any answer you like, just as tuning hyperparameters against the test set will eventually "prove" any model works. An analyst who already wants to buy will drift toward the low-WACC, high-growth corner. The defense is the one from ML: fix the assumptions, with reasons, before looking at the output, and say how much the conclusion depends on them.
+
+Where the analogy breaks: a hyperparameter sweep has a validation score to tell you which cell is best. A DCF has none. The market price isn't a label, it's another model's output, and the true value is revealed only slowly, if ever, as the cash arrives.
+
+</EngineersLens>
+
+The [module lab](/learn/valuation/lab) is a DCF explorer for Apple built on the same model: change growth, WACC and terminal growth, and watch the value, the terminal value's share and the sensitivity grid respond.
+
+<KeyTakeaways>
+
+- A DCF discounts forecast free cash flow, plus a terminal value for everything after the forecast, at WACC. The result is enterprise value, the value of the business to all its investors.
+- Free cash flow is after-tax operating profit plus D&A, minus capex and the increase in working capital. Forecast it from drivers (revenue, margins, reinvestment) and check that growth is paid for: $$g = RR \times \text{ROIC}$$.
+- The terminal value, by Gordon growth or an exit multiple, is usually most of the answer: about three quarters of it in the Apple example.
+- Always show a sensitivity table over WACC and terminal growth. A modest grid spans a wide range, and one point of WACC outweighs a point of near-term growth.
+- Fix your assumptions, with reasons, before you look at the answer; otherwise the grid will hand you whatever answer you wanted.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A forecast ends with free cash flow of $100 in year 5. WACC is 10% and terminal growth 2%. What is the terminal value at the end of year 5, before discounting it to today?",
+      options: [
+        { text: "$1,275", correct: true, why: "The terminal value needs year 6's cash flow: 100 × 1.02 / (0.10 − 0.02) = 102 / 0.08 = $1,275." },
+        { text: "$1,250", why: "This divides year 5's cash flow by r − g. The growing perpetuity formula takes the next period's cash flow, $102: the fencepost error from Lesson 1." },
+        { text: "$792", why: "That is $1,275 discounted five years at 10%, its value today. The question asks for the terminal value at the end of year 5." },
+      ],
+    },
+    {
+      prompt: "A DCF uses a WACC of 9%. A colleague, wanting a higher value, sets terminal growth to 9.5%. What does the model do?",
+      options: [
+        { text: "It breaks: the growing perpetuity has no finite value when g is not below the discount rate", correct: true, why: "With g ≥ WACC the terms of the series never shrink, so the sum diverges; C / (r − g) returns a negative number, which is meaningless. A terminal growth that high is also faster than any economy can grow forever." },
+        { text: "It returns a very large but valid value, since growth only applies after year 5", why: "The terminal value is a perpetuity, so the growth applies forever. The formula needs g below WACC; the answer here is a negative number, not a large one." },
+        { text: "Value rises modestly, because the terminal value is discounted back five years", why: "Discounting a meaningless number doesn't make it meaningful. The perpetuity formula is invalid whenever g ≥ WACC." },
+      ],
+    },
+    {
+      prompt: "Your sensitivity table spans almost 2x from its worst corner to its best. Your manager wants one number for the investment memo. What should you give?",
+      options: [
+        { text: "The base case, with the range and the two inputs that drive it", correct: true, why: "The base case is your best estimate, and the range tells the reader how much to trust it. Naming the drivers says what to watch and what would change the decision." },
+        { text: "The cell closest to the current share price, since the market is probably right", why: "That uses the model to restate the price. You can ask what assumptions the price implies, but choosing the cell that matches it means the DCF has told you nothing." },
+        { text: "The average of all 25 cells, which is more precise than any single cell", why: "Averaging a grid of assumptions doesn't add information; it weights every combination equally, however plausible, and hides the spread the reader needs to see." },
+      ],
+    },
+  ]}
+/>

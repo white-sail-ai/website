@@ -305,7 +305,7 @@ export type Analysis =
       upper: Point[];
       lower: Point[];
     }
-  | { ok: false; detail: string };
+  | { ok: false; reason: "not-positive-definite" | "same-returns"; detail: string };
 
 /**
  * Everything the chart and readouts need for one set of assets: the minimum-variance and tangency
@@ -319,7 +319,7 @@ export function analyze(assets: Asset[], corr: Mat, rf: number, shorts: boolean,
     corr,
   );
   const r = frontier(mu, cov);
-  if (!r.ok) return { ok: false, detail: r.detail };
+  if (!r.ok) return r;
   const f = r.frontier;
   if (shorts) {
     const m0 = f.mvp.mu;

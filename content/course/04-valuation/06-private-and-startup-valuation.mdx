@@ -69,6 +69,16 @@ A 10x target over five years is an IRR of <Calc expr="10^(1/5) - 1" fmt="pct" />
 
 </WorkedExample>
 
+### Scenarios instead of a single exit
+
+The VC method hides its probabilities inside the target multiple. You can also write them out. Give the same company three outcomes in year 5 (all assumptions): it fails and is worth nothing (probability 50%), it is acquired for <Calc expr="100e6" fmt="usd-m" /> (35%), or it succeeds and is worth <Calc expr="400e6" fmt="usd-m" /> (15%). The expected exit value is <Calc expr="50% * 0 + 35% * 100e6 + 15% * 400e6" fmt="usd-m" />. Discount it at 25% a year, a rate meant to cover the risk that remains in a diversified venture portfolio and the years of illiquidity, and keep 80% of it for today's shareholders after later dilution:
+
+$$
+\text{POST} \approx \frac{0.8 \times 95}{1.25^5}
+$$
+
+or about <Calc expr="0.8 * (35% * 100e6 + 15% * 400e6) / 1.25^5" fmt="usd-m" />, below the VC method's <Calc expr="32e6" fmt="usd-m" />. Neither number is right. The value of writing out the scenarios is that the disagreement becomes specific: a founder and an investor can argue about whether success is a 15% or a 25% chance, which is a better argument than one about a multiple.
+
 ## Pre-money, post-money and price per share
 
 A round's terms are usually quoted as an investment and a pre-money valuation. Everything else follows from those two numbers and the share count.
@@ -156,7 +166,13 @@ Venture investors buy preferred stock, and its most important right is the <Term
 
 Suppose the company above is sold for <Calc expr="50e6" fmt="usd-m" />, half its Series B post-money valuation, and every preference is 1x non-participating and ranks equally (assumptions, and we ignore the options' exercise prices). As converted, the Series B would get 20% of <Calc expr="50e6" fmt="usd-m" />, or <Calc expr="20% * 50e6" fmt="usd-m" />, so it takes its <Calc expr="20e6" fmt="usd-m" /> preference instead. The Series A, with its <Calc expr="8e6" fmt="usd-m" /> preference, would get less than that by converting, so it also takes the preference. The seed's <Calc expr="2e6" fmt="usd-m" /> preference is smaller than its share of what remains, so it converts. The remaining <Calc expr="50e6 - 20e6 - 8e6" fmt="usd-m" /> is split across the common, pool and seed shares, and the founders receive <Calc expr="7e6 * (50e6 - 28e6) / (7e6 + 2.25e6 + 2e6)" fmt="usd-m" digits={1} />: <Calc expr="7e6 * (50e6 - 28e6) / (7e6 + 2.25e6 + 2e6) / 50e6" fmt="pct" /> of the proceeds for <Calc expr="7e6 / 18.75e6" fmt="pct" /> of the shares.
 
+Preferred stock usually carries other protections too. <Verify note="Check that venture preferred stock commonly includes broad-based weighted-average anti-dilution protection (e.g., NVCA model certificate of incorporation).">The most common is anti-dilution protection: if a later round is priced below the investor's, its conversion price is adjusted downward, so it receives more common shares on conversion.</Verify> In a down round, that shifts more of the dilution onto the founders and other common holders.
+
 Two consequences follow. A headline post-money valuation is the price of the newest preferred share times every share, including common shares that lack its protection, so it overstates what common stock is worth. And two term sheets with the same valuation can be very different deals once preferences are read.
+
+## Private companies that aren't startups
+
+Most private companies are not startups: they are profitable family businesses, subsidiaries being sold, or companies owned by buyout funds. For them the tools of the earlier lessons work, with adjustments. A DCF and comparable companies still apply, but the shares can't be sold on an exchange, so buyers usually apply a discount for that lack of marketability. The company may be smaller and less diversified than its listed peers, which argues for a higher discount rate. Its accounts may be unaudited or flattered by the owner's personal expenses, so buyers commission a quality-of-earnings review before trusting the EBITDA. And a buyer of the whole company gets control (of the dividends, the strategy, the sale), which is worth a premium over the price of a minority stake. Each adjustment is a judgment, and each moves the answer by more than most forecast refinements.
 
 <KeyTakeaways>
 

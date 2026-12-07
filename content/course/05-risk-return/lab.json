@@ -1,0 +1,28 @@
+{
+  "title": "Move the efficient frontier",
+  "estimatedMinutes": 25,
+  "intro": "Diversification is the only free lunch, and this lab lets you watch it being served. You start with two or three hypothetical assets on a risk-return chart and see their efficient frontier: for each expected return, the lowest volatility any mix of them can reach. Then you add a new asset with a chosen correlation to the others and watch the frontier move up and to the left, with the old one left on the chart, dashed, for comparison.\n\nEvery number is an editable assumption for teaching, not a forecast. With short sales allowed, the lab uses the closed-form solution from the lesson, built on $$A = \\mathbf{1}^\\top\\Sigma^{-1}\\mathbf{1}$$, $$B = \\mathbf{1}^\\top\\Sigma^{-1}\\mu$$ and $$C = \\mu^\\top\\Sigma^{-1}\\mu$$; switch short sales off to see the long-only version. The notebook then builds a frontier from five assets' return histories and shows the catch: estimated from data, the \"optimal\" weights are far less certain than they look.",
+  "steps": [
+    "With **US stocks and bonds** at the defaults, find the minimum-variance portfolio on the chart. Predict first: will it hold only bonds, the less volatile asset? Then check the weights table and explain why a little of the riskier asset lowers volatility.",
+    "Before you press **Add the new asset**, note that its expected return (6%) is below that of US stocks and its volatility (15%) is far above that of bonds. Predict whether it can improve the frontier at all. Then add it and compare the solid frontier with the dashed one, and the before and after readouts.",
+    "At correlation 0, check the identity in the notice: the best Sharpe ratio squared rises by exactly the new asset's own Sharpe ratio squared, $$\\left(\\frac{6\\% - 3\\%}{15\\%}\\right)^2 = 0.20^2$$. Uncorrelated Sharpe ratios add like perpendicular vectors.",
+    "Predict what a higher correlation does, then drag the correlation slider from −0.5 up to 0.3, watching the minimum volatility and the best Sharpe ratio. Read the **Every correlation at once** chart to see the whole relationship.",
+    "Set the correlation to 0.6 and switch **Short sales** to **Not allowed**. Where does the new asset's weight go? Switch back to allowed and move to 0.7: what does the optimizer now do with the new asset, and would you trust that portfolio?",
+    "Push the correlation to 0.8. Explain why the lab refuses to draw: can one asset have a correlation of 0.8 with two assets that have a correlation of only 0.2 with each other?",
+    "Raise the risk-free rate from 3% toward 5% and watch the tangency portfolio slide along the frontier. Why does it disappear once the rate passes the minimum-variance portfolio's expected return?",
+    "Switch to three assets, adding the single tech stock. It has the highest expected return on the chart: predict its weight in the tangency portfolio, then check. What do its 30% volatility and 0.65 correlation with US stocks cost it?"
+  ],
+  "interactive": "frontier-explorer",
+  "notebook": {
+    "file": "m05-efficient-frontier.ipynb",
+    "title": "Build the efficient frontier from 5 assets",
+    "description": "Estimate expected returns and a covariance matrix from 20 years of monthly returns on five assets, then compute the frontier in closed form and with `scipy.optimize`, with and without a long-only constraint. Find the minimum-variance and tangency portfolios, and plot the frontier, the assets and the capital market line. Then resample the history (a bootstrap) and watch the \"optimal\" weights jump, and compare the Sharpe ratio the optimizer promises with the one its portfolios actually deliver.\n\nThe returns are synthetic: generated from a stated random model with a fixed seed, so you know the true parameters and can measure exactly how far the estimates miss. A fat-tailed variant shows what mean-variance can't see.",
+    "data": ["m05-synthetic-returns.csv"]
+  },
+  "reflection": [
+    "The new asset had a lower expected return than US stocks, yet it raised the best Sharpe ratio. Explain why in one sentence, using the word covariance.",
+    "With short sales allowed and a correlation of 0.7, the optimizer shorted the new asset. What would happen to that portfolio if your correlation estimate were off by 0.1?",
+    "Portfolio variance is the quadratic form $$w^\\top \\Sigma w$$. Why must $$\\Sigma$$ be positive definite, and what would a portfolio with negative variance mean?",
+    "In the notebook, the optimizer promised a much higher Sharpe ratio than its portfolios delivered. If you had to build a real portfolio tomorrow, would you use mean-variance weights, constrained weights or equal weights, and why?"
+  ]
+}

@@ -800,16 +800,6 @@
     "module": "derivatives"
   },
   {
-    "id": "derivative",
-    "term": "derivative",
-    "definition": "A contract whose value depends on the price of something else, such as a stock, a bond, an interest rate or a commodity.",
-    "related": [
-      "interest-rate-swap",
-      "credit-default-swap"
-    ],
-    "module": "derivatives"
-  },
-  {
     "id": "interest-rate-swap",
     "term": "interest-rate swap",
     "aliases": [
@@ -817,7 +807,6 @@
     ],
     "definition": "A contract in which two parties exchange interest payments on a notional amount, typically a fixed rate for a floating one.",
     "related": [
-      "derivative",
       "central-counterparty"
     ],
     "module": "derivatives"
@@ -830,8 +819,8 @@
     ],
     "definition": "A contract in which one party pays regular premiums to another in exchange for a payment if a named borrower defaults: in effect, insurance on that borrower's debt.",
     "related": [
-      "derivative",
-      "counterparty-risk"
+      "counterparty-risk",
+      "central-counterparty"
     ],
     "module": "derivatives"
   },

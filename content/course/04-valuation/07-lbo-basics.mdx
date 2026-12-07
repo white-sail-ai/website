@@ -14,6 +14,8 @@ This lesson gives you the machinery to answer. You'll derive where a buyout's eq
 
 A <Term>leveraged buyout</Term> (LBO) is the purchase of a company, usually by a <Term>private equity</Term> fund, paid for mostly with borrowed money. The loans are made to the acquired company (or a holding company that owns it), secured by its assets and repaid from its cash flows. The fund, called the sponsor, puts in the rest as equity and controls the company.
 
+The debt often comes in layers that rank in order of repayment. Senior loans, secured on the company's assets, are paid first and cost least; unsecured bonds or mezzanine debt rank behind them and charge more; the sponsor's equity ranks last. <Verify note="Check that unitranche loans from direct lenders are common in mid-market buyouts (e.g., PitchBook LCD or Preqin private-credit research).">In mid-market deals a single blended loan from a direct lender, called a unitranche, often replaces the senior and junior layers.</Verify> This lesson uses one layer of debt at a single rate to keep the arithmetic visible.
+
 Every deal starts with sources and uses: where the money comes from and where it goes. For the distributor, ignoring fees:
 
 | Uses | $ millions | Sources | $ millions |
@@ -36,7 +38,7 @@ $$
 E_0 = m_0\,\text{EBITDA}_0 - D_0, \qquad E_T = m_T\,\text{EBITDA}_T - D_T
 $$
 
-**Returns.** The <Term>multiple on invested capital</Term> is $$\text{MOIC} = E_T / E_0$$, and with a single payment in and a single payment out the internal rate of return is $$\text{IRR} = \text{MOIC}^{1/T} - 1$$.
+**Returns.** The <Term>multiple on invested capital</Term> is $$\text{MOIC} = E_T / E_0$$, and with a single payment in and a single payment out the <Term>internal rate of return</Term> is $$\text{IRR} = \text{MOIC}^{1/T} - 1$$.
 
 **The decomposition.** The equity gain is
 
@@ -126,6 +128,26 @@ The leverage ratio falls from 6.0x to about 3.2x: partly because debt is repaid 
 <Figure caption="Where the sponsor's equity value comes from, base case and downside, in $ millions. The same structure that turns 8% EBITDA growth into 20% a year turns a 4% annual decline and a lower exit multiple into the loss of most of the equity." alt="Chart. Two waterfalls in $ millions on a shared scale. Base case: entry equity 200, plus 235 from EBITDA growth, plus 0 from the multiple, plus 63 from debt paydown, giving exit equity of 498, a 2.49x MOIC and 20.0% IRR. Downside: entry equity 200, minus 92 from EBITDA decline, minus 82 from the multiple falling from 10x to 8x, minus 1 because debt rose, giving exit equity of 25, a 0.12x MOIC.">
   <LboValueBridge />
 </Figure>
+
+## What the committee looks at: sensitivities
+
+A single base case hides how much of the return rests on each assumption. Investment committees ask for the IRR across the two inputs they trust least, here EBITDA growth and the exit multiple, with everything else as in the base case:
+
+| EBITDA growth | Exit at 8x | Exit at 9x | Exit at 10x | Exit at 11x |
+| --- | ---: | ---: | ---: | ---: |
+| 4% a year | <Calc expr="((8 * 50 * 1.04^5 - (300 * 1.09^5 - 30 * 1.04 * (1.09^5 - 1.04^5) / (9% - 4%))) / 200)^(1/5) - 1" fmt="pct" /> | <Calc expr="((9 * 50 * 1.04^5 - (300 * 1.09^5 - 30 * 1.04 * (1.09^5 - 1.04^5) / (9% - 4%))) / 200)^(1/5) - 1" fmt="pct" /> | <Calc expr="((10 * 50 * 1.04^5 - (300 * 1.09^5 - 30 * 1.04 * (1.09^5 - 1.04^5) / (9% - 4%))) / 200)^(1/5) - 1" fmt="pct" /> | <Calc expr="((11 * 50 * 1.04^5 - (300 * 1.09^5 - 30 * 1.04 * (1.09^5 - 1.04^5) / (9% - 4%))) / 200)^(1/5) - 1" fmt="pct" /> |
+| 8% a year | <Calc expr="((8 * 50 * 1.08^5 - (300 * 1.09^5 - 30 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%))) / 200)^(1/5) - 1" fmt="pct" /> | <Calc expr="((9 * 50 * 1.08^5 - (300 * 1.09^5 - 30 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%))) / 200)^(1/5) - 1" fmt="pct" /> | <Calc expr="((10 * 50 * 1.08^5 - (300 * 1.09^5 - 30 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%))) / 200)^(1/5) - 1" fmt="pct" /> | <Calc expr="((11 * 50 * 1.08^5 - (300 * 1.09^5 - 30 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%))) / 200)^(1/5) - 1" fmt="pct" /> |
+| 12% a year | <Calc expr="((8 * 50 * 1.12^5 - (300 * 1.09^5 - 30 * 1.12 * (1.09^5 - 1.12^5) / (9% - 12%))) / 200)^(1/5) - 1" fmt="pct" /> | <Calc expr="((9 * 50 * 1.12^5 - (300 * 1.09^5 - 30 * 1.12 * (1.09^5 - 1.12^5) / (9% - 12%))) / 200)^(1/5) - 1" fmt="pct" /> | <Calc expr="((10 * 50 * 1.12^5 - (300 * 1.09^5 - 30 * 1.12 * (1.09^5 - 1.12^5) / (9% - 12%))) / 200)^(1/5) - 1" fmt="pct" /> | <Calc expr="((11 * 50 * 1.12^5 - (300 * 1.09^5 - 30 * 1.12 * (1.09^5 - 1.12^5) / (9% - 12%))) / 200)^(1/5) - 1" fmt="pct" /> |
+
+Along a row, each turn of exit multiple moves the IRR by three to five percentage points; down a column, each extra four points of annual EBITDA growth adds seven to ten. A deal that clears 20% only in the right-hand columns is a bet on the market, not on the business. The base case sits in the middle row with no multiple expansion, which is where a careful committee wants it.
+
+### Why interest rates matter to buyouts
+
+Lenders size debt partly by what the company can pay. Suppose they insist that year-1 EBITDA cover interest at least 2.0 times (an assumption). The most a company can borrow at rate $$i$$ is then $$D_{\max} = \text{EBITDA}_1 / (2.0 \times i)$$. At 9% that is <Calc expr="50e6 * 1.08 / (2 * 9%)" fmt="usd-m" />, the 6.0x in the base case. If rates rise and the loan costs 11%, the same rule allows only <Calc expr="50e6 * 1.08 / (2 * 11%)" fmt="usd-m" />, or <Calc expr="1.08 / (2 * 11%)" fmt="x" /> EBITDA, and the sponsor must write a check of <Calc expr="500e6 - 50e6 * 1.08 / (2 * 11%)" fmt="usd-m" /> instead of <Calc expr="200e6" fmt="usd-m" />. Rerun the base case with the smaller, dearer loan and the IRR falls to <Calc expr="((10 * 50 * 1.08^5 - (54 / 22% * 1.11^5 - 30 * 1.08 * (1.11^5 - 1.08^5) / (11% - 8%))) / (500 - 54 / 22%))^(1/5) - 1" fmt="pct" />, for the same business at the same price. Higher rates squeeze buyouts twice: through the cost of each dollar of debt and through the amount of debt a business can carry, which is why buyout activity and prices respond to the rate cycle that [Module 6](/learn/macro-rates) covers.
+
+### Time and fees
+
+IRR punishes a slow exit. The base case's <Calc expr="(10 * 50 * 1.08^5 - (300 * 1.09^5 - 60% * 50 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%))) / 200" fmt="x" digits={2} /> would be an IRR of <Calc expr="((10 * 50 * 1.08^5 - (300 * 1.09^5 - 60% * 50 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%))) / 200)^(1/3) - 1" fmt="pct" /> if it took three years and <Calc expr="((10 * 50 * 1.08^5 - (300 * 1.09^5 - 60% * 50 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%))) / 200)^(1/7) - 1" fmt="pct" /> if it took seven, which is why funds report both MOIC and IRR, as [Lesson 1](/learn/valuation/time-value-npv-irr) explained. And the deal's return is not the investors' return: the fund's limited partners pay management fees and carried interest out of it, so what they receive is lower than the gross figures in this lesson.
 
 ## Why private equity lives by cash flow and covenants
 

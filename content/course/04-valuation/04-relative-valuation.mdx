@@ -1,0 +1,181 @@
+---
+id: relative-valuation
+title: Relative valuation
+description: Comparable companies and precedent transactions; EV/EBITDA, P/E and EV/Revenue and the rule for building them; why multiples differ, derived from the Gordon model; and how to choose peers. Apple against six peers.
+estimatedMinutes: 17
+order: 4
+---
+
+A buyout fund is selling a payroll-software company, and the first question from every bidder isn't "what does your DCF say?" but "what multiple?" If similar listed companies trade at 15 times their EBITDA and a similar company was acquired last year at 18 times (numbers for illustration), the seller's banker will argue for 18 and the bidders for 15. An Apple shareholder asks the same kind of question: compared with Microsoft or Dell, how much is the market paying for each dollar of Apple's profit, and should it be paying more or less?
+
+Relative valuation answers by analogy: price a company the way the market prices similar ones. This lesson gives you the common multiples and the rule for building them, a derivation that explains why multiples differ from company to company, how to choose peers, and a comparables table for Apple.
+
+## Valuing by analogy
+
+The idea is the law of one price: similar assets should sell at similar prices. There are two places to find "similar."
+
+- <Term>Comparable companies</Term>, or trading comps: listed companies like the one you are valuing, at their current market prices.
+- <Term id="precedent-transaction">Precedent transactions</Term>: prices paid in past acquisitions of similar companies. These usually come out higher than trading comps, because a buyer taking control pays a premium over the market price for it (and for whatever savings it expects from combining the businesses), and because each price reflects the market on the day of the deal.
+
+To compare companies of different sizes, divide each one's value by a measure of what it produces. The ratio is a <Term>valuation multiple</Term>. It is scale-free, so a company ten times larger at the same multiple is valued the same way.
+
+Multiples are fast and anchored in real prices, and they need fewer explicit assumptions than a DCF. The catch is that the assumptions are still there, hidden inside the peers' prices. A multiple tells you whether a company is cheap *relative to its peers*; it can't tell you whether the peers themselves are fairly priced.
+
+## The common multiples, and the matching rule
+
+Every multiple obeys one rule: **the numerator and the denominator must belong to the same investors.** <Term>Enterprise value</Term> is the value of the business to all its investors, roughly the market value of equity plus debt minus cash ([Lesson 5](/learn/valuation/enterprise-to-equity-value) does the details). It pairs with measures earned before any interest is paid, such as revenue, EBITDA and operating income. Equity value belongs to shareholders alone, so it pairs with measures after interest, such as net income and earnings per share.
+
+<Figure caption="Match the multiple's top and bottom to the same claimholders. Enterprise value pairs with measures before interest; equity value with measures after it." alt="Diagram. Top left, a box for enterprise value, the value to all investors, lenders and owners. Top right, a box for equity value, the value to shareholders only. An arrow between them is labeled minus net debt, that is, debt minus cash. Below enterprise value, an arrow labeled divide by leads to revenue, EBITDA and EBIT, measured before interest, giving the multiples EV to revenue, EV to EBITDA and EV to EBIT. Below equity value, an arrow labeled divide by leads to net income and EPS, measured after interest, giving the P/E ratio, price divided by EPS. A note at the bottom says mixed pairs, such as price divided by EBITDA or EV divided by net income, compare different claims.">
+  <MultiplesMatch />
+</Figure>
+
+| Multiple | Formula | Useful when | Blind spot |
+| --- | --- | --- | --- |
+| <Term>EV/EBITDA</Term> | Enterprise value ÷ (operating income + depreciation and amortization) | Comparing companies with different debt levels and depreciation policies | Ignores capital spending, so capital-hungry businesses look cheap |
+| <Term id="price-to-earnings-ratio">P/E</Term> | Share price ÷ earnings per share, or market value of equity ÷ net income | Stable, profitable companies; the market's default quote | Moved by leverage, tax rates and one-off items; meaningless near zero earnings |
+| EV/Revenue | Enterprise value ÷ revenue | Unprofitable or early-stage companies | Ignores margins entirely |
+
+Be consistent about the period, too. A trailing multiple divides by the last twelve months' results; a forward multiple divides by next year's forecast. A fast-growing company looks much cheaper on forward earnings than on trailing ones, so never compare one company's trailing multiple with another's forward one.
+
+## Why multiples differ
+
+Two companies in the same industry can trade at very different multiples, and not because the market is confused. A multiple is a compressed DCF, and the Gordon growth model of [Lesson 1](/learn/valuation/time-value-npv-irr) shows what it compresses.
+
+<Derivation title="P/E from the Gordon growth model">
+
+Value a share as a growing perpetuity of dividends, with cost of equity $$r$$ and growth $$g < r$$:
+
+$$
+P_0 = \frac{D_1}{r - g}
+$$
+
+The company pays out a fixed fraction of earnings, the payout ratio $$b$$, so $$D_1 = b\,E_1$$, and earnings grow at $$g$$, so $$E_1 = E_0(1+g)$$. Substitute and divide by this year's earnings $$E_0$$:
+
+$$
+\frac{P_0}{E_0} = \frac{b\,(1+g)}{r - g}
+$$
+
+That is the trailing P/E; dividing by next year's earnings instead gives the forward P/E, $$P_0/E_1 = b/(r-g)$$.
+
+Growth isn't free, though. Earnings grow because retained earnings, the fraction $$1 - b$$, are reinvested at the company's <Term>return on equity</Term>, ROE: $$g = (1-b)\,\text{ROE}$$, so $$b = 1 - g/\text{ROE}$$. Substitute into the forward P/E:
+
+$$
+\frac{P_0}{E_1} = \frac{1 - g/\text{ROE}}{r - g}
+$$
+
+If ROE equals $$r$$, the numerator is $$(r-g)/r$$ and the P/E is $$1/r$$ whatever $$g$$ is.
+
+</Derivation>
+
+The result names the three things that drive a multiple.
+
+- **Growth** raises the multiple, but only if it is profitable. With ROE above the cost of equity, faster growth raises P/E. With ROE equal to it, growth adds nothing, because each reinvested dollar earns only what investors could earn elsewhere. With ROE below it, growth destroys value and *lowers* the multiple.
+- **Risk** lowers the multiple through $$r$$. With a 60% payout and 4% growth, a cost of equity of 9% gives a trailing P/E of <Calc expr="0.6 * 1.04 / (9% - 4%)" fmt="x" digits={2} />; at 10%, <Calc expr="0.6 * 1.04 / (10% - 4%)" fmt="x" digits={2} />.
+- **Payout and returns**, which together say how much of today's profit has to be reinvested to deliver the growth. At 9% and the same payout, growth of 5% instead of 4% lifts the P/E to <Calc expr="0.6 * 1.05 / (9% - 5%)" fmt="x" digits={2} />.
+
+The same logic applies to EV/EBITDA. Value the firm as a growing perpetuity of free cash flow and divide by EBITDA: $$EV/EBITDA = (FCF/EBITDA) \times (1+g)/(\text{WACC} - g)$$. The extra factor, how much of each dollar of EBITDA survives capital spending and taxes to become free cash flow, is why capital-hungry companies deserve lower EV/EBITDA multiples.
+
+<FunctionChart
+  alt="Line chart of forward P/E against long-run growth from 0% to 5%, with a 9% cost of equity, for three returns on equity. All three start at about 11.1x with no growth. With ROE of 30%, P/E rises to about 20.8x at 5% growth. With ROE equal to the 9% cost of equity, P/E stays flat at 11.1x. With ROE of 6%, P/E falls to about 4.2x at 5% growth."
+  caption="Forward P/E from the Gordon model with a 9% cost of equity. Growth raises the multiple only when the company earns more than its cost of equity on what it reinvests. Inputs are illustrative."
+  x={{ name: "g", min: 0, max: 0.05, label: "Long-run growth", fmt: "pct", digits: 0 }}
+  y={{ label: "Forward P/E", fmt: "x" }}
+  fns={[
+    { expr: "(1 - g / 30%) / (9% - g)", label: "ROE 30%" },
+    { expr: "(1 - g / 9%) / (9% - g)", label: "ROE 9%" },
+    { expr: "(1 - g / 6%) / (9% - g)", label: "ROE 6%" },
+  ]}
+/>
+
+A note on buybacks: many companies, Apple among them, return more cash by repurchasing shares than by paying dividends. The model still works if "payout" means total payout, dividends plus buybacks, and you value the company as a whole (market value of equity against net income) rather than per share. Apple's total payout in fiscal 2026 was <Calc expr="(dividendsPaid.FY2026 + buybacks.FY2026) / netIncome.FY2026" fmt="pct" digits={0} /> of its net income.
+
+## Choosing peers
+
+The peer group is the biggest assumption in a comps analysis, playing the role that WACC plays in a DCF. Good peers share:
+
+- **Economics:** what drives their revenue and costs, and how much capital they need to grow.
+- **Growth, margins and risk:** the three drivers from the derivation. A peer that grows twice as fast should trade at a higher multiple; using it uncorrected overvalues your company.
+- **Accounting and timing:** the same definitions (does "EBITDA" exclude stock-based compensation?) and comparable periods. Fiscal years that end in different months should be calendarized to the same twelve months.
+
+With a handful of peers, use the median rather than the mean, so one outlier doesn't set the answer, and look at the spread before trusting the center. When no peer is close, say so; a precise multiple from a poor peer group is false precision.
+
+<WorkedExample title="Apple against six peers">
+
+**Step 1: operating metrics.** All figures are from each company's latest 10-K. Apple's are for fiscal 2026; each peer's fiscal year ends in a different month, so the periods overlap only partly (hover over a figure for its period).
+
+| Company | Revenue | Operating margin | EBITDA margin | Free cash flow margin | Capex ÷ revenue |
+| --- | --- | --- | --- | --- | --- |
+| **Apple** | <Calc expr="revenue.FY2026" fmt="usd-bn" digits={0} /> | <Calc expr="operatingIncome.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> | <Calc expr="(operatingIncome.FY2026 + da.FY2026) / revenue.FY2026" fmt="pct" digits={0} /> | <Calc expr="(cfo.FY2026 - capex.FY2026) / revenue.FY2026" fmt="pct" digits={0} /> | <Calc expr="capex.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> |
+| Microsoft | <Calc expr="peers.MSFT.revenue" fmt="usd-bn" digits={0} /> | <Calc expr="peers.MSFT.operatingIncome / peers.MSFT.revenue" fmt="pct" digits={0} /> | <Calc expr="(peers.MSFT.operatingIncome + peers.MSFT.da) / peers.MSFT.revenue" fmt="pct" digits={0} /> | <Calc expr="(peers.MSFT.cfo - peers.MSFT.capex) / peers.MSFT.revenue" fmt="pct" digits={0} /> | <Calc expr="peers.MSFT.capex / peers.MSFT.revenue" fmt="pct" digits={0} /> |
+| Alphabet | <Calc expr="peers.GOOGL.revenue" fmt="usd-bn" digits={0} /> | <Calc expr="peers.GOOGL.operatingIncome / peers.GOOGL.revenue" fmt="pct" digits={0} /> | <Calc expr="(peers.GOOGL.operatingIncome + peers.GOOGL.da) / peers.GOOGL.revenue" fmt="pct" digits={0} /> | <Calc expr="(peers.GOOGL.cfo - peers.GOOGL.capex) / peers.GOOGL.revenue" fmt="pct" digits={0} /> | <Calc expr="peers.GOOGL.capex / peers.GOOGL.revenue" fmt="pct" digits={0} /> |
+| Amazon | <Calc expr="peers.AMZN.revenue" fmt="usd-bn" digits={0} /> | <Calc expr="peers.AMZN.operatingIncome / peers.AMZN.revenue" fmt="pct" digits={0} /> | <Calc expr="(peers.AMZN.operatingIncome + peers.AMZN.da) / peers.AMZN.revenue" fmt="pct" digits={0} /> | <Calc expr="(peers.AMZN.cfo - peers.AMZN.capex) / peers.AMZN.revenue" fmt="pct" digits={0} /> | <Calc expr="peers.AMZN.capex / peers.AMZN.revenue" fmt="pct" digits={0} /> |
+| Meta | <Calc expr="peers.META.revenue" fmt="usd-bn" digits={0} /> | <Calc expr="peers.META.operatingIncome / peers.META.revenue" fmt="pct" digits={0} /> | <Calc expr="(peers.META.operatingIncome + peers.META.da) / peers.META.revenue" fmt="pct" digits={0} /> | <Calc expr="(peers.META.cfo - peers.META.capex) / peers.META.revenue" fmt="pct" digits={0} /> | <Calc expr="peers.META.capex / peers.META.revenue" fmt="pct" digits={0} /> |
+| Dell | <Calc expr="peers.DELL.revenue" fmt="usd-bn" digits={0} /> | <Calc expr="peers.DELL.operatingIncome / peers.DELL.revenue" fmt="pct" digits={0} /> | <Calc expr="(peers.DELL.operatingIncome + peers.DELL.da) / peers.DELL.revenue" fmt="pct" digits={0} /> | <Calc expr="(peers.DELL.cfo - peers.DELL.capex) / peers.DELL.revenue" fmt="pct" digits={0} /> | <Calc expr="peers.DELL.capex / peers.DELL.revenue" fmt="pct" digits={0} /> |
+| HP Inc. | <Calc expr="peers.HPQ.revenue" fmt="usd-bn" digits={0} /> | <Calc expr="peers.HPQ.operatingIncome / peers.HPQ.revenue" fmt="pct" digits={0} /> | <Calc expr="(peers.HPQ.operatingIncome + peers.HPQ.da) / peers.HPQ.revenue" fmt="pct" digits={0} /> | <Calc expr="(peers.HPQ.cfo - peers.HPQ.capex) / peers.HPQ.revenue" fmt="pct" digits={0} /> | <Calc expr="peers.HPQ.capex / peers.HPQ.revenue" fmt="pct" digits={0} /> |
+
+**Step 2: read the economics.** The group splits in two. <Verify note="Check the business-model characterizations: Microsoft, Alphabet and Meta as software and advertising platforms">Microsoft, Alphabet and Meta are platforms</Verify> with operating margins from <Calc expr="peers.GOOGL.operatingIncome / peers.GOOGL.revenue" fmt="pct" digits={0} /> to <Calc expr="peers.MSFT.operatingIncome / peers.MSFT.revenue" fmt="pct" digits={0} />; <Verify note="Check the business-model characterizations: Dell and HP as hardware makers">Dell and HP are hardware makers</Verify> with single-digit margins; <Verify note="Check: Amazon's business mix of retail and cloud computing">Amazon, part retailer and part cloud provider,</Verify> sits between. Apple fits neither group cleanly. Its operating margin, <Calc expr="operatingIncome.FY2026 / revenue.FY2026" fmt="pct" digits={0} />, is a platform's. Its capital spending, <Calc expr="capex.FY2026 / revenue.FY2026" fmt="pct" digits={1} /> of revenue, is a hardware maker's. The combination gives it the highest free cash flow margin in the group. Microsoft and Meta, by contrast, spent <Calc expr="peers.MSFT.capex / peers.MSFT.revenue" fmt="pct" digits={0} /> and <Calc expr="peers.META.capex / peers.META.revenue" fmt="pct" digits={0} /> of revenue on capital equipment, so much of their EBITDA never becomes free cash flow. Apple's own revenue grew <Calc expr="revenue.FY2026 / revenue.FY2025 - 1" fmt="pct" /> in fiscal 2026; the peers' growth rates aren't in the course data, and an analyst would add them, with forward estimates, before drawing conclusions.
+
+**Step 3: the multiples.** These need each company's market value on one date, which the course data doesn't ship yet; until it does, the cells below read as pending. Enterprise value is market value plus debt minus cash and short-term investments. Apple's long-term marketable securities, <Apple k="securitiesNoncurrent.FY2026" />, are left out to match how the peers' data is defined; Lesson 5 discusses whether to count them.
+
+| Company | Market value of equity | EV/Revenue | EV/EBITDA | P/E |
+| --- | --- | --- | --- | --- |
+| **Apple** | <Calc expr="market.sharePrice * sharesOutstanding.cover" fmt="usd-bn" digits={0} /> | <Calc expr="(market.sharePrice * sharesOutstanding.cover + commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 - cash.FY2026 - securitiesCurrent.FY2026) / revenue.FY2026" fmt="x" /> | <Calc expr="(market.sharePrice * sharesOutstanding.cover + commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 - cash.FY2026 - securitiesCurrent.FY2026) / (operatingIncome.FY2026 + da.FY2026)" fmt="x" /> | <Calc expr="market.sharePrice / eps.diluted.FY2026" fmt="x" /> |
+| Microsoft | <Calc expr="peers.MSFT.marketCap" fmt="usd-bn" digits={0} /> | <Calc expr="(peers.MSFT.marketCap + peers.MSFT.totalDebt - peers.MSFT.cash - peers.MSFT.shortTermInvestments) / peers.MSFT.revenue" fmt="x" /> | <Calc expr="(peers.MSFT.marketCap + peers.MSFT.totalDebt - peers.MSFT.cash - peers.MSFT.shortTermInvestments) / (peers.MSFT.operatingIncome + peers.MSFT.da)" fmt="x" /> | <Calc expr="peers.MSFT.marketCap / peers.MSFT.netIncome" fmt="x" /> |
+| Alphabet | <Calc expr="peers.GOOGL.marketCap" fmt="usd-bn" digits={0} /> | <Calc expr="(peers.GOOGL.marketCap + peers.GOOGL.totalDebt - peers.GOOGL.cash - peers.GOOGL.shortTermInvestments) / peers.GOOGL.revenue" fmt="x" /> | <Calc expr="(peers.GOOGL.marketCap + peers.GOOGL.totalDebt - peers.GOOGL.cash - peers.GOOGL.shortTermInvestments) / (peers.GOOGL.operatingIncome + peers.GOOGL.da)" fmt="x" /> | <Calc expr="peers.GOOGL.marketCap / peers.GOOGL.netIncome" fmt="x" /> |
+| Amazon | <Calc expr="peers.AMZN.marketCap" fmt="usd-bn" digits={0} /> | <Calc expr="(peers.AMZN.marketCap + peers.AMZN.totalDebt - peers.AMZN.cash - peers.AMZN.shortTermInvestments) / peers.AMZN.revenue" fmt="x" /> | <Calc expr="(peers.AMZN.marketCap + peers.AMZN.totalDebt - peers.AMZN.cash - peers.AMZN.shortTermInvestments) / (peers.AMZN.operatingIncome + peers.AMZN.da)" fmt="x" /> | <Calc expr="peers.AMZN.marketCap / peers.AMZN.netIncome" fmt="x" /> |
+| Meta | <Calc expr="peers.META.marketCap" fmt="usd-bn" digits={0} /> | <Calc expr="(peers.META.marketCap + peers.META.totalDebt - peers.META.cash - peers.META.shortTermInvestments) / peers.META.revenue" fmt="x" /> | <Calc expr="(peers.META.marketCap + peers.META.totalDebt - peers.META.cash - peers.META.shortTermInvestments) / (peers.META.operatingIncome + peers.META.da)" fmt="x" /> | <Calc expr="peers.META.marketCap / peers.META.netIncome" fmt="x" /> |
+| Dell | <Calc expr="peers.DELL.marketCap" fmt="usd-bn" digits={0} /> | <Calc expr="(peers.DELL.marketCap + peers.DELL.totalDebt - peers.DELL.cash) / peers.DELL.revenue" fmt="x" /> | <Calc expr="(peers.DELL.marketCap + peers.DELL.totalDebt - peers.DELL.cash) / (peers.DELL.operatingIncome + peers.DELL.da)" fmt="x" /> | <Calc expr="peers.DELL.marketCap / peers.DELL.netIncome" fmt="x" /> |
+| HP Inc. | <Calc expr="peers.HPQ.marketCap" fmt="usd-bn" digits={0} /> | <Calc expr="(peers.HPQ.marketCap + peers.HPQ.totalDebt - peers.HPQ.cash) / peers.HPQ.revenue" fmt="x" /> | <Calc expr="(peers.HPQ.marketCap + peers.HPQ.totalDebt - peers.HPQ.cash) / (peers.HPQ.operatingIncome + peers.HPQ.da)" fmt="x" /> | <Calc expr="peers.HPQ.marketCap / peers.HPQ.netIncome" fmt="x" /> |
+
+**Step 4: a rough proxy.** One market value is in the 10-K itself: the public float, the value of shares held by investors other than insiders at the end of the second fiscal quarter. Apple's was <Apple k="publicFloat" />, or <Calc expr="publicFloat / netIncome.FY2026" fmt="x" /> its fiscal 2026 net income. Treat that as a rough stand-in for a P/E only: the float excludes insiders' shares, it is months old, and it sits against a year of earnings that ended half a year later. For a company whose founders or managers own a large stake, the first flaw alone makes the proxy far too low.
+
+**What it means.** On EV/EBITDA, each turn of multiple is worth <Calc expr="operatingIncome.FY2026 + da.FY2026" fmt="usd-b" /> of Apple's enterprise value. So the peer group decides the answer: price Apple like the hardware makers and it looks expensive; price it like the platforms and it may look cheap. The economics in Step 2 say Apple turns more of each dollar of EBITDA into free cash flow than the platforms do, which at equal growth and risk would justify a higher EV/EBITDA than theirs; slower expected growth would justify a lower one. Comps can't settle that question, but they make it precise. Lesson 3's terminal value implied <Calc expr="(cfo.FY2026 - capex.FY2026) * 1.05^5 * (1 + 2.5%) / (8.5% - 2.5%) / ((operatingIncome.FY2026 + da.FY2026) * 1.05^5)" fmt="x" /> EBITDA; when the table fills in, check whether that sits inside the peers' range.
+
+</WorkedExample>
+
+<EngineersLens title="Comps are k-nearest-neighbors regression">
+
+A comps analysis is a k-nearest-neighbors model. Each company is a point in a feature space (growth, margins, capital intensity, risk, size), and its multiple is the label. To value a new point you find its k nearest neighbors and take the median of their labels. Choosing peers is choosing the features and the distance metric, and as with any kNN model, that choice drives the answer more than the averaging does. Apple shows it: by margin its nearest neighbors are platforms; by capital intensity, hardware makers.
+
+The analogy breaks in two places that matter. First, the labels aren't ground truth. They are other investors' current opinions, all correlated with each other. If a whole sector is overpriced, kNN faithfully copies the error; relative valuation can say "cheap relative to peers" but never "cheap." Second, the data isn't stationary: a peer group's multiples move with interest rates and market mood, so last year's neighbors and labels may not describe this year.
+
+</EngineersLens>
+
+<KeyTakeaways>
+
+- Relative valuation prices a company like similar ones: trading comps use listed peers' prices; precedent transactions use acquisition prices, which include a control premium.
+- Match each multiple's numerator and denominator to the same investors: enterprise value with revenue, EBITDA or EBIT; equity value with net income or EPS.
+- Multiples differ for reasons a DCF makes explicit. From the Gordon model, $$P/E = b(1+g)/(r-g)$$: higher growth, lower risk and higher returns on reinvestment raise it, and growth adds value only when ROE exceeds the cost of equity.
+- The peer group is the main assumption. Choose peers for their economics, growth, margins and risk; use the median; and say when no peer fits.
+- Apple has a platform's margins with a hardware maker's capital needs, so the peer group you choose largely decides whether it looks cheap or expensive.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "An analyst values a company by dividing its enterprise value by its net income. What is wrong with this?",
+      options: [
+        { text: "It mixes claims: enterprise value belongs to lenders and shareholders, but net income is what is left for shareholders after interest", correct: true, why: "The two sides belong to different investors. EV pairs with measures before interest (EBITDA, EBIT, revenue); net income pairs with equity value." },
+        { text: "Nothing, as long as both figures are for the same fiscal year", why: "Matching periods is necessary but not enough. The numerator includes the lenders' claim and the denominator excludes their interest, so the ratio rises with debt for no economic reason." },
+        { text: "Enterprise value should only ever be divided by revenue", why: "EV/EBITDA and EV/EBIT are standard. Any measure earned before interest matches EV." },
+      ],
+    },
+    {
+      prompt: "A company pays out 50% of its earnings, grows 5% a year forever and has a 10% cost of equity. What trailing P/E does the Gordon model give?",
+      options: [
+        { text: "10.5x", correct: true, why: "P/E = b(1 + g) / (r − g) = 0.5 × 1.05 / 0.05 = 10.5." },
+        { text: "10.0x", why: "That is the forward P/E, b / (r − g), which divides by next year's earnings. The trailing P/E divides by this year's, which are smaller by a factor of 1.05." },
+        { text: "20.0x", why: "1 / (r − g) values all of earnings as if they were paid out. Only half is paid out; the rest is reinvested to produce the growth." },
+      ],
+    },
+    {
+      prompt: "Why are multiples from precedent transactions usually higher than trading multiples for similar companies?",
+      options: [
+        { text: "Acquirers pay a premium for control, and for savings they expect from combining the businesses", correct: true, why: "A trading price is for a small stake with no control. A buyer of the whole company pays above the market price for the right to run it, which lifts the multiple." },
+        { text: "Transaction multiples are always computed on forward earnings", why: "Either kind of multiple can be trailing or forward. The gap comes from what the buyer gets, control, not from the period." },
+        { text: "Private companies are less risky than listed ones", why: "Private companies are usually smaller and less liquid, which argues for lower multiples, not higher ones. Control is what the premium pays for." },
+      ],
+    },
+  ]}
+/>

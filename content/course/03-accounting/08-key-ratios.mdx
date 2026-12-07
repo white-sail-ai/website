@@ -1,0 +1,263 @@
+---
+id: key-ratios
+title: Key ratios
+description: Margins, returns on capital, leverage, coverage and liquidity, with the DuPont decomposition of ROE derived step by step, Apple's ratios computed from its 10-K, and the unit economics of a subscription business.
+estimatedMinutes: 18
+order: 8
+---
+
+An investment committee is comparing two companies. One earns a 30% return on equity, the other 12%, and the first looks like the better business, until someone asks how much of that 30% comes from margins, how much from working its assets hard and how much from borrowing. A return earned with borrowed money is riskier than the same return earned without it, and the committee can't tell them apart from one number.
+
+This lesson gives you the ratios analysts use to compare businesses of different sizes, derives the decomposition that answers the committee's question, computes Apple's ratios from its 10-K, and adds the unit economics that a growth or venture investor uses to judge a subscription business.
+
+## How to build a ratio
+
+A ratio divides out size so you can compare a company with itself over time and with its peers. Three rules keep ratios honest:
+
+- **Match periods.** The income statement covers a year; the balance sheet is a moment. When a ratio divides a flow (net income) by a stock (equity), use the average of the opening and closing balances, so the denominator covers the same year as the numerator.
+- **Match the claim.** Divide a profit by the capital that earned it, and by the capital whose owners receive it. Operating income belongs to all providers of capital; net income belongs to shareholders.
+- **State the definition.** Most ratios have several versions. A ratio without its definition can't be compared with anything.
+
+## Margins
+
+Margins divide each level of profit by revenue. You met them in [the income statement](/learn/accounting/income-statement): <Term>gross margin</Term> (after the cost of what was sold), operating margin (after all operating costs), EBITDA margin (operating income before depreciation and amortization), net margin (after interest and tax), and free cash flow margin (cash left after capex, per dollar of sales).
+
+<StatementTable
+  caption="Apple's margins"
+  periods={["FY2026", "FY2025", "FY2024"]}
+  rows={[
+    { label: "Net sales", expr: "revenue.{p}", bold: true },
+    { label: "Gross margin", expr: "grossProfit.{p} / revenue.{p}", fmt: "pct" },
+    { label: "Operating margin", expr: "operatingIncome.{p} / revenue.{p}", fmt: "pct" },
+    { label: "EBITDA margin", expr: "(operatingIncome.{p} + da.{p}) / revenue.{p}", fmt: "pct" },
+    { label: "Net margin", expr: "netIncome.{p} / revenue.{p}", fmt: "pct" },
+    { label: "Free cash flow margin", expr: "(cfo.{p} - capex.{p}) / revenue.{p}", fmt: "pct" },
+  ]}
+/>
+
+Apple's gross margin rose from <Calc expr="grossProfit.FY2024 / revenue.FY2024" fmt="pct" /> in fiscal 2024 to <Calc expr="grossProfit.FY2026 / revenue.FY2026" fmt="pct" /> in fiscal 2026, and its operating margin from <Calc expr="operatingIncome.FY2024 / revenue.FY2024" fmt="pct" /> to <Calc expr="operatingIncome.FY2026 / revenue.FY2026" fmt="pct" />. Two things moved the gross margin. Both businesses' own margins rose: products from <Calc expr="(revenue.products.FY2024 - costOfSales.products.FY2024) / revenue.products.FY2024" fmt="pct" /> to <Calc expr="(revenue.products.FY2026 - costOfSales.products.FY2026) / revenue.products.FY2026" fmt="pct" />, services from <Calc expr="(revenue.services.FY2024 - costOfSales.services.FY2024) / revenue.services.FY2024" fmt="pct" /> to <Calc expr="(revenue.services.FY2026 - costOfSales.services.FY2026) / revenue.services.FY2026" fmt="pct" />. And services, the higher-margin business you met in [Reading a 10-K](/learn/accounting/reading-a-10k), grew from <Calc expr="revenue.services.FY2024 / revenue.FY2024" fmt="pct" /> of sales to <Calc expr="revenue.services.FY2026 / revenue.FY2026" fmt="pct" />. Margins tell you how much of each dollar of sales the business keeps. They don't tell you how much capital it took to make the sale. For that you need returns.
+
+## Return on equity and the DuPont decomposition
+
+<Term id="return-on-equity">Return on equity</Term> (ROE) is net income divided by average shareholders' equity: what the business earned on the owners' book capital. <Term id="return-on-assets">Return on assets</Term> (ROA) divides the same net income by average total assets. The decomposition that splits ROE into its drivers is called <Term id="dupont-analysis">DuPont analysis</Term>, <Verify note="Origin of the DuPont identity: developed at the DuPont company in the 1910s (often credited to F. Donaldson Brown)">after the chemical company where it was developed</Verify>.
+
+<Derivation title="ROE as margin × turnover × leverage">
+
+Start from the definition, with $$NI$$ net income, $$S$$ revenue (sales), $$A$$ average total assets and $$E$$ average equity:
+
+$$
+\text{ROE} = \frac{NI}{E}
+$$
+
+Multiply by $$S/S$$ and by $$A/A$$, both equal to 1 as long as revenue and assets aren't zero:
+
+$$
+\text{ROE} = \frac{NI}{E} \cdot \frac{S}{S} \cdot \frac{A}{A}
+$$
+
+Regroup the six terms into three fractions, pairing each numerator with a new denominator:
+
+$$
+\text{ROE} = \underbrace{\frac{NI}{S}}_{\text{net margin}} \cdot \underbrace{\frac{S}{A}}_{\text{asset turnover}} \cdot \underbrace{\frac{A}{E}}_{\text{equity multiplier}}
+$$
+
+The first two factors multiply to $$NI/A$$, which is ROA, so $$\text{ROE} = \text{ROA} \times A/E$$: leverage scales the return on assets into the return on equity.
+
+The net margin splits again. With $$EBT$$ the pretax income and $$EBIT$$ operating income, multiply it by $$EBT/EBT$$ and $$EBIT/EBIT$$:
+
+$$
+\frac{NI}{S} = \underbrace{\frac{NI}{EBT}}_{\text{tax burden}} \cdot \underbrace{\frac{EBT}{EBIT}}_{\text{interest burden}} \cdot \underbrace{\frac{EBIT}{S}}_{\text{EBIT margin}}
+$$
+
+The tax burden is the share of pretax income left after tax, one minus the effective tax rate. The interest burden is the share of operating income left after interest and other non-operating items; it exceeds 1 when non-operating income is positive. Multiplying the five factors gives ROE back exactly, because every intermediate term cancels.
+
+</Derivation>
+
+<Figure caption="DuPont analysis: ROE is the product of profitability, efficiency and financing, and the net margin is itself a product of three ratios." alt="Tree diagram. At the top, return on equity, net income divided by shareholders' equity. Below it, three factors multiplied together: net margin, net income divided by revenue, labeled profitability; asset turnover, revenue divided by assets, labeled efficiency; and equity multiplier, assets divided by equity, labeled financing, with a note that it rises as equity shrinks through debt or buybacks. Below net margin, three more factors multiplied together: tax burden, net income divided by pretax income; interest burden, pretax income divided by EBIT; and EBIT margin, EBIT divided by revenue.">
+  <DuPontTree />
+</Figure>
+
+<WorkedExample title="Apple's ROE, decomposed, fiscal 2026">
+
+**Step 1: ROE.** Net income of <Apple k="netIncome.FY2026" /> over average equity of <Calc expr="(equity.FY2026 + equity.FY2025) / 2" fmt="usd-b" /> gives an ROE of <Calc expr="netIncome.FY2026 / ((equity.FY2026 + equity.FY2025) / 2)" fmt="pct" />.
+
+**Step 2: the three factors.** Net margin is <Calc expr="netIncome.FY2026 / revenue.FY2026" fmt="pct" />. Asset turnover, revenue over average total assets of <Calc expr="(totalAssets.FY2026 + totalAssets.FY2025) / 2" fmt="usd-b" />, is <Calc expr="revenue.FY2026 / ((totalAssets.FY2026 + totalAssets.FY2025) / 2)" fmt="x" digits={2} />. The equity multiplier, average assets over average equity, is <Calc expr="(totalAssets.FY2026 + totalAssets.FY2025) / (equity.FY2026 + equity.FY2025)" fmt="x" digits={2} />. Their product is <Calc expr="(netIncome.FY2026 / revenue.FY2026) * (revenue.FY2026 / ((totalAssets.FY2026 + totalAssets.FY2025) / 2)) * ((totalAssets.FY2026 + totalAssets.FY2025) / (equity.FY2026 + equity.FY2025))" fmt="pct" />, the ROE again.
+
+**Step 3: the margin, split.** Tax burden <Calc expr="netIncome.FY2026 / pretaxIncome.FY2026" fmt="num" digits={3} />; interest burden <Calc expr="pretaxIncome.FY2026 / operatingIncome.FY2026" fmt="num" digits={3} />, above 1 because Apple's other income was positive (<Apple k="otherIncome.FY2026" />); EBIT margin <Calc expr="operatingIncome.FY2026 / revenue.FY2026" fmt="pct" />.
+
+**Step 4: why the ROE is so high.** ROA alone is <Calc expr="netIncome.FY2026 / ((totalAssets.FY2026 + totalAssets.FY2025) / 2)" fmt="pct" />, a very profitable use of assets. The multiplier of about four turns that into an ROE above 100%, and the data shows where the multiplier comes from: a small equity base. At the end of fiscal 2026, equity was <Apple k="equity.FY2026" />, <Calc expr="equity.FY2026 / totalAssets.FY2026" fmt="pct" /> of total assets and less than that year's net income. Over fiscal 2024 to 2026, Apple earned <Calc expr="netIncome.FY2024 + netIncome.FY2025 + netIncome.FY2026" fmt="usd-b" /> and paid out <Calc expr="dividendsPaid.FY2024 + dividendsPaid.FY2025 + dividendsPaid.FY2026 + buybacks.FY2024 + buybacks.FY2025 + buybacks.FY2026" fmt="usd-b" /> in dividends and buybacks, <Calc expr="(dividendsPaid.FY2024 + dividendsPaid.FY2025 + dividendsPaid.FY2026 + buybacks.FY2024 + buybacks.FY2025 + buybacks.FY2026) / (netIncome.FY2024 + netIncome.FY2025 + netIncome.FY2026)" fmt="pct" digits={0} /> of it. Retained earnings were negative at the end of fiscal 2024 (<Apple k="retainedEarnings.FY2024" />) and fiscal 2025 (<Apple k="retainedEarnings.FY2025" />). Buybacks shrink the denominator of ROE.
+
+**What it means.** The multiplier isn't high because Apple borrows heavily: its debt is smaller than its cash and marketable securities, as the leverage section below shows. Of total liabilities of <Apple k="totalLiabilities.FY2026" />, debt was <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" />; the rest is payables and other operating liabilities. An ROE above 100% says as much about Apple's payout policy as about its business. To compare businesses, use a return that doesn't depend on how the balance sheet is financed.
+
+</WorkedExample>
+
+## Return on invested capital
+
+<Term id="return-on-invested-capital">Return on invested capital</Term> (ROIC) is that return. It divides operating profit after tax, called <Term id="net-operating-profit-after-tax">NOPAT</Term>, by the capital invested in operations, whoever provided it:
+
+$$
+\text{ROIC} = \frac{\text{NOPAT}}{\text{Invested capital}}, \qquad \text{NOPAT} = \text{EBIT} \times (1 - t)
+$$
+
+where $$t$$ is the tax rate. <Term>Invested capital</Term> can be measured from either side of the balance sheet. From the financing side, it is debt plus equity minus cash and investments not needed to run the business; from the operating side, it is operating assets minus operating liabilities. Done carefully, the two agree. Because ROIC uses operating profit and counts debt and equity together, a buyback paid for with borrowing leaves it roughly unchanged while it raises ROE.
+
+ROIC matters because it is what a company earns on each new dollar it reinvests, compared with what investors require, its cost of capital, which [Module 4](/learn/valuation) derives. A company whose ROIC exceeds its cost of capital creates value when it grows; one whose ROIC falls short destroys value by growing.
+
+<WorkedExample title="Apple's ROIC, fiscal 2026">
+
+**Step 1: NOPAT.** Operating income of <Apple k="operatingIncome.FY2026" /> taxed at the effective rate of <Calc expr="incomeTax.FY2026 / pretaxIncome.FY2026" fmt="pct" /> gives NOPAT of <Calc expr="operatingIncome.FY2026 * (1 - incomeTax.FY2026 / pretaxIncome.FY2026)" fmt="usd-b" />.
+
+**Step 2: invested capital, financing side.** Debt (commercial paper and term debt) plus equity, minus cash and all marketable securities: <Calc expr="commercialPaper.FY2025 + termDebtCurrent.FY2025 + termDebtNoncurrent.FY2025 + equity.FY2025 - cash.FY2025 - securitiesCurrent.FY2025 - securitiesNoncurrent.FY2025" fmt="usd-b" /> at the start of the year and <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + equity.FY2026 - cash.FY2026 - securitiesCurrent.FY2026 - securitiesNoncurrent.FY2026" fmt="usd-b" /> at the end.
+
+**Step 3: ROIC.** NOPAT over the average gives <Calc expr="operatingIncome.FY2026 * (1 - incomeTax.FY2026 / pretaxIncome.FY2026) / ((commercialPaper.FY2025 + termDebtCurrent.FY2025 + termDebtNoncurrent.FY2025 + equity.FY2025 - cash.FY2025 - securitiesCurrent.FY2025 - securitiesNoncurrent.FY2025 + commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + equity.FY2026 - cash.FY2026 - securitiesCurrent.FY2026 - securitiesNoncurrent.FY2026) / 2)" fmt="pct" digits={0} />.
+
+**Step 4: test the definition.** That number is extreme because the denominator is small: suppliers and other operating creditors fund much of Apple's operating assets, and the cash pile is subtracted. Leave the cash and securities in, and ROIC on average debt plus equity is <Calc expr="operatingIncome.FY2026 * (1 - incomeTax.FY2026 / pretaxIncome.FY2026) / ((commercialPaper.FY2025 + termDebtCurrent.FY2025 + termDebtNoncurrent.FY2025 + equity.FY2025 + commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + equity.FY2026) / 2)" fmt="pct" digits={0} />. Both say Apple earns far more than any plausible cost of capital on the capital its operations use. They differ by a factor of almost four, which is why an ROIC figure without its definition is useless.
+
+</WorkedExample>
+
+### Working-capital days
+
+Step 4's claim, that suppliers fund much of Apple's operations, can be checked with three efficiency ratios that turn working-capital balances into days. Days sales outstanding is receivables over revenue, times 365; days inventory outstanding is inventory over cost of sales, times 365; days payables outstanding is payables over cost of sales, times 365. The <Term>cash conversion cycle</Term> adds the first two and subtracts the third: roughly how long cash is tied up between paying suppliers and collecting from customers.
+
+At Apple's fiscal 2026 year-end balances, receivables were <Calc expr="receivables.FY2026 / revenue.FY2026 * 365" fmt="num" digits={0} /> days of sales and inventory <Calc expr="inventory.FY2026 / costOfSales.FY2026 * 365" fmt="num" digits={0} /> days of cost of sales, while payables were <Calc expr="payables.FY2026 / costOfSales.FY2026 * 365" fmt="num" digits={0} /> days. The cash conversion cycle was <Calc expr="(receivables.FY2026 / revenue.FY2026 + inventory.FY2026 / costOfSales.FY2026 - payables.FY2026 / costOfSales.FY2026) * 365" fmt="num" digits={0} /> days: negative. Apple collects from customers and turns its inventory well before it pays its suppliers, so its suppliers' credit finances its working capital, and growth releases cash instead of consuming it. That is a large part of why its invested capital is so small.
+
+## Leverage and coverage
+
+A <Term id="leverage-ratio">leverage ratio</Term> measures how much a company relies on borrowing. The common ones are debt to equity, debt to EBITDA (years of cash earnings needed to repay the debt) and net debt (debt minus cash and liquid investments). At the end of fiscal 2026 Apple's debt to equity was <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / equity.FY2026" fmt="x" digits={2} /> and its debt to EBITDA <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (operatingIncome.FY2026 + da.FY2026)" fmt="x" digits={2} />. Its net debt was <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 - cash.FY2026 - securitiesCurrent.FY2026 - securitiesNoncurrent.FY2026" fmt="usd-b" />: negative, a net cash position.
+
+The <Term id="interest-coverage-ratio">interest coverage ratio</Term>, EBIT divided by interest expense, measures how many times operating profit covers the interest bill. This course's data doesn't break out Apple's interest expense, so take a hypothetical borrower: EBIT of $120, interest of $30, coverage of <Calc expr="120 / 30" fmt="x" />. If a recession cuts EBIT by 40%, coverage falls to <Calc expr="120 * (1 - 40%) / 30" fmt="x" />. Below 1x, operating profit no longer covers interest and the company must pay it from cash or new borrowing. Lenders write minimum coverage and maximum debt-to-EBITDA levels into loan covenants for that reason.
+
+## Liquidity
+
+Liquidity ratios ask whether the company can pay what falls due within a year. The <Term>current ratio</Term> is current assets over current liabilities. The <Term>quick ratio</Term> is stricter: only cash, marketable securities and receivables, which can become cash quickly, over current liabilities.
+
+Apple's current ratio at the end of fiscal 2026 was <Calc expr="currentAssets.FY2026 / currentLiabilities.FY2026" fmt="x" digits={2} />, and its quick ratio, counting cash, current marketable securities and trade receivables, <Calc expr="(cash.FY2026 + securitiesCurrent.FY2026 + receivables.FY2026) / currentLiabilities.FY2026" fmt="x" digits={2} />. On a textbook reading that is tight. It isn't distress: the ratio excludes Apple's non-current marketable securities, <Apple k="securitiesNoncurrent.FY2026" />, because they mature in more than a year, and operating cash flow of <Apple k="cfo.FY2026" /> arrives through the year. Liquidity ratios depend on how the balance sheet is classified, so read them with the cash flow statement beside them.
+
+## Unit economics for subscription businesses
+
+A subscription software company that is growing fast usually reports losses, because it spends today to win customers who pay for years. Its income statement understates the business, so investors look at unit economics: what one customer is worth against what it costs to win.
+
+- <Term id="annual-recurring-revenue">Annual recurring revenue</Term> (ARR) is the annualized value of the subscription contracts in force at a moment: 1,000 customers paying $2,000 a month is ARR of <Calc expr="1000 * 2000 * 12" fmt="usd-m" />. It is a run rate, not revenue earned, and no accounting standard defines it.
+- <Term id="net-revenue-retention">Net revenue retention</Term> (NRR) follows the customers who were paying a year ago and compares their ARR now with their ARR then, counting upgrades, downgrades and cancellations.
+- <Term id="customer-acquisition-cost">Customer acquisition cost</Term> (CAC) is sales and marketing spend divided by the number of new customers it won.
+- <Term id="lifetime-value">Lifetime value</Term> (LTV) is the present value of the gross profit a customer generates over its life.
+
+Here is one hypothetical cohort's NRR ($ millions of ARR):
+
+| A year-old cohort | ARR |
+| --- | ---: |
+| ARR a year ago | 40.0 |
+| + Upgrades and expansion | 8.0 |
+| − Downgrades | 1.5 |
+| − Cancelled (churned) customers | 3.5 |
+| ARR today from the same customers | 43.0 |
+
+NRR is <Calc expr="43 / 40" fmt="pct" />: the cohort spends more this year than last even after losses. Gross revenue retention, which ignores expansion, is <Calc expr="(40 - 1.5 - 3.5) / 40" fmt="pct" />.
+
+LTV is where the math is. The share of customers who cancel each year is the <Term id="churn-rate">churn rate</Term>.
+
+<Derivation title="Lifetime value as a geometric series">
+
+Assume each customer pays revenue $$A$$ a year at a gross margin $$m$$, received at the end of each year; that a customer cancels at the end of any year with probability $$c$$, the same every year; and that cash is discounted at rate $$r$$. A customer acquired today pays in year 1 for certain, is still there in year 2 with probability $$1-c$$, in year $$t$$ with probability $$(1-c)^{t-1}$$. The expected present value of its gross profit is
+
+$$
+\text{LTV} = \sum_{t=1}^{\infty} \frac{A\,m\,(1-c)^{t-1}}{(1+r)^{t}} = \frac{A\,m}{1+r} \sum_{k=0}^{\infty} q^{k}, \qquad q = \frac{1-c}{1+r}
+$$
+
+As long as $$r + c > 0$$, the ratio $$q$$ is below 1 and the geometric series converges to $$1/(1-q)$$:
+
+$$
+\text{LTV} = \frac{A\,m}{1+r} \cdot \frac{1+r}{(1+r) - (1-c)} = \frac{A\,m}{r + c}
+$$
+
+With no discounting, $$r = 0$$, this is $$A\,m/c$$: annual gross profit times the expected lifetime $$1/c$$, the mean of a geometric distribution.
+
+If surviving customers also expand their spending by $$g$$ a year, the ratio becomes $$q = (1-c)(1+g)/(1+r)$$. The cohort's revenue retention is $$(1-c)(1+g)$$, which is its NRR, and the same steps give
+
+$$
+\text{LTV} = \frac{A\,m}{1 + r - \text{NRR}}
+$$
+
+which converges only while NRR is below $$1 + r$$.
+
+</Derivation>
+
+<WorkedExample title="LTV against CAC (hypothetical)">
+
+**The company.** Average revenue per customer is $24,000 a year, the gross margin is 80%, annual churn is 12% and the discount rate is 10% (all assumptions). Last year it spent <Calc expr="15000000" fmt="usd-m" /> on sales and marketing and won 500 customers.
+
+**Step 1: CAC.** <Calc expr="15000000 / 500" fmt="usd" /> per customer.
+
+**Step 2: LTV.** Annual gross profit per customer is <Calc expr="24000 * 80%" fmt="usd" />, so LTV is
+
+$$
+\frac{19{,}200}{0.10 + 0.12}
+$$
+
+or <Calc expr="24000 * 80% / (10% + 12%)" fmt="usd" />. Without discounting it would be <Calc expr="24000 * 80% / 12%" fmt="usd" />, close to twice as much: the discount rate matters.
+
+**Step 3: LTV/CAC and payback.** LTV/CAC is <Calc expr="24000 * 80% / (10% + 12%) / (15000000 / 500)" fmt="x" digits={2} />, or <Calc expr="24000 * 80% / 12% / (15000000 / 500)" fmt="x" digits={2} /> undiscounted. The CAC payback period, the time to earn back the acquisition cost in gross profit, is <Calc expr="(15000000 / 500) / (24000 * 80%) * 12" fmt="num" digits={1} /> months. <Verify note="Common SaaS investor rule of thumb: LTV/CAC of about 3x or more; check a practitioner source and note that definitions vary">Practitioners often look for LTV/CAC of about 3x or more</Verify>, so on the discounted figure this company is just short.
+
+**Step 4: the NRR version.** If the company's cohorts instead had NRR of 105%, LTV would be <Calc expr="24000 * 80% / (1 + 10% - 105%)" fmt="usd" />. The closer NRR gets to $$1 + r$$, the more the answer rests on retention lasting forever, which no cohort does. Treat a very large LTV as a warning about assumptions rather than a valuation.
+
+</WorkedExample>
+
+<FunctionChart
+  alt="Line chart of LTV/CAC against annual churn from 5% to 40%, for the hypothetical company with $19,200 of annual gross profit per customer and a CAC of $30,000. Undiscounted, the ratio falls from 12.8x at 5% churn to 1.6x at 40%; at a 10% discount rate it falls from 4.3x to 1.3x. A reference line marks 3x; at 12% churn the discounted ratio is 2.9x."
+  caption="LTV/CAC falls steeply as churn rises, and discounting matters most when churn is low. The marker shows the worked example."
+  x={{ name: "c", min: 0.05, max: 0.4, label: "Annual churn", fmt: "pct", digits: 0 }}
+  y={{ label: "LTV / CAC", fmt: "x" }}
+  fns={[
+    { expr: "19200 / (10% + c) / 30000", label: "Discounted at 10%" },
+    { expr: "19200 / c / 30000", label: "Undiscounted", dashed: true },
+  ]}
+  markers={[{ x: 0.12, label: "12% churn" }]}
+  yLines={[{ at: 3, label: "3x" }]}
+/>
+
+<EngineersLens title="Churn as a constant failure rate">
+
+The LTV formula models a customer like a component with a constant failure rate: each period it fails (cancels) with the same probability whatever its age, so lifetimes are geometric and the mean lifetime is $$1/c$$, the subscription version of mean time between failures. That makes the math clean and the sensitivity obvious: halve churn and you double the undiscounted LTV.
+
+Real cohorts don't fail at a constant rate. As with hardware, failures cluster early: new customers who never adopt the product cancel in the first months, and survivors churn far less. Churn measured on a mature customer base, applied to new ones, overstates their LTV; churn measured in the first year understates the survivors'. And CAC behaves like the cost of scaling a system: the next customer, from a saturated channel, costs more than the average one did. Plot churn by cohort age before trusting a single number.
+
+</EngineersLens>
+
+<KeyTakeaways>
+
+- Ratios remove size. Divide flows by average balances, match the profit to the capital that earned it, and state every definition.
+- DuPont analysis: ROE = net margin × asset turnover × equity multiplier, and the net margin splits into tax burden × interest burden × EBIT margin. It shows whether a high ROE comes from the business or from the balance sheet.
+- Apple's ROE is above 100% largely because its equity is small: it paid out nearly all of three years' earnings in dividends and buybacks. ROIC and ROA, which payouts don't inflate, are the better measures of the business.
+- Leverage, coverage and liquidity ratios ask whether the company can carry and pay its obligations; read them with the cash flow statement.
+- For subscription businesses, LTV = annual gross profit per customer ÷ (discount rate + churn), the sum of a geometric series. Compare it with CAC, and distrust any LTV that depends on retention lasting forever.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A company has a net margin of 10%, asset turnover of 1.5 and an equity multiplier of 2. What is its ROE?",
+      options: [
+        { text: "30%", correct: true, why: "ROE is the product of the three factors: 10% × 1.5 × 2 = 30%." },
+        { text: "15%", why: "15% is margin × turnover, which is ROA. The equity multiplier scales ROA up to ROE." },
+        { text: "20%", why: "20% multiplies margin by leverage and leaves out asset turnover." },
+      ],
+    },
+    {
+      prompt: "A company borrows money and uses all of it to buy back shares. Its operations don't change. What happens to ROE and ROIC?",
+      options: [
+        { text: "ROE rises; ROIC stays about the same", correct: true, why: "Equity shrinks, so ROE rises (as long as the after-tax interest cost is below the return on equity). Invested capital swaps equity for debt and operating profit is unchanged, so ROIC barely moves." },
+        { text: "Both rise", why: "ROIC counts debt and equity together and uses operating profit, so a change in financing doesn't change it." },
+        { text: "ROE falls, because interest cuts net income", why: "Net income does fall a little, but equity falls proportionally more, so ROE rises unless borrowing is very expensive." },
+      ],
+    },
+    {
+      prompt: "A subscription company's customers pay $1,000 a year at an 80% gross margin, and 20% of them cancel each year. Ignoring discounting, with a CAC of $2,000, what is LTV/CAC?",
+      options: [
+        { text: "2.0x", correct: true, why: "LTV = 1,000 × 80% / 20% = $4,000, so LTV/CAC = 4,000 / 2,000 = 2.0x." },
+        { text: "2.5x", why: "That uses revenue instead of gross profit: 1,000 / 20% = $5,000. LTV counts the gross profit a customer brings, not its revenue." },
+        { text: "0.4x", why: "That counts only one year of gross profit, $800. An average customer stays 1 / 20% = 5 years." },
+      ],
+    },
+  ]}
+/>

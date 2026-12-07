@@ -440,7 +440,7 @@ function finish() {
       msg.startsWith(`content/course/${m.folder}/`) ||
       msg.startsWith(`docs/course/_staging/glossary-${only}`) ||
       msg.startsWith(`docs/course/_staging/quiz-${only}`) ||
-      msg.startsWith(`src/components/course/figures/m${nn}.tsx`) ||
+      msg.startsWith(`src/components/course/figures/m${nn}`) ||
       msg.startsWith(`src/components/course/labs/m${nn}/`) ||
       msg.startsWith(`public/notebooks/m${nn}-`);
     shownErrors = errors.filter(mine);

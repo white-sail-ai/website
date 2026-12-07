@@ -165,7 +165,7 @@ APPLE_DIMENSIONAL = [
     ("operatingIncome.japan", "OperatingIncomeLoss", "aapl:JapanSegmentMember", "Operating income: Japan segment"),
     ("operatingIncome.restOfAsiaPacific", "OperatingIncomeLoss", "aapl:RestOfAsiaPacificSegmentMember", "Operating income: Rest of Asia Pacific segment"),
     ("revenue.unitedStates", "RevenueFromContractWithCustomerExcludingAssessedTax", "country:US", "Net sales: United States"),
-    ("revenue.china", "RevenueFromContractWithCustomerExcludingAssessedTax", "country:CN", "Net sales: China (country)"),
+    ("revenue.china", "RevenueFromContractWithCustomerExcludingAssessedTax", "country:CN", "Net sales: China, including Hong Kong and Taiwan (country disclosure)"),
 ]
 
 UNIT = {"USD": "USD", "USD/shares": "USD per share", "shares": "shares", "pure": "ratio"}

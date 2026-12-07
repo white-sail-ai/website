@@ -21,13 +21,20 @@ const files = (fs.existsSync(STAGING) ? fs.readdirSync(STAGING).filter((n) => /^
 let added = 0;
 for (const name of files) {
   const file = path.join(STAGING, name);
+  // glossary-<module id>.json, or glossary-<module id>-a.json for a module drafted in halves.
+  const owner = name.replace(/^glossary-/, "").replace(/(-[ab])?\.json$/, "");
   for (const t of JSON.parse(fs.readFileSync(file, "utf8"))) {
     const have = byId.get(t.id);
     if (!have) {
       byId.set(t.id, t);
       added++;
     } else if (have.definition !== t.definition) {
-      console.log(`kept existing "${t.id}" (${have.module}); ${name} has a different definition:\n  ${t.definition}`);
+      if (t.module === owner && have.module === owner) {
+        // Another module staged this term first; the module that teaches it has the last word.
+        const union = (a = [], b = []) => [...new Set([...a, ...b])];
+        byId.set(t.id, { ...t, aliases: union(have.aliases, t.aliases), related: union(have.related, t.related) });
+        console.log(`replaced "${t.id}" with ${name}'s definition (the module that teaches it)`);
+      } else console.log(`kept existing "${t.id}" (${have.module}); ${name} has a different definition:\n  ${t.definition}`);
     }
   }
   fs.rmSync(file);

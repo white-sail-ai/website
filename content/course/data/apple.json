@@ -1567,7 +1567,7 @@
       "status": "SEC"
     },
     "revenue.china.FY2024": {
-      "label": "Net sales: China (country)",
+      "label": "Net sales: China, including Hong Kong and Taiwan (country disclosure)",
       "value": 66952000000,
       "unit": "USD",
       "period": "FY2024",
@@ -1576,7 +1576,7 @@
       "status": "SEC"
     },
     "revenue.china.FY2025": {
-      "label": "Net sales: China (country)",
+      "label": "Net sales: China, including Hong Kong and Taiwan (country disclosure)",
       "value": 64377000000,
       "unit": "USD",
       "period": "FY2025",
@@ -1585,7 +1585,7 @@
       "status": "SEC"
     },
     "revenue.china.FY2026": {
-      "label": "Net sales: China (country)",
+      "label": "Net sales: China, including Hong Kong and Taiwan (country disclosure)",
       "value": 82378000000,
       "unit": "USD",
       "period": "FY2026",

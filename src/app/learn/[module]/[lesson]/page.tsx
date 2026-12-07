@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/course/JsonLd";
 import { LessonSidebar } from "@/components/course/LessonSidebar";
 import { lessonComponents } from "@/components/course/mdx/components";
 import { DataSources, figureKeysIn } from "@/components/course/mdx/Numbers";
 import { LessonTracker, MarkComplete } from "@/components/course/progress/ProgressUI";
 import { getLessonSequence, getLessonSource, getModule, getModules } from "@/lib/course/content";
 import { renderMdx } from "@/lib/course/mdx";
-import { courseMetadata } from "@/lib/course/seo";
+import { breadcrumbLd, courseMetadata, lessonLd } from "@/lib/course/seo";
 import proseStyles from "@/components/course/mdx/Mdx.module.css";
 import styles from "@/components/course/Course.module.css";
 
@@ -81,6 +82,15 @@ export default async function LessonPage({ params }: PageProps<"/learn/[module]/
         </nav>
       </article>
       <LessonTracker module={m.id} lesson={lesson} />
+      <JsonLd
+        data={[
+          lessonLd({ title: meta.title, description: meta.description, path: `/learn/${m.id}/${lesson}`, minutes: meta.estimatedMinutes }),
+          breadcrumbLd([
+            { name: `Module ${m.number}: ${m.title}`, path: `/learn/${m.id}` },
+            { name: meta.title, path: `/learn/${m.id}/${lesson}` },
+          ]),
+        ]}
+      />
     </div>
   );
 }

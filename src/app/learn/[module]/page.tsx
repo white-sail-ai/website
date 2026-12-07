@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/course/JsonLd";
 import { EngineersLens } from "@/components/course/mdx/Boxes";
 import { ProgressBar, QuizStatus, Tick } from "@/components/course/progress/ProgressUI";
 import { getCourse, getModule, getModules, moduleMinutes } from "@/lib/course/content";
-import { courseMetadata } from "@/lib/course/seo";
+import { breadcrumbLd, courseMetadata } from "@/lib/course/seo";
 import styles from "@/components/course/Course.module.css";
 
 export const dynamicParams = false;
@@ -174,6 +175,7 @@ export default async function ModulePage({ params }: PageProps<"/learn/[module]"
           </Link>
         )}
       </nav>
+      <JsonLd data={[breadcrumbLd([{ name: `Module ${m.number}: ${m.title}`, path: `/learn/${m.id}` }])]} />
     </>
   );
 }

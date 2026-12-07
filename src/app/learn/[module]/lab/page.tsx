@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/course/JsonLd";
 import { LessonSidebar } from "@/components/course/LessonSidebar";
 import { InteractiveLab } from "@/components/course/labs/registry";
 import type { LabKey } from "@/components/course/labs/keys";
 import { LabComplete } from "@/components/course/progress/ProgressUI";
 import { getModule, getModules } from "@/lib/course/content";
 import { Md } from "@/lib/course/mdx";
-import { courseMetadata } from "@/lib/course/seo";
+import { breadcrumbLd, courseMetadata } from "@/lib/course/seo";
 import proseStyles from "@/components/course/mdx/Mdx.module.css";
 import styles from "@/components/course/Course.module.css";
 
@@ -116,6 +117,14 @@ export default async function LabPage({ params }: PageProps<"/learn/[module]/lab
           />
         </div>
       </article>
+      <JsonLd
+        data={[
+          breadcrumbLd([
+            { name: `Module ${m.number}: ${m.title}`, path: `/learn/${m.id}` },
+            { name: `Lab: ${lab.title}`, path: `/learn/${m.id}/lab` },
+          ]),
+        ]}
+      />
     </div>
   );
 }

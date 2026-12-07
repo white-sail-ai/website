@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/course/JsonLd";
 import { LessonSidebar } from "@/components/course/LessonSidebar";
 import { QuizRunner, type RunnerQuestion } from "@/components/course/quiz/QuizRunner";
 import { getModule, getModules } from "@/lib/course/content";
 import { Md } from "@/lib/course/mdx";
-import { courseMetadata } from "@/lib/course/seo";
+import { breadcrumbLd, courseMetadata } from "@/lib/course/seo";
 import styles from "@/components/course/Course.module.css";
 
 export const dynamicParams = false;
@@ -74,6 +75,14 @@ export default async function QuizPage({ params }: PageProps<"/learn/[module]/qu
           <QuizRunner module={m.id} passMark={quiz.passMark} questions={questions} counts={quiz.countsTowardCertificate} next={next} />
         </div>
       </article>
+      <JsonLd
+        data={[
+          breadcrumbLd([
+            { name: `Module ${m.number}: ${m.title}`, path: `/learn/${m.id}` },
+            { name: "Quiz", path: `/learn/${m.id}/quiz` },
+          ]),
+        ]}
+      />
     </div>
   );
 }

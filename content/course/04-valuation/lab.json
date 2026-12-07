@@ -1,0 +1,27 @@
+{
+  "title": "Stress-test a DCF of Apple",
+  "estimatedMinutes": 30,
+  "intro": "A discounted cash flow model is a function of a handful of guesses, and its output is only as good as the one it is most sensitive to. In this lab you value Apple from its fiscal 2026 10-K and then lean on every assumption to see which ones matter.\n\nThe explorer starts from Apple's free cash flow (cash from operations minus capital expenditure), grows it for five years at your rate, adds a terminal value with the Gordon growth formula, $$TV_5 = FCF_5 (1+g)/(\\text{WACC} - g)$$, and discounts everything at your WACC with the end-of-year convention. It then walks from enterprise value to value per share using Apple's own cash, marketable securities and debt. A sensitivity grid and a chart show the whole neighborhood of your answer, not one point. The presets are assumptions to explore, not forecasts, and the share price you compare against is your own input: the course doesn't ship market prices.\n\nThe Python notebook rebuilds the same DCF from the data, adds a comps table against six other companies, and asks you to explain why the two methods disagree.",
+  "steps": [
+    "Start from the **Base** preset. Before you read the results, predict how much of enterprise value comes from the terminal value: under a third, about half, or over two thirds? Then check **From the terminal value** and the year-by-year table.",
+    "In **What to notice**, predict whether a 1-point change in WACC or a 1-point change in five-year growth moves value per share more. Reveal the answer and note the ratio.",
+    "Drag **Terminal growth** up toward WACC. Predict what happens to value per share as the gap between them closes, then watch the grid and the chart. What does the lab tell you when terminal growth reaches WACC, and why is that the right response?",
+    "Type a current share price from a quote you trust into **Price to compare (your input)**. In the sensitivity grid, find the cells within 5% of it: which combinations of WACC and terminal growth does the price imply? Switch the grid to **WACC × growth** and ask the same question.",
+    "Switch **Base-year free cash flow** to *FY2026, stock pay as a cost*. Predict first: does enterprise value change by more than, less than, or the same percentage as base-year free cash flow? Check, then try the three-year average.",
+    "Download your valuation as Markdown and keep it: the capstone memo asks you to value a company two ways and state its key sensitivities.",
+    "Open the notebook and run it through the sensitivity tables. Check that its Base assumptions give the same value per share as the lab. Then, before running the comps section, predict which peer group, platforms or hardware makers, puts Apple closer to your DCF."
+  ],
+  "interactive": "dcf-explorer",
+  "notebook": {
+    "file": "m04-apple-dcf-comps.ipynb",
+    "title": "Build a DCF and a comps table for Apple",
+    "description": "Computes Apple's historical free cash flow from its 10-K data, builds a five-year DCF with explicit, labeled assumptions, prints sensitivity tables and draws them as heatmaps with the value in every cell, and walks the bridge from enterprise value to value per share. Then it builds a comps table against Microsoft, Alphabet, Amazon, Meta, Dell and HP (margins, EV/EBITDA, P/E and EV/FCF), applies the multiples to Apple by peer group, and compares the answers on a football-field chart. A reverse DCF finds the growth rate that would close the gap. Market values aren't bundled: type them in the marked cell, or the notebook uses each company's 10-K cover public float as a labeled, stale proxy.",
+    "data": ["apple_annual.csv", "peers_fundamentals.csv"]
+  },
+  "reflection": [
+    "Most of your DCF's value came from cash flows after year 5. What would you have to believe about Apple a decade from now for your terminal growth rate to be right?",
+    "A 1-point change in WACC moved value far more than a point of growth. How confident are you in your WACC to within one point, and what would narrow that range?",
+    "The comps answer changed a lot with the peer group. Which group is Apple's honest comparison, and what would you say to someone who picked the other one?",
+    "When a DCF and the market price disagree, list three explanations. Which is most likely in your case, and what evidence would settle it?"
+  ]
+}

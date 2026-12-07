@@ -1,0 +1,300 @@
+---
+id: diversification-and-the-frontier
+title: Diversification and the efficient frontier
+description: Covariance and correlation, the algebra of portfolio variance, why diversification stops at the average covariance, and the mean-variance derivation of the efficient frontier and the capital market line.
+estimatedMinutes: 15
+order: 3
+---
+
+You hold a broad index fund and are thinking of adding a position in Apple, or more bonds, or an asset that behaves like neither. Will the new holding make the portfolio riskier or safer? Looking at the new asset's volatility alone can't tell you. What matters is how it moves with what you already own.
+
+This lesson gives you the machinery to answer in numbers: covariance and correlation, the variance of a portfolio, the limit of diversification, and the mean-variance derivation that turns a list of assets into the best achievable trade-off between risk and return. It is the core of <Term>modern portfolio theory</Term>, <Verify note="Harry Markowitz, 'Portfolio Selection', Journal of Finance, March 1952; Nobel Memorial Prize in Economic Sciences 1990 (shared with Miller and Sharpe). Check the Nobel Prize website.">introduced by Harry Markowitz in 1952</Verify>, and it rests on one idea: risk is a property of the whole portfolio, not of its parts.
+
+## Covariance and correlation
+
+The <Term>covariance</Term> of two returns measures whether they move together: $$\operatorname{Cov}(R_1, R_2) = \mathbb{E}[(R_1 - \mu_1)(R_2 - \mu_2)]$$. It is positive when above-average returns on one tend to come with above-average returns on the other. Its scale depends on the units, so we normalize it to the <Term>correlation</Term>:
+
+$$
+\rho_{12} = \frac{\operatorname{Cov}(R_1, R_2)}{\sigma_1 \sigma_2}, \qquad -1 \le \rho_{12} \le 1
+$$
+
+For $$n$$ assets, collect every variance and covariance in the <Term>covariance matrix</Term> $$\Sigma$$, with $$\Sigma_{ii} = \sigma_i^2$$ on the diagonal and $$\Sigma_{ij} = \rho_{ij}\sigma_i\sigma_j$$ off it. It is symmetric, and positive semidefinite, because no portfolio can have negative variance.
+
+## Two assets
+
+<Derivation title="The variance of a two-asset portfolio">
+
+Hold weights $$w_1$$ and $$w_2 = 1 - w_1$$. From [Measuring return](/learn/risk-return/measuring-return), the portfolio's return is $$R_p = w_1 R_1 + w_2 R_2$$. Using $$\operatorname{Var}(aX + bY) = a^2\operatorname{Var}(X) + b^2\operatorname{Var}(Y) + 2ab\operatorname{Cov}(X, Y)$$:
+
+$$
+\sigma_p^2 = w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\,\rho_{12}\,\sigma_1\sigma_2
+$$
+
+If $$\rho_{12} = 1$$, the right side is a perfect square, $$(w_1\sigma_1 + w_2\sigma_2)^2$$, so portfolio volatility is the weighted average of the two volatilities. For any $$\rho_{12} < 1$$ and positive weights, the cross term is smaller, so
+
+$$
+\sigma_p < w_1\sigma_1 + w_2\sigma_2
+$$
+
+At $$\rho_{12} = -1$$ the square is $$(w_1\sigma_1 - w_2\sigma_2)^2$$, which is zero at $$w_1 = \sigma_2/(\sigma_1 + \sigma_2)$$: a riskless combination of two risky assets.
+
+</Derivation>
+
+That inequality is <Term>diversification</Term> in one line: unless two assets are perfectly correlated, the portfolio is less volatile than the average of its parts, at no cost in expected return, which stays the weighted average $$w_1\mu_1 + w_2\mu_2$$. It is the "free lunch" of finance.
+
+<FunctionChart
+  alt="Line chart of portfolio volatility against the weight in asset B, from 0 to 100%, for two assets with volatilities of 20% (A) and 30% (B) at four correlations. At correlation 1 volatility rises in a straight line from 20% to 30%. At 0.5 it dips to about 19.6% near a 14% weight in B. At 0 it dips to about 16.6% near a 31% weight. At minus 1 it falls to zero at a 40% weight in B and rises to 30%."
+  caption="The lower the correlation, the more the mix reduces risk. With correlation below 1, some mix is less volatile than either asset alone; at −1, a 60/40 mix is riskless (illustrative)."
+  x={{ name: "w", min: 0, max: 1, label: "Weight in asset B", fmt: "pct", digits: 0 }}
+  y={{ label: "Portfolio volatility", fmt: "pct", digits: 0 }}
+  fns={[
+    { expr: "0.2 * (1 - w) + 0.3 * w", label: "ρ = 1" },
+    { expr: "sqrt((1 - w)^2 * 0.04 + w^2 * 0.09 + 2 * w * (1 - w) * 0.5 * 0.06)", label: "ρ = 0.5" },
+    { expr: "sqrt((1 - w)^2 * 0.04 + w^2 * 0.09)", label: "ρ = 0" },
+    { expr: "abs(0.2 * (1 - w) - 0.3 * w)", label: "ρ = −1" },
+  ]}
+/>
+
+## Many assets, and where diversification stops
+
+With $$n$$ assets and a weight vector $$w$$, the portfolio variance is the sum of every pairwise term, which in matrix form is a quadratic form:
+
+$$
+\sigma_p^2 = \sum_{i}\sum_{j} w_i w_j \Sigma_{ij} = w^\top \Sigma\, w
+$$
+
+<Derivation title="Diversification leaves the average covariance">
+
+Put $$1/n$$ in each of $$n$$ assets. Of the $$n^2$$ terms in $$w^\top\Sigma w$$, $$n$$ are variances and $$n(n-1)$$ are covariances, each multiplied by $$1/n^2$$:
+
+$$
+\sigma_p^2 = \frac{1}{n^2}\sum_i \sigma_i^2 + \frac{1}{n^2}\sum_{i \ne j}\Sigma_{ij}
+$$
+
+Write $$\bar\sigma^2$$ for the average variance and $$\overline{\text{cov}}$$ for the average covariance:
+
+$$
+\sigma_p^2 = \frac{1}{n}\,\bar\sigma^2 + \frac{n-1}{n}\,\overline{\text{cov}}
+$$
+
+As $$n \to \infty$$ the first term vanishes and the second tends to $$\overline{\text{cov}}$$:
+
+$$
+\lim_{n\to\infty}\sigma_p^2 = \overline{\text{cov}}
+$$
+
+If every pair has correlation $$\bar\rho$$ and every asset volatility $$\bar\sigma$$, the floor is $$\sigma_p = \sqrt{\bar\rho}\,\bar\sigma$$.
+
+</Derivation>
+
+Each asset's own variance washes out, but the covariance it shares with everything else doesn't. That is why an insurer pooling independent risks ($$\bar\rho = 0$$) can make its average loss almost certain, while a portfolio of stocks, which all respond to the same economy, can't diversify below a floor. With an average stock volatility of 30% and an average correlation of 0.3 (assumptions), the floor is <Calc expr="sqrt(0.3) * 30%" fmt="pct" />, and most of the reduction comes from the first twenty or thirty stocks.
+
+<FunctionChart
+  alt="Line chart of the volatility of an equal-weighted portfolio against the number of stocks, from 1 to 50, each with 30% volatility. With pairwise correlation 0.3, volatility falls from 30% to about 18.2% at 10 stocks and 17.1% at 30, approaching a floor of about 16.4%. With correlation 0, it falls to about 9.5% at 10 stocks and 4.2% at 50, toward zero."
+  caption="Diversification works fast and then stops. Independent risks diversify away; correlated risks leave a floor of the average covariance (illustrative)."
+  x={{ name: "n", min: 1, max: 50, label: "Number of stocks", fmt: "num", digits: 0 }}
+  y={{ label: "Portfolio volatility", fmt: "pct", digits: 0 }}
+  fns={[
+    { expr: "sqrt(0.09 / n + (1 - 1 / n) * 0.3 * 0.09)", label: "ρ = 0.3" },
+    { expr: "sqrt(0.09 / n)", label: "ρ = 0" },
+  ]}
+  yLines={[{ at: 0.1643, label: "Floor for ρ = 0.3" }]}
+/>
+
+The part of risk that diversifies away and the part that doesn't will get names in the next lesson, and the distinction decides which risks the market pays you to bear.
+
+## The efficient frontier
+
+Now choose the weights. You have $$n$$ risky assets with expected returns $$\mu$$ (a vector) and covariance matrix $$\Sigma$$. For each target expected return $$m$$, find the portfolio with the least variance. Weights must sum to one and may be negative, which means <Term>short selling</Term>: borrowing an asset and selling it.
+
+<Derivation title="The mean-variance frontier">
+
+Write $$\mathbf{1}$$ for a vector of ones. Assume $$\Sigma$$ is invertible and $$\mu$$ is not a multiple of $$\mathbf 1$$. Solve
+
+$$
+\min_{w}\ \tfrac{1}{2}\,w^\top\Sigma w \quad\text{subject to}\quad w^\top\mu = m,\quad w^\top\mathbf{1} = 1
+$$
+
+(The $$\tfrac12$$ only tidies the derivative.) Form the Lagrangian with multipliers $$\lambda$$ and $$\gamma$$:
+
+$$
+\mathcal{L} = \tfrac{1}{2}\,w^\top\Sigma w - \lambda\,(w^\top\mu - m) - \gamma\,(w^\top\mathbf{1} - 1)
+$$
+
+Set the gradient to zero, using $$\nabla_w\,\tfrac12 w^\top\Sigma w = \Sigma w$$ for symmetric $$\Sigma$$:
+
+$$
+\Sigma w - \lambda\mu - \gamma\mathbf{1} = 0 \quad\Rightarrow\quad w^* = \lambda\,\Sigma^{-1}\mu + \gamma\,\Sigma^{-1}\mathbf{1}
+$$
+
+Every frontier portfolio is a combination of the same two vectors. Define four scalars:
+
+$$
+A = \mu^\top\Sigma^{-1}\mu,\quad B = \mu^\top\Sigma^{-1}\mathbf{1},\quad C = \mathbf{1}^\top\Sigma^{-1}\mathbf{1},\quad D = AC - B^2
+$$
+
+($$D > 0$$ by the Cauchy-Schwarz inequality, since $$\Sigma^{-1}$$ is positive definite.) Substitute $$w^*$$ into the two constraints:
+
+$$
+\lambda A + \gamma B = m, \qquad \lambda B + \gamma C = 1
+$$
+
+Solve the 2 by 2 system:
+
+$$
+\lambda = \frac{Cm - B}{D}, \qquad \gamma = \frac{A - Bm}{D}
+$$
+
+The minimum variance follows from $$\Sigma w^* = \lambda\mu + \gamma\mathbf 1$$:
+
+$$
+\sigma^2(m) = w^{*\top}\Sigma w^* = \lambda\,w^{*\top}\mu + \gamma\,w^{*\top}\mathbf{1} = \lambda m + \gamma = \frac{Cm^2 - 2Bm + A}{D}
+$$
+
+Completing the square gives the shape:
+
+$$
+\sigma^2(m) = \frac{1}{C} + \frac{C}{D}\left(m - \frac{B}{C}\right)^2
+$$
+
+a parabola in $$(m, \sigma^2)$$ and a hyperbola in $$(\sigma, m)$$. Its vertex is the **global minimum-variance portfolio**, at $$m = B/C$$ with variance $$1/C$$ and weights $$w_{\text{mv}} = \Sigma^{-1}\mathbf{1}/C$$.
+
+</Derivation>
+
+The vertex is the <Term>minimum-variance portfolio</Term>: the least risky mix available, chosen without any reference to expected returns. Above it, the upper half of the hyperbola is the <Term>efficient frontier</Term>: for each level of risk, the highest expected return. Every portfolio below it is dominated, since another has the same risk and a higher expected return.
+
+## Adding a risk-free asset
+
+Now let investors also lend or borrow at a risk-free rate $$r_f$$, such as a Treasury bill rate.
+
+<Derivation title="The capital market line and the tangency portfolio">
+
+Put weights $$w$$ in the risky assets and the rest, $$1 - w^\top\mathbf 1$$, in the risk-free asset. The expected return is $$r_f + w^\top(\mu - r_f\mathbf 1)$$, so the problem becomes
+
+$$
+\min_w\ \tfrac12\,w^\top\Sigma w \quad\text{subject to}\quad w^\top(\mu - r_f\mathbf 1) = m - r_f
+$$
+
+The first-order condition is $$\Sigma w = \lambda(\mu - r_f\mathbf 1)$$, so
+
+$$
+w^* = \lambda\,\Sigma^{-1}(\mu - r_f\mathbf 1)
+$$
+
+The risky part of every efficient portfolio points in the same direction; only its size $$\lambda$$ changes. Scaled to sum to one, it is the **tangency portfolio**
+
+$$
+w_T = \frac{\Sigma^{-1}(\mu - r_f\mathbf 1)}{\mathbf 1^\top\Sigma^{-1}(\mu - r_f\mathbf 1)}
+$$
+
+(assuming $$r_f < B/C$$, so the denominator is positive). For the risk-return line, let $$H = (\mu - r_f\mathbf 1)^\top\Sigma^{-1}(\mu - r_f\mathbf 1)$$. The constraint gives $$m - r_f = \lambda H$$ and the variance is $$w^{*\top}\Sigma w^* = \lambda^2 H$$, so $$\sigma = (m - r_f)/\sqrt H$$, or
+
+$$
+m = r_f + \sqrt{H}\,\sigma
+$$
+
+</Derivation>
+
+That straight line is the <Term>capital market line</Term> (CML). It starts at the risk-free rate and touches the risky frontier at the <Term>tangency portfolio</Term>, and its slope, $$\sqrt H$$, is the highest ratio of excess return to volatility any portfolio can reach (Lesson 5 calls it the Sharpe ratio). The result is **two-fund separation**: every mean-variance investor holds the same risky portfolio, and risk tolerance only sets the split. A cautious investor puts part of her money in Treasury bills and the rest in the tangency portfolio; a bold one borrows to hold more than 100% of it.
+
+| Assumed input | Expected return | Volatility | Correlations |
+| --- | --- | --- | --- |
+| Stocks | 7.5% | 16% | 0.1 with bonds |
+| Bonds | 4% | 7% | |
+| Asset C | 6.5% | 20% | 0 with stocks and bonds |
+| Risk-free | 3.5% | 0% | |
+
+<FunctionChart
+  alt="Chart of expected return against volatility for three hypothetical assets. The efficient frontier of all three assets starts at the minimum-variance portfolio, about 6.3% volatility and 4.7% expected return, and rises to about 10% expected return at 24% volatility; its dashed inefficient lower half falls to about 0% at 21% volatility. The frontier of stocks and bonds only lies below it, reaching about 9.3% at 24% volatility. The capital market line rises from 3.5% at zero volatility, touches the three-asset frontier at the tangency portfolio, about 10% volatility and 6.5% expected return, and reaches about 10.6% at 24% volatility. Markers show stocks at 16% and 7.5%, bonds at 7% and 4%, and asset C at 20% and 6.5%."
+  caption="The frontier for the assumed inputs in the table. Adding asset C, uncorrelated with the others, moves the frontier up and to the left; the capital market line from the risk-free rate touches it at the tangency portfolio."
+  x={{ name: "s", min: 0, max: 0.24, label: "Volatility", fmt: "pct", digits: 0 }}
+  y={{ label: "Expected return", fmt: "pct", digits: 0, min: 0, max: 0.11 }}
+  fns={[
+    { expr: "0.0467 + 0.2295 * sqrt(max(s^2 - 0.063^2, 0)) + 0 * sqrt(s - 0.063 + 0.000001)", label: "3 assets" },
+    { expr: "0.0467 - 0.2295 * sqrt(max(s^2 - 0.063^2, 0)) + 0 * sqrt(s - 0.063 + 0.000001) + 0 * sqrt(0.21 - s)", label: "Inefficient", dashed: true },
+    { expr: "0.0447 + 0.2082 * sqrt(max(s^2 - 0.066^2, 0)) + 0 * sqrt(s - 0.066 + 0.000001)", label: "2 assets" },
+    { expr: "0.035 + 0.2952 * s", label: "CML" },
+  ]}
+  markers={[
+    { x: 0.063, y: 0.0467, label: "Minimum variance" },
+    { x: 0.1002, y: 0.0646, label: "Tangency" },
+    { x: 0.16, y: 0.075, label: "Stocks" },
+    { x: 0.07, y: 0.04, label: "Bonds" },
+    { x: 0.2, y: 0.065, label: "Asset C" },
+  ]}
+/>
+
+For these inputs the tangency portfolio holds roughly half stocks, a quarter bonds and a quarter asset C. Adding the uncorrelated asset raises the best attainable slope from about 0.25 to about 0.30: more return for each unit of risk, from a holding that is riskier than stocks on its own. The [lab](/learn/risk-return/lab) lets you move the inputs and watch the frontier respond, and its notebook builds the frontier from five assets.
+
+<EngineersLens title="A portfolio is a weight vector; risk is a quadratic form">
+
+Strip away the vocabulary and portfolio construction is linear algebra you know. A portfolio is a vector $$w$$. Its expected return is a dot product, $$w^\top\mu$$. Its variance is a quadratic form in the covariance matrix, $$w^\top\Sigma w$$, and the frontier is the solution of a convex quadratic program with linear constraints, the same family as a least-squares fit or a support vector machine. Add realistic constraints (no shorting, position limits) and you lose the closed form but keep convexity, so a standard QP solver finds the global optimum.
+
+Where it breaks: the solver is exact, but its inputs are not. $$\mu$$ and $$\Sigma$$ are estimates from noisy, shifting data, and the optimizer has no idea. It loads up on whichever assets have the most overestimated returns and the most underestimated correlations, so practitioners call it an error maximizer. $$\Sigma^{-1}$$ is badly conditioned when assets are highly correlated, which amplifies small estimation errors into large, unstable weights. The fixes will look familiar: shrink the covariance estimate toward a simpler structure, cap the weights, or regularize, in the same spirit as ridge regression.
+
+</EngineersLens>
+
+<WorkedExample title="Apple in an index portfolio">
+
+You hold an index fund and consider moving 10% of it into Apple. **Assume** the index has 16% volatility, Apple 28%, and their correlation is 0.7. (These are round assumptions for the arithmetic; the lab's notebook shows how to estimate them from price data.)
+
+**Step 1: the portfolio's volatility.** With 90% in the index and 10% in Apple,
+
+$$
+\sigma_p = \sqrt{0.9^2(0.16)^2 + 0.1^2(0.28)^2 + 2(0.9)(0.1)(0.7)(0.16)(0.28)}
+$$
+
+which is <Calc expr="sqrt(0.9^2 * 0.16^2 + 0.1^2 * 0.28^2 + 2 * 0.9 * 0.1 * 0.7 * 0.16 * 0.28)" fmt="pct" digits={2} />. The weighted average of the two volatilities would be <Calc expr="0.9 * 16% + 0.1 * 28%" fmt="pct" digits={2} />; correlation below 1 saves most of the difference. Still, risk went up from 16%.
+
+**Step 2: the minimum-variance mix.** Setting the derivative of the two-asset variance with respect to the Apple weight to zero gives
+
+$$
+w_A^* = \frac{\sigma_I^2 - \rho\,\sigma_I\sigma_A}{\sigma_I^2 + \sigma_A^2 - 2\rho\,\sigma_I\sigma_A}
+$$
+
+which here is <Calc expr="(0.16^2 - 0.7 * 0.16 * 0.28) / (0.16^2 + 0.28^2 - 2 * 0.7 * 0.16 * 0.28)" fmt="pct" digits={1} />. The minimum-variance portfolio would short Apple.
+
+**Step 3: why.** The derivative of portfolio variance at a zero Apple weight is $$2(\rho\sigma_I\sigma_A - \sigma_I^2)$$, positive whenever $$\rho\sigma_A > \sigma_I$$: here <Calc expr="0.7 * 28%" fmt="pct" /> against 16%. Any positive holding of a stock that volatile and that correlated with the index adds risk.
+
+**What it means.** If you buy Apple, it isn't to reduce risk. It has to earn its place through expected return, and the ratio $$\rho\sigma_A/\sigma_I$$ = <Calc expr="0.7 * 28% / 16%" fmt="num" digits={3} /> that just appeared measures how much it should earn. The next lesson gives that ratio a name: beta.
+
+</WorkedExample>
+
+<KeyTakeaways>
+
+- Portfolio variance is a quadratic form, $$w^\top\Sigma w$$. With two assets it is $$w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\rho\sigma_1\sigma_2$$, which is below the weighted average of variances whenever $$\rho < 1$$.
+- Diversification removes each asset's own variance but leaves the average covariance. Correlated risks have a floor; independent ones don't.
+- Minimizing $$w^\top\Sigma w$$ subject to a target return and full investment gives a hyperbolic frontier, $$\sigma^2 = (Cm^2 - 2Bm + A)/D$$, whose vertex is the minimum-variance portfolio.
+- With a risk-free asset, every efficient portfolio mixes Treasury bills with one tangency portfolio, along the capital market line $$m = r_f + \sqrt H\,\sigma$$.
+- The optimizer is only as good as its inputs, and it amplifies their errors.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "Two assets each have 20% volatility and a correlation of 0.25. What is the volatility of a 50/50 portfolio?",
+      options: [
+        { text: "About 15.8%", correct: true, why: "$$\\sigma_p^2 = 0.25(0.04) + 0.25(0.04) + 2(0.5)(0.5)(0.25)(0.04) = 0.025$$, and $$\\sqrt{0.025} \\approx 15.8\\%$$." },
+        { text: "20%", why: "That would be true only at correlation 1, when volatility is the weighted average. Correlation below 1 lowers it." },
+        { text: "About 14.1%", why: "That is the answer at zero correlation, $$\\sqrt{0.02}$$. The positive correlation adds a covariance term." },
+      ],
+    },
+    {
+      prompt: "A portfolio holds hundreds of stocks in equal weights. The average correlation between them falls from 0.5 to 0.2, with volatilities unchanged. What happens to the portfolio's volatility?",
+      options: [
+        { text: "It falls substantially, because the floor is the average covariance", correct: true, why: "For large $$n$$, portfolio variance is close to the average covariance, $$\\bar\\rho\\bar\\sigma^2$$. Cutting $$\\bar\\rho$$ from 0.5 to 0.2 cuts volatility by a factor of $$\\sqrt{0.2/0.5} \\approx 0.63$$." },
+        { text: "Almost nothing, because the portfolio is already diversified", why: "Holding many stocks removes their individual variances, not their covariances. The remaining risk is exactly what the correlation change affects." },
+        { text: "It falls to nearly zero", why: "Only independent risks diversify to zero. At an average correlation of 0.2, a floor of $$\\sqrt{0.2}\\,\\bar\\sigma$$ remains." },
+      ],
+    },
+    {
+      prompt: "With a risk-free asset available, a cautious investor and an aggressive investor share the same estimates of expected returns and covariances. How do their mean-variance optimal portfolios differ?",
+      options: [
+        { text: "Only in how they split between the risk-free asset and the same tangency portfolio", correct: true, why: "The first-order condition makes every efficient risky position proportional to $$\\Sigma^{-1}(\\mu - r_f\\mathbf 1)$$. Risk tolerance only changes the scale: the cautious investor lends, the aggressive one borrows." },
+        { text: "The cautious investor holds the minimum-variance portfolio", why: "With a risk-free asset, mixing Treasury bills with the tangency portfolio gives a higher return for any given risk than the minimum-variance portfolio does." },
+        { text: "The aggressive investor tilts toward the most volatile assets", why: "Both hold the same risky mix. The aggressive investor takes more risk by holding more of it, using borrowed money, not by changing its composition." },
+      ],
+    },
+  ]}
+/>

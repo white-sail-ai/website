@@ -1,0 +1,301 @@
+---
+id: time-value-npv-irr
+title: Time value, NPV and IRR
+description: Annuities and growing perpetuities from the geometric series, the NPV rule, IRR as the root of a function and how to find it numerically, where IRR misleads, and why funds report MOIC as well.
+estimatedMinutes: 17
+order: 1
+---
+
+Your infrastructure team wants to stop renting cloud capacity for a steady workload and buy its own servers: $240,000 up front, saving $90,000 a year in cloud bills for four years, after which the hardware is retired. The vendor's slide says the servers "pay for themselves in under three years." Before signing, your CFO asks for two numbers: the net present value at the 10% return the company requires on projects like this, and the internal rate of return.
+
+This lesson gives you both, and the judgment to know when each one misleads. You met discounting and the NPV rule in [Why finance exists](/learn/financial-system/why-finance-exists). Here you get closed forms for level and growing streams of cash, which every valuation in this module leans on; IRR, and how to compute it the way an engineer would; its failure modes; and the multiple that private funds report next to it.
+
+## From one payment to a stream
+
+A payment $$C_t$$ received in $$t$$ years is worth $$C_t/(1+r)^t$$ today, where $$r$$ is the <Term>discount rate</Term>: the return available elsewhere on investments of similar risk. A project's <Term>net present value</Term> is the sum of all its discounted cash flows, including the ones that go out:
+
+$$
+NPV(r) = \sum_{t=0}^{n} \frac{C_t}{(1+r)^t}
+$$
+
+where $$C_0$$, usually negative, is paid today. Writing NPV as a function of $$r$$ is deliberate. Most of this lesson is about the shape of that function.
+
+Summing term by term always works. But many streams have structure, either level payments or payments that grow at a steady rate, and structure gives closed forms. Closed forms are faster to compute, and they show which inputs the answer depends on.
+
+## Annuities: level payments in closed form
+
+An <Term>annuity</Term> pays the same amount $$C$$ at the end of each period for $$n$$ periods. Mortgage payments, a bond's coupons and the server savings are all annuities.
+
+<Derivation title="Present value of an annuity">
+
+Write the present value term by term, using the one-period discount factor $$q = 1/(1+r)$$:
+
+$$
+PV = Cq + Cq^2 + \dots + Cq^n = Cq\,(1 + q + \dots + q^{n-1})
+$$
+
+Call the bracket $$S$$. Multiply it by $$q$$ and subtract; every term but the first and last cancels:
+
+$$
+S - qS = 1 - q^n \quad\Rightarrow\quad S = \frac{1 - q^n}{1 - q} \qquad (q \neq 1)
+$$
+
+Since $$1 - q = r/(1+r)$$, the leading factor is $$q/(1-q) = 1/r$$. So
+
+$$
+PV = \frac{C}{r}\left[1 - \frac{1}{(1+r)^n}\right]
+$$
+
+</Derivation>
+
+The result has a reading worth remembering. $$C/r$$ is the value of the payments continuing forever (next section), and $$C/r \cdot (1+r)^{-n}$$ is the value today of the same payments forever starting after period $$n$$, which the annuity doesn't get. An annuity is a perpetuity minus a delayed perpetuity.
+
+The bracketed term divided by $$r$$ is the annuity factor: the present value of $1 a period. At 10% for four years it is <Calc expr="(1 - 1 / 1.1^4) / 10%" fmt="num" digits={4} />, so each dollar of annual savings from the servers is worth about $3.17 today.
+
+## Perpetuities, level and growing
+
+Let $$n \to \infty$$. For $$r > 0$$, $$q^n \to 0$$ and the annuity becomes a <Term>perpetuity</Term> worth $$C/r$$. A perpetuity of $100 a year at 5% is worth $2,000, which is exactly the capital that would throw off $100 a year at 5% without ever being touched.
+
+Businesses rarely pay a level amount; their cash grows. A <Term>growing perpetuity</Term> pays $$C$$ one period from now, then grows at rate $$g$$ each period forever: $$C,\ C(1+g),\ C(1+g)^2, \dots$$
+
+<Derivation title="The growing perpetuity, C/(r − g)">
+
+The present value is
+
+$$
+PV = \sum_{t=1}^{\infty} \frac{C(1+g)^{t-1}}{(1+r)^t} = \frac{C}{1+r} \sum_{k=0}^{\infty} x^k, \qquad x = \frac{1+g}{1+r}
+$$
+
+An infinite geometric series converges exactly when $$|x| < 1$$. With both rates above $$-100\%$$, that means $$1 + g < 1 + r$$, that is, $$g < r$$. The sum is then $$1/(1-x)$$, and
+
+$$
+1 - x = \frac{(1+r) - (1+g)}{1+r} = \frac{r - g}{1+r}
+$$
+
+so
+
+$$
+PV = \frac{C}{1+r} \cdot \frac{1+r}{r-g} = \frac{C}{r - g}
+$$
+
+The assumptions: the discount rate and growth rate are constant forever, the first payment $$C$$ arrives one period from now, and $$g < r$$. If $$g \geq r$$ the terms never shrink and the sum diverges. The formula then returns a negative or infinite number, which means the model has broken, not that the asset is worth infinity.
+
+</Derivation>
+
+This is also called the Gordon growth model. [Lesson 3](/learn/valuation/dcf) uses it for a company's terminal value and [Lesson 4](/learn/valuation/relative-valuation) uses it to explain price-to-earnings ratios, so two of its traps are worth naming now.
+
+- **The fencepost.** $$C$$ is the *next* payment. If you know this year's cash flow $$C_0$$, the numerator is $$C_0(1+g)$$. Using $$C_0$$ is an off-by-one error that understates value by a factor of $$1+g$$.
+- **The small denominator.** $$r - g$$ is a small difference between two uncertain numbers. A stream paying $100 next year and growing 3% is worth <Calc expr="100 / (8% - 3%)" fmt="usd" /> at 8%, <Calc expr="100 / (7% - 3%)" fmt="usd" /> at 7% and <Calc expr="100 / (9% - 3%)" fmt="usd" digits={2} /> at 9%. One percentage point on the discount rate moves the value by a quarter up or a sixth down. [Lesson 2](/learn/valuation/cost-of-capital) explains why this makes the discount rate the most important number in a valuation.
+
+<Figure caption="Three streams with closed-form present values. An annuity stops after n periods; a perpetuity pays the same amount forever; a growing perpetuity's payments rise by a factor of (1 + g) each period, and its value is finite only when g is below r." alt="Diagram of three cash flow timelines, each starting at time 0 with the first payment at period 1. Top: an annuity, five equal bars ending at period n, with present value C over r times one minus one over (1 plus r) to the n. Middle: a perpetuity, equal bars continuing past the edge, with present value C over r. Bottom: a growing perpetuity, bars that get taller each period and continue past the edge, with present value C over (r minus g), valid when g is less than r.">
+  <CashFlowPatterns />
+</Figure>
+
+<WorkedExample title="Apple's dividend as a growing perpetuity">
+
+**The data.** Apple paid dividends of <Apple k="dps.FY2025" /> per share in fiscal 2025 and <Apple k="dps.FY2026" /> in fiscal 2026, growth of <Calc expr="dps.FY2026 / dps.FY2025 - 1" fmt="pct" />.
+
+**Step 1: value the dividend alone.** Assume, for this example only, that shareholders require 8% a year and the dividend grows 4% a year forever. Next year's dividend is $$C = 1.06 \times 1.04$$, so the stream is worth
+
+$$
+PV = \frac{C_0(1+g)}{r - g}
+$$
+
+or <Calc expr="dps.FY2026 * (1 + 4%) / (8% - 4%)" fmt="usd-ps" /> per share.
+
+**Step 2: ask what the model can see.** A dividend model values only the cash that arrives as dividends. In fiscal 2026 Apple paid <Apple k="dividendsPaid.FY2026" /> in dividends and spent <Apple k="buybacks.FY2026" /> buying back its own shares, so dividends were only <Calc expr="dividendsPaid.FY2026 / (dividendsPaid.FY2026 + buybacks.FY2026)" fmt="pct" digits={0} /> of the cash it returned to shareholders.
+
+**What it means.** A model that sees only the dividend, growing at its recent rate, misses most of what Apple's owners receive and will undervalue the company. The fix is to value all the cash the business generates, whatever route it takes to investors. That is the discounted cash flow model of [Lesson 3](/learn/valuation/dcf).
+
+</WorkedExample>
+
+## The NPV rule
+
+The rule from Module 1 extends to any set of projects: **take every project with a positive NPV at a discount rate that matches its risk; between mutually exclusive projects, take the one with the highest NPV.** Positive NPV means the project's future cash is worth more, in today's market, than it costs. In principle you could sell those future cash flows today for their present value and keep the NPV as profit now.
+
+Three properties make NPV the reference rule:
+
+- **It is in dollars.** A project twice the size with the same returns has twice the NPV, which matches what owners care about: how much richer they get.
+- **It is additive.** $$NPV(A + B) = NPV(A) + NPV(B)$$, so you can evaluate projects one at a time and sum. No rate-based measure has this property.
+- **It uses the market's rate**, $$r$$, which is a return you can actually earn, rather than a rate computed from the project itself.
+
+NPV is only as good as its inputs. The cash flows must be **incremental** (the firm with the project minus the firm without it), after tax, and must include working capital tied up and any salvage value at the end. Money already spent is sunk and doesn't count. Financing costs belong in the discount rate, not in the cash flows; counting interest in both places charges for the same money twice.
+
+## IRR: the root of the NPV function
+
+The <Term>internal rate of return</Term> is the discount rate at which NPV is exactly zero:
+
+$$
+NPV(r^*) = \sum_{t=0}^{n} \frac{C_t}{(1+r^*)^t} = 0
+$$
+
+It is "internal" because it depends only on the project's own cash flows, not on any market rate. It answers the question "what annual return does this project earn?", which is why executives like it: it can be compared with a required return without anyone choosing a discount rate first.
+
+For a **conventional** project, with money out first and then only money in, NPV falls steadily as $$r$$ rises: every future term $$C_t/(1+r)^t$$ with $$C_t > 0$$ shrinks. So NPV crosses zero exactly once, and NPV at your required return is positive exactly when the IRR exceeds that return. For these projects the NPV and IRR rules agree.
+
+<FunctionChart
+  alt="Line chart of the server project's NPV for discount rates from 0% to 30%. NPV is $120,000 at 0%, about $45,288 at the 10% required return, crosses zero at an IRR of about 18.45%, and is about −$45,038 at 30%. The curve slopes down throughout."
+  caption="The NPV profile of the server project: −$240,000 today and $90,000 a year for four years. NPV at the required return is the decision; the IRR is where the curve crosses zero."
+  x={{ name: "r", min: 0, max: 0.3, label: "Discount rate", fmt: "pct", digits: 0 }}
+  y={{ label: "NPV", fmt: "usd" }}
+  fns={[{ expr: "-240000 + 90000 / (1 + r) + 90000 / (1 + r)^2 + 90000 / (1 + r)^3 + 90000 / (1 + r)^4", label: "NPV of the server project" }]}
+  markers={[{ x: 0.1, label: "Required 10%" }, { x: 0.18450488, label: "IRR" }]}
+/>
+
+### Solving for IRR
+
+There is no general formula. Substitute $$x = 1/(1+r)$$ and NPV becomes a polynomial of degree $$n$$ in $$x$$, and polynomials of degree five or more have no general solution in radicals. So IRR is found the way you'd find any root: numerically.
+
+**Bisection** starts from a bracket where NPV changes sign, say 0% (positive) and 50% (negative), evaluates the midpoint and keeps the half where the sign still changes. Each step halves the bracket, so 30 steps shrink a 50-point bracket to about $$5 \times 10^{-8}$$ percentage points. It is slow but cannot fail once the bracket is valid.
+
+```python
+def npv(r, cash_flows):
+    return sum(c / (1 + r) ** t for t, c in enumerate(cash_flows))
+
+def irr_bisect(cash_flows, lo=0.0, hi=1.0, tol=1e-10):
+    # Assumes npv(lo) > 0 > npv(hi): a conventional project, one root in the bracket.
+    while hi - lo > tol:
+        mid = (lo + hi) / 2
+        if npv(mid, cash_flows) > 0:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+irr_bisect([-240_000, 90_000, 90_000, 90_000, 90_000])  # 0.18450...
+```
+
+**Newton's method** follows the tangent line to zero:
+
+$$
+r_{k+1} = r_k - \frac{NPV(r_k)}{NPV'(r_k)}, \qquad NPV'(r) = -\sum_{t=1}^{n} \frac{t\,C_t}{(1+r)^{t+1}}
+$$
+
+Near a simple root, the number of correct digits roughly doubles each step. From a 10% guess on the server project:
+
+| Step | Estimate of the IRR | NPV at the estimate |
+| --- | --- | --- |
+| 0 | 10% | <Calc expr="-240000 + 90000/1.1 + 90000/1.1^2 + 90000/1.1^3 + 90000/1.1^4" fmt="usd" /> |
+| 1 | <Calc expr="0.1 - (-240000 + 90000/(1 + 0.1) + 90000/(1 + 0.1)^2 + 90000/(1 + 0.1)^3 + 90000/(1 + 0.1)^4) / (-(90000/(1 + 0.1)^2 + 2*90000/(1 + 0.1)^3 + 3*90000/(1 + 0.1)^4 + 4*90000/(1 + 0.1)^5))" fmt="pct" digits={4} /> | <Calc expr="-240000 + 90000/(1 + 0.17333333333333323) + 90000/(1 + 0.17333333333333323)^2 + 90000/(1 + 0.17333333333333323)^3 + 90000/(1 + 0.17333333333333323)^4" fmt="usd" /> |
+| 2 | <Calc expr="0.17333333333333323 - (-240000 + 90000/(1 + 0.17333333333333323) + 90000/(1 + 0.17333333333333323)^2 + 90000/(1 + 0.17333333333333323)^3 + 90000/(1 + 0.17333333333333323)^4) / (-(90000/(1 + 0.17333333333333323)^2 + 2*90000/(1 + 0.17333333333333323)^3 + 3*90000/(1 + 0.17333333333333323)^4 + 4*90000/(1 + 0.17333333333333323)^5))" fmt="pct" digits={4} /> | <Calc expr="-240000 + 90000/(1 + 0.1843042884248702) + 90000/(1 + 0.1843042884248702)^2 + 90000/(1 + 0.1843042884248702)^3 + 90000/(1 + 0.1843042884248702)^4" fmt="usd" /> |
+| 3 | <Calc expr="0.1843042884248702 - (-240000 + 90000/(1 + 0.1843042884248702) + 90000/(1 + 0.1843042884248702)^2 + 90000/(1 + 0.1843042884248702)^3 + 90000/(1 + 0.1843042884248702)^4) / (-(90000/(1 + 0.1843042884248702)^2 + 2*90000/(1 + 0.1843042884248702)^3 + 3*90000/(1 + 0.1843042884248702)^4 + 4*90000/(1 + 0.1843042884248702)^5))" fmt="pct" digits={4} /> | <Calc expr="-240000 + 90000/(1 + 0.18450482010791203) + 90000/(1 + 0.18450482010791203)^2 + 90000/(1 + 0.18450482010791203)^3 + 90000/(1 + 0.18450482010791203)^4" fmt="usd" digits={2} /> |
+
+Newton is fast but fragile. Where the slope is nearly flat it overshoots, and when NPV has several roots it converges to whichever one is near the starting guess. <Verify note="Check that spreadsheet IRR functions (Excel IRR, Google Sheets IRR) iterate from an optional guess argument and can return different roots or an error depending on it">Spreadsheet IRR functions iterate from a starting guess, which is why they accept one as an optional argument</Verify>; a different guess can return a different answer.
+
+<EngineersLens title="NPV is a function; IRR is its root">
+
+NPV is a function you evaluate; IRR is a root you solve for. Evaluating a function at a point is always well posed and cheap. Root-finding brings its classic failure modes: no root, several roots, and iterative solvers that land on whichever root is nearest the starting guess. A team that reports only IRR has swapped a well-posed question, "what is this worth at our cost of capital?", for one that may have no answer or several.
+
+The analogy breaks in one instructive place. In physics or control, the root is often the quantity you want: the equilibrium, the steady state. Here the root is only a summary of the curve. The decision depends on the curve's height at *your* discount rate, and the root alone doesn't tell you that height.
+
+</EngineersLens>
+
+### Where IRR misleads
+
+**Several IRRs, or none.** If the cash flows change sign more than once, NPV can cross zero more than once. By Descartes' rule of signs, the polynomial in $$x$$ has at most as many positive roots as its coefficients have sign changes. Take a project that pays $1,000 today, receives $2,600 next year and must spend $1,650 the year after, say to restore a site. Its NPV is zero at both 10% and 50%:
+
+$$
+\frac{2{,}600}{1.1} - \frac{1{,}650}{1.1^2} = 1{,}000 = \frac{2{,}600}{1.5} - \frac{1{,}650}{1.5^2}
+$$
+
+"What is its IRR?" has no single answer. "What is its NPV at our discount rate?" does: positive between 10% and 50%, negative outside. Some streams, such as $100 today, −$300 next year, $250 the year after, have no real IRR at all, because their NPV never reaches zero.
+
+<FunctionChart
+  alt="Line chart of NPV for a project paying −$1,000 today, $2,600 in year 1 and −$1,650 in year 2, for discount rates from 0% to 80%. NPV is −$50 at 0%, crosses zero at 10%, peaks at about $24 near 27%, crosses zero again at 50%, and falls to about −$65 at 80%."
+  caption="A project with two sign changes has two IRRs, 10% and 50%. Its NPV is positive only between them, so asking for 'the' IRR has no answer; asking for NPV at your rate does."
+  x={{ name: "r", min: 0, max: 0.8, label: "Discount rate", fmt: "pct", digits: 0 }}
+  y={{ label: "NPV", fmt: "usd" }}
+  fns={[{ expr: "-1000 + 2600 / (1 + r) - 1650 / (1 + r)^2", label: "NPV" }]}
+  markers={[{ x: 0.1, label: "10%" }, { x: 0.5, label: "50%" }]}
+/>
+
+**Scale.** IRR is a rate, so it ignores size. Suppose you can take only one of two projects and your required return is 10%. Project A costs $100 and returns $150 in a year: IRR 50%, NPV <Calc expr="150 / 1.1 - 100" fmt="usd" digits={2} />. Project B costs $1,000 and returns $1,300: IRR 30%, NPV <Calc expr="1300 / 1.1 - 1000" fmt="usd" digits={2} />. IRR ranks A first; NPV ranks B first, and B leaves you <Calc expr="(1300 / 1.1 - 1000) - (150 / 1.1 - 100)" fmt="usd" digits={2} /> richer. If you must use IRR, apply it to the difference: B minus A costs $900 more and returns $1,150 more, an incremental IRR of <Calc expr="1150 / 900 - 1" fmt="pct" />, well above 10%, so the extra money is well spent.
+
+**Reinvestment.** Multiply the IRR equation by $$(1+r^*)^n$$:
+
+$$
+\sum_{t=0}^{n} C_t\,(1+r^*)^{n-t} = 0
+$$
+
+Read this as a statement about future values: the outlay, compounded at $$r^*$$, equals the inflows, each compounded at $$r^*$$ until the end. So you actually *earn* the IRR only if every interim cash flow can be reinvested at the IRR itself. If the money can only be reinvested at a lower rate, the realized return is lower. Strictly, IRR is a property of the cash flows and assumes nothing; the assumption enters when you read it as "the return we'll earn." NPV avoids the problem by discounting everything at $$r$$, a rate you can actually get.
+
+<WorkedExample title="Should you buy the servers?">
+
+**The cash flows.** −$240,000 today; +$90,000 at the end of each of the next four years. Required return: 10%.
+
+**Step 1: NPV.** With the annuity formula,
+
+$$
+NPV = -240{,}000 + \frac{90{,}000}{0.10}\left[1 - \frac{1}{1.1^4}\right]
+$$
+
+which is <Calc expr="-240000 + 90000 * (1 - 1 / 1.1^4) / 10%" fmt="usd" />. Positive: buy, if the savings estimate holds.
+
+**Step 2: IRR.** Bisection or Newton gives <Calc expr="0.1843042884248702 - (-240000 + 90000/(1 + 0.1843042884248702) + 90000/(1 + 0.1843042884248702)^2 + 90000/(1 + 0.1843042884248702)^3 + 90000/(1 + 0.1843042884248702)^4) / (-(90000/(1 + 0.1843042884248702)^2 + 2*90000/(1 + 0.1843042884248702)^3 + 3*90000/(1 + 0.1843042884248702)^4 + 4*90000/(1 + 0.1843042884248702)^5))" fmt="pct" digits={2} />, above the 10% hurdle. The two rules agree, as they must for a conventional project.
+
+**Step 3: what you'd really earn.** If the yearly savings can only be reinvested at 10%, they grow by the end of year four to
+
+$$
+FV = 90{,}000 \times \frac{1.1^4 - 1}{0.10}
+$$
+
+or <Calc expr="90000 * (1.1^4 - 1) / 10%" fmt="usd" />. The realized annual return, called the modified IRR, is $$(FV/240{,}000)^{1/4} - 1$$ = <Calc expr="(90000 * (1.1^4 - 1) / 10% / 240000)^(1/4) - 1" fmt="pct" digits={2} />, not 18.45%.
+
+**Step 4: the vendor's number.** Payback is $$240{,}000 / 90{,}000$$ = <Calc expr="240000 / 90000" fmt="years" digits={2} />, as promised. But payback ignores the time value of money and everything after the payback date, so it can't tell a good project from a bad one. It is a rough liquidity check, not a value measure.
+
+**The answer.** Buy: the project adds about $45,000 of value today. Before signing, test the inputs that matter: a three-year hardware life instead of four, or savings 20% lower, would each change the answer more than any debate about the discount rate's decimals.
+
+</WorkedExample>
+
+## MOIC and IRR: how much, and how fast
+
+Private funds report a second number next to IRR. The <Term>multiple on invested capital</Term> (MOIC) is total cash returned divided by total cash invested; for a fund that is still running, holdings not yet sold count at their current estimated value. MOIC ignores timing completely. IRR measures how fast money grew; MOIC measures how much.
+
+For one investment in and one payout out, $$T$$ years apart, they are linked by
+
+$$
+\text{MOIC} = (1 + \text{IRR})^T \quad\Rightarrow\quad \text{IRR} = \text{MOIC}^{1/T} - 1
+$$
+
+Doubling your money in two years is an IRR of <Calc expr="2^(1/2) - 1" fmt="pct" />; doubling it in seven years is <Calc expr="2^(1/7) - 1" fmt="pct" />. A 1.3x return in six months is an IRR of <Calc expr="1.3^2 - 1" fmt="pct" digits={0} />.
+
+<Term>Private equity</Term> and venture funds report both because each one alone can flatter. A 69% IRR on a small six-month win adds little wealth, because the money can't be redeployed at 69%. A 3x MOIC earned over 15 years is a mediocre <Calc expr="3^(1/15) - 1" fmt="pct" /> a year. And IRR depends on timing that a fund manager partly controls: <Verify note="Check: private funds' use of subscription credit lines to delay capital calls and raise reported IRR without changing MOIC; for example ILPA guidance on subscription lines of credit">funds can raise reported IRR without changing MOIC by delaying when they call investors' money, for example by borrowing first on a subscription credit line</Verify>. Investors read MOIC to see how much the money grew and IRR to see how fast, and they distrust a fund that leads with only one. The server project, for comparison, has a MOIC of <Calc expr="4 * 90000 / 240000" fmt="x" />, undiscounted.
+
+<KeyTakeaways>
+
+- An annuity is worth $$\frac{C}{r}[1 - (1+r)^{-n}]$$ and a growing perpetuity $$C/(r-g)$$, both from the geometric series. The growing perpetuity needs $$g < r$$, takes *next* period's cash flow, and is very sensitive to $$r - g$$.
+- The NPV rule (take positive-NPV projects; among exclusive ones, the highest NPV) is in dollars, additive and uses a rate you can actually earn.
+- IRR is the root of $$NPV(r) = 0$$, found numerically by bisection or Newton's method. For conventional projects it agrees with NPV.
+- IRR misleads when cash flows change sign more than once (several roots or none), when projects differ in size, and when you read it as a return you'll earn without reinvesting at that rate.
+- MOIC says how much money grew; IRR says how fast. Funds report both because each can be flattered alone.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A stream pays $60 a year from now and then grows 2% a year forever. At an 8% discount rate, what is it worth today?",
+      options: [
+        { text: "$1,000", correct: true, why: "The first payment, a year from now, is $60, so the value is 60 / (0.08 − 0.02) = $1,000." },
+        { text: "$1,020", why: "This grows the $60 by 2% before discounting, as if $60 were this year's payment. The numerator of C / (r − g) is next period's payment, which is already given as $60." },
+        { text: "$750", why: "60 / 0.08 values a level perpetuity and ignores the growth. Growth lowers the effective discount rate to r − g = 6%." },
+      ],
+    },
+    {
+      prompt: "A project costs $100 today, returns $230 in one year and then requires $132 in year two. Its NPV is zero at 10% and at 20%. Your cost of capital is 15%. Should you take it?",
+      options: [
+        { text: "Yes: its NPV at 15% is positive", correct: true, why: "With two sign changes the NPV curve is positive between its two roots. At 15%, NPV = −100 + 230/1.15 − 132/1.15² ≈ +$0.19: barely positive, so the project adds a little value." },
+        { text: "No: 15% is below the higher IRR of 20%, so the project fails", why: "With several IRRs, comparing your rate with one of them means nothing. The NPV at your own rate decides, and it is positive at 15%." },
+        { text: "You can't tell, because the IRR is undefined", why: "The IRR is ambiguous, but the decision isn't. NPV at your cost of capital is always well defined; that is why it is the reference rule." },
+      ],
+    },
+    {
+      prompt: "Fund A turned $100 into $200 in three years. Fund B turned $100 into $300 in eight years. Each made one investment and one payout. Which had the higher IRR?",
+      options: [
+        { text: "Fund A, at about 26% a year against about 15%", correct: true, why: "IRR = MOIC^(1/T) − 1: for A, 2^(1/3) − 1 ≈ 26.0%; for B, 3^(1/8) − 1 ≈ 14.7%. A grew money faster; B grew it more." },
+        { text: "Fund B, because a 3x multiple beats 2x", why: "MOIC measures how much money grew, not how fast. B took more than twice as long to earn its larger multiple." },
+        { text: "They are equal, since each made about 33 to 37 percentage points of profit a year", why: "That divides total profit by years (simple interest). IRR compounds: it is the constant annual rate that turns 1 into the MOIC over T years." },
+      ],
+    },
+  ]}
+/>

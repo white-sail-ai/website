@@ -1,0 +1,232 @@
+---
+id: double-entry
+title: Double-entry bookkeeping
+description: Accounting from first principles, with debits and credits as a sign convention, journal entries and the ledger, and the accounting equation as an invariant every entry must preserve.
+estimatedMinutes: 16
+order: 1
+---
+
+An angel investor is deciding whether to put more money into a small hardware company after its first month of trading. The founder reports a profit of $9,500 and a bank balance of $75,000, and mentions an $18,000 supplier bill coming due. Are those three numbers consistent? How much of the cash did the business earn, and how much is borrowed or owed?
+
+You can't answer from the three figures alone. You need to know the machine that produced them. This lesson builds that machine from first principles: one equation, one sign convention, and a log of entries that must keep the equation true. By the end you'll have posted the company's whole month yourself and be able to answer the investor's question line by line.
+
+## Why one column isn't enough
+
+The simplest record of a business is a checkbook: one column of cash in and cash out. It answers one question, how much cash is left, and nothing else. It can't tell you that the company owes a supplier for parts it has already used, that a customer owes the company for goods already shipped, or that the $12,000 machine bought last week is still worth something.
+
+Every business transaction changes at least two things. Buy parts on credit, and you have more parts and a new debt. Ship goods to a customer who'll pay next month, and you have fewer goods and a new claim on the customer. Pay a supplier, and you have less cash and a smaller debt. <Term>Double-entry bookkeeping</Term> records both sides of every transaction, so the books describe everything the company owns and owes, not only its cash. The method is old: <Verify note="Luca Pacioli's Summa de arithmetica, published in Venice in 1494, is the first printed description of double-entry bookkeeping; check a history of accounting source">the first printed description of it, by the Italian mathematician Luca Pacioli, appeared in 1494</Verify>, and its core has barely changed since.
+
+## The accounting equation
+
+Three definitions carry the whole subject:
+
+- An <Term>asset</Term> is a resource the company controls that is expected to bring it future economic benefit: cash, money customers owe it, inventory, machines, patents.
+- A <Term>liability</Term> is an obligation to hand over cash, goods or services later: a bank loan, an unpaid supplier bill, wages owed, goods a customer has paid for but not yet received.
+- <Term id="shareholders-equity">Equity</Term> is what's left for the owners: assets minus liabilities.
+
+Because equity is defined as the residual, the <Term>accounting equation</Term> holds by construction:
+
+$$
+\text{Assets} = \text{Liabilities} + \text{Equity}
+$$
+
+Read it as "everything the company has was funded by someone." The left side lists what the company has. The right side lists who has a claim on it: creditors first, through liabilities, and owners last, through equity.
+
+Equity changes in two ways. Owners put money in or take it out, and the business makes a profit or a loss. Profit is <Term>revenue</Term>, the value of goods and services delivered to customers, minus expenses, the cost of the resources used up to deliver them. So equity splits into what owners contributed and the profits the company has kept, its <Term>retained earnings</Term>:
+
+$$
+\text{Equity} = \text{Contributed capital} + \text{Retained earnings}
+$$
+
+During a period, retained earnings grow by revenue, shrink by expenses, and shrink again by any <Term id="dividend">dividends</Term> paid to owners. Substituting gives the expanded equation that holds at every moment within the period, where $$RE_0$$ is retained earnings at the start of it:
+
+$$
+\text{Assets} = \text{Liabilities} + \text{Contributed capital} + RE_0 + \text{Revenue} - \text{Expenses} - \text{Dividends}
+$$
+
+## Debits and credits: a sign convention
+
+Each entry in the books has two sides, written in two columns. The left column is the <Term>debit</Term> side and the right column is the <Term id="credit-entry">credit</Term> side. Forget the everyday meanings, where credit sounds good and debit sounds bad. In bookkeeping the words mean left and right, nothing more.
+
+Move expenses and dividends to the left of the expanded equation, so that every term is added:
+
+$$
+\text{Assets} + \text{Expenses} + \text{Dividends} = \text{Liabilities} + \text{Contributed capital} + RE_0 + \text{Revenue}
+$$
+
+The convention follows from where an account sits in this equation:
+
+- Accounts on the **left** (assets, expenses, dividends) increase with a debit and decrease with a credit.
+- Accounts on the **right** (liabilities, contributed capital, retained earnings, revenue) increase with a credit and decrease with a debit.
+
+The one hard rule is that **in every entry, total debits equal total credits.** Debit and credit are a sign convention, like choosing which direction counts as positive current in a circuit; the balancing rule is the constraint that does the work.
+
+<Derivation title="Why balanced entries keep the books balanced">
+
+Give every line of every entry a signed amount $$s$$: $$+x$$ for a debit of $$x$$ and $$-x$$ for a credit of $$x$$. An entry is valid only if its lines sum to zero.
+
+Define the balance of account $$a$$ as its debits minus its credits over all entries posted so far:
+
+$$
+B_a = \sum_{\ell \,\in\, a} s_\ell
+$$
+
+Sum over every account. Each line belongs to exactly one account and one entry, so the same sum can be regrouped by entry:
+
+$$
+\sum_a B_a = \sum_{\text{entries } j} \; \sum_{\ell \,\in\, j} s_\ell = \sum_j 0 = 0
+$$
+
+Split the accounts into those on the left of the equation (assets, expenses, dividends), whose balances are normally positive under this sign, and those on the right (liabilities, contributed capital, retained earnings, revenue), whose balances are normally negative. Report each right-hand balance as the positive number $$-B_a$$ and move it across:
+
+$$
+\sum_{a \,\in\, \text{left}} B_a = \sum_{a \,\in\, \text{right}} \left(-B_a\right)
+$$
+
+That is the expanded accounting equation. It holds for an empty ledger, where every balance is zero, and each valid entry adds zero to the total, so by induction it holds after every entry. No entry needs to know about the equation; requiring each one to balance is enough.
+
+</Derivation>
+
+A list of every account's balance at a date is a <Term>trial balance</Term>. Total debit balances must equal total credit balances. If they don't, some entry was recorded with unequal sides, and the bookkeeper goes looking for it.
+
+## Journal entries and the ledger
+
+Each transaction is recorded first as a <Term>journal entry</Term>: a date, the accounts debited and credited, the amounts, and a short description. Suppose a company buys $18,000 of parts from a supplier on 30-day credit. The parts are an asset, inventory, which goes up: a debit. The promise to pay is a liability, accounts payable, which also goes up: a credit.
+
+| Date | Account | Debit | Credit |
+| --- | --- | --- | --- |
+| Day 4 | Inventory | 18,000 | |
+| | Accounts payable | | 18,000 |
+| | *Parts bought on 30-day credit* | | |
+
+<Figure caption="A journal entry has two sides of equal size. Each side lands on its own side of the accounting equation, so the equation still balances after the entry." alt="Diagram. At the top, a transaction: buy $18,000 of parts on credit, entry 4 in Bitwise's first month. Arrows lead to two boxes. The left box, the debit side, reads Inventory plus 18,000: an asset goes up. The right box, the credit side, reads Accounts payable plus 18,000: a liability goes up. Below, the accounting equation: Assets plus 18,000 equals Liabilities plus 18,000 plus Equity, no change. A note says debits of 18,000 equal credits of 18,000, so the equation still holds.">
+  <EntryTwoSides />
+</Figure>
+
+The journal is chronological: one entry after another, as things happen. The <Term>ledger</Term> regroups the same lines by account, with one page per account and its running balance. Accountants draw each page as a "T-account": debits on the left of the T, credits on the right. Financial statements are read off the ledger's balances at the end of a period.
+
+Entries are never erased. A wrong entry is fixed by posting a new one that reverses it, line for line with debits and credits swapped, and then posting the right one. The journal is append-only, so every balance can be traced back to the entries that produced it, which is what auditors do when they test a company's books.
+
+## A month of entries for a tiny company
+
+<WorkedExample title="Bitwise's first month, entry by entry">
+
+Bitwise is a hypothetical company that assembles mechanical keyboards; every number here is made up for the example. In its first month:
+
+1. The founders put in $50,000 in exchange for shares.
+2. Bitwise borrows $20,000 from a bank, repayable in three years.
+3. It buys assembly equipment for $12,000 in cash.
+4. It buys $18,000 of parts from a supplier, to be paid in 30 days.
+5. It ships keyboards to a retailer for $30,000, payable in 30 days. The parts in them cost $12,000.
+6. The retailer pays $25,000 of what it owes.
+7. Bitwise pays $8,000 in wages.
+8. At month end, it records a month's wear on the equipment: $500, which is $12,000 spread evenly over an expected life of 24 months.
+
+Here is every entry, with the totals of each side of the equation after it. "Equity" includes the month's profit so far: revenue minus expenses.
+
+| # | Debit | Credit | Assets | Liabilities | Equity |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Cash 50,000 | Paid-in capital 50,000 | 50,000 | 0 | 50,000 |
+| 2 | Cash 20,000 | Bank loan 20,000 | 70,000 | 20,000 | 50,000 |
+| 3 | Equipment 12,000 | Cash 12,000 | 70,000 | 20,000 | 50,000 |
+| 4 | Inventory 18,000 | Accounts payable 18,000 | 88,000 | 38,000 | 50,000 |
+| 5a | Accounts receivable 30,000 | Revenue 30,000 | 118,000 | 38,000 | 80,000 |
+| 5b | Cost of goods sold 12,000 | Inventory 12,000 | 106,000 | 38,000 | 68,000 |
+| 6 | Cash 25,000 | Accounts receivable 25,000 | 106,000 | 38,000 | 68,000 |
+| 7 | Wage expense 8,000 | Cash 8,000 | 98,000 | 38,000 | 60,000 |
+| 8 | Depreciation expense 500 | Accumulated depreciation 500 | 97,500 | 38,000 | 59,500 |
+
+Check any row: assets equal liabilities plus equity every time. Four patterns are worth naming.
+
+**Both sides grow (entries 1, 2 and 4).** Cash or inventory comes in, and so does a claim on it, from owners, the bank or the supplier.
+
+**One asset becomes another (entries 3 and 6).** Cash becomes equipment; a receivable becomes cash. The totals don't move, and neither does profit. Collecting money from a customer is not income: the income was recorded when the goods shipped.
+
+**The sale (entry 5).** Revenue is recorded when the keyboards ship, not when the retailer pays. That is <Term>accrual accounting</Term>: revenue is recorded when it is earned and expenses when they are incurred, whatever the timing of the cash. The retailer's promise to pay is an asset, an <Term>accounts receivable</Term>. In the same month, the parts leave <Term>inventory</Term> and become an expense, <Term>cost of goods sold</Term>, so the cost of the sale lands in the same period as its revenue.
+
+**No cash at all (entry 8).** <Term>Depreciation</Term> spreads the equipment's cost over the months it's used. The credit goes to accumulated depreciation, a "contra-asset" account that is subtracted from equipment, so the original $12,000 cost stays visible on the books. Equipment is now carried at $11,500.
+
+Now regroup the lines by account. The trial balance at month end:
+
+| Account | Debit balance | Credit balance |
+| --- | --- | --- |
+| Cash | 75,000 | |
+| Accounts receivable | 5,000 | |
+| Inventory | 6,000 | |
+| Equipment | 12,000 | |
+| Accumulated depreciation | | 500 |
+| Accounts payable | | 18,000 |
+| Bank loan | | 20,000 |
+| Paid-in capital | | 50,000 |
+| Revenue | | 30,000 |
+| Cost of goods sold | 12,000 | |
+| Wage expense | 8,000 | |
+| Depreciation expense | 500 | |
+| **Total** | **118,500** | **118,500** |
+
+**The investor's answer.** Profit is revenue minus the three expenses: <Calc expr="30000 - 12000 - 8000 - 500" fmt="usd" />, as the founder said. Cash is $75,000, as the founder said. But <Calc expr="50000 + 20000" fmt="usd" /> of that cash came from the founders and the bank, and $12,000 went into equipment. The business itself brought in $25,000 from the retailer and paid out $8,000 in wages: <Calc expr="25000 - 8000" fmt="usd" /> of cash from operations. That is more than its profit only because the $18,000 supplier bill hasn't been paid yet; had Bitwise paid it this month, operating cash would have been <Calc expr="25000 - 8000 - 18000" fmt="usd" />. The three numbers are consistent; they just measure different things.
+
+</WorkedExample>
+
+## Three statements from one ledger
+
+The ledger feeds three reports, each the subject of a later lesson:
+
+- The <Term>balance sheet</Term> lists the balances of the asset, liability and equity accounts at one date: what the company has and who has a claim on it ([Lesson 3](/learn/accounting/balance-sheet)).
+- The <Term>income statement</Term> lists the revenue and expense accounts over a period. Their net is profit ([Lesson 2](/learn/accounting/income-statement)).
+- The <Term>cash flow statement</Term> lists every movement in the cash account over the period, sorted by cause ([Lesson 4](/learn/accounting/cash-flow-statement)).
+
+At the end of each period, the bookkeeper "closes" the revenue and expense accounts: their balances are moved into retained earnings and they restart at zero for the next period. That's why they are called temporary accounts, and the balance sheet's accounts permanent ones. Closing is itself a journal entry. For Bitwise it debits revenue for $30,000, credits cost of goods sold, wage expense and depreciation expense for their balances, and credits retained earnings for the $9,500 difference. After closing, Bitwise's retained earnings are the month's profit, and its balance sheet balances with no reference to the income statement at all: assets of $97,500 against liabilities of $38,000 and equity of $59,500.
+
+<Figure caption="The balance sheet is a snapshot; the other two statements explain how two parts of it changed between snapshots." alt="Diagram. On the left, the balance sheet at the start of a period, showing assets equal liabilities plus equity. On the right, the balance sheet at the end. Between them, two statements. The income statement, revenue minus expenses equals net income, explains the change in retained earnings. The cash flow statement, operating plus investing plus financing, explains the change in cash. Arrows run from the starting balance sheet through both statements to the ending one. Underneath, an arrow labeled: the period, every journal entry posted between the two dates.">
+  <StateAndDiffs />
+</Figure>
+
+<EngineersLens title="State, diffs and a conservation law">
+
+The balance sheet is state: a snapshot of every permanent account at one instant. The income statement and the cash flow statement are diffs over a period. Each explains the change in one part of that state: the income statement explains the change in retained earnings (before dividends), and the cash flow statement explains the change in cash. Replay the period's journal entries over the opening balance sheet and you reproduce the closing one, the way replaying a write-ahead log over a snapshot reproduces a database.
+
+Double entry is the integrity constraint on that log. Every write must touch at least two accounts with signed amounts that sum to zero, so the signed total across all accounts is conserved, like current at a node in Kirchhoff's law: whatever flows into one account flows out of another. A trial balance that doesn't balance is a checksum failure, and it proves some entry is corrupt.
+
+Here the analogy breaks. A checksum catches only one class of error. An entry posted to the wrong account, an amount mistyped identically on both sides, a transaction never recorded, or a fictitious sale booked with a matching fictitious receivable all balance perfectly. Double entry guarantees the books are consistent, not that they are true. And unlike a database row, many balances are not observed but estimated: depreciation depends on a guess about the machine's life, and receivables on a guess about who will pay. Much of the analyst's craft, and [Lesson 7](/learn/accounting/red-flags-and-adjustments), is about what the checksum can't see.
+
+</EngineersLens>
+
+<KeyTakeaways>
+
+- Assets = Liabilities + Equity holds by definition, because equity is the residual. Double entry keeps it true after every transaction.
+- Debit means left and credit means right. Debits increase assets and expenses; credits increase liabilities, equity and revenue. Every entry's debits equal its credits.
+- The journal is the chronological log of entries; the ledger regroups them by account; the statements are read off the ledger.
+- Under accrual accounting, profit, cash and debt are different numbers, and the ledger reconciles all three. Revenue is recorded when earned, not when collected.
+- Balanced books are consistent, not necessarily correct: wrong but balanced entries pass every check.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A company buys a $5,000 machine and agrees to pay the seller in 60 days. Which journal entry records it?",
+      options: [
+        { text: "Debit equipment $5,000; credit accounts payable $5,000", correct: true, why: "The company gains an asset (equipment goes up: a debit) and takes on an obligation (accounts payable goes up: a credit). Both sides of the equation rise by $5,000." },
+        { text: "Debit equipment $5,000; credit cash $5,000", why: "No cash has moved yet. Crediting cash would record a payment that won't happen for 60 days, and understate both cash and what the company owes." },
+        { text: "Debit accounts payable $5,000; credit equipment $5,000", why: "This has the signs reversed: a debit decreases a liability and a credit decreases an asset, so it would record both falling." },
+      ],
+    },
+    {
+      prompt: "Which of these errors would make a trial balance fail to balance?",
+      options: [
+        { text: "A $900 debit to supplies posted with a $90 credit to cash", correct: true, why: "The entry's two sides differ by $810, so total debits no longer equal total credits. This is exactly the kind of error the checksum catches." },
+        { text: "A $900 sale recorded as a receivable from the wrong customer", why: "The debit and credit are still equal; only the account detail is wrong. The trial balance balances, and the error has to be found another way." },
+        { text: "A $900 supplier invoice never recorded at all", why: "A missing entry leaves both sides equally short. The books balance, but expenses and liabilities are both understated." },
+      ],
+    },
+    {
+      prompt: "A customer pays $6,000 in advance for keyboards that will ship next month. What happens to the accounting equation today?",
+      options: [
+        { text: "Assets rise by $6,000 and liabilities rise by $6,000", correct: true, why: "Cash (an asset) goes up, and the company now owes the customer the goods, a liability called deferred revenue. It becomes revenue only when the keyboards ship." },
+        { text: "Assets rise by $6,000 and equity rises by $6,000", why: "That would record revenue now. Under accrual accounting revenue is earned when the goods are delivered, not when cash arrives." },
+        { text: "Nothing changes until the keyboards ship", why: "Cash has arrived and must be recorded. The question is only which account the credit goes to: a liability, not revenue." },
+      ],
+    },
+  ]}
+/>

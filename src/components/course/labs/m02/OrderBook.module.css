@@ -1,0 +1,303 @@
+/* Module 2 lab: the order-book simulator. Bids in the first series hue, asks in the second, as faint
+   depth bars behind the numbers; the text stays in the ink colors, and every row also says "Bid" or
+   "Ask", so color is never the only signal. */
+
+.grid {
+  display: grid;
+  gap: clamp(20px, 3vw, 28px);
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.depth {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.depth caption {
+  padding-bottom: 8px;
+  caption-side: top;
+  text-align: left;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.depth th,
+.depth td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.depth th:first-child,
+.depth td:first-child {
+  text-align: left;
+}
+
+.depth thead th {
+  white-space: normal;
+  border-bottom: 1.5px solid var(--navy);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.ask {
+  --bar: rgb(224 123 31 / 0.2);
+}
+
+.bid {
+  --bar: rgb(47 98 181 / 0.17);
+}
+
+.ask td:last-child,
+.bid td:last-child {
+  background: linear-gradient(to left, var(--bar) var(--w, 0%), transparent var(--w, 0%));
+}
+
+.best td,
+.best th {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.depth .spreadRow td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  background: rgb(250 185 91 / 0.18);
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: normal;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.yours {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.tape {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tape th,
+.tape td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tape th:nth-child(n + 3),
+.tape td:nth-child(n + 3) {
+  text-align: left;
+  white-space: normal;
+}
+
+.tape thead th {
+  border-bottom: 1.5px solid var(--navy);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mine td {
+  background: rgb(250 185 91 / 0.16);
+  font-weight: 600;
+}
+
+.scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.scroll:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.preview {
+  border-left: 3px solid var(--amber);
+  background: rgb(250 185 91 / 0.12);
+}
+
+.preview summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.preview summary:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.previewBody {
+  display: grid;
+  gap: 10px;
+  padding: 0 16px 14px;
+  line-height: 1.55;
+}
+
+.previewBody p {
+  margin: 0;
+}
+
+.breakdown {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.breakdown li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.breakdown li:last-child {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.actions :global(.button):focus-visible,
+.orders :global(.button):focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.status {
+  min-height: 1.55em;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding-top: 10px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--navy);
+}
+
+.check input:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.orders {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orders li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.orders li span {
+  line-height: 1.45;
+}
+
+.small:global(.button) {
+  height: 44px;
+  padding-inline: 16px;
+}
+
+.subhead {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.explain {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
+  line-height: 1.55;
+}
+
+/* Narrow screens: tighter cells so both tables fit 360 px without scrolling. Last, so it wins. */
+@media (max-width: 480px) {
+  .depth,
+  .tape {
+    font-size: 0.875rem;
+  }
+
+  .depth th,
+  .depth td {
+    padding-inline: 5px;
+  }
+
+  .tape th,
+  .tape td {
+    padding-inline: 4px;
+  }
+}

@@ -1,0 +1,217 @@
+---
+id: measuring-risk
+title: Measuring risk
+description: Volatility and how it scales with time, drawdown, value at risk and expected shortfall, and why fat tails make the most popular risk number fail when it matters most.
+estimatedMinutes: 14
+order: 2
+---
+
+Before approving a new allocation, a pension fund's board asks its investment team a blunt question: in a bad month, how much could this lose? The team can answer with a typical size of swing, the worst fall in the past, a loss that should be exceeded only rarely, or the average loss when it is. Those are four different numbers that answer four different questions, and the most widely used one quietly assumes away the losses the board is most worried about.
+
+This lesson gives you each measure, derived from its assumptions: volatility and its square-root-of-time scaling, drawdown, value at risk, expected shortfall, and the fat tails that break the normal model.
+
+## Volatility
+
+The workhorse measure of risk is <Term>volatility</Term>: the standard deviation of returns, usually of log returns, quoted per year. From $$T$$ observed returns $$r_1, \dots, r_T$$ with mean $$\bar r$$, the sample estimate is
+
+$$
+\hat\sigma = \sqrt{\frac{1}{T-1}\sum_{t=1}^{T}(r_t - \bar r)^2}
+$$
+
+Volatility measures the typical size of a surprise, in either direction. It is what you met as the drag term in [Measuring return](/learn/risk-return/measuring-return), and it is the input to almost every model in the rest of this module. It is estimated from daily, weekly or monthly data, then converted to a yearly figure with a rule that is worth deriving, because its assumption is where many risk models go wrong.
+
+<Derivation title="The square-root-of-time rule">
+
+Let $$r_1, \dots, r_h$$ be the daily log returns over $$h$$ days. Because log returns add over time, the $$h$$-day log return is their sum, and its variance is
+
+$$
+\operatorname{Var}\Big(\sum_{t=1}^{h} r_t\Big) = \sum_{t=1}^{h}\operatorname{Var}(r_t) + 2\sum_{s<t}\operatorname{Cov}(r_s, r_t)
+$$
+
+**Assume returns are independent and identically distributed (i.i.d.)**: every day has the same variance $$\sigma_1^2$$, and different days are uncorrelated. (For the variance, zero correlation and constant variance are enough.) Every covariance term vanishes and the $$h$$ variances are equal:
+
+$$
+\operatorname{Var}\Big(\sum_{t=1}^{h} r_t\Big) = h\,\sigma_1^2 \quad\Rightarrow\quad \sigma_h = \sigma_1\sqrt{h}
+$$
+
+Variance grows linearly with the horizon, so volatility grows with its square root. With about 252 trading days a year, $$\sigma_{\text{year}} = \sigma_{\text{day}}\sqrt{252}$$.
+
+If returns are autocorrelated, the covariance terms don't vanish. Positive autocorrelation (trends) makes long-horizon risk larger than $$\sigma_1\sqrt{h}$$; negative autocorrelation (mean reversion) makes it smaller.
+
+</Derivation>
+
+A stock with 1% daily volatility therefore has an annual volatility of about <Calc expr="1% * sqrt(252)" fmt="pct" />, not 252%. The expected return, by contrast, grows linearly with the horizon, $$h\mu$$. Over short horizons the noise, growing as $$\sqrt h$$, swamps the signal, growing as $$h$$; Lesson 5 turns that fact into a warning about short track records.
+
+Volatility's weaknesses are the reasons the other measures exist. It treats a 10% gain as just as "risky" as a 10% loss. It says nothing about the shape of the distribution beyond its width. And it is a property of individual returns, not of the path an investor lives through.
+
+## Drawdown
+
+A <Term>drawdown</Term> is the fall from the highest value reached so far. If $$M_t = \max_{s \le t} P_s$$ is the running peak, the drawdown at time $$t$$ is $$P_t/M_t - 1$$, and the **maximum drawdown** is the most negative value it reaches over the history.
+
+<LineChart
+  alt="Line chart of a hypothetical price index over 12 months, with its running peak. The index rises from 100 to 115 by month 2, falls to 88 by month 5, recovers to 115 in month 8 and ends at 121 in month 11. The running peak is flat at 115 from month 2 until month 8, then rises with the price. The largest gap, at month 5, is a drawdown of about 23.5%."
+  caption="A hypothetical price path and its running peak. The drawdown is the gap between them; the largest gap, from 115 down to 88, is the maximum drawdown."
+  x={{ label: "Month", fmt: "num" }}
+  y={{ label: "Index level", fmt: "num", min: 80, max: 125 }}
+  series={[
+    { label: "Price", points: [[0, 100], [1, 108], [2, 115], [3, 104], [4, 96], [5, 88], [6, 93], [7, 101], [8, 115], [9, 118], [10, 110], [11, 121]] },
+    { label: "Running peak", dashed: true, points: [[0, 100], [1, 108], [2, 115], [3, 115], [4, 115], [5, 115], [6, 115], [7, 115], [8, 115], [9, 118], [10, 118], [11, 121]] },
+  ]}
+/>
+
+Here the maximum drawdown is <Calc expr="88 / 115 - 1" fmt="pct" />. Drawdowns hurt more than their size suggests because recovering takes a larger percentage gain than the loss: after a drawdown $$d$$ you need a gain of $$d/(1-d)$$ to get back to the peak. A 23.5% fall needs <Calc expr="115 / 88 - 1" fmt="pct" /> to recover, and a 50% fall needs 100%.
+
+Investors watch drawdowns because they drive behavior: clients redeem, lenders call margin, managers get fired. Two cautions. Maximum drawdown depends on how long you look, since a longer history has more chances to contain a bad stretch, so compare drawdowns only over equal periods. And it is one observation, the single worst path segment, which makes it a noisy statistic.
+
+## Value at risk
+
+A risk manager wants one number for the loss limit. <Term>Value at risk</Term> (VaR) provides it: the $$\alpha$$-level VaR over a horizon is the loss that is exceeded with probability only $$1 - \alpha$$. A one-day 99% VaR of $100,000 means: on 99 days out of 100 the loss should be smaller than $100,000; on the remaining day, it is larger, by an amount VaR doesn't say.
+
+<Derivation title="Parametric VaR from the normal quantile">
+
+Suppose the return over the horizon is normal, $$R \sim N(\mu, \sigma^2)$$, on a position worth $$V$$. The loss is $$L = -RV$$. VaR is the loss level $$\ell$$ with $$P(L > \ell) = 1 - \alpha$$:
+
+$$
+P\big(R < -\ell/V\big) = 1 - \alpha
+$$
+
+Standardize with $$Z = (R - \mu)/\sigma \sim N(0, 1)$$ and write $$\Phi$$ for its CDF:
+
+$$
+\Phi\!\left(\frac{-\ell/V - \mu}{\sigma}\right) = 1 - \alpha \quad\Rightarrow\quad \frac{-\ell/V - \mu}{\sigma} = \Phi^{-1}(1 - \alpha) = -z_\alpha
+$$
+
+where $$z_\alpha = \Phi^{-1}(\alpha)$$ is the normal quantile (by symmetry, $$\Phi^{-1}(1-\alpha) = -z_\alpha$$). Solve for $$\ell$$:
+
+$$
+\text{VaR}_\alpha = V\,(z_\alpha\,\sigma - \mu)
+$$
+
+For $$\alpha = 99\%$$, $$z_\alpha \approx 2.326$$; for 95%, $$z_\alpha \approx 1.645$$. Over a day $$\mu$$ is tiny next to $$\sigma$$ and is usually dropped. Under the i.i.d. assumption, $$\sigma_h = \sigma_1\sqrt h$$, so an $$h$$-day VaR is the one-day VaR times $$\sqrt h$$.
+
+</Derivation>
+
+**Historical VaR** skips the distributional assumption: take the last, say, 500 daily returns, apply them to today's portfolio, and read off the loss at the 1st percentile (about the fifth-worst day). It captures whatever fat tails and asymmetries the sample contains, but only those; if the window held no crisis, neither does the estimate.
+
+Both versions share VaR's blind spot: it marks the edge of the tail and is silent about what lies beyond it. Two portfolios can have identical 99% VaR while one loses a little more on its worst days and the other occasionally loses everything. A strategy that sells insurance against rare disasters collects small gains on 99 days out of 100 and looks excellent by VaR until the 100th. VaR can even rise when you diversify, which no sensible risk measure should do.
+
+## Expected shortfall
+
+<Term>Expected shortfall</Term> (ES) answers the follow-up question: when the loss exceeds VaR, how large is it on average? Formally, $$\text{ES}_\alpha = \mathbb{E}[L \mid L > \text{VaR}_\alpha]$$. Because it averages over the whole tail, it sees what VaR misses, and it never penalizes diversification. <Verify note="Basel Committee's Fundamental Review of the Trading Book (FRTB): replaced 99% VaR with 97.5% expected shortfall for market-risk capital. Check the BCBS minimum capital requirements for market risk (January 2019, MAR33).">Bank regulators adopted it for that reason: the Basel Committee's revised market-risk rules replaced 99% VaR with 97.5% expected shortfall as the basis for trading-book capital.</Verify>
+
+<Derivation title="Expected shortfall under the normal">
+
+With $$\mu = 0$$, the loss in units of $$\sigma V$$ is a standard normal $$Z$$, and we need $$\mathbb{E}[Z \mid Z > z_\alpha]$$. The density $$\varphi(x) = e^{-x^2/2}/\sqrt{2\pi}$$ satisfies $$\varphi'(x) = -x\,\varphi(x)$$, so
+
+$$
+\int_{z_\alpha}^{\infty} x\,\varphi(x)\,dx = \Big[-\varphi(x)\Big]_{z_\alpha}^{\infty} = \varphi(z_\alpha)
+$$
+
+Divide by the probability of being in the tail, $$1 - \alpha$$:
+
+$$
+\text{ES}_\alpha = V\sigma\,\frac{\varphi(z_\alpha)}{1 - \alpha}
+$$
+
+At 99%, the multiplier is $$\varphi(2.326)/0.01$$ = <Calc expr="phi(2.326) / 1%" fmt="num" digits={3} />, against 2.326 for VaR: under the normal, the average tail loss is only about 15% beyond the VaR.
+
+</Derivation>
+
+That last ratio is a property of the normal's thin tails. With fat tails, ES sits much further beyond VaR.
+
+<WorkedExample title="VaR and expected shortfall on a position in Apple">
+
+A fund holds $1,000,000 of Apple stock. Options traders' current estimate of Apple's volatility over the next month, its implied volatility, is <Apple k="market.impliedVol" /> on our data date; for a round calculation, **assume** annual volatility of 25%, i.i.d. daily returns and a zero daily mean.
+
+**Step 1: daily volatility.** $$\sigma_{\text{day}} = 25\%/\sqrt{252}$$ = <Calc expr="25% / sqrt(252)" fmt="pct" digits={3} />.
+
+**Step 2: one-day 99% VaR.** $$2.326 \times \sigma_{\text{day}} \times V$$ = <Calc expr="2.326 * 25% / sqrt(252) * 1000000" fmt="usd" />. On roughly one trading day in a hundred, the position should lose more than this.
+
+**Step 3: ten-day 99% VaR.** Multiply by $$\sqrt{10}$$: <Calc expr="2.326 * 25% / sqrt(252) * 1000000 * sqrt(10)" fmt="usd" />.
+
+**Step 4: one-day 99% expected shortfall.** $$\varphi(2.326)/0.01 \times \sigma_{\text{day}} \times V$$ = <Calc expr="phi(2.326) / 1% * 25% / sqrt(252) * 1000000" fmt="usd" />.
+
+**What it means.** Every number here rests on the normal and i.i.d. assumptions. A single stock jumps on earnings announcements and news, so its true one-day tail is fatter than this model says; historical VaR over a window that includes earnings days would be higher. The calculation is the starting point, not the answer.
+
+</WorkedExample>
+
+## Tail risk and fat tails
+
+The normal distribution makes large moves astonishingly rare. A fall of four standard deviations has probability <Calc expr="N(-4)" fmt="num" digits={6} /> under the normal, about once in <Calc expr="1 / N(-4) / 252" fmt="num" digits={0} /> years of trading days. <Verify note="Stylized fact that daily equity index returns have excess kurtosis and many more 4- and 5-sigma days than the normal implies. Check, e.g., Cont (2001), 'Empirical properties of asset returns: stylized facts and statistical issues', Quantitative Finance.">Real daily returns on stock indexes show such moves far more often than that</Verify>. A distribution with more probability in its extremes than the normal, for the same variance, has <Term>fat tails</Term>.
+
+The Student t distribution is the standard model. With three degrees of freedom, rescaled to unit variance, its density is $$f(z) = \tfrac{2}{\pi}(1 + z^2)^{-2}$$. The chart compares it with the normal at the same volatility.
+
+<FunctionChart
+  alt="Line chart of two probability densities with the same variance, for returns from minus 5 to plus 5 standard deviations. The normal density peaks at about 0.40 at zero; the fat-tailed Student t density peaks higher, at about 0.64, is lower than the normal between about 0.6 and 2.8 standard deviations from zero, and is above it in both tails beyond that. A vertical line at minus 2.33 marks the normal 99% VaR."
+  caption="A fat-tailed distribution with the same volatility as the normal has a taller peak, thinner shoulders and heavier tails: more quiet days and more extreme ones."
+  x={{ name: "z", min: -5, max: 5, label: "Return, in standard deviations", fmt: "num", digits: 0 }}
+  y={{ label: "Probability density", fmt: "num", digits: 1 }}
+  fns={[
+    { expr: "phi(z)", label: "Normal" },
+    { expr: "2 / pi / (1 + z^2)^2", label: "Fat-tailed" },
+  ]}
+  xLines={[{ at: -2.326, label: "Normal 99% VaR" }]}
+/>
+
+The difference is invisible at this scale exactly where it matters. Zoom into the loss tail and it dominates: at four standard deviations the fat-tailed density is <Calc expr="(2 / pi / (1 + 4^2)^2) / phi(4)" fmt="num" digits={0} /> times the normal's, and at five it is <Calc expr="(2 / pi / (1 + 5^2)^2) / phi(5)" fmt="num" digits={0} /> times.
+
+<FunctionChart
+  alt="Line chart of the left tail of the two densities, from minus 6 to minus 3 standard deviations. The normal density is about 0.0044 at minus 3 and falls to effectively zero by minus 4.5. The fat-tailed density is about 0.0064 at minus 3, 0.0022 at minus 4 and still about 0.0005 at minus 6."
+  caption="The loss tail, enlarged. Under the normal, moves beyond four standard deviations essentially never happen; under the fat-tailed model they are rare but routine over a long career."
+  x={{ name: "z", min: -6, max: -3, label: "Return, in standard deviations", fmt: "num", digits: 1 }}
+  y={{ label: "Probability density", fmt: "num", digits: 3 }}
+  fns={[
+    { expr: "phi(z)", label: "Normal" },
+    { expr: "2 / pi / (1 + z^2)^2", label: "Fat-tailed" },
+  ]}
+/>
+
+<Verify note="Black Monday, October 19, 1987: the Dow Jones Industrial Average fell about 22.6% in one day. Check S&P Dow Jones Indices or the SEC's 1988 report on the market break.">On October 19, 1987, the Dow Jones Industrial Average fell more than 20% in a single day.</Verify> If daily volatility was around 1% (an assumption for the arithmetic), that is a move of more than 20 standard deviations, which a normal model says should not happen once in the life of the universe. The model wasn't unlucky; it was wrong.
+
+Where do fat tails come from? One clean mechanism: volatility isn't constant. Markets alternate between calm and turbulent regimes, and volatility clusters, with big moves followed by big moves. A mixture of a calm normal and a turbulent normal is fat-tailed even though each piece is thin-tailed. That breaks the "identically distributed" half of i.i.d., which is why a VaR estimated in a calm year understates the risk of the next crisis.
+
+<EngineersLens title="Volatility is RMS, VaR is p99 latency, expected shortfall is the mean beyond p99">
+
+You already run these measures on services. Volatility is the root-mean-square deviation: a good summary when the distribution is well-behaved. VaR is a percentile: the p99 latency of your losses, the line that 99% of days stay under. Expected shortfall is the mean of everything beyond p99, which is what your users on the worst requests actually feel. Every SRE learns that averages hide tails, and that a service can meet its p99 target while its p99.9 is a disaster. Portfolios are the same.
+
+Where the analogy breaks: you collect millions of latency samples a day; a portfolio gives you about 252 daily returns a year. Estimating a 99.9% tail from data takes decades, by which time the market has changed. And your latency tail is capped by a timeout. A portfolio's loss tail has no timeout short of losing everything, or more, with leverage.
+
+</EngineersLens>
+
+<KeyTakeaways>
+
+- Volatility is the standard deviation of returns. Under i.i.d. returns it scales with the square root of time, so annual volatility is daily volatility times $$\sqrt{252}$$.
+- Drawdown measures the path: the fall from the running peak. Recovering from a drawdown $$d$$ takes a gain of $$d/(1-d)$$.
+- VaR is a loss quantile: under the normal, $$V(z_\alpha\sigma - \mu)$$. It says nothing about losses beyond it; expected shortfall averages them.
+- Real returns have fat tails and volatility that clusters. A risk number built on the normal and i.i.d. assumptions understates exactly the losses that matter most.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A desk's one-day 99% VaR is $2 million. Assuming i.i.d. normal returns, what is its 25-day 99% VaR?",
+      options: [
+        { text: "$10 million", correct: true, why: "VaR scales with volatility, which grows with the square root of the horizon: $2 million times $$\\sqrt{25} = 5$$." },
+        { text: "$50 million", why: "That scales VaR linearly with time. Variance grows linearly with the horizon; volatility, and so VaR, grows with its square root." },
+        { text: "$2 million", why: "Losses over 25 days can be larger than over one day. Under i.i.d. returns the spread of the 25-day return is five times the daily one." },
+      ],
+    },
+    {
+      prompt: "Two strategies have the same volatility and the same 99% VaR. One sells options that pay out in market crashes. Which measure is most likely to tell them apart?",
+      options: [
+        { text: "Expected shortfall", correct: true, why: "The option seller's risk lies beyond the VaR threshold: rare, very large losses. Expected shortfall averages the tail beyond VaR, so it sees them." },
+        { text: "A VaR at a longer horizon", why: "Scaling VaR by the square root of time multiplies both strategies' numbers by the same factor. It still says nothing about the size of losses beyond the threshold." },
+        { text: "Annualized volatility", why: "The question says their volatilities are equal. Volatility summarizes the width of the distribution, not the shape of its tail." },
+      ],
+    },
+    {
+      prompt: "A fund fell 40% from its peak. What gain does it need to get back to the peak?",
+      options: [
+        { text: "About 67%", correct: true, why: "From 60% of the peak you need to multiply by 1/0.6, a gain of $$0.4/0.6 \\approx 66.7\\%$$." },
+        { text: "40%", why: "A 40% gain on the lower base only gets you to 84% of the peak. Percentage losses and gains aren't symmetric." },
+        { text: "About 51%", why: "That is the log return needed, $$-\\ln 0.6$$, read as if it were a simple return. The simple gain needed is $$d/(1-d)$$ with $$d = 0.4$$." },
+      ],
+    },
+  ]}
+/>

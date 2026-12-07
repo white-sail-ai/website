@@ -1,0 +1,198 @@
+---
+id: private-and-startup-valuation
+title: Private and startup valuation
+description: Why DCF struggles for startups, the venture capital method, pre-money and post-money valuation, dilution across rounds, option pools, and a cap table worked from seed to Series B.
+estimatedMinutes: 17
+order: 6
+---
+
+A founder holds a term sheet for her company's Series A: <Calc expr="8e6" fmt="usd-m" /> of new money at a <Calc expr="24e6" fmt="usd-m" /> pre-money valuation, with the condition that the employee option pool be enlarged to 15% of the company first. A second investor offers a higher headline valuation with a smaller pool. Which offer leaves her owning more, and is either price sensible for a company with no profits?
+
+Startups break the tools of the last four lessons: there is no stable cash flow to discount and no listed twin to compare with. This lesson gives you what investors use instead. You'll derive the venture capital method, define pre-money and post-money valuation precisely, follow a hypothetical company's ownership from founding to Series B, see what the "option pool shuffle" costs the founders, and see why a headline valuation overstates what common shares are worth.
+
+## Why DCF struggles for startups
+
+A [DCF](/learn/valuation/dcf) works when you can forecast free cash flow with some confidence and discount it at a rate grounded in comparable risk. A young company fails all three tests.
+
+- **Cash flow is negative for years.** Everything that makes the company valuable lies beyond the forecast, so the <Term>terminal value</Term> is more than 100% of the answer, with years of losses subtracting from it.
+- **There is no history to extrapolate.** Next year's revenue might be double this year's, or zero.
+- **Outcomes are lopsided.** Most startups fail and return little or nothing; a few return many times their cost. The average outcome is a mixture of a probable zero and an improbable fortune, and no single forecast resembles it. A DCF of the most likely path badly undervalues the company; a DCF of the success path badly overvalues it.
+- **The discount rate has no anchor.** There is no traded share price from which to estimate risk, and the investment can't be sold for years.
+
+Investors respond by collapsing the forecast to one number, the company's value at exit if things go well, and folding the risk of failure into a demanding return target. That is the venture capital method.
+
+## The venture capital method
+
+<Term>Venture capital</Term> investors buy minority stakes in young companies, usually as <Term>preferred stock</Term> that can convert into common shares, and get paid when the company is sold or goes public. The <Term>venture capital method</Term> starts at that exit and works backward.
+
+<Derivation title="Post-money valuation from a target multiple">
+
+Let $$V_T$$ be the company's value at exit in year $$T$$ if it succeeds, typically a forecast revenue or earnings figure times a multiple from comparable companies. The investor puts in $$I$$ today and targets a multiple $$M$$ of its money in the success case.
+
+**Step 1: ownership needed at exit.** To turn $$I$$ into $$M \cdot I$$, the investor must own a fraction $$f_T$$ of the company at exit such that
+
+$$
+f_T \, V_T = M \, I \quad\Rightarrow\quad f_T = \frac{M\,I}{V_T}
+$$
+
+**Step 2: allow for later dilution.** Future rounds will issue new shares. If the investor expects to keep a fraction $$\rho$$ of its stake through them (its retention), it needs $$f = f_T/\rho$$ today.
+
+**Step 3: convert to a valuation.** Buying a fraction $$f$$ for $$I$$ values the whole company, after the money arrives, at $$I/f$$. That is the <Term>post-money valuation</Term>:
+
+$$
+\text{POST} = \frac{I}{f} = \frac{\rho\, V_T}{M}
+$$
+
+The investment cancels: the post-money valuation depends only on the exit value, the target multiple and the expected dilution. The <Term>pre-money valuation</Term>, the value before the new money, is $$\text{PRE} = \text{POST} - I$$.
+
+</Derivation>
+
+Target multiples are high, <Verify note="Check that early-stage VC target multiples of around 10x in the success case are commonly cited (e.g., standard VC method texts, Harvard Business School note on the venture capital method).">often around 10x for an early round</Verify>, and that can look like greed. It is mostly arithmetic about failure. Suppose a company either succeeds or is worth nothing, and succeeds with probability $$p$$. If the investor wants an expected return $$r$$ a year over $$T$$ years, the expected payoff must equal the investment grown at $$r$$:
+
+$$
+p \cdot M I = (1+r)^T I \quad\Rightarrow\quad M = \frac{(1+r)^T}{p}
+$$
+
+A 10x target over five years is an IRR of <Calc expr="10^(1/5) - 1" fmt="pct" /> in the success case. With a 25% chance of success, the expected multiple is 2.5x, an expected <Term>internal rate of return</Term> of <Calc expr="2.5^(1/5) - 1" fmt="pct" />: demanding, but not absurd for an illiquid, risky asset. The VC method is a DCF compressed to a single cash flow, with the probability of failure moved from the cash flow into the discount rate. Real outcomes are not binary, and <Verify note="Check that venture fund returns are dominated by a small share of investments (power-law distribution), e.g., Cambridge Associates or academic studies of VC returns.">a small number of large winners drive most venture returns</Verify>, but the logic holds.
+
+<WorkedExample title="Pricing the Series A with the VC method">
+
+**The assumptions** (all hypothetical). If the company succeeds, it reaches <Calc expr="80e6" fmt="usd-m" /> of revenue in year 5, and similar companies sell for 5 times revenue. The Series A investor targets 10x in the success case and expects to keep 80% of its stake through later rounds.
+
+**Step 1: exit value.** $$V_5$$ = <Calc expr="80e6 * 5" fmt="usd-m" />.
+
+**Step 2: post-money valuation.** $$\text{POST} = \rho V_T / M$$ = 0.8 × <Calc expr="80e6 * 5" fmt="usd-m" /> / 10 = <Calc expr="0.8 * 80e6 * 5 / 10" fmt="usd-m" />.
+
+**Step 3: pre-money and ownership.** With <Calc expr="8e6" fmt="usd-m" /> invested, the pre-money valuation is <Calc expr="0.8 * 80e6 * 5 / 10 - 8e6" fmt="usd-m" /> and the investor buys <Calc expr="8e6 / (0.8 * 80e6 * 5 / 10)" fmt="pct" digits={0} /> of the company.
+
+**What it means.** That is the term sheet the founder is holding. Every input is a guess, and the answer is proportional to two of them: halve the revenue multiple and the post-money valuation halves. Investors also check the result against recent rounds of similar companies, a form of the comparables you met in [Lesson 4](/learn/valuation/relative-valuation).
+
+</WorkedExample>
+
+## Pre-money, post-money and price per share
+
+A round's terms are usually quoted as an investment and a pre-money valuation. Everything else follows from those two numbers and the share count.
+
+<Derivation title="Price, new shares and ownership">
+
+Let $$N$$ be the fully diluted shares before the round (every share, option and reserved pool share), $$\text{PRE}$$ the pre-money valuation and $$I$$ the investment.
+
+The price per share is the pre-money valuation spread over the existing shares, and the new shares are what the investment buys at that price:
+
+$$
+p = \frac{\text{PRE}}{N}, \qquad n = \frac{I}{p}
+$$
+
+The new investor's ownership is
+
+$$
+\frac{n}{N + n} = \frac{I/p}{\text{PRE}/p + I/p} = \frac{I}{\text{PRE} + I} = \frac{I}{\text{POST}}
+$$
+
+Every existing holder keeps the fraction $$1 - I/\text{POST} = \text{PRE}/\text{POST}$$ of its previous percentage. After rounds that sell fractions $$f_1, f_2, \ldots, f_k$$, a founder who started with $$s_0$$ owns
+
+$$
+s_k = s_0 \prod_{i=1}^{k} (1 - f_i)
+$$
+
+</Derivation>
+
+That loss of percentage is <Term>dilution</Term>. It is not a loss of value when the price per share rises: a smaller slice of a much larger company can be worth far more. A round priced below the last one, a down round, is different: existing holders lose both percentage and value.
+
+## Option pools and the option pool shuffle
+
+Startups pay employees partly in stock options, drawn from an <Term>option pool</Term> of shares reserved for that purpose. <Verify note="Check that venture term sheets typically require the option pool to be created or enlarged in the pre-money capitalization (e.g., NVCA model term sheet).">Investors usually require the pool to be created or enlarged *before* their round and counted in the pre-money share count.</Verify> The investor then owns its full I/POST of the company, and the cost of the new options falls entirely on the existing holders.
+
+This is the **option pool shuffle**. The pool is real compensation the company needs, so the question is not whether to have one but who pays for it. If the pool top-up is counted in the pre-money, the founders and earlier investors pay. The fair way to compare offers is the **effective pre-money valuation**: the headline pre-money minus the value of the new pool shares at the round's price. A higher headline valuation that demands a bigger pool can be worth less to the founders than a lower one with a smaller pool.
+
+When a round requires the pool to reach a fraction $$q$$ of the post-money shares, and the new investor buys a fraction $$f = I/\text{POST}$$, everyone else together ends with $$1 - f - q$$. If they hold $$S$$ shares, the post-money share count is $$S/(1 - f - q)$$. That one line is enough to build a cap table.
+
+## A cap table from seed to Series B
+
+A <Term>cap table</Term> lists every holder's shares and percentage on a fully diluted basis. Follow one hypothetical company through three priced rounds. The founders start with 7,000,000 shares and no pool.
+
+- **Seed:** <Calc expr="2e6" fmt="usd-m" /> at a <Calc expr="8e6" fmt="usd-m" /> pre-money valuation, with a new option pool of 10% of the post-money shares, created in the pre-money. (<Verify note="Check that SAFEs and convertible notes are commonly used for seed rounds and convert into priced shares at the next round (e.g., Y Combinator SAFE documentation, Carta or PitchBook data).">Many seed rounds are raised with SAFEs or convertible notes, which turn into shares at the next priced round;</Verify> treating the seed as a priced round keeps the arithmetic visible.)
+- **Series A:** <Calc expr="8e6" fmt="usd-m" /> at <Calc expr="24e6" fmt="usd-m" /> pre-money, with the pool enlarged to 15% of the post-money shares, in the pre-money. These are the terms from the worked example above.
+- **Series B:** <Calc expr="20e6" fmt="usd-m" /> at <Calc expr="80e6" fmt="usd-m" /> pre-money, with no pool change.
+
+Each round's post-money share count comes from $$S/(1 - f - q)$$: <Calc expr="7e6 / (1 - 2/10 - 10%)" fmt="num" /> after the seed, <Calc expr="(7e6 + 2e6) / (1 - 8/32 - 15%)" fmt="num" /> after Series A and <Calc expr="15e6 / (1 - 20/100)" fmt="num" /> after Series B (with no pool requirement, $$S$$ is all the existing shares and $$q = 0$$).
+
+| Round | Investment ($ millions) | Pre-money ($ millions) | Post-money ($ millions) | Price per share | New investor shares | New pool shares |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Seed | 2 | 8 | <Calc expr="8 + 2" /> | <Calc expr="10e6 / (7e6 / (1 - 2/10 - 10%))" fmt="usd-ps" /> | <Calc expr="2/10 * 10e6" /> | <Calc expr="10% * 10e6" /> |
+| Series A | 8 | 24 | <Calc expr="24 + 8" /> | <Calc expr="32e6 / 15e6" fmt="usd-ps" /> | <Calc expr="8/32 * 15e6" /> | <Calc expr="15% * 15e6 - 1e6" /> |
+| Series B | 20 | 80 | <Calc expr="80 + 20" /> | <Calc expr="100e6 / 18.75e6" fmt="usd-ps" /> | <Calc expr="20/100 * 18.75e6" /> | 0 |
+
+Ownership on a fully diluted basis after each round:
+
+| Holder | After seed | After Series A | After Series B |
+| --- | ---: | ---: | ---: |
+| Founders | <Calc expr="7e6 / 10e6" fmt="pct" /> | <Calc expr="7e6 / 15e6" fmt="pct" /> | <Calc expr="7e6 / 18.75e6" fmt="pct" /> |
+| Option pool | <Calc expr="1e6 / 10e6" fmt="pct" /> | <Calc expr="2.25e6 / 15e6" fmt="pct" /> | <Calc expr="2.25e6 / 18.75e6" fmt="pct" /> |
+| Seed investor | <Calc expr="2e6 / 10e6" fmt="pct" /> | <Calc expr="2e6 / 15e6" fmt="pct" /> | <Calc expr="2e6 / 18.75e6" fmt="pct" /> |
+| Series A investor | | <Calc expr="3.75e6 / 15e6" fmt="pct" /> | <Calc expr="3.75e6 / 18.75e6" fmt="pct" /> |
+| Series B investor | | | <Calc expr="3.75e6 / 18.75e6" fmt="pct" /> |
+| **Founders' stake at the round price ($ millions)** | <Calc expr="7e6 * 1 / 1e6" fmt="num" digits={1} /> | <Calc expr="7e6 * 32 / 15 / 1e6" fmt="num" digits={1} /> | <Calc expr="7e6 * 100 / 18.75 / 1e6" fmt="num" digits={1} /> |
+
+<Figure caption="Each round shrinks every earlier holder's slice by the same proportion; option pool top-ups, counted in the pre-money, shrink only the earlier holders. The founders' slice falls from 100% to about 37% while its value at each round's price rises." alt="Chart. Four horizontal bars of 100% each, showing fully diluted ownership of a hypothetical startup. Founding: founders 100%. After the seed: founders 70%, option pool 10%, seed investor 20%. After Series A: founders 46.7%, option pool 15%, seed 13.3%, Series A 25%. After Series B: founders 37.3%, option pool 12%, seed 10.7%, Series A 20%, Series B 20%.">
+  <CapTableOwnership />
+</Figure>
+
+Three things to read off the tables. First, the Series B diluted every holder by the same factor, 0.8, because it sold 20% and left the pool alone: the Series A investor went from 25% to 20%, exactly the 80% retention the VC method assumed. Second, the founders' percentage fell at every round while the value of their shares at each round's price rose from <Calc expr="7e6" fmt="usd-m" digits={1} /> to <Calc expr="7e6 * 100 / 18.75" fmt="usd-m" digits={1} />, because each round was priced higher than the last. Third, the Series A pool top-up cost the founders and the seed investor, not the new investor.
+
+**The founder's question, answered.** The Series A pool top-up is <Calc expr="15% * 15e6 - 1e6" fmt="num" /> new options worth <Calc expr="(15% * 15e6 - 1e6) * 32 / 15" fmt="usd-m" digits={2} /> at the round's price. Counted in the pre-money, it makes the effective pre-money valuation <Calc expr="24e6 - (15% * 15e6 - 1e6) * 32 / 15" fmt="usd-m" digits={2} />, not <Calc expr="24e6" fmt="usd-m" />. A rival offer with a higher headline pre-money is better only if its effective pre-money, after its own pool requirement, is higher.
+
+<EngineersLens title="A cap table is a normalized vector">
+
+Think of ownership as a vector of share counts with a derived view: each holder's percentage is its count divided by the sum. A financing round never changes anyone's count; it appends new entries (the investor's shares, new pool shares) and the normalization does the rest. That is why every existing holder is diluted by the same factor in a round with no pool change, and why the order of operations matters: whatever is appended before the investor's price is set (the pool, in the shuffle) is paid for by the holders already in the vector.
+
+The analogy breaks at exit. Percentages describe ownership but not payout, because preferred shares carry rights that common shares don't. When the sale price is low, the vector of percentages stops being the vector of dollars.
+
+</EngineersLens>
+
+## Liquidation preferences in brief
+
+Venture investors buy preferred stock, and its most important right is the <Term>liquidation preference</Term>: in a sale, the investor is paid back a set amount, usually its investment, before common shareholders receive anything. With a **1x non-participating** preference, the investor takes either its money back or its as-converted percentage of the proceeds, whichever is larger. A **participating** preference takes the money back *and* a percentage of what is left, which is much more expensive for the common holders.
+
+Suppose the company above is sold for <Calc expr="50e6" fmt="usd-m" />, half its Series B post-money valuation, and every preference is 1x non-participating and ranks equally (assumptions, and we ignore the options' exercise prices). As converted, the Series B would get 20% of <Calc expr="50e6" fmt="usd-m" />, or <Calc expr="20% * 50e6" fmt="usd-m" />, so it takes its <Calc expr="20e6" fmt="usd-m" /> preference instead. The Series A, with its <Calc expr="8e6" fmt="usd-m" /> preference, would get less than that by converting, so it also takes the preference. The seed's <Calc expr="2e6" fmt="usd-m" /> preference is smaller than its share of what remains, so it converts. The remaining <Calc expr="50e6 - 20e6 - 8e6" fmt="usd-m" /> is split across the common, pool and seed shares, and the founders receive <Calc expr="7e6 * (50e6 - 28e6) / (7e6 + 2.25e6 + 2e6)" fmt="usd-m" digits={1} />: <Calc expr="7e6 * (50e6 - 28e6) / (7e6 + 2.25e6 + 2e6) / 50e6" fmt="pct" /> of the proceeds for <Calc expr="7e6 / 18.75e6" fmt="pct" /> of the shares.
+
+Two consequences follow. A headline post-money valuation is the price of the newest preferred share times every share, including common shares that lack its protection, so it overstates what common stock is worth. And two term sheets with the same valuation can be very different deals once preferences are read.
+
+<KeyTakeaways>
+
+- DCF struggles for startups because cash flows are negative, there is no history, and outcomes are lopsided: most fail and a few win big.
+- The VC method values a company at exit in the success case and works back: POST = retention × exit value / target multiple. High target multiples largely price the probability of failure.
+- POST = PRE + investment, and the new investor owns investment / POST. Each round multiplies every existing holder's percentage by PRE / POST.
+- An option pool counted in the pre-money is paid for by existing holders. Compare offers on effective pre-money, after the pool.
+- Percentages are not payouts: liquidation preferences give preferred holders their money back first, so in a modest sale common holders get less than their share.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "An investor puts $5M into a startup at a $15M pre-money valuation. What share of the company does the investor own after the round?",
+      options: [
+        { text: "25%", correct: true, why: "Post-money is $15M + $5M = $20M, and the investor owns $5M / $20M = 25%." },
+        { text: "33%", why: "That divides the investment by the pre-money valuation ($5M / $15M). Ownership is measured against the post-money value, which includes the new money." },
+        { text: "20%", why: "That would be the answer at a $20M pre-money valuation ($5M / $25M). Here the post-money is $20M." },
+      ],
+    },
+    {
+      prompt: "Two Series A offers both invest $10M at a $30M pre-money valuation. Offer X requires a new option pool of 10% of the company, created before the round; offer Y creates the same pool after the round. Which offer is better for the founders?",
+      options: [
+        { text: "Offer Y, because the new investor shares the pool's dilution", correct: true, why: "A pool created before the round is counted in the pre-money, so only the existing holders pay for it. Created after, it dilutes the new investor too." },
+        { text: "Offer X, because the pool is in place before the money arrives", why: "Timing matters only for who pays. Counting the pool in the pre-money lowers the founders' effective pre-money valuation; it doesn't help them." },
+        { text: "They are equivalent, because the headline valuation is the same", why: "The headline pre-money is the same, but the effective pre-money is lower in offer X, since part of the $30M is the value of the new pool." },
+      ],
+    },
+    {
+      prompt: "A Series B investor paid $20M for 20% of a company with a 1x non-participating preference. The company is sold for $60M. What does the investor take?",
+      options: [
+        { text: "$20M, its preference", correct: true, why: "As converted it would get 20% × $60M = $12M, less than its $20M preference, so it takes the preference." },
+        { text: "$12M, its 20% share", why: "A non-participating preference lets the investor choose the larger of the two amounts, and $20M is larger than $12M." },
+        { text: "$32M, the preference plus 20%", why: "That would be a participating preference, which takes the money back and then a share of the rest. Non-participating means one or the other." },
+      ],
+    },
+  ]}
+/>

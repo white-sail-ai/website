@@ -1,0 +1,208 @@
+---
+id: lbo-basics
+title: LBO basics
+description: How a leveraged buyout turns debt into equity returns, the three return drivers derived, a five-year mid-market LBO worked year by year, why buyout funds live by cash flow and covenants, and the downside case.
+estimatedMinutes: 17
+order: 7
+---
+
+A private equity firm's investment committee is looking at a mid-market industrial distributor with <Calc expr="50e6" fmt="usd-m" /> of EBITDA. The seller wants 10 times EBITDA, <Calc expr="500e6" fmt="usd-m" />. The deal team proposes to borrow 60% of the price against the company's own cash flows and to sell in five years. The fund needs about 20% a year. Does the deal get there, what has to go right, and what happens if it doesn't?
+
+This lesson gives you the machinery to answer. You'll derive where a buyout's equity return comes from, separate it into three drivers, see exactly what leverage adds, run the distributor through five years in a small model, and then run it again in a bad economy. All the numbers in the lesson are hypothetical assumptions, stated as they're used.
+
+## What a leveraged buyout is
+
+A <Term>leveraged buyout</Term> (LBO) is the purchase of a company, usually by a <Term>private equity</Term> fund, paid for mostly with borrowed money. The loans are made to the acquired company (or a holding company that owns it), secured by its assets and repaid from its cash flows. The fund, called the sponsor, puts in the rest as equity and controls the company.
+
+Every deal starts with sources and uses: where the money comes from and where it goes. For the distributor, ignoring fees:
+
+| Uses | $ millions | Sources | $ millions |
+| --- | ---: | --- | ---: |
+| Purchase of the business (10.0x EBITDA) | <Calc expr="10 * 50" /> | Debt (6.0x EBITDA) | <Calc expr="6 * 50" /> |
+| | | Sponsor equity | <Calc expr="10 * 50 - 6 * 50" /> |
+| **Total** | <Calc expr="10 * 50" /> | **Total** | <Calc expr="10 * 50" /> |
+
+The sponsor controls a <Calc expr="500e6" fmt="usd-m" /> business for a <Calc expr="200e6" fmt="usd-m" /> check. Whatever the business gains or loses in value, the equity absorbs all of it.
+
+## Where the return comes from
+
+<Derivation title="The three return drivers">
+
+Write $$m_0$$ and $$m_T$$ for the EV/EBITDA multiple at entry and at exit, $$\text{EBITDA}_0$$ and $$\text{EBITDA}_T$$ for earnings at entry and exit, and $$D_0$$ and $$D_T$$ for net debt. Assume no dividends along the way.
+
+**Equity in and out.** The sponsor pays the price less the debt, and at exit it receives the sale price less the debt still owed:
+
+$$
+E_0 = m_0\,\text{EBITDA}_0 - D_0, \qquad E_T = m_T\,\text{EBITDA}_T - D_T
+$$
+
+**Returns.** The <Term>multiple on invested capital</Term> is $$\text{MOIC} = E_T / E_0$$, and with a single payment in and a single payment out the internal rate of return is $$\text{IRR} = \text{MOIC}^{1/T} - 1$$.
+
+**The decomposition.** The equity gain is
+
+$$
+E_T - E_0 = m_T\,\text{EBITDA}_T - m_0\,\text{EBITDA}_0 + (D_0 - D_T)
+$$
+
+Add and subtract $$m_0\,\text{EBITDA}_T$$:
+
+$$
+E_T - E_0 = \underbrace{m_0\,(\text{EBITDA}_T - \text{EBITDA}_0)}_{\text{EBITDA growth}} + \underbrace{(m_T - m_0)\,\text{EBITDA}_T}_{\text{multiple change}} + \underbrace{(D_0 - D_T)}_{\text{debt paydown}}
+$$
+
+Every dollar of equity gain comes from one of three places: the business earns more, the market pays a higher multiple for it (<Term>multiple expansion</Term>), or the company's cash flow pays down debt.
+
+</Derivation>
+
+Of the three, sponsors try to control the first and third. Multiple expansion depends on the market at exit, which no one controls, so a careful investment committee assumes the exit multiple equals the entry multiple and treats any expansion as upside.
+
+### What leverage actually does
+
+Leverage is not a fourth driver; it changes how big each dollar of gain is relative to the check. The cleanest way to see it is a one-period return.
+
+<Derivation title="Levered return on equity">
+
+A business worth $$V$$ earns a return $$r_A$$ on its assets. It is financed with debt $$D$$ at rate $$r_D$$ and equity $$E = V - D$$. Ignore taxes. Whatever the assets earn goes first to the lenders, and the rest to the equity:
+
+$$
+E\,r_E = V\,r_A - D\,r_D
+$$
+
+Divide by $$E$$ and use $$V = E + D$$:
+
+$$
+r_E = \frac{E + D}{E}\,r_A - \frac{D}{E}\,r_D = r_A + \frac{D}{E}\,(r_A - r_D)
+$$
+
+</Derivation>
+
+The equity earns the asset return plus a bonus proportional to leverage, $$D/E$$, times the spread between what the assets earn and what the debt costs. At 60% debt, $$D/E = 1.5$$. If the assets earn 12% and debt costs 9%, the equity earns <Calc expr="12% + 1.5 * (12% - 9%)" fmt="pct" />. If the assets earn 5%, the same structure gives the equity <Calc expr="5% + 1.5 * (5% - 9%)" fmt="pct" />. The sign of the spread decides whether leverage helps or hurts, and the leverage ratio decides by how much.
+
+Debt paydown deserves the same scrutiny. It isn't free money: it is the company's own free cash flow, which accrues to the equity by shrinking what is owed. An all-equity buyer would collect the same cash as a growing cash balance, and more of it, because it pays no interest. What leverage changes is the size of the check that the gain is measured against.
+
+<EngineersLens title="Leverage is an amplifier with a hard rail">
+
+Treat the asset return as the input signal and the equity return as the output. Leverage is a gain stage: $$r_E = r_A + (D/E)(r_A - r_D)$$ is a linear amplifier with gain $$1 + D/E$$ and an offset set by the cost of debt. It amplifies signal and noise alike, so the equity's volatility rises by the same factor as its expected return. The output also has a rail: equity can't go below zero, and covenants (below) act as a breaker that trips earlier and hands control to the lenders.
+
+The analogy breaks because an amplifier doesn't alter its input, and leverage does. Interest and repayments take cash the business could have invested, and a company near its rail loses customers, suppliers and staff who fear a default. High gain makes the input itself worse in exactly the states where you need it most.
+
+</EngineersLens>
+
+## A five-year buyout, worked
+
+<WorkedExample title="The distributor, base case">
+
+**Assumptions** (all hypothetical):
+
+- Entry: EBITDA of <Calc expr="50e6" fmt="usd-m" />, price 10.0x, debt 6.0x EBITDA at 9% interest, sponsor equity <Calc expr="200e6" fmt="usd-m" />.
+- EBITDA grows 8% a year.
+- 60% of EBITDA becomes cash flow before interest, after taxes, capital spending and working capital. (To keep the model short, taxes are not reduced by interest. <Verify note="Check the US limit on business interest deductibility (IRC section 163(j)) and how it applies to leveraged buyouts.">In reality interest is tax-deductible, within limits,</Verify> which helps the levered buyer a little.)
+- Every dollar left after interest repays debt (a "cash sweep").
+- Exit after five years at the entry multiple, 10.0x.
+
+**Step 1: the debt schedule.** Each year, debt grows by its interest and shrinks by the cash flow: $$D_t = 1.09\,D_{t-1} - 0.6 \times \text{EBITDA}_t$$. In $ millions:
+
+| Year | EBITDA | Cash flow before interest | Interest | Debt repaid | Debt at year end | Debt / EBITDA |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 (close) | <Calc expr="50 * 1.08^0" fmt="num" digits={1} /> | | | | <Calc expr="300" fmt="num" digits={1} /> | <Calc expr="300 / (50 * 1.08^0)" fmt="x" digits={2} /> |
+| 1 | <Calc expr="50 * 1.08^1" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 1.08^1" fmt="num" digits={1} /> | <Calc expr="9% * 300" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 1.08^1 - 9% * 300" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^1 - 60% * 50 * 1.08 * (1.09^1 - 1.08^1) / (9% - 8%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^1 - 60% * 50 * 1.08 * (1.09^1 - 1.08^1) / (9% - 8%)) / (50 * 1.08^1)" fmt="x" digits={2} /> |
+| 2 | <Calc expr="50 * 1.08^2" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 1.08^2" fmt="num" digits={1} /> | <Calc expr="9% * (300 * 1.09^1 - 60% * 50 * 1.08 * (1.09^1 - 1.08^1) / (9% - 8%))" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 1.08^2 - 9% * (300 * 1.09^1 - 60% * 50 * 1.08 * (1.09^1 - 1.08^1) / (9% - 8%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^2 - 60% * 50 * 1.08 * (1.09^2 - 1.08^2) / (9% - 8%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^2 - 60% * 50 * 1.08 * (1.09^2 - 1.08^2) / (9% - 8%)) / (50 * 1.08^2)" fmt="x" digits={2} /> |
+| 3 | <Calc expr="50 * 1.08^3" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 1.08^3" fmt="num" digits={1} /> | <Calc expr="9% * (300 * 1.09^2 - 60% * 50 * 1.08 * (1.09^2 - 1.08^2) / (9% - 8%))" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 1.08^3 - 9% * (300 * 1.09^2 - 60% * 50 * 1.08 * (1.09^2 - 1.08^2) / (9% - 8%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^3 - 60% * 50 * 1.08 * (1.09^3 - 1.08^3) / (9% - 8%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^3 - 60% * 50 * 1.08 * (1.09^3 - 1.08^3) / (9% - 8%)) / (50 * 1.08^3)" fmt="x" digits={2} /> |
+| 4 | <Calc expr="50 * 1.08^4" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 1.08^4" fmt="num" digits={1} /> | <Calc expr="9% * (300 * 1.09^3 - 60% * 50 * 1.08 * (1.09^3 - 1.08^3) / (9% - 8%))" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 1.08^4 - 9% * (300 * 1.09^3 - 60% * 50 * 1.08 * (1.09^3 - 1.08^3) / (9% - 8%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^4 - 60% * 50 * 1.08 * (1.09^4 - 1.08^4) / (9% - 8%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^4 - 60% * 50 * 1.08 * (1.09^4 - 1.08^4) / (9% - 8%)) / (50 * 1.08^4)" fmt="x" digits={2} /> |
+| 5 | <Calc expr="50 * 1.08^5" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 1.08^5" fmt="num" digits={1} /> | <Calc expr="9% * (300 * 1.09^4 - 60% * 50 * 1.08 * (1.09^4 - 1.08^4) / (9% - 8%))" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 1.08^5 - 9% * (300 * 1.09^4 - 60% * 50 * 1.08 * (1.09^4 - 1.08^4) / (9% - 8%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^5 - 60% * 50 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^5 - 60% * 50 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%)) / (50 * 1.08^5)" fmt="x" digits={2} /> |
+
+The leverage ratio falls from 6.0x to about 3.2x: partly because debt is repaid and partly because EBITDA grows.
+
+**Step 2: exit.** At 10.0x, the business sells for <Calc expr="10 * 50e6 * 1.08^5" fmt="usd-m" />. Repaying the remaining <Calc expr="(300 * 1.09^5 - 60% * 50 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%)) * 1e6" fmt="usd-m" /> of debt leaves <Calc expr="(10 * 50 * 1.08^5 - (300 * 1.09^5 - 60% * 50 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%))) * 1e6" fmt="usd-m" /> for the sponsor.
+
+**Step 3: returns.** MOIC is <Calc expr="(10 * 50 * 1.08^5 - (300 * 1.09^5 - 60% * 50 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%))) / 200" fmt="x" digits={2} /> and the IRR is <Calc expr="((10 * 50 * 1.08^5 - (300 * 1.09^5 - 60% * 50 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%))) / 200)^(1/5) - 1" fmt="pct" />, which clears the committee's bar, just.
+
+**Step 4: the drivers.** EBITDA growth contributes 10.0 × (<Calc expr="50 * 1.08^5" fmt="num" digits={1} /> − 50) = <Calc expr="10 * (50 * 1.08^5 - 50)" fmt="num" digits={1} />; the multiple contributes 0; debt paydown contributes <Calc expr="300 - (300 * 1.09^5 - 60% * 50 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%))" fmt="num" digits={1} />. Together that is the gain of <Calc expr="10 * (50 * 1.08^5 - 50) + 300 - (300 * 1.09^5 - 60% * 50 * 1.08 * (1.09^5 - 1.08^5) / (9% - 8%))" fmt="num" digits={1} /> ($ millions).
+
+**Step 5: without leverage.** An all-equity buyer pays <Calc expr="500e6" fmt="usd-m" />, keeps all <Calc expr="60% * 50e6 * (1.08 + 1.08^2 + 1.08^3 + 1.08^4 + 1.08^5)" fmt="usd-m" /> of cash flow (assume it simply accumulates) and sells for the same price: a MOIC of <Calc expr="(10 * 50 * 1.08^5 + 60% * 50 * (1.08 + 1.08^2 + 1.08^3 + 1.08^4 + 1.08^5)) / 500" fmt="x" digits={2} /> and an IRR of <Calc expr="((10 * 50 * 1.08^5 + 60% * 50 * (1.08 + 1.08^2 + 1.08^3 + 1.08^4 + 1.08^5)) / 500)^(1/5) - 1" fmt="pct" />. It makes more dollars, on a check two and a half times as large.
+
+</WorkedExample>
+
+<Figure caption="Where the sponsor's equity value comes from, base case and downside, in $ millions. The same structure that turns 8% EBITDA growth into 20% a year turns a 4% annual decline and a lower exit multiple into the loss of most of the equity." alt="Chart. Two waterfalls in $ millions on a shared scale. Base case: entry equity 200, plus 235 from EBITDA growth, plus 0 from the multiple, plus 63 from debt paydown, giving exit equity of 498, a 2.49x MOIC and 20.0% IRR. Downside: entry equity 200, minus 92 from EBITDA decline, minus 82 from the multiple falling from 10x to 8x, minus 1 because debt rose, giving exit equity of 25, a 0.12x MOIC.">
+  <LboValueBridge />
+</Figure>
+
+## Why private equity lives by cash flow and covenants
+
+In a public company, a bad quarter lowers the share price. In a buyout, a bad quarter can mean the company cannot pay its lenders. That is why buyout investors read a business through its cash flow before its earnings.
+
+- **Cash conversion beats EBITDA.** Debt is serviced from cash, not from EBITDA. Capital spending, working capital and taxes all sit between the two, and a business that converts 60% of EBITDA to cash can carry much more debt than one that converts 30%. Much of a sponsor's operating work (collecting receivables faster, holding less inventory, cutting capital projects that don't earn their cost) is about raising that conversion.
+- **Interest coverage.** EBITDA divided by interest is the usual measure of the cushion. In the base case it is <Calc expr="50 * 1.08 / (9% * 300)" fmt="x" /> in year 1, but cash flow before interest covers the interest only <Calc expr="60% * 50 * 1.08 / (9% * 300)" fmt="x" /> times: a fall of <Calc expr="1 - 9% * 300 / (60% * 50 * 1.08)" fmt="pct" digits={0} /> in cash flow would leave nothing to repay debt.
+- **Covenants.** Loan agreements contain <Term>covenants</Term>, conditions the borrower must meet. *Maintenance* covenants are tested every quarter, typically a maximum ratio of debt to EBITDA and a minimum interest coverage. *Incurrence* covenants bite only when the company acts, such as borrowing more or paying a dividend. A breach is a default: the lenders can demand fees, a higher rate, fresh equity from the sponsor, or repayment, and if no one pays, they can end up owning the company. <Verify note="Check that large syndicated leveraged loans are mostly covenant-lite (incurrence covenants only) while mid-market and direct-lending loans more often carry maintenance covenants (e.g., LCD/PitchBook, Fitch or Moody's leveraged-loan research).">Large syndicated loans are often covenant-lite, with incurrence covenants only; loans to mid-market companies more often carry maintenance covenants.</Verify>
+
+The debt is also why the industry prizes stable businesses: predictable cash flows support more borrowing, and more borrowing, by the derivation above, means more return per dollar of equity when things go to plan.
+
+## What can go wrong: the downside case
+
+Leverage cuts both ways, and the same model shows how. Keep the purchase, the financing and the cash conversion. Change two assumptions: a recession and a lost customer make EBITDA *fall* 4% a year, and at exit buyers pay 8.0x instead of 10.0x, because the business is shrinking and the market is weaker. Suppose too that the loan has a maintenance covenant capping debt at 6.5x EBITDA.
+
+<WorkedExample title="The distributor, downside case">
+
+**The debt schedule** ($ millions; a negative repayment means the shortfall had to be borrowed):
+
+| Year | EBITDA | Cash flow before interest | Interest | Debt repaid (negative: borrowed) | Debt at year end | Debt / EBITDA |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 (close) | <Calc expr="50 * 0.96^0" fmt="num" digits={1} /> | | | | <Calc expr="300" fmt="num" digits={1} /> | <Calc expr="300 / (50 * 0.96^0)" fmt="x" digits={2} /> |
+| 1 | <Calc expr="50 * 0.96^1" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 0.96^1" fmt="num" digits={1} /> | <Calc expr="9% * 300" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 0.96^1 - 9% * 300" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^1 - 60% * 50 * 0.96 * (1.09^1 - 0.96^1) / (9% + 4%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^1 - 60% * 50 * 0.96 * (1.09^1 - 0.96^1) / (9% + 4%)) / (50 * 0.96^1)" fmt="x" digits={2} /> |
+| 2 | <Calc expr="50 * 0.96^2" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 0.96^2" fmt="num" digits={1} /> | <Calc expr="9% * (300 * 1.09^1 - 60% * 50 * 0.96 * (1.09^1 - 0.96^1) / (9% + 4%))" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 0.96^2 - 9% * (300 * 1.09^1 - 60% * 50 * 0.96 * (1.09^1 - 0.96^1) / (9% + 4%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^2 - 60% * 50 * 0.96 * (1.09^2 - 0.96^2) / (9% + 4%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^2 - 60% * 50 * 0.96 * (1.09^2 - 0.96^2) / (9% + 4%)) / (50 * 0.96^2)" fmt="x" digits={2} /> |
+| 3 | <Calc expr="50 * 0.96^3" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 0.96^3" fmt="num" digits={1} /> | <Calc expr="9% * (300 * 1.09^2 - 60% * 50 * 0.96 * (1.09^2 - 0.96^2) / (9% + 4%))" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 0.96^3 - 9% * (300 * 1.09^2 - 60% * 50 * 0.96 * (1.09^2 - 0.96^2) / (9% + 4%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^3 - 60% * 50 * 0.96 * (1.09^3 - 0.96^3) / (9% + 4%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^3 - 60% * 50 * 0.96 * (1.09^3 - 0.96^3) / (9% + 4%)) / (50 * 0.96^3)" fmt="x" digits={2} /> |
+| 4 | <Calc expr="50 * 0.96^4" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 0.96^4" fmt="num" digits={1} /> | <Calc expr="9% * (300 * 1.09^3 - 60% * 50 * 0.96 * (1.09^3 - 0.96^3) / (9% + 4%))" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 0.96^4 - 9% * (300 * 1.09^3 - 60% * 50 * 0.96 * (1.09^3 - 0.96^3) / (9% + 4%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^4 - 60% * 50 * 0.96 * (1.09^4 - 0.96^4) / (9% + 4%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^4 - 60% * 50 * 0.96 * (1.09^4 - 0.96^4) / (9% + 4%)) / (50 * 0.96^4)" fmt="x" digits={2} /> |
+| 5 | <Calc expr="50 * 0.96^5" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 0.96^5" fmt="num" digits={1} /> | <Calc expr="9% * (300 * 1.09^4 - 60% * 50 * 0.96 * (1.09^4 - 0.96^4) / (9% + 4%))" fmt="num" digits={1} /> | <Calc expr="60% * 50 * 0.96^5 - 9% * (300 * 1.09^4 - 60% * 50 * 0.96 * (1.09^4 - 0.96^4) / (9% + 4%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^5 - 60% * 50 * 0.96 * (1.09^5 - 0.96^5) / (9% + 4%))" fmt="num" digits={1} /> | <Calc expr="(300 * 1.09^5 - 60% * 50 * 0.96 * (1.09^5 - 0.96^5) / (9% + 4%)) / (50 * 0.96^5)" fmt="x" digits={2} /> |
+
+**What happens along the way.** From year 3 the cash flow no longer covers the interest, so debt rises instead of falling, and in the same year leverage passes the 6.5x covenant. In practice the sponsor would now be negotiating with its lenders: paying a fee for a waiver, injecting equity, or handing over the keys. The model assumes the lenders wait, which is generous.
+
+**At exit.** The business sells for <Calc expr="8 * 50e6 * 0.96^5" fmt="usd-m" /> and the debt takes <Calc expr="(300 * 1.09^5 - 60% * 50 * 0.96 * (1.09^5 - 0.96^5) / (9% + 4%)) * 1e6" fmt="usd-m" /> of it, leaving the sponsor <Calc expr="(8 * 50 * 0.96^5 - (300 * 1.09^5 - 60% * 50 * 0.96 * (1.09^5 - 0.96^5) / (9% + 4%))) * 1e6" fmt="usd-m" />: a MOIC of <Calc expr="(8 * 50 * 0.96^5 - (300 * 1.09^5 - 60% * 50 * 0.96 * (1.09^5 - 0.96^5) / (9% + 4%))) / 200" fmt="x" digits={2} />, an IRR of <Calc expr="((8 * 50 * 0.96^5 - (300 * 1.09^5 - 60% * 50 * 0.96 * (1.09^5 - 0.96^5) / (9% + 4%))) / 200)^(1/5) - 1" fmt="pct" />.
+
+**Without leverage.** The all-equity buyer sells for the same <Calc expr="8 * 50e6 * 0.96^5" fmt="usd-m" /> and has collected <Calc expr="60% * 50e6 * (0.96 + 0.96^2 + 0.96^3 + 0.96^4 + 0.96^5)" fmt="usd-m" /> of cash: a MOIC of <Calc expr="(8 * 50 * 0.96^5 + 60% * 50 * (0.96 + 0.96^2 + 0.96^3 + 0.96^4 + 0.96^5)) / 500" fmt="x" digits={2} />. A bad deal, but a survivable one.
+
+**The drivers.** EBITDA decline: <Calc expr="10 * (50 * 0.96^5 - 50)" fmt="num" digits={1} />. Multiple contraction: <Calc expr="(8 - 10) * 50 * 0.96^5" fmt="num" digits={1} />. Debt "paydown": <Calc expr="300 - (300 * 1.09^5 - 60% * 50 * 0.96 * (1.09^5 - 0.96^5) / (9% + 4%))" fmt="num" digits={1} />. All three turned against the equity at once, which is what a recession does.
+
+</WorkedExample>
+
+The middle case is instructive too. If EBITDA stays flat and the exit multiple holds at 10.0x, the levered sponsor earns a MOIC of <Calc expr="(500 - (300 * 1.09^5 - 30 * (1.09^5 - 1) / 9%)) / 200" fmt="x" digits={2} />, an IRR of <Calc expr="((500 - (300 * 1.09^5 - 30 * (1.09^5 - 1) / 9%)) / 200)^(1/5) - 1" fmt="pct" />, while the all-equity buyer earns <Calc expr="(1 + 5 * 30 / 500)^(1/5) - 1" fmt="pct" /> a year. With no growth, the business's cash yield on its price (6%) is below the 9% cost of debt, and the derivation predicted exactly this: a negative spread makes leverage destroy return.
+
+Three lessons come out of the cases. A buyout's return is mostly a bet on EBITDA and cash conversion; leverage magnifies whichever way that bet goes. The exit multiple is the driver you don't control, so a deal that needs expansion to work is a bet on the market. And because the downside ends in a negotiation with lenders, the covenant headroom, not the base-case IRR, is often what decides how much debt a careful sponsor takes. [Module 8](/learn/strategies) returns to buyouts as a strategy: how funds source deals, build value creation plans and exit.
+
+<KeyTakeaways>
+
+- In an LBO the target company borrows most of its own purchase price; the sponsor's equity absorbs every change in the business's value.
+- Equity gain = entry multiple × EBITDA growth + change in multiple × exit EBITDA + debt paydown. Growth and cash generation are the drivers a sponsor controls.
+- Leverage multiplies returns by shrinking the equity check: $$r_E = r_A + (D/E)(r_A - r_D)$$. When assets earn less than the debt costs, leverage lowers the return.
+- Buyout investors underwrite cash conversion, interest coverage and covenant headroom, because debt is paid in cash and a breach hands control to the lenders.
+- The same structure that turns 8% growth into a 20% IRR turns a modest decline and a lower multiple into the loss of most of the equity.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A sponsor buys a company with $100M of EBITDA at 8x, using $500M of debt. Five years later EBITDA is $120M, it sells at 8x, and debt is down to $300M. What is the MOIC?",
+      options: [
+        { text: "2.2x", correct: true, why: "Entry equity is $800M − $500M = $300M. Exit equity is 8 × $120M − $300M = $660M. MOIC = $660M / $300M = 2.2x." },
+        { text: "1.2x", why: "That is the growth in enterprise value ($960M / $800M). The equity's multiple is larger, because the debt doesn't share in the gain and is partly repaid." },
+        { text: "3.2x", why: "That divides exit enterprise value by entry equity ($960M / $300M), forgetting that the $300M of remaining debt must be repaid at exit." },
+      ],
+    },
+    {
+      prompt: "A business earns 7% a year on its assets. A buyer finances it with 60% debt at 9%. Compared with buying it all-equity, what does the leverage do to the expected return on the buyer's equity?",
+      options: [
+        { text: "Lowers it, to about 4%", correct: true, why: "With D/E = 1.5, r_E = 7% + 1.5 × (7% − 9%) = 4%. When the assets earn less than the debt costs, every borrowed dollar loses money for the equity." },
+        { text: "Raises it, because leverage always magnifies returns", why: "Leverage magnifies the spread between the asset return and the cost of debt. Here that spread is negative, so it magnifies a loss." },
+        { text: "Leaves it unchanged at 7%", why: "Only a zero spread (assets earning exactly the cost of debt) would leave the equity return equal to the asset return." },
+      ],
+    },
+    {
+      prompt: "In an LBO underwritten with exit multiple equal to entry multiple, which change would most likely trip a maximum debt-to-EBITDA covenant?",
+      options: [
+        { text: "EBITDA falls while interest still exceeds the cash available to repay debt", correct: true, why: "Both parts of the ratio move the wrong way: the denominator shrinks and the numerator stops falling or rises. That is how the downside case breached 6.5x." },
+        { text: "The market multiple for similar companies falls", why: "A lower market multiple hurts the exit value, but the covenant is measured on debt and EBITDA, not on the market's valuation." },
+        { text: "The sponsor decides to exit a year later than planned", why: "Holding longer changes the IRR, not the covenant test, which depends on the company's debt and EBITDA each quarter." },
+      ],
+    },
+  ]}
+/>

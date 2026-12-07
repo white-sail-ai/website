@@ -1,0 +1,202 @@
+---
+id: cost-of-capital
+title: Cost of capital
+description: The discount rate as investors' opportunity cost, the cost of equity from CAPM, the after-tax cost of debt, WACC at market weights, and why the discount rate moves a valuation more than almost any other input. Worked on Apple.
+estimatedMinutes: 17
+order: 2
+---
+
+An analyst valuing Apple has a spreadsheet full of forecasts and one blank cell: the discount rate. A colleague used 8%; a broker's report uses 10%. For a business whose cash is expected to grow at 3% a year for decades, that gap alone makes the 8% valuation <Calc expr="(10% - 3%) / (8% - 3%) - 1" fmt="pct" digits={0} /> higher than the 10% one, before anyone argues about revenue. Which rate is right, and where does it come from?
+
+This lesson builds the rate from its parts: the return investors could earn elsewhere, the cost of equity from the capital asset pricing model, the after-tax cost of debt, and their weighted average at market values. Then it shows why this single input dominates every valuation, and what to do about it.
+
+## The discount rate is the investors' opportunity cost
+
+In [Lesson 1](/learn/valuation/time-value-npv-irr) the discount rate was "the return available elsewhere on investments of similar risk." For a company, the people who could invest elsewhere are its investors, lenders and shareholders. A company's **cost of capital** is the return they require to fund it instead of the next-best investment of the same risk. The company doesn't choose it; the market for that risk sets it.
+
+Two consequences follow.
+
+- **The rate belongs to the risk of the cash flows, not to whoever supplies the money.** A steady, utility-like project inside a technology company should be discounted at a utility-like rate. A company that uses one average rate for every project ends up taking too many risky projects and too few safe ones.
+- **Different claims on the same company carry different risk.** Lenders are paid a fixed amount, first; shareholders get whatever is left. So shareholders demand a higher return than lenders from the same business, and the company's cost of capital is a blend of the two.
+
+## The cost of equity: CAPM in brief
+
+A bond's return is written in a contract; a shareholder's isn't. The standard estimate of the <Term>cost of equity</Term> comes from the <Term>capital asset pricing model</Term> (CAPM):
+
+$$
+r_E = r_f + \beta \,\big(E[R_m] - r_f\big)
+$$
+
+It has three inputs.
+
+- The <Term>risk-free rate</Term> $$r_f$$: the yield on government bonds whose maturity roughly matches the cash flows being valued. For a long-lived company, analysts usually take the 10-year US Treasury yield (FRED series DGS10, recorded in the course data as <Macro k="DGS10" />).
+- <Term>Beta</Term>, $$\beta = \operatorname{Cov}(R_i, R_m) / \operatorname{Var}(R_m)$$: how strongly the stock's return moves with the market's. A beta of 1 moves with the market; 1.5 amplifies its moves by half again; 0.5 damps them. It is estimated by regressing the stock's returns on the market's, and different windows, return frequencies and market indexes give different answers, so treat any beta as an estimate with an error bar.
+- The <Term>equity risk premium</Term> $$E[R_m] - r_f$$: the extra return investors expect from the stock market as a whole over the risk-free rate. Nobody observes it. It is estimated from long histories of returns or backed out of today's prices and forecasts, and careful estimates disagree.
+
+Why beta, and not the stock's total volatility? An investor who holds many stocks diversifies away each company's own surprises: a failed product, a lawsuit, a key hire. What's left is <Term>systematic risk</Term>, the part that hits everything at once, such as recessions and rate shocks. Because diversifiable risk can be shed at no cost, the market pays only for systematic risk, and beta measures how much of it a stock carries. That is the intuition; [Module 5](/learn/risk-return) derives CAPM from portfolio theory and tests it.
+
+## The cost of debt, after tax
+
+The <Term>cost of debt</Term> is the rate the company would pay to borrow today, at its current credit quality, for maturities like its existing debt. The best estimate is the <Term>yield to maturity</Term> on its traded bonds; otherwise, the risk-free rate plus the <Term>credit spread</Term> for its credit rating. It is not the coupon on old bonds. Coupons were set when the bonds were issued, and rates may have moved a long way since.
+
+Interest is deductible from taxable income, which makes debt cheaper than its quoted rate.
+
+<Derivation title="The after-tax cost of debt">
+
+A company with taxable profit $$X$$ at tax rate $$t$$ pays $$tX$$ in tax. If it borrows $$D$$ at rate $$r_D$$, it pays interest $$r_D D$$, and its taxable profit falls to $$X - r_D D$$. Tax falls by $$t\,r_D D$$. The net cost of the interest is
+
+$$
+r_D D - t\,r_D D = r_D (1 - t)\, D
+$$
+
+so the after-tax cost of debt is $$r_D(1-t)$$. This assumes the company has enough taxable profit to use the deduction, and $$t$$ should be the marginal rate on the next dollar of interest.
+
+</Derivation>
+
+The rate a company reports, its effective tax rate (tax expense divided by pretax income), is an average across countries and one-off items, not a marginal rate, and it moves around. Apple's was <Apple k="effectiveTaxRate.FY2024" /> in fiscal 2024, <Apple k="effectiveTaxRate.FY2025" /> in fiscal 2025 and <Apple k="effectiveTaxRate.FY2026" /> in fiscal 2026. Analysts usually pick a normalized rate; this lesson uses the latest effective rate and says so.
+
+## WACC: the blend, at market value
+
+The <Term>weighted average cost of capital</Term> (WACC) blends the two costs into one rate for the whole business.
+
+<Derivation title="Why the blend is a value-weighted average">
+
+Let $$D$$ and $$E$$ be the market values of the company's debt and equity, and $$V = D + E$$. Suppose you buy all of both. You now own every claim on the business, so you receive all of its operating cash flow. Your portfolio's expected return is the value-weighted average of the returns on its parts, because expectation is linear:
+
+$$
+r_V = \frac{D}{V}\, r_D + \frac{E}{V}\, r_E
+$$
+
+That is the return investors require on the operating business as a whole.
+
+In a DCF, free cash flow is computed as if the company had no debt: tax is charged on operating profit with no deduction for interest. The interest deduction is real, so it has to enter somewhere, and by convention it enters through the discount rate, as the after-tax cost of debt:
+
+$$
+\text{WACC} = \frac{E}{V}\, r_E + \frac{D}{V}\, r_D\,(1 - t)
+$$
+
+The assumption behind a single WACC is that the company keeps its debt-to-value ratio roughly constant over time.
+
+</Derivation>
+
+<Figure caption="A company's operating assets are worth what its debt and equity are worth together, at market value. WACC weights each claim's required return by its share of that total, with the cost of debt taken after tax." alt="Diagram. On the left, a box labeled operating assets, worth V today, which produce free cash flow for all investors. An equals sign links it to two stacked boxes on the right: a small one for debt, D, at the cost of debt after tax, and a large one for equity, E, at the cost of equity, estimated by CAPM as the risk-free rate plus beta times the equity risk premium. Arrows from both lead to a box labeled WACC: E over V times the cost of equity, plus D over V times the after-tax cost of debt. A note says V equals D plus E, each measured at market value, not book value.">
+  <WaccBlend />
+</Figure>
+
+**The weights must be market values**, because they measure what each group's claim is worth today, which is the money it could take elsewhere. Book equity is an accounting residual (capital paid in, plus profits kept, minus shares bought back) and can be far from market value. For Apple the gap is enormous: book equity at the end of fiscal 2026 was <Apple k="equity.FY2026" />, while the market value of the shares held by investors other than insiders, reported on its 10-K cover as of the end of its second fiscal quarter, was <Apple k="publicFloat" />, about <Calc expr="publicFloat / equity.FY2026" fmt="x" digits={0} /> times as much. Apple's years of buybacks shrank its book equity, not its value.
+
+Debt should be at market value too. For high-grade bonds whose yields haven't moved much since issue, the book value on the balance sheet is a fair stand-in; when rates have moved a lot, revalue the bonds at today's yields.
+
+<WorkedExample title="Apple's WACC, with labeled assumptions">
+
+Apple's market inputs (share price, beta, the risk-free rate and an equity risk premium) are in the course data but still being verified, so this example uses stated assumptions and shows where each real figure plugs in.
+
+**Step 1: cost of equity.** Assume a risk-free rate of 4.0% (check today's 10-year Treasury, DGS10), a beta of 1.0 and an equity risk premium of 4.5%. These are assumptions for the example; the course's verified values are <Apple k="market.riskFreeRate" />, <Apple k="market.beta" /> and <Apple k="market.equityRiskPremium" />. Then
+
+$$
+r_E = 4.0\% + 1.0 \times 4.5\%
+$$
+
+which is <Calc expr="4% + 1.0 * 4.5%" fmt="pct" />. With the verified inputs it is <Calc expr="market.riskFreeRate + market.beta * market.equityRiskPremium" fmt="pct" />.
+
+**Step 2: cost of debt.** Assume Apple could borrow at 4.5% before tax, the assumed risk-free rate plus an assumed half-point spread (check its credit rating, <Apple k="market.creditRating" />, and the yields on its bonds). After tax at the fiscal 2026 effective rate of <Apple k="effectiveTaxRate.FY2026" />, that is <Calc expr="4.5% * (1 - effectiveTaxRate.FY2026)" fmt="pct" digits={2} />.
+
+**Step 3: weights.** Debt at fiscal 2026 year end was commercial paper of <Apple k="commercialPaper.FY2026" /> plus term debt of <Apple k="termDebtCurrent.FY2026" /> due within a year and <Apple k="termDebtNoncurrent.FY2026" /> due later: <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" /> at book value. The market value of equity is the share price times the shares outstanding, <Calc expr="market.sharePrice * sharesOutstanding.cover" fmt="usd-t" />. Until the price is verified, use the public float of <Apple k="publicFloat" /> as a labeled proxy: it is a sourced market value, but it excludes shares held by insiders and is several months old. Debt is then <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + publicFloat)" fmt="pct" /> of the total.
+
+**Step 4: WACC.**
+
+$$
+\text{WACC} = \frac{E}{V} \times 8.5\% + \frac{D}{V} \times 4.5\% \times (1 - t)
+$$
+
+which gives <Calc expr="publicFloat / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + publicFloat) * (4% + 1.0 * 4.5%) + (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + publicFloat) * 4.5% * (1 - effectiveTaxRate.FY2026)" fmt="pct" digits={2} />. With the verified market inputs and the same assumed cost of debt it is <Calc expr="market.sharePrice * sharesOutstanding.cover / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + market.sharePrice * sharesOutstanding.cover) * (market.riskFreeRate + market.beta * market.equityRiskPremium) + (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + market.sharePrice * sharesOutstanding.cover) * 4.5% * (1 - effectiveTaxRate.FY2026)" fmt="pct" digits={2} />.
+
+**What it means.** Debt is a sliver of Apple's capital, so its WACC is almost exactly its cost of equity, and the inputs that matter are beta and the equity risk premium. Raising the assumed beta from 1.0 to 1.1 adds almost half a percentage point. Weighting by book values instead would give <Calc expr="equity.FY2026 / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + equity.FY2026) * (4% + 1.0 * 4.5%) + (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + equity.FY2026) * 4.5% * (1 - effectiveTaxRate.FY2026)" fmt="pct" digits={2} />, as if debt funded <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + equity.FY2026)" fmt="pct" digits={0} /> of the business. The next section shows how much that error would inflate the valuation.
+
+</WorkedExample>
+
+## Can borrowing lower the cost of capital?
+
+Debt costs less than equity, so swapping equity for debt looks like a way to lower WACC. It works far less well than it looks, because the remaining equity gets riskier: with more debt ranked ahead of them, shareholders bear the same business risk on a smaller slice, and $$r_E$$ rises. Franco Modigliani and Merton Miller showed that with no taxes and no costs of financial distress the two effects cancel exactly, and WACC doesn't depend on the mix at all. With taxes, the interest deduction gives debt some real value. With distress costs (lost customers, forced asset sales, lawyers), too much debt destroys value. Between the extremes, the mix matters much less than intuition suggests. [Lesson 7](/learn/valuation/lbo-basics) shows the case where it matters most: a buyout financed mostly with debt.
+
+## Why the discount rate dominates
+
+Value a business as a growing perpetuity of free cash flow, $$V = FCF_1/(\text{WACC} - g)$$, and differentiate with respect to WACC:
+
+$$
+\frac{dV}{d\,\text{WACC}} = -\frac{FCF_1}{(\text{WACC} - g)^2} = -\frac{V}{\text{WACC} - g}
+\quad\Rightarrow\quad
+\frac{dV}{V} = -\frac{d\,\text{WACC}}{\text{WACC} - g}
+$$
+
+With WACC at 9% and growth at 3%, the denominator is 6 points, so a one-point rise in WACC cuts value by about a sixth (exactly <Calc expr="(9% - 3%) / (10% - 3%) - 1" fmt="pct" />) and a one-point fall raises it by <Calc expr="(9% - 3%) / (8% - 3%) - 1" fmt="pct" digits={0} />. A 1% error in next year's cash flow, by contrast, moves value by 1%. The quantity $$1/(\text{WACC} - g)$$, here <Calc expr="1 / (9% - 3%)" fmt="years" />, plays the role a bond's <Term>duration</Term> plays in [Module 2](/learn/markets): a company valued this way behaves like a very long bond.
+
+This is why the weights in the worked example matter. Applied with 2.5% growth, the book-weighted WACC would overstate Apple's value by <Calc expr="(publicFloat / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + publicFloat) * 8.5% + (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + publicFloat) * 4.5% * (1 - effectiveTaxRate.FY2026) - 2.5%) / (equity.FY2026 / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + equity.FY2026) * 8.5% + (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + equity.FY2026) * 4.5% * (1 - effectiveTaxRate.FY2026) - 2.5%) - 1" fmt="pct" digits={0} />.
+
+<FunctionChart
+  alt="Line chart of the value of Apple's fiscal 2026 free cash flow treated as a perpetuity growing at 2% or at 3% a year, for WACC from 6% to 12%. Both curves fall steeply as WACC rises and flatten at higher rates. With 3% growth, the value at a 6% WACC is three times the value at 12%, and the value at 7% is twice the value at 11%. The 3% curve lies above the 2% curve everywhere, by more at low WACC."
+  caption="Apple's fiscal 2026 free cash flow (operating cash flow minus capital expenditure), valued as a growing perpetuity. Growth rates and WACC are assumptions. Each point of WACC moves the answer by hundreds of billions of dollars, more than any plausible error in the cash flow itself."
+  x={{ name: "w", min: 0.06, max: 0.12, label: "WACC", fmt: "pct", digits: 0 }}
+  y={{ label: "Value", fmt: "usd-bn", digits: 0 }}
+  fns={[
+    { expr: "(cfo.FY2026 - capex.FY2026) * (1 + 3%) / (w - 3%)", label: "3% growth" },
+    { expr: "(cfo.FY2026 - capex.FY2026) * (1 + 2%) / (w - 2%)", label: "2% growth" },
+  ]}
+  markers={[{ x: 0.085, label: "8.5%" }]}
+/>
+
+<EngineersLens title="r − g is a catastrophic cancellation">
+
+Numerical analysts know the danger of subtracting two nearly equal numbers: the relative error of the difference is far larger than that of either input. The growing-perpetuity denominator is exactly such a subtraction. If WACC is 9% give or take a point (beta and the equity risk premium are no more certain than that) and growth is 3% give or take a point, then $$\text{WACC} - g$$ is 6 points give or take 2, a relative error of a third, and the value inherits it. Each input is known to within about a tenth or a third of itself; the answer, only to within a third.
+
+The analogy breaks at the remedy. In floating point the error comes from rounding, and you can often rearrange the formula to avoid the subtraction. Here the error lives in the inputs themselves, so no algebra removes it. What helps is what [Lesson 3](/learn/valuation/dcf) does: report the value as a range across plausible inputs, and check it against a method that doesn't depend on the same subtraction, such as the multiples of [Lesson 4](/learn/valuation/relative-valuation).
+
+</EngineersLens>
+
+<Callout type="warning" title="Four common ways to get the rate wrong">
+
+- **Book weights instead of market weights.** For a company that has bought back many shares, book equity can be a small fraction of market value, and the WACC comes out far too low.
+- **The coupon instead of today's yield** for the cost of debt.
+- **One company-wide rate for every project,** whatever its risk.
+- **Mismatched inflation.** Nominal cash flows need a nominal rate; real cash flows need a real rate ([Module 1](/learn/financial-system/why-finance-exists) explains the difference).
+
+</Callout>
+
+<KeyTakeaways>
+
+- The discount rate is the return investors could earn elsewhere at the same risk. It belongs to the risk of the cash flows, not to the source of the money.
+- CAPM estimates the cost of equity as $$r_f + \beta(E[R_m] - r_f)$$: investors are paid for systematic risk, which beta measures. Every input is an estimate.
+- The cost of debt is today's borrowing rate, not an old coupon, taken after tax as $$r_D(1-t)$$ because interest is deductible.
+- WACC weights the cost of equity and the after-tax cost of debt by their market values. For Apple, debt is a sliver of market value, so WACC is close to the cost of equity.
+- In a growing perpetuity, value moves by about $$1/(\text{WACC} - g)$$ percent per point of WACC. Small, unavoidable errors in the rate become large errors in value, so report a range.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A company's equity is worth $750 and its debt $250 at market value. The cost of equity is 10%, the pre-tax cost of debt 6% and the tax rate 20%. What is its WACC?",
+      options: [
+        { text: "8.7%", correct: true, why: "0.75 × 10% + 0.25 × 6% × (1 − 0.20) = 7.5% + 1.2% = 8.7%. The debt's cost is taken after tax because interest is deductible." },
+        { text: "9.0%", why: "This uses the pre-tax cost of debt: 7.5% + 0.25 × 6% = 9.0%. The interest deduction lowers the cost of debt to 4.8%." },
+        { text: "8.0%", why: "This is the simple average of 10% and 6%. WACC weights each cost by its share of market value, and equity is three quarters of it." },
+      ],
+    },
+    {
+      prompt: "Two stocks are equally volatile. Stock A's moves mostly follow the market; Stock B's mostly come from company-specific news. Under CAPM, which has the higher cost of equity?",
+      options: [
+        { text: "Stock A", correct: true, why: "A's risk is mostly systematic, so its beta is higher. CAPM pays only for systematic risk, because diversified investors can shed the rest at no cost." },
+        { text: "Stock B", why: "B's company-specific risk washes out in a diversified portfolio, so investors aren't paid for bearing it. Its beta, and its cost of equity, are lower." },
+        { text: "They are the same, since their volatility is the same", why: "Total volatility mixes systematic and diversifiable risk. CAPM prices only the systematic part, measured by beta." },
+      ],
+    },
+    {
+      prompt: "A business is valued as a growing perpetuity with WACC 8% and growth 3%. Which change lowers its value the most?",
+      options: [
+        { text: "WACC rises by one percentage point", correct: true, why: "The denominator goes from 5 points to 6, so value falls to 5/6 of what it was: about −16.7%." },
+        { text: "Next year's free cash flow comes in 10% lower", why: "Value is proportional to the cash flow, so it falls 10%: a large miss in the forecast, but less damage than one point of WACC." },
+        { text: "Long-run growth is half a point lower", why: "The denominator goes from 5 points to 5.5, so value falls to 5/5.5 of what it was, about −9.1%." },
+      ],
+    },
+  ]}
+/>

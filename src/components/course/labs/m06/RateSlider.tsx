@@ -102,7 +102,7 @@ export default function RateSlider(props: LabProps) {
     : !yieldMoved
       ? `The policy rate is ${points(policy - a.startPolicy)} from the start, but with pass-through at 0% the 10-year yield doesn't move, so nothing priced off it moves either.`
       : `The policy rate is ${points(policy - a.startPolicy)} from the start, so the 10-year yield is ${points(now.tenYear - start.tenYear)}. ` +
-        (valued.length ? `${cap(list(valued.map((m) => `${m.label} ${signed(m.c as number)}`)))}. ` : "") +
+        (valued.length ? `Change from the start: ${list(valued.map((m) => `${m.label} ${signed(m.c as number)}`))}. ` : "") +
         (valued.length > 1 ? `Durations of about ${list(valued.map((m) => formatNumber(m.d as number, "num", "", 0)))} years: the longer the duration, the bigger the move. ` : "") +
         (unvalued.length ? `${cap(list(unvalued.map((m) => m.label)))} can't be valued with these assumptions: the discount rate gets too close to terminal growth.` : "");
 

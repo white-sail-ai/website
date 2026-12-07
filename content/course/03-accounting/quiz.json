@@ -1,4 +1,6 @@
 {
+  "passMark": 0.7,
+  "estimatedMinutes": 15,
   "questions": [
     {
       "id": "a-credit-sale-statements",
@@ -116,6 +118,131 @@
         }
       ],
       "explanation": "With no receivables, the retailer's operating working capital is inventory minus payables. At fixed days both scale with cost of goods sold, and payables (75 days) exceed inventory (30 days), so working capital is negative and doubling sales doubles the negative balance. A rise in payables larger than the rise in inventory adds to operating cash flow: suppliers fund the growth. Inventory does grow, but by less than payables. Fixed days keep the cash conversion cycle at −45 days, yet the balances still scale with sales, and that change is what moves cash."
+    },
+    {
+      "id": "b-useful-life-cash",
+      "kind": "what-if",
+      "prompt": "A company extends the estimated useful life of its equipment, which cuts this year's depreciation expense by $40. Its tax rate is 25%, and its tax depreciation follows its book depreciation. What happens to this year's operating cash flow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It falls by $10",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It rises by $30"
+        },
+        {
+          "id": "c",
+          "text": "It doesn't change, because depreciation isn't cash"
+        },
+        {
+          "id": "d",
+          "text": "It rises by $40"
+        }
+      ],
+      "explanation": "Lower depreciation raises pretax income by $40, so tax rises by $10 and net income rises by $30. The cash flow statement starts from that higher net income but adds back $40 less depreciation: +30 − 40 = −10. The only real cash effect is the extra tax. \"Rises by $30\" confuses the change in profit with the change in cash; \"doesn't change\" forgets that depreciation lowers the tax bill."
+    },
+    {
+      "id": "b-change-in-cash",
+      "kind": "numeric",
+      "prompt": "In one year a company reports net income of $80 and depreciation of $30. Its receivables rose by $25 and its payables rose by $10. It spent $50 on capital expenditure, borrowed $15 and paid $20 in dividends. By how much did its cash balance change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+$40",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "+$70"
+        },
+        {
+          "id": "c",
+          "text": "−$20"
+        },
+        {
+          "id": "d",
+          "text": "+$60"
+        }
+      ],
+      "explanation": "Operating cash flow is 80 + 30 − 25 + 10 = 95: depreciation is added back, the rise in receivables is cash not yet collected, and the rise in payables is cash not yet paid. Investing is −50. Financing is +15 − 20 = −5. The total is +40, which must equal the change in balance-sheet cash. +$70 reverses the working-capital signs (adding the receivables, subtracting the payables); −$20 subtracts depreciation as if it were cash; +$60 leaves out the dividend."
+    },
+    {
+      "id": "b-debt-maturities",
+      "kind": "concept",
+      "prompt": "You want to know how much of a company's long-term debt comes due in each of the next five years. Where in its 10-K do you find it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The debt note to the financial statements, which gives the maturity schedule",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The balance sheet, which shows term debt"
+        },
+        {
+          "id": "c",
+          "text": "Item 7A, the disclosures about market risk"
+        },
+        {
+          "id": "d",
+          "text": "Item 1A, the risk factors"
+        }
+      ],
+      "explanation": "The notes break each balance-sheet number into its parts; the debt note lists rates, currencies and the principal due in each future year. The balance sheet is the tempting answer, but it splits debt only into the part due within a year and the rest. Item 7A covers sensitivity to interest rates and currencies, not the repayment schedule, and the risk factors describe risks in words."
+    },
+    {
+      "id": "b-sbc-per-share",
+      "kind": "numeric",
+      "prompt": "A company reports free cash flow of $500 million, which adds back $100 million of stock-based compensation. Its diluted share count today is 200 million. Treating stock-based compensation as a real cost and counting it only once, what is free cash flow per share?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$2.00",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "$2.50"
+        },
+        {
+          "id": "c",
+          "text": "$1.67"
+        },
+        {
+          "id": "d",
+          "text": "$3.00"
+        }
+      ],
+      "explanation": "Subtract the stock-based compensation that the cash flow statement added back, (500 − 100) = 400, and divide by today's diluted shares, which already include awards granted so far: 400 / 200 = $2.00. $2.50 treats paying employees in shares as free. $1.67 subtracts the cost and also raises the share count to 240 million for future grants, charging the same cost twice. $3.00 adds the compensation back a second time."
+    },
+    {
+      "id": "b-ltv-cac",
+      "kind": "numeric",
+      "prompt": "A subscription company's customers each pay $10,000 a year at a 75% gross margin. Annual churn is 15%, the discount rate is 10% and customer acquisition cost is $12,000. Using LTV = annual gross profit per customer ÷ (discount rate + churn), what is LTV/CAC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2.5x",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "4.2x"
+        },
+        {
+          "id": "c",
+          "text": "3.3x"
+        },
+        {
+          "id": "d",
+          "text": "0.6x"
+        }
+      ],
+      "explanation": "Annual gross profit is 10,000 × 75% = $7,500. LTV = 7,500 / (0.10 + 0.15) = $30,000, so LTV/CAC = 30,000 / 12,000 = 2.5x. 4.2x leaves out discounting (7,500 / 0.15 = $50,000), which overstates the value of distant years. 3.3x uses revenue instead of gross profit. 0.6x counts only the first year, though the average customer stays about 1 / 0.15, or nearly seven years."
     }
   ]
 }

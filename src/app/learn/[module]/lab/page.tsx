@@ -80,7 +80,7 @@ export default async function LabPage({ params }: PageProps<"/learn/[module]/lab
               Notebook: {lab.notebook.title}
             </h2>
             <div className={proseStyles.prose}>{await Md({ source: lab.notebook.description })}</div>
-            <p className={styles.itemMeta}>
+            <p className={styles.notebookMeta}>
               Runs on Python 3.11 with numpy, pandas, matplotlib and scipy. The first cell installs anything missing; the data
               ships with the course, so it works offline.
             </p>

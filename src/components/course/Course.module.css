@@ -635,6 +635,15 @@
   background: var(--raised);
 }
 
+.notebook > * {
+  min-width: 0;
+}
+
+.notebookMeta {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
 .notebookActions {
   display: flex;
   flex-wrap: wrap;

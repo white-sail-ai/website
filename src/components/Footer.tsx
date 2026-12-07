@@ -11,6 +11,9 @@ export function Footer() {
         © {year} {site.name}
       </span>
       <nav className={styles.legal} aria-label="Footer">
+        <Link href="/learn" className={`hit-area ${styles.link}`}>
+          Learn
+        </Link>
         <Link href="/blog" className={`hit-area ${styles.link}`}>
           Blog
         </Link>

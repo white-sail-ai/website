@@ -1,0 +1,134 @@
+.check {
+  margin-top: 2.6em !important;
+  padding-top: 0;
+}
+
+.check h2 {
+  margin-top: 0 !important;
+}
+
+.lede {
+  margin-top: 0.5em;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.question {
+  margin: 1.4em 0 0;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1.5px solid var(--navy);
+  border-radius: 2px;
+  background: var(--raised);
+  min-width: 0;
+}
+
+/* Floated so the legend sits inside the box rather than on its border. */
+.prompt {
+  float: left;
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 4px;
+  padding: 0;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--amber);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+
+.prompt + * {
+  clear: both;
+}
+
+.options {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease);
+}
+
+.option:hover {
+  border-color: rgb(26 50 99 / 0.45);
+}
+
+.option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--navy);
+}
+
+.option[data-state="right"] {
+  border-color: var(--navy);
+  box-shadow: inset 4px 0 0 var(--navy);
+}
+
+.option[data-state="wrong"] {
+  border-color: var(--error);
+  border-style: dashed;
+}
+
+.actions {
+  margin-top: 14px;
+}
+
+.actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.feedback:empty {
+  display: none;
+}
+
+.feedback {
+  margin-top: 14px;
+  font-size: 0.9688rem;
+  line-height: 1.6;
+}
+
+.feedback > div {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--error);
+  background: rgb(140 74 6 / 0.06);
+}
+
+.feedback > div[data-correct] {
+  border-left-color: var(--navy);
+  background: rgb(26 50 99 / 0.05);
+}
+
+.verdict {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.rightAnswer {
+  color: var(--navy);
+}

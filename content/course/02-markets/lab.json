@@ -1,0 +1,19 @@
+{
+  "title": "Trade in an order book",
+  "estimatedMinutes": 20,
+  "intro": "An exchange is a matching engine. It keeps every waiting buy and sell order in a book, sorted by price and then by arrival time, and pairs them off when a buyer and a seller agree on a price. In this lab you trade against a simulated book for AAPL, built around an assumed share price, and see what trading really costs: the **bid-ask spread** you pay to trade right now, and the **slippage** a large order suffers as it eats through the book. You will also place limit orders and watch them wait their turn in the queue.\n\nThe orders in the book and the other traders are simulated from a fixed seed, so **Reset book** always brings back the same starting point. Slippage here is measured against the **mid**, the price halfway between the best bid and the best ask just before your order, in dollars and in **basis points** (hundredths of a percent).",
+  "steps": [
+    "**Read the book.** Find the best bid, the best ask, the spread and the mid. Predict how much more than the mid a market buy of 100 shares costs per share, then open **Preview** under the order ticket to check.",
+    "Set up a **market buy of 1,500 shares**. Using the **Total from best** column, predict the average price you will pay before you open the preview. Then send it, and note how the slippage splits into half the spread and walking the book.",
+    "Right away, **sell 1,500 shares at market**. Predict your profit or loss on the round trip before you send. What did getting in and out cost, in dollars and in basis points? Then press **Reset book**.",
+    "Switch to a **limit buy of 300 shares at the best bid** and send it. Predict whether it will fill. Press **Let other traders act** a few times and watch *shares ahead of you* shrink as orders in front of yours trade or are cancelled. Then try a limit one cent above the best bid, inside the spread: what do you gain, and what do you give up?",
+    "Choose the **thin** book and preview the same 1,500-share market buy. Predict how many times larger the slippage in basis points will be than in the deep book, then check.",
+    "Back on the deep book, turn on the **market maker** and send a large market buy. Look at the spread after the trade and at the market maker's position. What did it earn, and what risk is it now carrying?"
+  ],
+  "interactive": "order-book",
+  "reflection": [
+    "A pension fund wants to buy fifty times the shares visible in the whole book. Why would it split the order into many small ones over hours or days, and what risk does waiting create?",
+    "A market order is certain to trade but not of its price; a limit order is certain of its price but not to trade. Describe a situation where you would choose each.",
+    "Market makers earn the spread. What risk do they take on in return, and why would you expect spreads to widen when prices are falling fast?"
+  ]
+}

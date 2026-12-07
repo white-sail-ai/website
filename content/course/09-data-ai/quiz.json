@@ -1,0 +1,119 @@
+{
+  "passMark": 0.7,
+  "estimatedMinutes": 15,
+  "questions": [
+    {
+      "id": "card-panel-slice",
+      "kind": "numeric",
+      "prompt": "A card panel captures a company's direct online sales, which are 20% of its revenue. This quarter the panel shows those sales up 15%, while the company's other channels are flat. Roughly what total revenue growth does that imply?",
+      "options": [
+        { "id": "a", "text": "About 15%" },
+        { "id": "b", "text": "About 3%", "correct": true },
+        { "id": "c", "text": "About 7.5%" }
+      ],
+      "explanation": "Total growth is the visible share times its growth plus the rest times theirs: $$0.2 \\times 15\\% + 0.8 \\times 0\\% = 3\\%$$. 15% is what a model that scales the panel up with a fixed ratio would report, as if the whole company grew like the slice it can see. 7.5% averages the two growth rates without weighting them by their share of revenue."
+    },
+    {
+      "id": "sharpe-years-daily",
+      "kind": "numeric",
+      "prompt": "A strategy's true annual Sharpe ratio is 0.5 and you have its daily returns. Roughly how many years of data do you need before its backtest t-statistic reaches 2?",
+      "options": [
+        { "id": "a", "text": "About 1 year, since daily data gives 252 observations a year" },
+        { "id": "b", "text": "About 4 years" },
+        { "id": "c", "text": "About 8 years" },
+        { "id": "d", "text": "About 16 years", "correct": true }
+      ],
+      "explanation": "The t-statistic is about $$S\\sqrt{n}$$ for an annual Sharpe ratio $$S$$ and $$n$$ years, so $$n = 4/S^2 = 4/0.25 = 16$$. Daily data doesn't help: the daily Sharpe ratio is $$S/\\sqrt{252}$$, and with $$252n$$ observations the product is the same $$S\\sqrt{n}$$. Four years is $$2/S$$, which forgets the square root, and eight is $$2/S^2$$, which forgets to square the 2."
+    },
+    {
+      "id": "survivorship-five-years",
+      "kind": "numeric",
+      "prompt": "Five years ago a universe held 50 stocks. The 40 still listed today each returned 10% a year; the other 10 went to zero and were delisted. A backtest on today's listed stocks reports 10% a year for an equal-weighted portfolio. What did an equal-weighted portfolio of all 50 actually return, per year?",
+      "options": [
+        { "id": "a", "text": "10.0%" },
+        { "id": "b", "text": "8.0%" },
+        { "id": "c", "text": "5.2%", "correct": true }
+      ],
+      "explanation": "After five years the portfolio was worth $$0.8 \\times 1.1^5 + 0.2 \\times 0 = 1.288$$ times its start, an annual return of $$1.288^{1/5} - 1 \\approx 5.2\\%$$. 10% is the survivors only, which is the bias itself. 8% takes 80% of the annual return, but the lost 20% of the money is gone from the start of the compounding, not shaved off each year's return."
+    },
+    {
+      "id": "best-of-many",
+      "kind": "numeric",
+      "prompt": "You backtest 1,000 strategies that have no real edge on 9 years of data and keep the best. Roughly what annual Sharpe ratio should you expect the best one to show?",
+      "options": [
+        { "id": "a", "text": "About 0, since none has an edge" },
+        { "id": "b", "text": "About 0.33" },
+        { "id": "c", "text": "About 1.1", "correct": true },
+        { "id": "d", "text": "About 3.2" }
+      ],
+      "explanation": "Each estimated Sharpe ratio is about a standard normal divided by $$\\sqrt{n} = 3$$. The expected maximum of 1,000 standard normals is about 3.2 (the leading-order approximation $$\\sqrt{2\\ln 1000} \\approx 3.7$$ runs a little high), so the best shows about 3.2 / 3, roughly 1.1. Zero is the average strategy, not the best. 0.33 is the standard error of a single strategy, and 3.2 forgets to divide by the square root of the years."
+    },
+    {
+      "id": "crowded-signal",
+      "kind": "what-if",
+      "prompt": "Many funds buy the same news-sentiment signal from the same vendor and trade on it. What should you expect to happen to the signal's returns?",
+      "options": [
+        { "id": "a", "text": "They shrink, and the funds' positions become correlated, so they can lose money together when some of them sell", "correct": true },
+        { "id": "b", "text": "They rise, because more buyers push prices further in the signal's direction" },
+        { "id": "c", "text": "They stay the same, because the signal still reads tone as accurately as before" }
+      ],
+      "explanation": "When many traders act on the same information, it is traded into prices sooner and less return is left for each user. Crowded positions also mean one fund's forced selling hurts the others, which is how many quantitative funds lost money together in 2007. More buyers help only those already in, and only until the buying stops. Reading tone accurately is not the same as earning a return from it.",
+      "verify": "The August 2007 'quant quake': many quantitative equity funds lost money at the same time as similar positions were unwound (Khandani and Lo, 2007, 'What Happened to the Quants in August 2007?')"
+    },
+    {
+      "id": "vendor-test-size",
+      "kind": "numeric",
+      "prompt": "On your 20-question test, vendor A answers 18 correctly and vendor B 19. Roughly how wide is the 95% confidence interval on an accuracy near 90% measured on 20 questions, and what follows?",
+      "options": [
+        { "id": "a", "text": "About plus or minus 13 percentage points, so the test can't rank the vendors", "correct": true },
+        { "id": "b", "text": "About plus or minus 1 percentage point, so B is clearly better" },
+        { "id": "c", "text": "About plus or minus 5 percentage points, so B's lead of one question is just significant" }
+      ],
+      "explanation": "The standard error is $$\\sqrt{0.9 \\times 0.1 / 20} \\approx 6.7\\%$$, so the 95% interval is about $$\\pm 1.96 \\times 6.7\\% \\approx \\pm 13$$ points. One question is 5 points, far inside the noise. You need hundreds of questions to separate vendors this close, and you should score citations as well as answers."
+    },
+    {
+      "id": "restated-value-in-backtest",
+      "kind": "what-if",
+      "prompt": "A backtest dated December 1, 2024 asks a research tool for a company's fiscal 2024 revenue. The company's fiscal 2024 annual report was filed in early November 2024. The tool returns the value in its current database, which comes from a 2026 annual report that restated fiscal 2024. Which value should the backtest use?",
+      "options": [
+        { "id": "a", "text": "The value as first reported in the annual report filed in November 2024", "correct": true },
+        { "id": "b", "text": "The restated 2026 value, because it is the most accurate" },
+        { "id": "c", "text": "No fiscal 2024 value, because restated years can't be used" }
+      ],
+      "explanation": "A backtest may use only what was public on its date. On December 1, 2024 that was the first-reported figure; the restatement came two years later, so using it is look-ahead bias, however accurate it is. The first-reported value is legitimate to use; it is exactly what investors had. The tool needs a point-in-time store that keeps every version with its filing date."
+    },
+    {
+      "id": "chain-of-steps",
+      "kind": "numeric",
+      "prompt": "An agent builds a financial model in 60 dependent steps, each done correctly with probability 99%, independently of the others. What is the probability that the whole model is correct?",
+      "options": [
+        { "id": "a", "text": "About 99%" },
+        { "id": "b", "text": "About 55%", "correct": true },
+        { "id": "c", "text": "About 40%" }
+      ],
+      "explanation": "Every step must be right, so the probability is $$0.99^{60} \\approx 0.547$$. 99% is one step's reliability. 40% subtracts 1% sixty times, a linear approximation that overstates the damage; the exact figure is $$e^{60 \\ln 0.99} \\approx e^{-0.6}$$. Either way, long chains need checks inside them."
+    },
+    {
+      "id": "anonymize-transcripts",
+      "kind": "concept",
+      "prompt": "A vendor's language-model strategy is backtested on 2015 to 2022, and the model's training data runs through 2023. To remove look-ahead bias, the vendor deletes company names from the transcripts the model reads. Is that enough?",
+      "options": [
+        { "id": "a", "text": "No: the model can often recognize a company from details and still knows how the period turned out; only decisions after its training cutoff, or time-cutoff models, test it cleanly", "correct": true },
+        { "id": "b", "text": "Yes: without names the model can't connect the text to what happened later" },
+        { "id": "c", "text": "Yes, provided every transcript is dated correctly" }
+      ],
+      "explanation": "The leak is in the model's weights, which were trained on text written after the backtest's decisions. Details in a transcript often identify the company, and even without that the model knows which kinds of companies and statements later did well. Correct dates fix the inputs, not the weights. Test after the cutoff, or use models trained only on text from before each decision date."
+    },
+    {
+      "id": "calibration-check",
+      "kind": "numeric",
+      "prompt": "A model makes 250 forecasts, each with a stated confidence of 90%. 175 of them come true. What does this say about the model at that confidence level?",
+      "options": [
+        { "id": "a", "text": "70% came true against 90% stated: it is overconfident", "correct": true },
+        { "id": "b", "text": "70% came true against 90% stated: it is underconfident" },
+        { "id": "c", "text": "It is well calibrated, because most of its forecasts came true" }
+      ],
+      "explanation": "Calibration compares stated probability with observed frequency: 175 / 250 = 70%, twenty points below the 90% it claimed, so it is overconfident. Underconfidence would mean more than 90% came true. A majority coming true says nothing about calibration; what matters is whether the share matches the stated confidence, which matters for sizing positions."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Same company, five investors",
+  "estimatedMinutes": 20,
+  "intro": "Module 8 claims that investors differ less in what they buy than in how they decide. This lab tests the claim on one company. You write how five investors would look at Apple (or a company you name): a fundamental long-only fund, a long/short equity fund, a quant fund, a buyout fund and a distressed or special-situations investor. Each panel gives the investor's objective and constraints and asks for the module's template: thesis, edge, data used, decision, return profile, and what would change their mind. A side panel holds a handful of Apple's real figures from its latest 10-K, so you reason from data rather than impressions.\n\nThe lessons behind the five panels: [fundamental long-only](/learn/strategies/fundamental-long-only), [long/short equity](/learn/strategies/long-short-equity), [quant and algorithmic](/learn/strategies/quant-and-algorithmic), [private equity and buyouts](/learn/strategies/private-equity-buyouts) and [distressed and special situations](/learn/strategies/distressed-and-special-situations).\n\nYour writing stays in this browser. It saves as you type, travels with **Export progress**, and downloads as a Markdown file when you finish.",
+  "steps": [
+    "Read the five investor descriptions before writing anything. Predict which would buy Apple, which would short it, which would pass and which can't own it at all, and note your guesses.",
+    "Open **Apple facts** and, for each investor, pick the two figures they would look at first. Notice which investors care about the balance sheet and which care mostly about growth and margins.",
+    "Write the **long-only** view. Use **Add the template headings** if a blank box slows you down, and say which of quality, value or GARP fits Apple at today's price.",
+    "Write the **long/short** view as a pair: name the peer on the other side of the trade, and say what risk the pair still leaves.",
+    "Write the **quant** view without a story: which signals, where Apple would rank, and how large one position could be in a portfolio of thousands.",
+    "Write the **buyout** view. Compare the market value of Apple's public float, a lower bound on what the whole company would cost, with what a fund could borrow against free cash flow, and decide whether this investor *can* act at all.",
+    "Write the **distressed** view. Compare cash and marketable securities with total debt: what would have to happen before this investor cared?",
+    "Switch to **Compare side by side**, check your five decisions against your predictions from step 1, and download the Markdown."
+  ],
+  "interactive": "five-investors",
+  "reflection": [
+    "Which investor's view of Apple surprised you most, and why?",
+    "Two of your investors may have looked at the same figure and reached opposite decisions. Which figure, and what made the difference: horizon, edge or constraint?",
+    "Which investor's decision depends most on the price paid, and which hardly depends on price at all?"
+  ]
+}

@@ -1,0 +1,220 @@
+---
+id: cash-fx-commodities
+title: Cash, FX and commodities
+description: The money markets where companies park and borrow short-term cash, how currencies are quoted and why interest rates pin down currency forwards, and how commodity futures are priced from storage and financing costs.
+estimatedMinutes: 13
+order: 3
+---
+
+Apple's treasury team ended fiscal 2026 with <Calc expr="cash.FY2026 + securitiesCurrent.FY2026" fmt="usd-b" /> in cash and short-term securities, and the company earned <Calc expr="1 - revenue.unitedStates.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> of its revenue outside the United States. Its treasurers have to decide where to park that cash for a few months at a time, and how much of the foreign revenue to protect against a stronger dollar.
+
+This lesson covers the asset classes behind those decisions: money markets, where cash earns a return without taking much risk; foreign exchange, where interest rates and currency prices are tied together by arbitrage; and commodities, which, unlike every other asset in this module, pay no cash flows at all.
+
+## Cash: the money markets
+
+To an investor, "cash" rarely means banknotes or even a bank deposit. It means short-term, high-quality IOUs traded in the <Term>money market</Term>, the market for borrowing and lending for less than a year. The main instruments are:
+
+- **<Term>Treasury bills</Term>**: US government debt maturing in a year or less.
+- **<Term>Commercial paper</Term>**: short-term unsecured notes issued by large companies, Apple among them.
+- **Certificates of deposit**: time deposits issued by banks.
+- **<Term>Repurchase agreements</Term>** (repo): overnight or short-term loans secured by bonds, written as a sale and an agreed buyback. <Verify note="SOFR (Secured Overnight Financing Rate) is published by the New York Fed and based on overnight Treasury repo transactions. Check the New York Fed's SOFR page.">The main US dollar benchmark rate, SOFR, is calculated from overnight repo trades backed by Treasuries.</Verify>
+
+Money market funds pool investors' cash and hold these instruments. All of them share two properties that make them "cash-like". They are short, so their duration is tiny: by the rule from [Fixed income](/learn/markets/fixed-income), a three-month bill has a modified duration of about 0.25, so a one-point jump in rates costs it about 0.25%. And they are mostly issued by borrowers with little default risk over a few months.
+
+Apple sits on both sides of this market. At the end of fiscal 2026 it held <Apple k="cash.FY2026" /> of cash and cash equivalents and <Apple k="securitiesCurrent.FY2026" /> of current (short-term) marketable securities, and owed <Apple k="commercialPaper.FY2026" /> of commercial paper. Borrowing short while lending short isn't a contradiction: the two portfolios serve different needs and timing, and a borrower as safe as Apple can issue commercial paper at rates close to what its holdings earn.
+
+### How a bill is priced and quoted
+
+A Treasury bill pays no coupon. It is sold below its face value and repaid at face value, and the difference is the interest. Two different yields are quoted for the same bill, which trips people up.
+
+<WorkedExample title="Two yields for one Treasury bill">
+
+**The bill (hypothetical).** A 26-week bill, 182 days to maturity, with a $1,000 face value, sells for $980.
+
+**Step 1: the discount yield.** <Verify note="US Treasury bills are quoted on a bank discount basis using a 360-day year; Treasury auction results also report the investment rate (coupon-equivalent yield). Check TreasuryDirect, 'Understanding Pricing and Interest Rates'.">Dealers quote bills on a bank discount basis</Verify>: the dollar discount as a fraction of **face value**, scaled to a 360-day year.
+
+$$
+d = \frac{F - P}{F} \times \frac{360}{\text{days}} = \frac{20}{1{,}000} \times \frac{360}{182}
+$$
+
+That is <Calc expr="20 / 1000 * 360 / 182" fmt="pct" digits={3} />.
+
+**Step 2: the investment yield.** What you actually earn is the gain as a fraction of the **price you paid**, over a 365-day year:
+
+$$
+i = \frac{F - P}{P} \times \frac{365}{\text{days}} = \frac{20}{980} \times \frac{365}{182}
+$$
+
+That is <Calc expr="20 / 980 * 365 / 182" fmt="pct" digits={3} />.
+
+**What it means.** The discount yield understates the return twice over: it divides by the larger number (face rather than price) and uses a shorter year. When you compare a bill with a bond, a deposit or a fund, convert both to the same basis first, the same lesson as APR and APY in [Why finance exists](/learn/financial-system/why-finance-exists).
+
+</WorkedExample>
+
+## Foreign exchange
+
+<Term>Foreign exchange</Term> (FX) is the market where currencies trade against each other. A quote names two currencies: EUR/USD at 1.10 means one euro (the base currency) costs 1.10 US dollars (the quote currency). If EUR/USD falls to 1.05, the euro has weakened and the dollar strengthened. Dealers quote a bid and an ask; for the most traded pairs the gap is a small fraction of a cent. Most rates are quoted to four decimal places, and a move of one unit in the fourth is called a pip.
+
+<Verify note="The FX market is mostly over the counter, dealer-intermediated, and the largest financial market by turnover. Check the BIS Triennial Central Bank Survey of foreign exchange turnover.">FX trades mostly over the counter between banks and their clients, and by daily turnover it is the largest financial market in the world.</Verify> Companies use it to convert revenue and pay suppliers, investors to buy foreign assets, and central banks to manage reserves.
+
+### Carry: why interest rates matter for currencies
+
+Suppose dollar deposits pay 4% a year and euro deposits 2% (assumptions for this section). An investor could borrow euros at 2%, convert them to dollars and earn 4%: a <Term>carry trade</Term>. If the exchange rate doesn't move, the investor pockets the 2 percentage point difference. If the dollar weakens by more than 2% over the year, the trade loses money, because the investor must buy back more expensive euros to repay the loan.
+
+So carry is a bet that the high-rate currency won't fall by as much as the rate gap. Whether, on average, it does is one of the longest-running debates in international finance, which Module 6 returns to. What isn't debated is the shape of the risk: <Verify note="Carry trades tend to earn steady small gains with occasional large losses, often during crises when funding currencies such as the yen or Swiss franc rally. Check Brunnermeier, Nagel and Pedersen (2008), 'Carry Trades and Currency Crashes'.">carry trades tend to earn small gains most of the time and suffer sharp losses when the high-yielding currency falls suddenly, often in a crisis when investors rush to safety.</Verify>
+
+### Covered interest parity
+
+The carry trade above is unhedged: the investor doesn't know the exchange rate at which they'll convert back. A currency forward fixes that rate today, and once it is fixed, arbitrage pins down what it must be.
+
+<Derivation title="Covered interest parity">
+
+Let $$S$$ be today's spot rate in dollars per euro, $$F$$ the one-year forward rate (agreed today, exchanged in a year), and $$i_{\text{USD}}$$ and $$i_{\text{EUR}}$$ the one-year interest rates on dollars and euros. Start with one dollar and compare two riskless paths to dollars in a year.
+
+**Path A: stay in dollars.** Invest at the dollar rate:
+
+$$
+1 \;\longrightarrow\; 1 + i_{\text{USD}}
+$$
+
+**Path B: go through euros.** Convert to $$1/S$$ euros, invest at the euro rate, and sell the proceeds forward at $$F$$:
+
+$$
+1 \;\longrightarrow\; \frac{1}{S} \;\longrightarrow\; \frac{1 + i_{\text{EUR}}}{S} \;\longrightarrow\; \frac{F\,(1 + i_{\text{EUR}})}{S}
+$$
+
+Every rate on both paths is known today, so both paths are riskless. If they paid different amounts, you could borrow along the cheaper path and invest along the dearer one for a riskless profit. So in equilibrium they pay the same:
+
+$$
+1 + i_{\text{USD}} = \frac{F\,(1 + i_{\text{EUR}})}{S} \quad\Longrightarrow\quad F = S\,\frac{1 + i_{\text{USD}}}{1 + i_{\text{EUR}}}
+$$
+
+This is <Term>covered interest parity</Term>. Taking logs and using $$\ln(1+x) \approx x$$, the forward premium is approximately the rate gap: $$F/S - 1 \approx i_{\text{USD}} - i_{\text{EUR}}$$.
+
+</Derivation>
+
+With the spot at 1.10 dollars per euro, a 4% dollar rate and a 2% euro rate, the one-year forward is
+
+$$
+F = 1.10 \times \frac{1.04}{1.02}
+$$
+
+or <Calc expr="1.10 * 1.04 / 1.02" fmt="num" digits={4} /> dollars per euro. The low-rate currency trades at a forward premium, exactly enough to cancel its lower interest. That gives a result worth remembering: **a fully hedged foreign deposit earns the domestic interest rate**. A US investor who buys euro deposits at 2% and sells the euros forward earns 4%, no more. The extra return of the carry trade comes only from leaving the currency risk open.
+
+<EngineersLens title="No-arbitrage is a consistency check across paths">
+
+Draw the four amounts (dollars now, euros now, dollars later, euros later) as nodes, and the spot rate, forward rate and two interest rates as edges. Covered interest parity says the diagram commutes: converting then investing must give the same result as investing then converting. Arbitrageurs are the system's consistency checker. Any cycle through the graph that returns more than you started with gets traded until it closes, the way a distributed system reconciles two replicas that disagree.
+
+Where the analogy breaks: the check isn't free to run. Arbitrage uses a bank's balance sheet, which costs capital and is rationed, especially at quarter ends. <Verify note="Persistent deviations from covered interest parity (the cross-currency basis) since the 2008 crisis; check Du, Tepper and Verdelhan (2018), 'Deviations from Covered Interest Rate Parity', Journal of Finance.">Since the 2008 crisis, small but persistent deviations from covered interest parity have been documented in major currency pairs</Verify>, because the profit from closing them no longer covers the cost of the balance sheet it ties up. The invariant holds to within the cost of enforcing it.
+
+</EngineersLens>
+
+## Apple's currency exposure
+
+A company whose costs and reporting are in dollars but whose sales are in many currencies is, in effect, long those currencies. Apple reports revenue by geographic segment:
+
+<BarChart
+  alt="Bar chart of Apple's fiscal 2026 net sales by geographic segment, in billions of dollars: Americas $198.1B, Europe $127.6B, Greater China $82.4B, Rest of Asia Pacific $39.9B, Japan $30.9B."
+  caption="Apple's net sales by segment, fiscal 2026. Everything outside the Americas, and part of the Americas, is earned in currencies other than the dollar."
+  fmt="usd-bn"
+  horizontal
+  bars={[
+    { label: "Americas", k: "revenue.americas.FY2026" },
+    { label: "Europe", k: "revenue.europe.FY2026" },
+    { label: "Greater China", k: "revenue.greaterChina.FY2026" },
+    { label: "Rest of Asia Pacific", k: "revenue.restOfAsiaPacific.FY2026" },
+    { label: "Japan", k: "revenue.japan.FY2026" },
+  ]}
+/>
+
+<WorkedExample title="What a stronger dollar does to Apple's revenue">
+
+**Step 1: the exposure.** In fiscal 2026 Apple's total net sales were <Apple k="revenue.FY2026" />, of which <Apple k="revenue.unitedStates.FY2026" /> came from the United States. The rest, <Calc expr="revenue.FY2026 - revenue.unitedStates.FY2026" fmt="usd-b" />, or <Calc expr="1 - revenue.unitedStates.FY2026 / revenue.FY2026" fmt="pct" />, was earned abroad. The Europe segment alone was <Apple k="revenue.europe.FY2026" />; <Verify note="Apple's Europe segment includes European countries, India, the Middle East and Africa; Greater China includes mainland China, Hong Kong and Taiwan. Check the segment note in Apple's FY2026 10-K.">that segment also includes India, the Middle East and Africa, and Greater China includes Hong Kong and Taiwan</Verify>, so it spans many currencies.
+
+**Step 2: a stress test (hypothetical).** Suppose every foreign currency falls 10% against the dollar for a year and Apple changes no local prices. Each euro or yen of sales then converts into 10% fewer dollars, and reported revenue falls by
+
+$$
+10\% \times \text{non-US sales}
+$$
+
+or <Calc expr="10% * (revenue.FY2026 - revenue.unitedStates.FY2026)" fmt="usd-b" />, which is <Calc expr="10% * (1 - revenue.unitedStates.FY2026 / revenue.FY2026)" fmt="pct" /> of total revenue.
+
+**Step 3: why the real effect is smaller.** Costs paid in the same foreign currencies fall too, a natural hedge. <Verify note="Apple's 10-K (Item 7A and the financial instruments note) describes using foreign currency forwards and options to hedge revenue and other exposures. Check the FY2026 10-K.">Apple hedges part of its exposure with currency forwards and options</Verify>, which lock in rates for a while. And over longer periods, the company can raise local prices.
+
+**What it means.** For a global company, a move in the dollar is a revenue shock no one in the company caused. When you read a 10-K, look for growth "in constant currency" next to reported growth: the gap is the currency effect. Module 6 connects these moves to interest rates and capital flows.
+
+</WorkedExample>
+
+## Commodities
+
+A <Term>commodity</Term> is a standardized physical good: crude oil, natural gas, copper, gold, wheat, coffee. Commodities differ from every other asset in this module in one fundamental way. A share pays dividends, a bond pays coupons, even a bill pays its discount. A barrel of oil pays nothing; it costs money to store and insure. Its return comes only from changes in its price.
+
+Most investors and companies trade commodities through <Term>futures contracts</Term>, exchange-traded agreements to buy or sell a set quantity on a future date at a price fixed today. Module 7 covers how futures work; here the question is how a futures price relates to the spot price, the price for delivery now.
+
+### Cost of carry
+
+Holding the physical commodity for a year means paying to finance it and to store it. A trader who buys spot, stores it and sells a futures contract has locked in a riskless position, so the futures price can't exceed the spot price plus those costs without inviting arbitrage. With spot price $$S$$, financing rate $$r$$ and storage cost $$u$$ per unit paid at the end of the year:
+
+$$
+F \le S(1 + r) + u
+$$
+
+Suppose crude oil trades at $70 a barrel, financing costs 4% a year and storage $3 a barrel a year (assumptions for illustration). The one-year futures price can be at most <Calc expr="70 * 1.04 + 3" fmt="usd-ps" />. If it traded at $80, a trader could buy oil, store it, sell the future and lock in <Calc expr="80 - (70 * 1.04 + 3)" fmt="usd-ps" /> a barrel.
+
+The relationship is an inequality, not an equation, because the reverse trade often isn't possible: to profit when futures are cheap you would have to sell oil you hold, and people who hold oil usually hold it because they need it. A refinery that runs out has to shut down. The value of having the physical good on hand is the **convenience yield**, and when it's high, futures can trade far below spot.
+
+### Contango and backwardation
+
+Plot futures prices against delivery date and you get the <Term>futures curve</Term>. When later contracts are more expensive, as cost of carry suggests, the curve is in **contango**. When later contracts are cheaper, because the market is short of the physical good today, it is in **backwardation**.
+
+<LineChart
+  alt="Line chart of two illustrative futures curves from delivery now to 12 months out. Both start at a spot price of $70. The contango curve rises steadily to $76 at 12 months. The backwardation curve falls to $68 at 3 months, $66.50 at 6 months and $65 at 12 months."
+  caption="Illustrative futures curves for a commodity with a spot price of $70. In contango, later delivery costs more; in backwardation, less."
+  x={{ label: "Months to delivery", fmt: "num" }}
+  y={{ label: "Futures price per barrel", fmt: "usd", min: 60, max: 80 }}
+  series={[
+    { label: "Contango", points: [[0, 70], [3, 71.5], [6, 73], [9, 74.5], [12, 76]] },
+    { label: "Backwardation", points: [[0, 70], [3, 68], [6, 66.5], [9, 65.5], [12, 65]] },
+  ]}
+/>
+
+The shape matters to anyone holding futures, because a futures price converges to the spot price as delivery approaches. On the contango curve above, a one-month contract costs about $70.50. If the spot price stays at $70, that contract loses $0.50 by expiry, <Calc expr="0.5 / 70.5" fmt="pct" /> of its value. An investor who keeps rolling into the next month's contract pays that again every month, about <Calc expr="1 - (1 - 0.5 / 70.5)^12" fmt="pct" /> a year, even though the price of oil never moved. In backwardation the roll works in the investor's favor. This is why a commodity fund can lag the spot price it tracks for years, and Module 7 shows the full mechanics.
+
+<KeyTakeaways>
+
+- Money-market instruments (Treasury bills, commercial paper, CDs, repo) are short and high quality, so they barely move with rates. Quote conventions differ: convert yields to the same basis before comparing.
+- An FX quote such as EUR/USD 1.10 prices the base currency in the quote currency. A carry trade earns the interest-rate gap if the exchange rate doesn't move against it, and is exposed to sudden reversals.
+- Covered interest parity, $$F = S(1 + i_{\text{USD}})/(1 + i_{\text{EUR}})$$, follows from arbitrage: a fully hedged foreign deposit earns the domestic rate.
+- Apple earns <Calc expr="1 - revenue.unitedStates.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> of its revenue outside the US, so a stronger dollar cuts reported revenue unless hedges, local costs or price changes offset it.
+- Commodities pay no cash flows. Futures prices are capped by spot plus financing and storage; the futures curve is in contango or backwardation, and that shape decides whether rolling futures costs or earns money.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "The spot rate is 1.20 dollars per pound. One-year interest rates are 5% in dollars and 3% in pounds. What does covered interest parity say about the one-year forward rate?",
+      options: [
+        { text: "It is about 1.223 dollars per pound: the pound trades at a forward premium", correct: true, why: "F = 1.20 × 1.05 / 1.03 ≈ 1.2233. The lower-rate currency must be dearer forward, or borrowing pounds and investing in dollars with a hedge would be a riskless profit." },
+        { text: "It is about 1.177 dollars per pound: the pound trades at a forward discount", why: "That inverts the ratio. The currency with the lower interest rate trades at a premium in the forward market, not a discount." },
+        { text: "It equals 1.20, because no one knows where the pound is going", why: "The forward isn't a forecast; it is set by arbitrage from today's spot rate and the two interest rates." },
+      ],
+    },
+    {
+      prompt: "A 91-day Treasury bill with a $1,000 face value sells for $990. Which yield is higher, and why?",
+      options: [
+        { text: "The investment yield, because it divides the $10 gain by the $990 price and uses a 365-day year", correct: true, why: "The discount yield divides by face value and annualizes over 360 days, both of which make it smaller than the return you actually earn." },
+        { text: "The discount yield, because it is based on the larger face value", why: "Dividing by the larger number makes a yield smaller, not larger." },
+        { text: "They're equal, because both measure the same $10", why: "Same dollars, different denominators and different day counts, so the numbers differ." },
+      ],
+    },
+    {
+      prompt: "An investor holds oil futures and rolls them every month. The futures curve is in steep contango and the spot price doesn't change for a year. What happens to the investor's return?",
+      options: [
+        { text: "It is negative: each contract converges down to spot before it is rolled", correct: true, why: "In contango each contract is bought above spot and drifts down to it by expiry, so the investor loses the gap every month." },
+        { text: "It is roughly zero, because the spot price didn't move", why: "Futures returns differ from spot returns by the roll. In contango the roll costs money even if spot is flat." },
+        { text: "It is positive, because later contracts are priced higher", why: "The investor buys those higher-priced contracts and watches them fall toward spot. Higher future prices are a cost, not a gain, for a long holder." },
+      ],
+    },
+  ]}
+/>

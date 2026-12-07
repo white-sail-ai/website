@@ -1,0 +1,20 @@
+{
+  "id": "data-ai",
+  "number": 9,
+  "title": "Financial data and AI in markets",
+  "part": "IV",
+  "hours": 2,
+  "coreQuestion": "What has AI solved, what's open, and why is finance data hard?",
+  "keyIdea": "AI has largely solved reading and retrieving financial information, partly solved analysis, and not solved forecasting or judgment.",
+  "objectives": [
+    "Map the financial data landscape, from filings to alternative data.",
+    "Recognize look-ahead bias, survivorship bias and the other finance-specific data traps.",
+    "Trace the history from rules-based systems to LLM agents.",
+    "Sort AI use cases into largely solved, partly solved and open.",
+    "Explain why return forecasting is hard and how LLMs leak the future into backtests.",
+    "Place WhiteSail's work in the landscape."
+  ],
+  "engineersLens": "Finance is adversarial and non-stationary, with tiny labeled datasets and expensive errors: the opposite of most ML success stories. Any edge you find is being competed away while you measure it.",
+  "publicPreview": true,
+  "description": "What AI has solved in investing, what is partly solved, and what is still open, plus the data traps that make finance harder than most ML problems."
+}

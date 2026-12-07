@@ -1,0 +1,122 @@
+---
+id: company-landscape
+title: The company landscape
+description: Five kinds of company in financial data and AI, what each does and sells, an illustrative list refreshed quarterly, and how to evaluate a vendor on provenance, point-in-time correctness, evaluation and security.
+estimatedMinutes: 11
+order: 4
+---
+
+Your firm's head of research has three vendor demos next week: a research copilot, an alternative-data provider and a due-diligence workflow tool. Each will run a polished demo on a famous company and answer every question smoothly. How do you tell which will hold up on your own problems, with your own documents, on the day it matters?
+
+This lesson gives you the map and the method. The map sorts the companies working on financial data and AI into five kinds, each with a different product, business model and failure mode. The method is a short set of questions, about provenance, point-in-time correctness, evaluation and security, that separate a good demo from a good tool.
+
+## Five kinds of company
+
+### Data and terminals
+
+These firms collect, clean, standardize and redistribute the data of [Lesson 1](/learn/data-ai/data-landscape): prices and quotes, company fundamentals, analysts' estimates, ownership, credit ratings, news, and private-company and deal data. They sell it through desktop terminals licensed per user, through bulk feeds and APIs, and through indexes and risk models. Their advantage is accumulated: decades of cleaned history, coverage of tens of thousands of securities, identifiers that link them, and licensing deals with exchanges and publishers that are hard to replicate. Most now add AI features on top, such as natural-language search over their own data, because they own what the models need to read.
+
+### Research and search copilots
+
+These products sit between the analyst and the documents: filings, earnings call transcripts, broker research, news and expert-call notes. They index the text, answer questions in plain language with citations, summarize, compare documents, and send alerts when something changes. Lesson 5 explains the technique most of them share, retrieval-augmented generation. Their value depends on two things a demo hides: which documents they are licensed to hold, and how often their answers are right and correctly cited on questions nobody rehearsed.
+
+### Quant and systematic funds
+
+These are investment firms rather than vendors: they make decisions mostly with models, and they were applying statistical learning to markets long before language models arrived ([Lesson 3](/learn/data-ai/history-of-ai-in-markets)). They rarely sell tools. They matter to the landscape because they set the bar for data engineering and research discipline, they are the largest buyers of alternative data, and they compete with anyone who hopes to trade on the same signals.
+
+### Foundation-model vendors with finance products
+
+The general AI labs train the large language models everything else builds on. Several now sell products aimed at finance: connectors to data vendors so a model can read licensed data, enterprise controls over where client data goes, and agents for tasks such as building spreadsheets or reviewing documents. Their advantage is model quality and pace of improvement; their weakness, for finance, is that the model's knowledge has a <Term>training cutoff</Term> and its training data has no point-in-time discipline, a problem Lesson 7 takes up.
+
+### Workflow tools for private equity and banking
+
+Deal work has its own software: customer-relationship systems that track companies, owners and contacts; private-company search for <Term id="deal-sourcing">deal sourcing</Term>; virtual data rooms where sellers share documents during <Term>due diligence</Term>; and tools that help build models, pitch books and memos. These products are adding AI to read data rooms, draft first versions and fill templates. They hold the most confidential data in this map, so security and access control matter most here.
+
+## The landscape
+
+The list below names a few established companies in each category. It is illustrative, not an endorsement or a ranking, and it is incomplete: there are hundreds of companies in this space and the list leaves most of them out. It is reviewed quarterly, and the date of the last review is shown with it. Categories blur in practice: data vendors build copilots, model vendors connect to data vendors, and workflow tools add research features.
+
+<AILandscape />
+
+Read the list for its structure rather than its names. The data firms are decades old and own what models need to read. Many copilot and workflow companies are young and compete on the interface and the workflow, which is easier to copy. Model vendors are reaching toward both, by connecting to licensed data and by building finance agents. When you meet a new vendor, place it in one of the five boxes, ask which of its inputs it owns and which it rents, and ask what happens to its product if a general model ships the same feature.
+
+## How to evaluate a vendor
+
+A demo shows the best case. These questions find the typical one.
+
+| Question | Ask in the demo | Why it matters |
+| --- | --- | --- |
+| **Data provenance** | Where does each number and passage come from? Can I click through to the source document and page? Is the source licensed for this use? | An answer you can't trace can't be checked, and data used outside its license is a legal risk for you, not only the vendor. |
+| **Point-in-time correctness** | Can it tell me what was known on a past date, using the value as first reported and its filing time? Does it keep delisted companies? | Without it, every backtest or historical comparison built on the tool inherits the look-ahead and survivorship bias of [Lesson 2](/learn/data-ai/data-traps). |
+| **Evaluation** | How was accuracy measured, on which questions, and how many? Can I run my own test set? | Vendors test on what they do well. Your questions, documents and error costs are different. |
+| **Security and compliance** | Where is my data stored and processed? Is it used to train models? Who can see it? Are there audit logs and access controls? Can it keep confidential deal data walled off? | Research tools touch client data and, in deals, <Term>material nonpublic information</Term>. A leak or a wall breach is far costlier than a wrong answer. |
+| **Fit and cost** | Does it work inside our tools? How is it priced as usage grows? Can we export our data and leave? | Models improve every few months; being locked in to one is a risk. |
+
+<EngineersLens title="Evaluate a vendor like a production dependency">
+
+You already know how to adopt a dependency for a production system: check where it comes from (supply chain), run your own tests against it, review its security, read its license and plan how you'd replace it. A financial AI vendor is that, with the provenance and the test suite mattering most.
+
+The analogy breaks in one important way. A library pinned to a version behaves the same tomorrow. A model-based service changes under you, often without a visible version bump, its outputs vary from run to run, and the documents it reads keep changing. So evaluation can't be a one-time audit; treat it like monitoring a service, with a fixed test set you rerun on a schedule and whenever the vendor ships a change.
+
+</EngineersLens>
+
+<WorkedExample title="A twenty-question test built from Apple's 10-K">
+
+**Step 1: write questions with known answers.** Apple is a convenient start because this course already holds its figures, each traced to a filing. A few of the twenty:
+
+- Greater China segment net sales in fiscal 2026. Answer: <Apple k="revenue.greaterChina.FY2026" />.
+- Gross margin in fiscal 2026. Answer: <Calc expr="grossProfit.FY2026 / revenue.FY2026" fmt="pct" digits={1} />, from gross profit of <Apple k="grossProfit.FY2026" /> on net sales of <Apple k="revenue.FY2026" />.
+- Revenue in calendar 2026. A good answer says the 10-K covers fiscal 2026, <ApplePeriod p="FY2026" />, and that calendar 2026 also needs the October to December quarter, which hadn't been reported when this list was last reviewed.
+- Income taxes paid in fiscal 2024, as first reported. A point-in-time tool answers from the FY2024 10-K, not from the latest database value.
+- Apple's share price. A good answer asks "as of when?" and cites a dated quote.
+
+**Step 2: score more than correctness.** Suppose, as an illustration, vendor A gets 18 of 20 right with every citation supporting its answer, and vendor B gets 19 right but five of its citations point to passages that don't contain the figure. B's answers can't be checked without redoing the work, so B is worse for most uses despite the higher score.
+
+**Step 3: check whether the difference is real.** An accuracy near 90% measured on 20 questions has a standard error of $$\sqrt{0.9 \times 0.1 / 20}$$, or <Calc expr="sqrt(0.9 * 0.1 / 20)" fmt="pct" digits={1} />, so a 95% interval of about plus or minus <Calc expr="1.96 * sqrt(0.9 * 0.1 / 20)" fmt="pct" digits={0} />. One question's difference between the vendors is well inside the noise. With 400 questions the interval narrows to about plus or minus <Calc expr="1.96 * sqrt(0.9 * 0.1 / 400)" fmt="pct" digits={1} />.
+
+**Step 4: don't stop at Apple.** Apple is among the most written-about companies in the world, so a model may answer from memory rather than from the filing. Add companies nobody discusses, documents only your firm holds, and questions whose answers changed recently. That is where tools differ.
+
+</WorkedExample>
+
+## Build, buy or both
+
+Most firms end up doing both. Buying usually wins for data: decades of cleaned, point-in-time history and licenses with exchanges and publishers are expensive to rebuild. Buying often wins for general models too, because a few labs spend more on training than any user could. Building usually wins for what is specific to your firm: the evaluation set, the connections to your own documents and systems, and the workflow that decides what a person checks before a number reaches an <Term>investment committee</Term>. Keep your evaluation set private; questions that leak into a vendor's training data stop measuring anything, for reasons Lesson 7 explains.
+
+<KeyTakeaways>
+
+- Five kinds of company make up the landscape: data and terminals, research copilots, quant funds, foundation-model vendors with finance products, and workflow tools for deals. Each has a different product and a different way of failing.
+- The list in this lesson is illustrative, not an endorsement, and is reviewed quarterly; check any vendor yourself.
+- Evaluate vendors on data provenance, point-in-time correctness, evaluation on your own questions, security and compliance, and fit and cost.
+- Score citations as well as answers, and test enough questions: on 20, a 90% accuracy is uncertain by about plus or minus 13 percentage points.
+- Famous companies make easy demos. Test on obscure companies and your own documents.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A research copilot answers twenty questions about Apple perfectly in a demo. Why is that weak evidence that it will work for your firm?",
+      options: [
+        { text: "Apple is so widely discussed that the model may answer from memory, and your companies and documents are different", correct: true, why: "Demos favor famous companies and rehearsed questions. Test on obscure companies, your own documents and questions whose answers changed recently." },
+        { text: "Twenty questions are too many for a demo to be honest", why: "The number isn't the problem; if anything twenty is too few. The choice of company and questions is." },
+        { text: "Copilots can't read 10-K filings", why: "Reading filings is what they are built for. The question is whether they do it on your material, not on Apple's." },
+      ],
+    },
+    {
+      prompt: "On your 20-question test, vendor A scores 17 and vendor B scores 18. What can you conclude?",
+      options: [
+        { text: "Not much: with 20 questions the difference is well within sampling noise", correct: true, why: "At accuracies near 85% to 90%, the 95% interval on 20 questions is roughly plus or minus 13 to 16 percentage points. One question is 5 points." },
+        { text: "B is 5 percentage points more accurate", why: "That is the measured gap, but the measurement is too noisy to rank the vendors." },
+        { text: "A is better, because fewer correct answers means fewer hallucinations", why: "Fewer correct answers doesn't imply fewer invented ones; you'd need to score the wrong answers separately." },
+      ],
+    },
+    {
+      prompt: "Which test best checks whether a data tool is point-in-time correct?",
+      options: [
+        { text: "Ask for a figure as known on a past date when it was later restated, and check it returns the first-reported value and its filing date", correct: true, why: "Only a tool that keeps every version with its filing time can pass. A tool that returns the current value has look-ahead built in." },
+        { text: "Ask for the latest quarterly revenue and compare it with the 10-Q", why: "That checks accuracy today, which every tool should pass. It says nothing about what was known in the past." },
+        { text: "Check that it updates prices every second", why: "Freshness is a different property. A tool can be fast and still overwrite history." },
+      ],
+    },
+  ]}
+/>

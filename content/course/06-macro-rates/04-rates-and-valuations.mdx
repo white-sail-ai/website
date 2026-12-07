@@ -1,0 +1,162 @@
+---
+id: rates-and-valuations
+title: How rates flow into valuations
+description: How a change in interest rates reaches every price, through bond duration, the equity duration of the Gordon model, credit spreads and property cap rates, and how much Apple's value moves for a one-point change in its discount rate.
+estimatedMinutes: 11
+order: 4
+---
+
+A portfolio manager holds three positions of equal size: a 10-year Treasury bond, a mature consumer-products company, and a young software company that won't generate much cash for a decade. The central bank signals another percentage point of rate hikes. Which position should she worry about most? The usual instinct says the bond, because bonds are "the rate-sensitive asset". The arithmetic says the software company, by a wide margin.
+
+This lesson traces a rate change from the central bank into the discount rate of every asset, and measures how far each one moves: bonds through duration, stocks through the Gordon model's equity duration, corporate debt through credit spreads, and property through cap rates. Then it measures Apple.
+
+## From the policy rate to every discount rate
+
+Every valuation in this course discounts future cash at a rate built from two parts: a <Term>risk-free rate</Term> for the relevant horizon, plus a risk premium for the asset's risks. Monetary policy reaches the first part directly and the second part indirectly.
+
+<Figure caption="How a policy rate change travels. The central bank moves short rates; long yields follow by the expected path of policy plus a term premium. Every discount rate is a risk-free yield plus a risk premium, so bonds, equities, credit and real estate all reprice at once." alt="Diagram. A column on the left: the policy rate, set by the central bank, flows to short rates (bills, deposits, loans), which flow to long-term yields (the expected policy path plus a term premium). Short rates and long-term yields both feed a central box, discount rates: the risk-free yield plus a risk premium. From it, four arrows lead to boxes on the right: bonds fall by about duration times the rate change; equities fall by about the rate change divided by r minus g; credit spreads widen on top; real estate cap rates rise and values fall.">
+  <RateTransmission />
+</Figure>
+
+A rate move rarely has a single cause, and which part moved matters. Long yields can rise because markets expect higher real policy rates, because they expect more inflation, or because the <Term>term premium</Term> rose ([The yield curve](/learn/macro-rates/yield-curve)). Risk premiums can widen at the same time, since tightening raises the odds of a downturn. Keep the decomposition in mind; it decides how equities respond.
+
+## Bonds: duration, in one line
+
+[Fixed income](/learn/markets/fixed-income) derived the rule: a bond's price changes by about minus its <Term>modified duration</Term> times the change in yield, $$\Delta P/P \approx -D_{\text{mod}}\,\Delta y$$, with <Term>convexity</Term> adding a correction in both directions. A 10-year bond paying a 4% annual coupon, priced at par, has a modified duration of <Calc expr="(1.04 / 4%) * (1 - 1 / 1.04^10) / 1.04" fmt="num" digits={2} />. If its yield rises a point, the rule predicts a fall of about 8.1%; repricing exactly at 5% gives <Calc expr="(4% / 5%) * (1 - 1 / 1.05^10) + 1 / 1.05^10 - 1" fmt="pct" digits={1} />.
+
+That is the benchmark. Everything else in this lesson is the same calculation applied to cash flows that are longer, riskier or both.
+
+## Equities: the discount rate and equity duration
+
+The Gordon growth model from [Time value, NPV and IRR](/learn/valuation/time-value-npv-irr) values a stream that pays $$C_1$$ next year and grows at $$g$$ forever, discounted at $$r$$:
+
+$$
+P = \frac{C_1}{r - g}, \qquad g < r
+$$
+
+<Derivation title="Equity duration: the sensitivity of value to the discount rate">
+
+**Take logs**, so that derivatives become percentage changes:
+
+$$
+\ln P = \ln C_1 - \ln(r - g)
+$$
+
+**Differentiate with respect to $$r$$**, holding $$C_1$$ and $$g$$ fixed:
+
+$$
+\frac{\partial \ln P}{\partial r} = -\frac{1}{r - g}
+$$
+
+**Read it as a duration.** For a small change $$\Delta r$$, $$\Delta P / P \approx -\Delta r / (r - g)$$: exactly the form of the bond rule, with $$1/(r-g)$$ in place of modified duration. This is the stock's <Term>equity duration</Term>.
+
+**Check that it is a duration in the bond sense**, a present-value-weighted average time. Let $$x = (1+g)/(1+r)$$, which is below 1. The payment at year $$t$$ has present value $$\frac{C_1}{1+g}\,x^t$$. Using $$\sum_{t \ge 1} x^t = \frac{x}{1-x}$$ and $$\sum_{t \ge 1} t\,x^t = \frac{x}{(1-x)^2}$$, the weighted average time of the cash flows is
+
+$$
+D_{\text{Mac}} = \frac{\sum_t t\,x^t}{\sum_t x^t} = \frac{1}{1 - x} = \frac{1 + r}{r - g}
+$$
+
+and dividing by $$1 + r$$, as for a bond, gives the modified duration $$1/(r-g)$$, the same answer.
+
+</Derivation>
+
+With $$r = 8\%$$ and $$g = 3\%$$, equity duration is 20 years, against about 8 for the 10-year bond. A one-point rise in the discount rate cuts value by about 20% on the linear rule, and by exactly <Calc expr="(8% - 3%) / (9% - 3%) - 1" fmt="pct" digits={1} /> when you recompute. Convexity is large too: a one-point *fall* raises value by <Calc expr="(8% - 3%) / (7% - 3%) - 1" fmt="pct" digits={0} />.
+
+### Why long-duration growth stocks are hit hardest
+
+A young growth company is valued mostly for cash it will generate far in the future. In the single-stage model that shows up as a high $$g$$ and a small $$r - g$$. With $$r - g$$ of 2 points, equity duration is 50 years, and a one-point rise in the discount rate cuts value by <Calc expr="2% / 3% - 1" fmt="pct" digits={0} />. Its present value is concentrated in distant years, and distant cash is what discounting punishes most, as you saw with the 10-year present value chart in [Module 1](/learn/financial-system/why-finance-exists).
+
+<FunctionChart
+  alt="Line chart of the percentage change in value as the discount rate rises by 0 to 3 percentage points, for three assets. A 10-year 4% bond falls about 7.7% for a one-point rise and about 21% for three points. A mature stock with r minus g of 5 points falls about 17% for one point and 37.5% for three. A growth stock with r minus g of 2 points falls about 33% for one point and 60% for three."
+  caption="Value change for a rise in the discount rate, holding cash flows fixed. The bond is a 4% 10-year bond priced at par; the two stocks are Gordon-model streams with r − g of 5 points and 2 points (assumptions). Duration orders the damage: the growth stock loses more for one point than the bond loses for three."
+  x={{ name: "d", min: 0, max: 0.03, label: "Rise in the discount rate (percentage points)", fmt: "pct", digits: 1 }}
+  y={{ label: "Change in value", fmt: "pct", digits: 0 }}
+  fns={[
+    { expr: "(4% / (4% + d)) * (1 - 1 / (1.04 + d)^10) + 1 / (1.04 + d)^10 - 1", label: "10-year bond" },
+    { expr: "5% / (5% + d) - 1", label: "Mature stock" },
+    { expr: "2% / (2% + d) - 1", label: "Growth stock" },
+  ]}
+/>
+
+The formula holds cash flows fixed, and that is where judgment comes in. If rates rise because expected inflation rose, a company that can raise its prices also raises its nominal growth, $$g$$ rises alongside $$r$$, and $$r - g$$ barely moves. If rates rise because *real* rates rose, or the equity risk premium widened, there is no cushion. The same logic underlies multiples: a price-to-earnings ratio is a payout ratio divided by $$r - g$$ ([Relative valuation](/learn/valuation/relative-valuation)), so multiples compress when real rates rise.
+
+<EngineersLens title="Duration is a center of mass">
+
+Lay an asset's cash flows along a time axis and give each one a mass equal to its present value. Macaulay duration is the center of mass. A change in the discount rate acts like a torque: a payment at time $$t$$ changes value by roughly $$-t\,\Delta r$$ in percentage terms, so the further the mass sits from today, the larger the swing. A Treasury bill's mass sits near zero; a 10-year bond's, around eight years; a growth stock's, decades out. That one number orders their rate sensitivity.
+
+Where the analogy breaks: a rigid body's mass doesn't move when you push it. Cash flows can. If the shock that raised rates also raises a company's revenue (inflation it can pass on) or cuts it (a recession), the mass shifts as the torque is applied, and the duration estimate is wrong in a direction only economics can tell you.
+
+</EngineersLens>
+
+## Apple's sensitivity to rates
+
+<WorkedExample title="Apple's value for a one-point change in its discount rate">
+
+**Step 1: the cash flow.** Apple's free cash flow in fiscal 2026 was its cash from operations, <Apple k="cfo.FY2026" />, minus capital expenditure, <Apple k="capex.FY2026" />: <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" />.
+
+**Step 2: a Gordon-style value.** Assume a discount rate of 8% and perpetual growth of 3% (both assumptions; [Module 4](/learn/valuation/cost-of-capital) shows how to estimate them). Next year's cash flow is this year's grown by 3%, so the operating business is worth
+
+$$
+V = \frac{FCF_{2026}\,(1 + g)}{r - g}
+$$
+
+or <Calc expr="(cfo.FY2026 - capex.FY2026) * (1 + 3%) / (8% - 3%)" fmt="usd-t" />.
+
+**Step 3: move the rate.** At 9% the value is <Calc expr="(cfo.FY2026 - capex.FY2026) * (1 + 3%) / (9% - 3%)" fmt="usd-t" />, a loss of <Calc expr="(cfo.FY2026 - capex.FY2026) * (1 + 3%) * (1 / (8% - 3%) - 1 / (9% - 3%))" fmt="usd-b" digits={0} /> or <Calc expr="(8% - 3%) / (9% - 3%) - 1" fmt="pct" digits={1} />. At 7% it is <Calc expr="(cfo.FY2026 - capex.FY2026) * (1 + 3%) / (7% - 3%)" fmt="usd-t" />, a gain of <Calc expr="(8% - 3%) / (7% - 3%) - 1" fmt="pct" digits={0} />. Same cash, same company; one point of discount rate.
+
+**Step 4: what the market implies.** On the last business day of Apple's second fiscal quarter, the market value of its shares held by non-affiliates was <Apple k="publicFloat" />. Treat that as the market's value (it is dated a few months before the end of the fiscal year and excludes shares held by affiliates) and solve the same formula for the spread: $$r - g = FCF\,(1+g)/V$$, or <Calc expr="(cfo.FY2026 - capex.FY2026) * (1 + 3%) / publicFloat" fmt="pct" digits={1} />. That is an equity duration of about <Calc expr="publicFloat / ((cfo.FY2026 - capex.FY2026) * (1 + 3%))" fmt="years" digits={0} />: the market prices Apple as a longer asset than the 8%-and-3% assumption does.
+
+**Step 5: the income statement barely notices.** Apple held <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026" fmt="usd-b" /> of cash and marketable securities against <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" /> of debt. If yields rise a point and stay there, the portfolio earns about <Calc expr="(cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026) * 1%" fmt="usd-b" /> a year more before tax as it rolls over. <Verify note="Apple's term debt is mostly fixed-rate notes (some swapped to floating), and other income/(expense), net includes interest and dividend income, interest expense and other items. Check the debt and other income notes in Apple's FY2026 10-K.">Most of its term debt pays fixed coupons, so existing interest costs don't rise; the whole net line for interest and other items, other income, was <Apple k="otherIncome.FY2026" /> in fiscal 2026.</Verify> Set a billion or so a year of extra interest against hundreds of billions of value in Step 3: rates reach Apple through the discount rate, not through its interest line.
+
+</WorkedExample>
+
+The [Module 6 lab](/learn/macro-rates/lab) puts this on a slider: move the policy rate and watch a 10-year bond, Apple's value and a growth company reprice side by side.
+
+## Credit spreads
+
+A company's borrowing rate is the government yield plus a <Term>credit spread</Term> that pays lenders for default risk. Tightening hits the borrower twice: the government yield rises, and the spread tends to widen because higher rates and slower growth make defaults likelier. Borrowers with floating-rate loans feel it at once.
+
+Take a company with operating income of 100 and 600 of floating-rate debt at 7% (in millions of dollars, hypothetical). Interest is 42, and operating income covers it <Calc expr="100 / 42" fmt="x" digits={2} />. Rates rise 3 points: interest is 60 and coverage falls to <Calc expr="100 / 60" fmt="x" digits={2} />. Widen the spread by another point and coverage is <Calc expr="100 / 66" fmt="x" digits={2} />, with not a dollar less of operating income. Lenders watch exactly this ratio, which is why credit and leveraged buyouts ([LBO basics](/learn/valuation/lbo-basics)) are so exposed to the rate cycle.
+
+## Real estate: cap rates
+
+Property is valued with the same formula. A building's <Term>capitalization rate</Term> is its net operating income divided by its value; for income growing at $$g$$ and discounted at $$r$$, the Gordon model makes the cap rate about $$r - g$$. If the discount rate rises a point with no change in growth, a 5% cap rate becomes 6% and the value falls by <Calc expr="1 - 5% / 6%" fmt="pct" digits={1} />. Property is usually bought with borrowed money: with a loan for 60% of the value, the owner's equity, the other 40%, falls by <Calc expr="(1 - 5% / 6%) / 40%" fmt="pct" digits={0} />, before the loan has to be refinanced at the new, higher rate.
+
+<KeyTakeaways>
+
+- Every discount rate is a risk-free yield plus a risk premium. Policy moves the first directly and often widens the second, so all assets reprice together.
+- Bonds move by about minus duration times the yield change; [Fixed income](/learn/markets/fixed-income) derives it. A 10-year bond has a duration of about 8.
+- In the Gordon model, $$\partial \ln P/\partial r = -1/(r-g)$$: equity duration. It is a present-value-weighted average time, and for a long-lived company it is far above a bond's.
+- Growth stocks, with most of their value in distant years, have the longest durations and fall most when real rates rise. If rates rise with inflation a company can pass on, growth rises too and cushions the hit.
+- For Apple, a one-point change in the discount rate moves value by hundreds of billions of dollars; the extra interest on its cash is a rounding error by comparison. Credit and real estate add a second channel: spreads widen and leverage magnifies the fall.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A stock is valued as a growing perpetuity with a 9% discount rate and 4% growth. The discount rate rises to 10%, with growth unchanged. By how much does its value fall?",
+      options: [
+        { text: "About 16.7%", correct: true, why: "Value is proportional to 1/(r − g), which goes from 1/5% to 1/6%. The new value is 5/6 of the old, a fall of 1/6. The linear rule, duration 1/(r − g) = 20, gives 20%; the exact answer is smaller because of convexity." },
+        { text: "About 10%", why: "That treats value as proportional to 1/r. Growth sits in the denominator too, so the relevant change is in r − g, from 5 points to 6." },
+        { text: "About 1%", why: "That confuses the change in the rate with the change in value. Value responds to the rate with a multiplier, the equity duration, here about 20." },
+      ],
+    },
+    {
+      prompt: "Real rates rise one percentage point. Which position falls most, holding cash flows fixed?",
+      options: [
+        { text: "A young software company expected to earn most of its cash a decade or more from now", correct: true, why: "Its value is concentrated in distant cash flows, so its duration (a small r − g) is far above the bond's. Distant cash is what higher discount rates punish most." },
+        { text: "A 10-year government bond", why: "Its modified duration is about 8, so it falls about 8%. A long-duration stock can fall several times as much." },
+        { text: "A mature utility with steady, slow-growing dividends", why: "A mature company has a larger r − g, so a shorter equity duration than a growth company, though still longer than the bond's." },
+      ],
+    },
+    {
+      prompt: "Rates rise because expected inflation rose, and a company can raise its prices in step with inflation. Why might its value fall less than 1/(r − g) predicts?",
+      options: [
+        { text: "Its nominal growth rate rises along with the discount rate, so r − g barely changes", correct: true, why: "The duration formula holds g fixed. If the company passes inflation through, nominal g rises with nominal r and the spread between them, which drives value, is little changed." },
+        { text: "Inflation lowers the discount rate", why: "Higher expected inflation raises nominal discount rates. The cushion comes from the cash flows, not the rate." },
+        { text: "Equity duration only applies to bonds", why: "The formula applies to any stream of cash flows. The point is that it assumes the cash flows don't change when rates do." },
+      ],
+    },
+  ]}
+/>

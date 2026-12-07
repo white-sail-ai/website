@@ -1,0 +1,182 @@
+---
+id: asset-management-chain
+title: The asset-management chain
+description: How savings pass from asset owners to the managers who invest them; how mutual funds, hedge funds, private equity and venture capital differ; and how management fees, carried interest, hurdles and catch-ups are paid.
+estimatedMinutes: 13
+order: 3
+---
+
+A pension fund's investment committee is deciding where to put the next slice of its money. One option is an index fund that charges a small fraction of a percent a year. The other is a venture capital fund that charges 2% of the commitment every year and keeps 20% of the profits. The venture fund is worth it only if its returns, after those fees, beat the index fund by enough to pay for ten years without access to the money.
+
+To decide, the committee needs to know how the chain from owner to manager is built, what each link charges, and what those charges cost in dollars. This lesson gives you all three, including a full calculation of what "2 and 20" takes out of a fund.
+
+## Owners and managers
+
+The long-horizon players from [the last lesson](/learn/financial-system/the-players), such as pension funds, endowments and sovereign wealth funds, are **asset owners**. Most hire an <Term>asset manager</Term>, a firm paid to invest other people's money under an agreed mandate. A manager's revenue is fees, and its size is measured in <Term>assets under management</Term> (AUM).
+
+That split creates the central tension of the chain, the <Term>principal-agent problem</Term>. The owner (the principal) wants the best return for the risk taken. The manager (the agent) wants high fees and a safe career, and knows more about what it's doing than the owner can see. Fee structures are the owner's main tool for aligning the two, and each aligns them imperfectly in its own way.
+
+## Limited and general partners
+
+Private funds are usually organized as limited partnerships with two kinds of partner:
+
+- The <Term>limited partners</Term> (LPs) are the investors: pension funds, endowments, family offices. They commit capital, have no say in individual investments, and can lose no more than they put in.
+- The <Term>general partner</Term> (GP) is the manager. It raises the fund, picks and runs the investments, and is paid fees and a share of the profits.
+
+In private equity and venture capital, LPs don't hand over their money on day one. They commit an amount, and the GP sends <Term>capital calls</Term> for parts of it as it finds investments. <Verify note="Typical private equity and venture fund terms: a life of about ten years, often with extensions, and an investment period of about five years; check ILPA guidance or a fund-terms survey">A fund typically lives about ten years: an investment period of around five, then several years of growing and selling the companies.</Verify> When the fund sells a company, it pays out the cash in an agreed order, the <Term>distribution waterfall</Term>.
+
+## Four kinds of fund
+
+A <Term>mutual fund</Term> pools money from the public and lets investors buy or redeem shares every day at the value of the portfolio. An <Term>index fund</Term> is a mutual fund (or an <Term>exchange-traded fund</Term>, or ETF, whose shares trade on an exchange during the day) that holds the securities in a market index so as to match its return cheaply. A <Term>hedge fund</Term> is a private fund that can bet on prices falling as well as rising, borrow to magnify its bets and trade derivatives. <Term>Private equity</Term> (PE) funds buy controlling stakes in mature companies, often with borrowed money. <Term>Venture capital</Term> (VC) funds buy minority stakes in young companies.
+
+| | Mutual and index funds | Hedge fund | Private equity | Venture capital |
+| --- | --- | --- | --- | --- |
+| Who can invest | anyone | institutions, wealthy individuals | institutions, wealthy individuals | institutions, wealthy individuals |
+| Liquidity | daily | monthly or quarterly, with notice | locked up for the fund's life | locked up for the fund's life |
+| Fees | a percentage of assets | management fee plus a share of profits | management fee plus carry | management fee plus carry |
+| Strategy | mostly buys and holds stocks and bonds | long and short, leverage, derivatives | control of mature companies, with debt | minority stakes in startups |
+| Regulation | heavy: registration, disclosure, leverage limits | light | light | light |
+
+The regulation row follows from the first. <Verify note="US: mutual funds register under the Investment Company Act of 1940; private funds rely on exemptions (sections 3(c)(1) and 3(c)(7)) that limit them to accredited investors or qualified purchasers, while their managers usually register as investment advisers">In the US, funds sold to the public must register with the SEC and follow detailed rules on disclosure, pricing and leverage; private funds avoid most of those rules by selling only to institutions and wealthy individuals, though their managers usually register.</Verify> They trade a wide market for freedom of strategy.
+
+## How managers are paid
+
+### The management fee
+
+A <Term>management fee</Term> is a yearly percentage of the money managed: of assets for a mutual or hedge fund, and of committed capital for a private fund during its investment period. It pays salaries, rent and data, and is earned whatever the fund's performance.
+
+### Carried interest and the hurdle
+
+<Term>Carried interest</Term>, or carry, is the GP's share of the fund's profit, where profit means what the fund pays out above the capital LPs paid in, fees included. <Verify note="'2 and 20' (a 2% management fee and 20% carried interest or performance fee) as the traditional headline terms; average fees today are often lower, especially for hedge funds">The traditional headline terms are "2 and 20": a 2% management fee and 20% carry.</Verify>
+
+Most private equity funds add a <Term>hurdle rate</Term>, or preferred return: LPs must first get their capital back plus a minimum annual return, compounded, before the GP earns any carry. <Verify note="A hurdle of 8% a year, compounded, is the common convention in private equity; many venture funds have no hurdle">An 8% hurdle is the common convention in private equity; many venture funds have none.</Verify> Hedge funds use a <Term>high-water mark</Term> instead: no performance fee until earlier losses have been made back.
+
+### The catch-up
+
+Once the hurdle is cleared, most funds give the GP a <Term>catch-up</Term>: the GP receives all (or most) of the next distributions until it has its full 20% of the *entire* profit, not only of the profit above the hurdle. After that, each further dollar splits 80/20. The hurdle is therefore a threshold, not a deduction: a fund that clears it comfortably pays its GP the same 20% of total profit as a fund with no hurdle.
+
+<Derivation title="How big the catch-up is">
+
+Let $$k$$ be the carry rate (0.20), $$H$$ the preferred return LPs have received when the hurdle tier ends, and $$c$$ the share of each catch-up dollar that goes to the GP ($$c = 1$$ for a full catch-up). Profit distributed so far is $$H$$, all of it to LPs.
+
+During the catch-up, a tier of size $$T$$ pays $$cT$$ to the GP. The tier ends when the GP's take equals its share of all profit paid so far:
+
+$$
+cT = k\,(H + T)
+$$
+
+Solve for $$T$$:
+
+$$
+T\,(c - k) = kH \quad\Rightarrow\quad T = \frac{kH}{c - k}
+$$
+
+With a full catch-up and 20% carry, $$T = 0.2H/0.8 = H/4$$: the GP receives a quarter of the preferred return. The formula needs $$c > k$$; a catch-up that pays the GP no more than its carry rate never catches up.
+
+</Derivation>
+
+The full waterfall, in order: (1) return of capital, all to LPs; (2) preferred return, all to LPs; (3) catch-up, all or most to the GP; (4) every dollar after that, 80% to LPs and 20% to the GP.
+
+<WorkedExample title="What 2 and 20 costs a hypothetical private fund">
+
+**The assumptions.** LPs pay in <Calc expr="100e6" fmt="usd-m" /> at the start. The GP charges 2% of that every year for ten years, invests the rest at once, and sells everything at the end of year ten for 3.5 times what it invested. The hurdle is 8% a year, compounded, with a full catch-up and 20% carry, applied to the whole fund. Real funds call capital over years and sell companies one at a time; putting every cash flow at year 0 or 10 keeps the arithmetic visible without changing the logic.
+
+**Step 1: fees and the amount invested.** Fees are <Calc expr="100e6 * 2% * 10" fmt="usd-m" />, so the fund invests <Calc expr="100e6 * (1 - 2% * 10)" fmt="usd-m" /> and sells for <Calc expr="80e6 * 3.5" fmt="usd-m" />. Profit, measured against what LPs paid in, is <Calc expr="280e6 - 100e6" fmt="usd-m" />.
+
+**Step 2: the waterfall.**
+
+1. Return of capital: <Calc expr="100e6" fmt="usd-m" /> to LPs.
+2. Preferred return: $$100 \times (1.08^{10} - 1)$$ million, or <Calc expr="100e6 * (1.08^10 - 1)" fmt="usd-m" digits={2} />, to LPs.
+3. Catch-up: a quarter of that, <Calc expr="100e6 * (1.08^10 - 1) / 4" fmt="usd-m" digits={2} />, to the GP.
+4. The remaining <Calc expr="180e6 - 1.25 * 100e6 * (1.08^10 - 1)" fmt="usd-m" digits={2} /> splits 80/20: <Calc expr="0.8 * (180e6 - 1.25 * 100e6 * (1.08^10 - 1))" fmt="usd-m" digits={2} /> to LPs and <Calc expr="0.2 * (180e6 - 1.25 * 100e6 * (1.08^10 - 1))" fmt="usd-m" digits={2} /> to the GP.
+
+The GP's carry is <Calc expr="100e6 * (1.08^10 - 1) / 4 + 0.2 * (180e6 - 1.25 * 100e6 * (1.08^10 - 1))" fmt="usd-m" digits={2} />, exactly 20% of the profit, as the catch-up promises.
+
+**Step 3: what the LPs earned.** LPs receive <Calc expr="280e6 - 0.2 * 180e6" fmt="usd-m" /> for <Calc expr="100e6" fmt="usd-m" />, or <Calc expr="((280 - 0.2 * 180) / 100)^(1/10) - 1" fmt="pct" digits={2} /> a year, using $$FV = PV(1+r)^n$$ from [Lesson 1](/learn/financial-system/why-finance-exists). The investments themselves grew <Calc expr="(280 / 80)^(1/10) - 1" fmt="pct" digits={2} /> a year. Fees and carry took <Calc expr="(280 / 80)^(1/10) - ((280 - 0.2 * 180) / 100)^(1/10)" fmt="pp" digits={1} /> a year, and the GP collected <Calc expr="100e6 * 2% * 10 + 0.2 * 180e6" fmt="usd-m" /> of the <Calc expr="280e6 - 80e6" fmt="usd-m" /> the investments gained.
+
+**What if the fund only doubles the LPs' money?** If the sale brings in <Calc expr="200e6" fmt="usd-m" />, the profit of <Calc expr="100e6" fmt="usd-m" /> is below the preferred return, so the GP earns no carry at all; LPs keep everything, a return of <Calc expr="2^(1/10) - 1" fmt="pct" digits={2} /> a year. The GP still collected its fees.
+
+</WorkedExample>
+
+<FunctionChart
+  alt="Line chart of the general partner's carried interest against the fund's total proceeds, from 100 to 350 million dollars, for a fund whose limited partners paid in 100 million. With no hurdle, carry rises from zero at 100 million by 20 cents per dollar. With an 8% compounded hurdle and a full catch-up, carry is zero until about 215.9 million, then rises dollar for dollar until about 244.9 million, where it joins the no-hurdle line. At 280 million both give 36 million."
+  caption="Carry as a function of what the fund returns, in $ millions. Below the hurdle the GP gets nothing; the catch-up then hands it every dollar until it has 20% of all profit. The shape is a call option's."
+  x={{ name: "p", min: 100, max: 350, label: "Fund proceeds ($ millions)", fmt: "num" }}
+  y={{ label: "GP carry ($ millions)", fmt: "num" }}
+  fns={[
+    { expr: "min(max(p - 100 * 1.08^10, 0), 25 * (1.08^10 - 1)) + 0.2 * max(p - 100 - 125 * (1.08^10 - 1), 0)", label: "8% hurdle, full catch-up" },
+    { expr: "0.2 * max(p - 100, 0)", label: "No hurdle", dashed: true },
+  ]}
+  markers={[{ x: 280, label: "The example fund" }]}
+/>
+
+## The incentives each fee creates
+
+Every fee structure rewards some behavior, and knowing which is most of what an owner needs to supervise its managers.
+
+- **A fee on assets rewards size.** A manager paid a percentage of AUM earns more by gathering and keeping money than by outperforming. It avoids positions that might embarrass it in front of clients, so funds drift toward their benchmark, and it grows past the size at which its strategy works.
+- **Carry is a call option.** The GP shares in gains above the hurdle but not in the LPs' losses below it, as the chart shows. Like any option holder, the GP gains from volatility: a riskier strategy raises the chance of a large payoff and costs the GP little if it fails. [Module 7](/learn/derivatives) prices this kind of payoff.
+- **A hurdle pays only for beating the alternative.** It ties carry to the LPs' opportunity cost, the idea at the center of [Lesson 1](/learn/financial-system/why-finance-exists). The catch-up then restores the full 20% once the fund is clearly ahead.
+- **A high-water mark stops paying twice for the same gains,** but a fund deep below its mark may earn no performance fee for years, which tempts its manager to close it and start again.
+- **Own money aligns both ways.** GPs usually invest some of their own capital in the fund, so they share losses as well as gains.
+
+## Follow one dollar: from a pension contribution to a startup's payroll
+
+<Figure caption="One dollar's path from a paycheck to a startup's payroll, and the cut taken at each hop. Fees on the way in are paid whatever happens; carry on the way back is paid only from profit." alt="Diagram. Five boxes in a row joined by arrows. An engineer's paycheck, which saves part for retirement, goes to a pension fund acting as a limited partner, whose cut is staff and adviser costs. The pension fund commits to a venture fund, the general partner, which takes 2% a year plus 20% of profit. The venture fund invests in a startup, which spends the money on people and compute. The startup's payroll pays another engineer. A dashed arrow runs back from the startup to the pension fund: years later, exit proceeds flow back, minus carry, or nothing comes back if the startup fails.">
+  <DollarChain />
+</Figure>
+
+1. **The paycheck.** An engineer and her employer pay a dollar into a defined-benefit pension plan.
+2. **The pension fund.** It pools the dollar with millions of others, sets an allocation across stocks, bonds and private funds, and commits a slice as an LP to a venture fund. Its staff and consultants take a small cut.
+3. **The venture fund.** The GP calls the dollar over the next few years. On the example fund's terms, ten years of 2% fees take 20 cents of every committed dollar, so <Calc expr="1 - 2% * 10" fmt="usd" digits={2} /> reaches startups.
+4. **The startup.** The fund buys newly issued shares: new money that the startup never has to repay. It spends most of it on people.
+5. **The payroll.** The dollar pays another engineer, who pays into her own pension, and the loop starts again.
+
+The return trip takes years. If the startup is sold or goes public, the venture fund receives cash, pays carry to the GP out of the profit, and passes the rest to the pension fund. If it fails, the dollar is gone. Most startups fail, so the fund depends on a few large winners, a <Term>power law</Term> that [Module 8](/learn/strategies) examines.
+
+<EngineersLens title="A request through a chain of proxies">
+
+Think of the dollar as a request passing through a stack of proxies. Each hop adds a toll (a fee), latency (the money can't come back for a decade) and a transformation: a pension promise becomes an LP stake, then preferred shares, then salaries. As with network hops, each adds cost and a point of failure, so ask what each is for.
+
+The analogy breaks because a proxy forwards the same bytes, while each financial hop changes the claim and can add real value. The pension fund diversifies across hundreds of managers; the venture fund finds and supervises startups no pension committee could evaluate. The question isn't how many hops there are, but whether each earns its toll.
+
+</EngineersLens>
+
+<KeyTakeaways>
+
+- Asset owners hire asset managers, and the fee structure is the owner's main tool against the principal-agent problem.
+- In a private fund, LPs commit capital and stay passive; the GP calls it, invests it and is paid a management fee plus carried interest.
+- Mutual and index funds offer daily liquidity under heavy regulation; hedge funds, private equity and venture capital trade liquidity and oversight for freedom of strategy.
+- The waterfall pays LPs their capital, then a compounded hurdle, then the GP's catch-up, then splits the rest 80/20. Once the fund is clearly ahead, a full catch-up leaves the GP with 20% of all profit.
+- Fees on assets reward gathering assets; carry is a call option that rewards risk; hurdles and high-water marks pay only for beating the alternative.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A fund with an 8% compounded hurdle returns 1.9 times the LPs' paid-in capital after ten years, with all cash flows at the start and the end. How much carry does the GP earn?",
+      options: [
+        { text: "None", correct: true, why: "To clear the hurdle, LPs must first receive 1.08^10, about 2.16 times their capital. At 1.9 times, every dollar goes to the LPs; the GP keeps only its management fees." },
+        { text: "20% of the profit of 0.9 times capital", why: "That would be right with no hurdle. Here LPs must first get a preferred return of 1.16 times capital, more than the 0.9 times of profit." },
+        { text: "20% of the return above 8% a year", why: "Carry isn't a share of the excess over the hurdle; it starts only once the hurdle is cleared, and here it isn't." },
+      ],
+    },
+    {
+      prompt: "LPs have received their capital and a preferred return of $50. The fund has a full catch-up and 20% carry. How much does the GP receive in the catch-up tier?",
+      options: [
+        { text: "$12.50", correct: true, why: "The tier ends when the GP holds 20% of all profit: T = 0.2(50 + T), so T = 50 / 4 = $12.50. Check: $12.50 is 20% of the $62.50 of profit paid so far." },
+        { text: "$10.00", why: "That is 20% of the $50, but once the GP is paid, total profit exceeds $50. The catch-up must cover 20% of the whole, itself included." },
+        { text: "$50.00", why: "A full catch-up sends 100% of distributions to the GP, but only until it holds 20% of profit, which happens after $12.50." },
+      ],
+    },
+    {
+      prompt: "A GP earns carry only if its fund clears the hurdle, and nothing otherwise. Which behavior does this most directly reward?",
+      options: [
+        { text: "Taking more risk, since the GP shares in large gains but not in losses", correct: true, why: "Carry has the shape of a call option. Higher volatility raises the chance of a large payoff, while the GP's carry can't fall below zero." },
+        { text: "Gathering as many assets as possible", why: "That is what a fee on assets rewards. Carry depends on profit, not on the size of the fund." },
+        { text: "Matching the benchmark as closely as possible", why: "Hugging the benchmark is a response to fees on assets, where looking different risks losing clients. Carry pays only for gains." },
+      ],
+    },
+  ]}
+/>

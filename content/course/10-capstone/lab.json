@@ -1,0 +1,20 @@
+{
+  "title": "Write your investment memo",
+  "estimatedMinutes": 30,
+  "intro": "This is the capstone: a short investment memo on a company of your choice (Apple is fine), written in six sections and checked against a self-review checklist. It is ungraded, and it is the closest thing in the course to the work itself: turning analysis into a decision someone else can act on, with the facts that would change it.\n\nIf you want to see the finished product first, read the [worked example memo on Apple](/learn/capstone/worked-memo-apple); [Writing the memo](/learn/capstone/writing-the-memo) explains what each section is for. Use AI tools as much as you like, and keep notes as you go on where they helped and where they were wrong: that is section 6.\n\nEverything stays in this browser; nothing is sent anywhere. The memo saves as you type, travels with **Export progress**, and downloads as Markdown, checklist included.",
+  "steps": [
+    "Fill in the header: company, ticker and date. Pick the **strategy lens** from Module 8 you'll write as: a buyout fund and a quant fund read the same 10-K for different things.",
+    "Gather the figures before you write: revenue and its growth, margins, free cash flow, cash and debt, shares outstanding, each with its filing and period. Write **sections 1 and 2** from them.",
+    "**Value the company two ways** in section 3, for example a DCF and a multiple against named peers. Then name the two or three assumptions that move the answer most, and by how much. The [DCF explorer](/learn/valuation/lab) from Module 4 gives you the sensitivities quickly.",
+    "In section 4, name the **macro and risk exposures** specific to this company, and **one hedge**: the instrument, what it protects against and roughly what it costs.",
+    "**Recommend** invest, pass or watch, and write the three specific, observable things that would change your decision.",
+    "In section 6, note **where AI helped and where it was wrong**. Check every figure a tool gave you against the filing before you count it as right.",
+    "Switch to **Preview** and read the memo as an investment committee would. Work through the **self-review checklist**, fix what you can't tick, and download the memo."
+  ],
+  "interactive": "memo-template",
+  "reflection": [
+    "Which single assumption moved your valuation most, and how confident are you in it?",
+    "If your recommendation turns out to be wrong, which of your three triggers would you expect to see first?",
+    "Where did an AI tool save you the most time, and where would trusting it without checking have changed your decision?"
+  ]
+}

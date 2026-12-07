@@ -1,0 +1,197 @@
+---
+id: fx-and-capital-flows
+title: FX, trade and capital flows
+description: How interest-rate differentials drive exchange rates and capital flows, covered and uncovered interest parity, the carry trade and its crash risk, the dollar's role, what a trade deficit means, and why Apple hedges its foreign revenue.
+estimatedMinutes: 12
+order: 5
+---
+
+A Japanese pension fund can earn about 4 percentage points a year more on US Treasury bonds than on Japanese government bonds (an assumption for this lesson). Should it buy them, and should it hedge the dollars back into yen? Hedged, most of the extra yield disappears. Unhedged, a move in the exchange rate can erase years of it in a few weeks. Apple faces the mirror image of the question with the euros, yuan and yen it earns.
+
+This lesson connects exchange rates to interest rates: why rate gaps move capital and currencies, the two parity conditions, the carry trade and its crashes, the dollar's special role, what a trade deficit means, and how a company like Apple manages the exposure.
+
+## Rates, capital flows and exchange rates
+
+An <Term>exchange rate</Term> is the price of one currency in another. This lesson quotes the dollar against the yen as yen per dollar (USD/JPY), so a *higher* number means a stronger dollar; [Cash, FX and commodities](/learn/markets/cash-fx-commodities) covers quoting conventions.
+
+Trade matters in the long run, as exporters sell the foreign currency they earn and importers buy it. Day to day, capital flows dominate: <Verify note="Daily FX turnover is many times the daily value of world trade in goods and services; check the BIS Triennial Central Bank Survey and WTO trade statistics.">currency trading each day is many times the value of the goods and services that cross borders, so most of it is financial</Verify>.
+
+Interest rates are the most direct of those returns. When one central bank raises rates relative to others, assets in its currency pay more, investors buy the currency to buy them, and it strengthens. The parity conditions below tell you what should happen next, and the carry trade shows what often happens instead.
+
+## Covered interest parity
+
+[Cash, FX and commodities](/learn/markets/cash-fx-commodities) derived covered interest parity for one year. Here is the general version, for any horizon and in the quote convention you'll meet in practice.
+
+<Derivation title="Covered interest parity over T years">
+
+Let $$S$$ be the spot rate in yen per dollar, $$F_T$$ the forward rate for exchange in $$T$$ years (agreed today), and $$i_{\text{USD}}$$ and $$i_{\text{JPY}}$$ the annual interest rates for $$T$$-year deposits in each currency. Start with one dollar and reach yen in $$T$$ years by two riskless routes.
+
+**Convert now, then invest in yen:**
+
+$$
+1 \;\to\; S \;\to\; S\,(1 + i_{\text{JPY}})^T
+$$
+
+**Invest in dollars, then convert at the forward rate:**
+
+$$
+1 \;\to\; (1 + i_{\text{USD}})^T \;\to\; F_T\,(1 + i_{\text{USD}})^T
+$$
+
+**No arbitrage.** Every rate is known today, so the two routes must pay the same, or you could borrow along the cheaper one and invest along the dearer:
+
+$$
+F_T = S \left(\frac{1 + i_{\text{JPY}}}{1 + i_{\text{USD}}}\right)^{T}
+$$
+
+**The rate gap is the forward discount.** Taking logs, $$\ln(F_T/S) = T\,[\ln(1+i_{\text{JPY}}) - \ln(1+i_{\text{USD}})] \approx T\,(i_{\text{JPY}} - i_{\text{USD}})$$. The currency with the higher rate trades at a forward discount roughly equal to the rate gap times the horizon.
+
+</Derivation>
+
+With the spot at 150 yen per dollar, dollar rates at 4.5% and yen rates at 0.5% (assumptions), the one-year forward is <Calc expr="150 * 1.005 / 1.045" fmt="num" digits={2} /> and the two-year forward is <Calc expr="150 * (1.005 / 1.045)^2" fmt="num" digits={2} /> yen per dollar. That answers the pension fund's question. If it buys Treasuries and sells the dollars forward, it locks in a rate of conversion <Calc expr="1 - 1.005 / 1.045" fmt="pct" digits={1} /> below today's, which cancels the extra yield almost exactly. A fully hedged foreign bond earns roughly the home interest rate. The only way to keep the extra yield is to leave the currency unhedged.
+
+## Uncovered interest parity
+
+Covered parity is enforced by arbitrage. Its uncovered sibling is a theory about expectations.
+
+<Derivation title="Uncovered interest parity">
+
+**Assume** investors care only about expected returns. Then an *unhedged* dollar deposit, converted back at whatever spot rate prevails in a year, $$S_1$$, must offer the same expected yen return as a yen deposit:
+
+$$
+\frac{(1 + i_{\text{USD}})\, E[S_1]}{S} = 1 + i_{\text{JPY}}
+\quad\Longrightarrow\quad
+E[S_1] = S\,\frac{1 + i_{\text{JPY}}}{1 + i_{\text{USD}}}
+$$
+
+**Compare with covered parity**: the right-hand side is the one-year forward rate. So <Term>uncovered interest parity</Term> says the forward rate is the market's unbiased forecast of the future spot rate, and the high-rate currency is expected to *depreciate* by about the rate gap, exactly enough to cancel its higher interest.
+
+</Derivation>
+
+Here, uncovered parity predicts the dollar will weaken about 3.8% against the yen over the year. That sounds paradoxical next to the earlier claim that a rate hike strengthens a currency, but the two fit together: the hike makes the currency jump up today, to a level from which it is expected to drift down by the rate gap. The jump is the capital flow; the drift is parity.
+
+The trouble is the data. <Verify note="The 'forward premium puzzle': high-interest-rate currencies have, on average, depreciated less than uncovered interest parity predicts and often appreciated (Fama 1984, Journal of Monetary Economics; many later studies).">Across decades and many currency pairs, high-rate currencies have on average depreciated less than uncovered parity predicts, and often appreciated</Verify>, a pattern known as the forward premium puzzle. That failure is what the carry trade harvests.
+
+## The carry trade and its crash risk
+
+A <Term>carry trade</Term> borrows in a low-rate currency and invests in a high-rate one, unhedged. Per yen borrowed, the profit after a year is
+
+$$
+\text{carry return} = (1 + i_{\text{USD}})\,\frac{S_1}{S} - (1 + i_{\text{JPY}})
+$$
+
+If the exchange rate doesn't move, the trade earns <Calc expr="1.045 - 1.005" fmt="pct" digits={1} /> of the amount borrowed. It breaks even when $$S_1 = S\,(1+i_{\text{JPY}})/(1+i_{\text{USD}})$$, which is the forward rate. So an unhedged carry trade is a bet that the future spot rate will end above today's forward: a bet against uncovered parity.
+
+<FunctionChart
+  alt="Line chart of the one-year carry return per yen borrowed against the change in the yen-per-dollar rate, from a 15% fall to a 10% rise. The return rises in a straight line. At no change it is 4.0%. It crosses zero at a 3.8% fall in the dollar, the forward rate. At a 10% fall it is −6.45%; at a 15% fall, about −11.7%."
+  caption="A yen-funded carry trade into dollars (rates of 4.5% and 0.5% are assumptions). It pays the rate gap if the exchange rate stands still and loses money if the dollar falls by more than about 3.8%, below the forward rate."
+  x={{ name: "s", min: -0.15, max: 0.10, label: "Change in yen per dollar over the year", fmt: "pct", digits: 0 }}
+  y={{ label: "Carry return per yen borrowed", fmt: "pct", digits: 0 }}
+  fns={[{ expr: "1.045 * (1 + s) - 1.005", label: "Carry return" }]}
+  markers={[{ x: -0.0383, label: "Breakeven: the forward" }, { x: 0, label: "No change: +4%" }]}
+/>
+
+The return's distribution is the problem. Most years the high-rate currency drifts sideways or up and the trade collects its gap. But carry positions are often leveraged and crowded, and when something frightens markets, everyone unwinds at once: they sell the high-yielder and buy back the funding currency to repay their loans, which pushes the funding currency up and forces the next round of selling. If the yen rises 10% against the dollar, the trade above loses <Calc expr="1.005 - 1.045 * 0.9" fmt="pct" digits={2} /> of the amount borrowed; at five times leverage, that is <Calc expr="5 * (1.005 - 1.045 * 0.9)" fmt="pct" digits={0} /> of the investor's own money, wiping out about eight years of the 4% carry. <Verify note="Sharp yen appreciations associated with carry-trade unwinds: October 1998, late 2008 and early August 2024 (after a Bank of Japan rate increase and weak US data). Check exchange-rate data (FRED DEXJPUS) and contemporary reporting.">Sharp yen rallies in 1998, 2008 and 2024 were each blamed on carry trades unwinding.</Verify>
+
+<EngineersLens title="Judge the carry trade by its tail latency, not its mean">
+
+A service with a fine median response time can still be unusable if its 99.9th percentile is ten seconds. The carry trade is that service: the typical year is a small, steady gain, but the risk is concentrated in rare, large losses. Sizing it by its average return and everyday volatility is like capacity-planning from the median.
+
+The analogy breaks in a way that makes carry worse. A slow request is usually independent of other trouble; a carry crash arrives exactly when other risky assets are falling, liquidity is vanishing and lenders are calling in leverage, because the crash is caused by everyone heading for the exit together. The tail isn't only fat; it's correlated with every other tail in the portfolio.
+
+</EngineersLens>
+
+## The dollar's special role
+
+The US dollar is the world's main <Term>reserve currency</Term>. <Verify note="The dollar's dominant shares of official foreign-exchange reserves (IMF COFER), trade invoicing, cross-border bank lending and debt issuance, and one side of most FX trades (BIS Triennial Survey). Check imf.org and bis.org.">It makes up the largest share of central banks' foreign-exchange reserves, is used to price and settle much of world trade even between countries that don't use it, and is one side of most currency trades.</Verify> So US interest rates set financial conditions far beyond the United States: when the Fed tightens, borrowers everywhere who owe dollars pay more, and a stronger dollar makes those debts heavier in local currency. And in a global panic the dollar tends to rise, as investors seek safety and dollar borrowers scramble to repay. <Verify note="The Federal Reserve extended dollar liquidity swap lines to other central banks in 2007–2008 and expanded them in March 2020. Check federalreserve.gov.">In 2008 and again in 2020 the Fed lent dollars to other central banks through swap lines to ease that scramble.</Verify>
+
+## Trade balances and capital flows
+
+A trade deficit is often described as a loss. The national accounts from [the first lesson](/learn/macro-rates/gdp-inflation-employment) show what it really is.
+
+Start from $$Y = C + I + G + NX$$. National saving is what the country produces and doesn't consume privately or publicly, $$S = Y - C - G$$. Substitute:
+
+$$
+NX = (Y - C - G) - I = S - I
+$$
+
+Net exports equal saving minus investment. A country that invests more than it saves *must* run a trade deficit, and it must finance the gap by borrowing from foreigners or selling them assets. Add net income from abroad and the same identity holds for the <Term>current account</Term>: a current-account deficit is, by construction, a capital inflow of the same size. <Verify note="The United States has run a current-account deficit in most years since the early 1980s, financed by foreign purchases of US assets; FRED series NETEXP (net exports) and BOPGSTB (trade balance). Check bea.gov.">The United States has run a current-account deficit in most years for decades, financed by foreigners buying US assets.</Verify> Whether that is a problem depends on what the inflow funds, productive investment or consumption, not on the sign itself.
+
+## Apple's currency exposure
+
+Apple reports in dollars but sells around the world, so much of its revenue starts in other currencies:
+
+<BarChart
+  alt="Horizontal bar chart of each geographic segment's share of Apple's fiscal 2026 net sales: Americas 41.4%, Europe 26.6%, Greater China 17.2%, Rest of Asia Pacific 8.3%, Japan 6.5%."
+  caption="Apple's net sales by geographic segment as a share of the total, fiscal 2026. Most sales outside the Americas, and some within it, are in currencies other than the dollar."
+  fmt="pct"
+  horizontal
+  bars={[
+    { label: "Americas", expr: "revenue.americas.FY2026 / revenue.FY2026" },
+    { label: "Europe", expr: "revenue.europe.FY2026 / revenue.FY2026" },
+    { label: "Greater China", expr: "revenue.greaterChina.FY2026 / revenue.FY2026" },
+    { label: "Rest of Asia Pacific", expr: "revenue.restOfAsiaPacific.FY2026 / revenue.FY2026" },
+    { label: "Japan", expr: "revenue.japan.FY2026 / revenue.FY2026" },
+  ]}
+/>
+
+Outside the Americas, Apple sold <Calc expr="revenue.FY2026 - revenue.americas.FY2026" fmt="usd-b" /> in fiscal 2026, <Calc expr="1 - revenue.americas.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> of the total; Europe alone was <Apple k="revenue.europe.FY2026" />. [Cash, FX and commodities](/learn/markets/cash-fx-commodities) stress-tested that revenue against a stronger dollar. Here is how a hedge works and what it costs.
+
+<WorkedExample title="Hedging a year of euro revenue">
+
+**The exposure.** Suppose Apple's European business expects to collect €1,000 in a year (scale it to any size), and today's spot rate is 1.08 dollars per euro. Dollar rates are 4.5% and euro rates 2.5% (all assumptions).
+
+**Step 1: price the hedge.** By covered interest parity, with the rate in dollars per euro, the one-year forward is
+
+$$
+F = 1.08 \times \frac{1.045}{1.025}
+$$
+
+or <Calc expr="1.08 * 1.045 / 1.025" fmt="num" digits={4} />. Selling the euros forward locks in <Calc expr="1000 * 1.08 * 1.045 / 1.025" fmt="usd" digits={2} />.
+
+**Step 2: compare outcomes.** If the euro falls 10%, unhedged revenue converts to <Calc expr="1000 * 1.08 * 0.9" fmt="usd" digits={2} />; if it rises 10%, to <Calc expr="1000 * 1.08 * 1.1" fmt="usd" digits={2} />. Hedged, it is the forward amount either way.
+
+**Step 3: the cost.** The hedge locks in <Calc expr="1.045 / 1.025 - 1" fmt="pct" digits={2} /> *more* than today's spot, because dollar rates are above euro rates. If euro rates were higher, the forward would sit below spot and the hedge would lock in less. The cost or benefit of hedging is the interest-rate gap, set by covered parity, not a fee. What the hedge removes is the spread of outcomes, in both directions.
+
+**Why a company hedges.** Prices in each country are set in local currency and can't be changed every week, while many costs are in dollars, so a currency swing passes straight into gross margin until prices are reset. Hedging buys time. <Verify note="Apple's 10-K (Item 7A and the financial instruments note) describes hedging a portion of forecasted foreign-currency revenue and inventory purchases with forwards and options, generally for up to 12 months, and using cross-currency swaps on foreign-currency term debt. Check the FY2026 10-K.">Apple's filings describe hedging part of its forecast foreign-currency revenue with forwards and options, generally up to a year ahead, and hedging its foreign-currency bonds with cross-currency swaps.</Verify>
+
+</WorkedExample>
+
+<KeyTakeaways>
+
+- Day to day, exchange rates are driven mostly by capital flows, and interest-rate gaps are the most direct pull on capital: a relative rate hike tends to strengthen a currency immediately.
+- Covered interest parity, enforced by arbitrage, sets the forward rate from the spot rate and the rate gap: $$F_T = S\,[(1+i_{\text{quote}})/(1+i_{\text{base}})]^T$$. A fully hedged foreign deposit earns about the home rate.
+- Uncovered parity, a theory about expectations, says the high-rate currency should then depreciate by the rate gap. In the data it often doesn't, which is what carry trades earn, at the price of rare, correlated crashes.
+- The dollar's reserve role means US rates set global financial conditions and the dollar tends to rise in panics.
+- A trade deficit is saving minus investment with the sign flipped: $$NX = S - I$$. It is matched by a capital inflow of the same size.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "One-year rates are 5% on dollars and 2% on euros. What does uncovered interest parity predict for the dollar over the next year?",
+      options: [
+        { text: "It weakens against the euro by about 3%", correct: true, why: "For unhedged dollar deposits to earn no more in expectation than euro deposits, the dollar must be expected to lose about the 3-point rate gap. That is also what the forward rate shows." },
+        { text: "It strengthens by about 3%, because higher rates attract capital", why: "The rate rise strengthens the currency when it happens. After that, parity says it is expected to drift down by the rate gap." },
+        { text: "It stays where it is, because the forward rate equals the spot rate", why: "Covered parity puts the forward rate below spot for the higher-rate currency, not equal to it." },
+      ],
+    },
+    {
+      prompt: "When does a yen-funded carry trade into dollars lose money over a year?",
+      options: [
+        { text: "When the dollar ends the year below today's one-year forward rate", correct: true, why: "The trade earns the rate gap and loses whatever the dollar falls. Its breakeven is a fall equal to the gap, which by covered parity is exactly the forward rate." },
+        { text: "Whenever the dollar falls at all against the yen", why: "The rate gap cushions small falls. The trade loses only if the dollar falls by more than the gap." },
+        { text: "When US interest rates rise", why: "Higher dollar rates increase the carry earned. The risk is the exchange rate, not the dollar rate." },
+      ],
+    },
+    {
+      prompt: "A country's investment exceeds its national saving. Which must be true?",
+      options: [
+        { text: "It runs a current-account deficit financed by capital inflows from abroad", correct: true, why: "From the national accounts, NX = S − I. If investment exceeds saving, net exports are negative, and the gap is financed by foreigners lending or buying assets." },
+        { text: "Its currency must be falling", why: "The identity says nothing about the exchange rate's direction. Capital inflows can even strengthen the currency." },
+        { text: "Its government must be running a budget deficit", why: "National saving includes private saving. A budget deficit is one way saving can fall short, but not the only one." },
+      ],
+    },
+  ]}
+/>

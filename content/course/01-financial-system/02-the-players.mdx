@@ -1,0 +1,156 @@
+---
+id: the-players
+title: The players
+description: Households, companies, governments, banks, central banks, insurers, pension funds, endowments, sovereign wealth funds and family offices, described by what each has, needs, optimizes for, and buys and sells.
+estimatedMinutes: 12
+order: 2
+---
+
+A university endowment and a company pension fund are offered a stake in the same private equity fund. Their money would be locked up for about ten years, and the fund's pitch is a return a few percentage points a year above public stocks. The endowment commits; the pension fund declines. Both can be right, because they are solving different problems.
+
+To predict what any player in the financial system will do, you need four facts about it: what it has, what it needs, what it is trying to maximize, and what constrains it. This lesson gives you those facts for the ten players you'll meet throughout the course, and a map of how they connect.
+
+## Four questions for every player
+
+In [Why finance exists](/learn/financial-system/why-finance-exists) you saw the system as a network that moves capital from savers to users. Every node in it answers the same four questions:
+
+1. **What does it have?** Income, savings, a banking license, the power to tax.
+2. **What does it need?** Cash on a known date, protection against a loss, growth above inflation.
+3. **What does it optimize for, under which constraints?** Profit, a fully funded pension plan, stable prices; within rules, cash needs and the largest loss it can survive.
+4. **What does it buy and sell?** Every player buys some claims and sells others. A bank sells deposits and buys loans.
+
+<EngineersLens title="Every player is an optimizer with constraints">
+
+Treat each institution as a solver: maximize an objective subject to constraints. A pension fund maximizes the chance of paying every pension within its sponsor's budget; a bank maximizes return on equity subject to capital rules. When two institutions reach opposite decisions about the same asset, they usually don't disagree about the asset. They have different objective functions or constraints, so the same input gives a different optimum.
+
+The analogy breaks in one place. Institutions don't optimize; the people running them do, and their pay may not match the institution's goal. A pension fund's horizon is decades, while its staff may be judged on this year's return. The [next lesson](/learn/financial-system/asset-management-chain) follows that gap between an owner's goal and a manager's pay.
+
+</EngineersLens>
+
+## The end points: households, companies, governments
+
+These three are where money starts and ends. Everyone else stands in between.
+
+**Households** have labor income and, over a working life, savings. They need to smooth spending across a lifetime: borrow when young, save in middle age, spend down in retirement. They optimize for lifetime security, constrained by income, risk tolerance and how soon they may need cash. They buy deposits, fund shares, insurance and pension promises; they sell their labor and, when they borrow, promises to repay. Most of the money that pension funds, insurers and funds manage is, in the end, household savings.
+
+**Companies** have projects and the cash flows of their existing businesses. They need outside capital when their good projects cost more than the cash they generate. A company optimizes for long-run value per share, subject to staying solvent and keeping access to credit. It sells products and claims on itself: shares, and <Term id="bond">bonds</Term> that promise fixed payments of interest and principal. Young, fast-growing companies are net users of capital; mature ones can be net savers, as Apple is below.
+
+**Governments** have the power to tax. They need to fund the gap between spending and revenue and to refinance debt as it comes due, and they optimize for doing so reliably and cheaply, within political limits. They sell bills, notes and bonds at regular auctions and buy little. A government that borrows in its own currency can tax, and through its central bank create, that currency, so its debt is treated as close to free of default risk: the benchmark every other borrower is priced against.
+
+## Banks and central banks
+
+A <Term>commercial bank</Term> has deposits, a banking license and a thin layer of shareholders' money. It sells deposits, payments and credit lines; it buys loans and government bonds; it earns the spread between the two rates. It optimizes for return on equity, which pulls it toward <Term>leverage</Term>: funding as many assets as possible with borrowed money rather than its owners' money. Regulators push back with a <Term>capital requirement</Term>, a minimum amount of equity per dollar of risky assets, and with liquidity rules.
+
+Leverage cuts both ways. Suppose a bank has $100 of loans funded by $92 of deposits and $8 of equity (illustrative numbers). If borrowers fail to repay 4% of the loans, the shareholders absorb the whole $4 loss: equity falls by <Calc expr="4 / 8" fmt="pct" digits={0} />. A loss of more than 8% would leave the bank owing depositors more than its loans are worth.
+
+Banks also carry the risk of the <Term>maturity transformation</Term> you met in Lesson 1: deposits can leave today, while loans repay over years. If depositors fear losses and withdraw at once, even a sound bank may have to sell loans at a loss or stop paying: a bank run. <Term>Deposit insurance</Term> removes most depositors' reason to run. <Verify note="FDIC standard deposit insurance amount: $250,000 per depositor, per insured bank, per ownership category; check fdic.gov">In the US, the FDIC insures deposits up to $250,000 per depositor, per bank, for each ownership category.</Verify>
+
+A <Term>central bank</Term> has something no one else has: the power to create money, in the form of currency and the reserves banks hold with it. It doesn't maximize profit; it pursues a mandate set by law, such as <Verify note="The Federal Reserve's statutory goals of maximum employment, stable prices and moderate long-term interest rates (Federal Reserve Act, section 2A); check federalreserve.gov">the Federal Reserve's goals of maximum employment and stable prices</Verify>. Its main tool is the short-term interest rate. It buys government bonds and lends to banks against collateral, paying with reserves. In a panic it acts as <Term>lender of last resort</Term> to sound banks that can't borrow elsewhere, the backstop that makes maturity transformation survivable. [Module 6](/learn/macro-rates) follows its decisions into every price.
+
+## Long-horizon investors
+
+Five players exist mainly to hold assets for a long time. What separates them is the shape of what they owe.
+
+An <Term>insurer</Term> sells policies: it collects premiums now and pays claims later. It optimizes for underwriting profit plus the return on investing premiums until claims come due, under solvency rules that require assets to cover expected claims with a margin. A life insurer's obligations are long and predictable, so it buys long-dated bonds whose payments line up with them. A property insurer's are short and lumpy (one hurricane), so it holds shorter, more liquid assets.
+
+A <Term>pension fund</Term> pays retirement income. In a <Term>defined-benefit plan</Term> the employer promises a set pension and bears the investment risk; in a <Term>defined-contribution plan</Term>, such as a US 401(k), each employee owns an account and bears it. A defined-benefit fund tracks its <Term>funded ratio</Term>: assets divided by the present value of the pensions it owes. Pensions decades away are very sensitive to the discount rate. A pension of $1,000 due in 25 years is worth <Calc expr="1000 / (1 + 5%)^25" fmt="usd" digits={2} /> today at a 5% discount rate and <Calc expr="1000 / (1 + 4%)^25" fmt="usd" digits={2} /> at 4%: a one-point fall in rates raises the liability by <Calc expr="(1.05 / 1.04)^25 - 1" fmt="pct" digits={0} /> without any promise changing. So pension funds buy long bonds, which gain when rates fall, plus equities and private funds for growth.
+
+An <Term>endowment</Term> is a pool of gifts that supports a university, hospital or foundation, in principle forever. It optimizes for steady spending today without shrinking the pool's real value for future generations, and its constraint is a spending rule: pay out a set share of the pool each year. If it spends 5% at the start of each year and inflation is 2.5% (both assumptions), it keeps its real value only if
+
+$$
+(1 - 0.05)(1 + i) = 1.025 \quad\Rightarrow\quad i = \frac{1.025}{0.95} - 1
+$$
+
+a nominal return of <Calc expr="1.025 / 0.95 - 1" fmt="pct" digits={2} /> a year, every year. Perpetual life and no fixed payment dates let an endowment lock money up for a decade in pursuit of that return. That is why it commits to the private equity fund in the opening example, while the pension fund, with pensions due every month, may not. <Verify note="The 'endowment model' of heavy allocations to private equity, venture capital and hedge funds, associated with Yale's investment office under David Swensen">Some US universities built portfolios heavy in private equity, venture capital and hedge funds, an approach known as the endowment model.</Verify>
+
+A <Term>sovereign wealth fund</Term> invests a state's savings, usually from commodity exports or large foreign-currency reserves. It optimizes for long-run real return, often with a second goal: turning a resource that will run out into a diversified portfolio, or keeping a windfall from overheating the domestic economy. <Verify note="Norway's Government Pension Fund Global invests the state's petroleum revenue in equities, fixed income and real estate outside Norway; check nbim.no">Norway's fund, for example, invests the state's oil revenue in stocks, bonds and real estate outside Norway.</Verify> They buy global equities, bonds and private assets.
+
+A <Term>family office</Term> manages one wealthy family's money. It optimizes for whatever the family wants: preserving wealth across generations, funding its spending, minimizing tax. With no outside clients, it has the fewest constraints of any player here and can buy almost anything, from Treasury bills to direct stakes in private companies, like the private note in [Lesson 1](/learn/financial-system/why-finance-exists).
+
+## The map
+
+<Figure caption="The players as savers, intermediaries and users. Savers lend or invest through banks, insurers, pension funds and asset managers, or buy securities directly; the central bank stands behind the banks. Many players sit on both sides at different times." alt="Diagram. On the left, savers, who have money now: households, cash-rich companies, sovereign wealth funds, endowments and family offices. On the right, users, who need money now: companies, homebuyers, governments and startups. In the middle, three intermediaries, each with arrows in from the savers and out to the users: asset managers (fund shares in, securities out), insurers and pension funds (sell promises, buy assets) and banks (deposits in, loans out). Below the banks, the central bank, which sets rates and backstops banks, with a dashed arrow up to the banks. Across the top, an arrow from savers to users labeled markets: savers buy stocks and bonds directly.">
+  <PlayersMap />
+</Figure>
+
+| Player | Optimizes for | Main constraint | Buys | Sells |
+| --- | --- | --- | --- | --- |
+| Household | lifetime security | income, need for cash | deposits, funds, policies | labor, promises to repay |
+| Company | value per share | solvency, access to credit | equipment, labor, securities | products, shares, bonds |
+| Government | cheap, reliable funding | politics, market appetite | little | bills, notes, bonds |
+| Commercial bank | return on equity | capital and liquidity rules | loans, government bonds | deposits, credit |
+| Central bank | its legal mandate | law, credibility | government bonds, secured loans | reserves, currency |
+| Insurer | underwriting and investment profit | solvency rules | bonds matched to claims | policies |
+| Pension fund | funded ratio | fixed payouts | long bonds, equities, private funds | pension promises |
+| Endowment | spending without real loss | spending rule | equities, private funds | little |
+| Sovereign wealth fund | long-run real return | politics, transparency | global assets | little |
+| Family office | the family's goals | few | almost anything | little |
+
+## Apple: a company that lends more than it borrows
+
+Companies are supposed to use capital. Apple shows that a mature, very profitable one can be a net saver instead.
+
+<WorkedExample title="Apple's cash, securities and debt, FY2024 to FY2026">
+
+**Step 1: what Apple holds and owes.** Its balance sheet splits financial assets into cash, marketable securities due within a year, and longer-dated securities. Its debt is commercial paper (short-term IOUs that come due within months) plus term debt, mostly bonds.
+
+<StatementTable
+  caption="Apple's cash, marketable securities and debt at fiscal year end"
+  periods={["FY2026", "FY2025", "FY2024"]}
+  rows={[
+    { label: "Cash and cash equivalents", expr: "cash.{p}" },
+    { label: "Current marketable securities", expr: "securitiesCurrent.{p}" },
+    { label: "Non-current marketable securities", expr: "securitiesNoncurrent.{p}" },
+    { label: "Cash and securities", expr: "cash.{p} + securitiesCurrent.{p} + securitiesNoncurrent.{p}", bold: true },
+    { label: "Commercial paper", expr: "commercialPaper.{p}" },
+    { label: "Term debt, current", expr: "termDebtCurrent.{p}" },
+    { label: "Term debt, non-current", expr: "termDebtNoncurrent.{p}" },
+    { label: "Total debt", expr: "commercialPaper.{p} + termDebtCurrent.{p} + termDebtNoncurrent.{p}", bold: true },
+    { label: "Net cash (cash and securities less debt)", expr: "cash.{p} + securitiesCurrent.{p} + securitiesNoncurrent.{p} - commercialPaper.{p} - termDebtCurrent.{p} - termDebtNoncurrent.{p}", bold: true },
+  ]}
+/>
+
+**Step 2: the net position.** At the end of fiscal 2026, Apple held <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026" fmt="usd-b" /> of cash and marketable securities, <Calc expr="(cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026) / totalAssets.FY2026" fmt="pct" digits={0} /> of its total assets of <Apple k="totalAssets.FY2026" />. Against that it owed <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" />. Its net cash was <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026" fmt="usd-b" />, up from <Calc expr="cash.FY2025 + securitiesCurrent.FY2025 + securitiesNoncurrent.FY2025 - commercialPaper.FY2025 - termDebtCurrent.FY2025 - termDebtNoncurrent.FY2025" fmt="usd-b" /> a year earlier (and <Calc expr="cash.FY2024 + securitiesCurrent.FY2024 + securitiesNoncurrent.FY2024 - commercialPaper.FY2024 - termDebtCurrent.FY2024 - termDebtNoncurrent.FY2024" fmt="usd-b" /> at the end of fiscal 2024), mostly because its debt fell by <Calc expr="commercialPaper.FY2025 + termDebtCurrent.FY2025 + termDebtNoncurrent.FY2025 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026" fmt="usd-b" /> as bonds and commercial paper came due and were repaid.
+
+**Step 3: what it means.** <Verify note="Composition of Apple's marketable securities (mainly U.S. Treasury securities, corporate debt and other fixed-income securities); check the financial instruments note in Apple's FY2026 10-K">Most of Apple's marketable securities are bonds issued by governments and other companies.</Verify> So Apple sits on both sides of the map: a user of capital when it sells its own bonds, and a saver when it buys other issuers' bonds. Net, it lends more than it borrows. Cash-rich companies often hold both sides because debt is cheap for a borrower of their quality; [Module 4](/learn/valuation) shows how debt changes a company's cost of capital.
+
+</WorkedExample>
+
+<KeyTakeaways>
+
+- Describe every player by what it has, what it needs, what it optimizes for under which constraints, and what it buys and sells. Opposite decisions about the same asset usually come from different objectives or constraints, not different views.
+- Households, companies and governments are the end points; banks, insurers, pension funds and asset managers stand between them; the central bank stands behind the banks.
+- Banks earn a spread on borrowed money, so leverage magnifies their losses; capital requirements, deposit insurance and the lender of last resort exist to contain that.
+- The shape of a player's obligations sets what it can hold: fixed, dated payments push pension funds and life insurers toward matching bonds, while perpetual endowments can lock money away for years.
+- Apple is a corporate net saver: its cash and marketable securities exceed its debt, so it lends to the system more than it borrows from it.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "Why can a university endowment commit to a fund that locks money up for ten years more easily than a defined-benefit pension fund can?",
+      options: [
+        { text: "Its obligations are perpetual and flexible, while the pension fund must pay set amounts on set dates", correct: true, why: "An endowment can trim spending in a bad year and has no fixed payment schedule, so it can wait. A pension fund owes specific pensions every month and must keep enough liquid assets to pay them." },
+        { text: "Endowments are guaranteed a higher return on every asset they hold", why: "Nobody is guaranteed a return. The difference is the shape of what each owes, not the return on offer." },
+        { text: "Pension funds are not allowed to invest in private funds", why: "Many pension funds do invest in private equity and venture capital. Their fixed payouts limit how much they can lock up, but nothing bans it." },
+      ],
+    },
+    {
+      prompt: "A bank funds $200 of loans with $184 of deposits and $16 of equity. Borrowers default on loans worth 3% of the book, and nothing is recovered. What happens to the bank's equity?",
+      options: [
+        { text: "It falls by 37.5%", correct: true, why: "The loss is 3% of $200, or $6, and it falls entirely on the shareholders: $6 / $16 = 37.5%. Depositors are paid before shareholders, so equity absorbs the first losses." },
+        { text: "It falls by 3%, the same as the loans", why: "That ignores leverage. The bank's equity is only 8% of its assets, so a 3% loss on assets is a much larger share of equity." },
+        { text: "It is unchanged, because depositors absorb the loss", why: "Depositors are owed a fixed amount and are paid first. Shareholders absorb losses until their equity is gone." },
+      ],
+    },
+    {
+      prompt: "Long-term interest rates fall by one percentage point. A defined-benefit pension fund holds mostly stocks, which happen not to move. What happens to its funded ratio?",
+      options: [
+        { text: "It falls, because the present value of its pension obligations rises", correct: true, why: "The pensions are discounted at a lower rate, so the liability grows while the assets stay put. That is why pension funds hold long bonds, which rise in value when rates fall." },
+        { text: "It rises, because lower rates make borrowing cheaper for the sponsor", why: "Cheaper borrowing doesn't change the ratio of the fund's assets to its liabilities. The liability side is what moved." },
+        { text: "It doesn't change, because no pension promise changed", why: "The promises are the same in dollars, but their present value depends on the discount rate. A lower rate makes the same future dollars worth more today." },
+      ],
+    },
+  ]}
+/>

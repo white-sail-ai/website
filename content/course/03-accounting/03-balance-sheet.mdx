@@ -1,0 +1,221 @@
+---
+id: balance-sheet
+title: The balance sheet
+description: What a company owns, what it owes and what is left for shareholders, read through Apple's balance sheet, covering working capital, PP&E and depreciation, intangibles and goodwill, debt and equity.
+estimatedMinutes: 16
+order: 3
+---
+
+A credit analyst at a bond fund is deciding whether to buy more of Apple's bonds. Apple's balance sheet at the end of fiscal 2026 shows <Apple k="totalLiabilities.FY2026" /> of liabilities against <Apple k="equity.FY2026" /> of shareholders' equity: liabilities <Calc expr="totalLiabilities.FY2026 / equity.FY2026" fmt="x" /> the size of equity. At most companies that ratio would be a warning. Whether it is one here depends on three things: what the liabilities are, what the assets are, and why the equity is so small.
+
+This lesson shows you how to read a balance sheet line by line, and uses Apple's to answer all three questions. Along the way you'll see why a company can run with negative working capital on purpose, why most of what makes Apple valuable isn't on its balance sheet at all, and why a very profitable company can report negative retained earnings.
+
+## What a balance sheet shows
+
+The <Term>balance sheet</Term> is a company's state at one date, the last day of a fiscal year or quarter: every asset, every liability, and the equity left over. As [Lesson 1](/learn/accounting/double-entry) showed, assets equal liabilities plus equity to the dollar.
+
+Both sides are sorted. Assets split into <Term id="current-asset">current assets</Term>, expected to turn into cash or be used up within a year (or one operating cycle, if that's longer), and non-current assets, which serve for longer. Liabilities split the same way into <Term id="current-liability">current liabilities</Term>, due within a year, and non-current ones. US companies list assets from the most liquid down. Here is the hypothetical Bitwise from Lesson 1, at the end of its first month:
+
+| Assets | | Liabilities and equity | |
+| --- | --- | --- | --- |
+| Cash | 75,000 | Accounts payable | 18,000 |
+| Accounts receivable | 5,000 | **Current liabilities** | **18,000** |
+| Inventory | 6,000 | Bank loan, due in three years | 20,000 |
+| **Current assets** | **86,000** | **Total liabilities** | **38,000** |
+| Equipment, at cost | 12,000 | Paid-in capital | 50,000 |
+| Less accumulated depreciation | −500 | Retained earnings | 9,500 |
+| **Total assets** | **97,500** | **Total liabilities and equity** | **97,500** |
+
+Apple's has the same shape, with more lines and larger numbers. In the table below, one row, other non-current assets, is computed as the remainder so that each column adds up to the reported total.
+
+<StatementTable
+  caption="Apple's balance sheet at each fiscal year end"
+  periods={["FY2026", "FY2025", "FY2024"]}
+  rows={[
+    { label: "Cash and cash equivalents", expr: "cash.{p}", indent: 1 },
+    { label: "Marketable securities, current", expr: "securitiesCurrent.{p}", indent: 1 },
+    { label: "Accounts receivable, net", expr: "receivables.{p}", indent: 1 },
+    { label: "Vendor non-trade receivables", expr: "vendorReceivables.{p}", indent: 1 },
+    { label: "Inventories", expr: "inventory.{p}", indent: 1 },
+    { label: "Other current assets", expr: "otherCurrentAssets.{p}", indent: 1 },
+    { label: "Total current assets", expr: "currentAssets.{p}", bold: true },
+    { label: "Marketable securities, non-current", expr: "securitiesNoncurrent.{p}", indent: 1 },
+    { label: "Property, plant and equipment, net", expr: "ppe.{p}", indent: 1 },
+    { label: "Other non-current assets (remainder)", expr: "totalAssets.{p} - currentAssets.{p} - securitiesNoncurrent.{p} - ppe.{p}", indent: 1 },
+    { label: "Total assets", expr: "totalAssets.{p}", bold: true },
+    { label: "Accounts payable", expr: "payables.{p}", indent: 1 },
+    { label: "Other current liabilities", expr: "otherCurrentLiabilities.{p}", indent: 1 },
+    { label: "Deferred revenue", expr: "deferredRevenue.{p}", indent: 1 },
+    { label: "Commercial paper", expr: "commercialPaper.{p}", indent: 1 },
+    { label: "Term debt, current", expr: "termDebtCurrent.{p}", indent: 1 },
+    { label: "Total current liabilities", expr: "currentLiabilities.{p}", bold: true },
+    { label: "Term debt, non-current", expr: "termDebtNoncurrent.{p}", indent: 1 },
+    { label: "Other non-current liabilities", expr: "otherNoncurrentLiabilities.{p}", indent: 1 },
+    { label: "Total liabilities", expr: "totalLiabilities.{p}", bold: true },
+    { label: "Common stock and additional paid-in capital", expr: "commonStockApic.{p}", indent: 1 },
+    { label: "Retained earnings/(accumulated deficit)", expr: "retainedEarnings.{p}", indent: 1 },
+    { label: "Accumulated other comprehensive loss", expr: "aoci.{p}", indent: 1 },
+    { label: "Total shareholders' equity", expr: "equity.{p}", bold: true },
+    { label: "Total liabilities and shareholders' equity", expr: "liabilitiesAndEquity.{p}", bold: true },
+  ]}
+/>
+
+<Figure caption="Apple's balance sheet at the end of fiscal 2026, drawn to scale. Equity, in amber, funds a little over a quarter of the assets; operating liabilities fund more than debt does." alt="Diagram of two equal-height stacked columns, drawn to scale, for Apple at the end of fiscal 2026. The left column, assets, is split into current assets (cash and current securities, receivables of both kinds, and inventory with other current assets) and non-current assets (non-current securities, net property, plant and equipment, and other non-current assets). The right column, liabilities and equity, is split into accounts payable, other current liabilities, debt of all maturities, other non-current liabilities and, at the bottom, shareholders' equity, highlighted, which is a little over a quarter of the column. Each segment is labeled with its value.">
+  <AppleBalanceSheetBars />
+</Figure>
+
+## Current assets, current liabilities and working capital
+
+The current lines are the ones that turn over within the year:
+
+- **Cash and cash equivalents**: cash plus investments so short and safe they're as good as cash. **Marketable securities** are investments that can be sold readily, such as government and corporate bonds, split into current and non-current by when they mature.
+- <Term id="accounts-receivable">Accounts receivable</Term>: money customers owe for goods already delivered, shown net of an allowance for those expected not to pay.
+- <Term>Inventory</Term>: goods and parts not yet sold, at cost.
+- <Term id="accounts-payable">Accounts payable</Term>: money owed to suppliers for goods and services already received.
+- **Other current liabilities**: accrued expenses, wages and taxes owed, and similar obligations. <Term>Deferred revenue</Term> is cash received for goods or services not yet delivered ([Lesson 2](/learn/accounting/income-statement)).
+- **Short-term debt**: <Verify note="Commercial paper: short-term unsecured promissory notes, typically with maturities of up to 270 days in the US; check an SEC or Federal Reserve explainer">commercial paper, short-term unsecured notes sold to money-market investors</Verify>, and the part of long-term debt due within a year.
+
+<Term>Working capital</Term> is current assets minus current liabilities, and the <Term>current ratio</Term> is current assets divided by current liabilities. Textbooks read a ratio below 1 as a warning that a company may struggle to pay its bills. Apple's working capital was <Calc expr="currentAssets.FY2024 - currentLiabilities.FY2024" fmt="usd-b" /> at the end of fiscal 2024, <Calc expr="currentAssets.FY2025 - currentLiabilities.FY2025" fmt="usd-b" /> in fiscal 2025 and <Calc expr="currentAssets.FY2026 - currentLiabilities.FY2026" fmt="usd-b" /> in fiscal 2026; its current ratio went from <Calc expr="currentAssets.FY2024 / currentLiabilities.FY2024" fmt="num" digits={2} /> to <Calc expr="currentAssets.FY2026 / currentLiabilities.FY2026" fmt="num" digits={2} />. That isn't a liquidity problem. Apple holds most of its securities as non-current, so they don't count here, and most of its current liabilities come from running the business rather than from borrowing.
+
+Analysts therefore separate the two. Operating working capital leaves out cash, marketable securities and debt, and keeps the current assets and liabilities that operations create. That is where the business model shows.
+
+## Negative working capital as a business model
+
+Measure each operating item in days of the flow that drives it:
+
+$$
+\text{DSO} = \frac{\text{Receivables}}{\text{Revenue}} \times 365, \qquad \text{DIO} = \frac{\text{Inventory}}{\text{COGS}} \times 365, \qquad \text{DPO} = \frac{\text{Payables}}{\text{COGS}} \times 365
+$$
+
+Days sales outstanding (DSO) is how long customers take to pay; days inventory outstanding (DIO), how long goods sit before they sell; days payables outstanding (DPO), how long the company takes to pay its suppliers. The <Term>cash conversion cycle</Term> is DIO + DSO − DPO: roughly, the number of days between paying for goods and being paid for them. When it's negative, the company collects from customers before it pays suppliers, and the suppliers' money funds the business.
+
+<Figure caption="Two hypothetical cash conversion cycles. The manufacturer pays its supplier 120 days before its customer pays it; the negative-cycle business collects 70 days before it pays." alt="Diagram of two timelines over 150 days, both hypothetical. The manufacturer buys parts on day 0, pays its supplier on day 30, sells on day 90 and collects on day 150; the 120 days from paying to collecting are shaded as its cash tied up. The negative-cycle company buys parts on day 0, sells on day 20, collects on day 50 and pays its supplier on day 120; the 70 days from collecting to paying are shaded as cash it holds.">
+  <CashCycleTimelines />
+</Figure>
+
+<Derivation title="Why growth consumes or releases cash">
+
+Invert the definitions. With revenue $$R$$ and cost of goods sold $$cR$$, where $$c$$ is the cost ratio, the three operating items add up to
+
+$$
+\text{OWC} = \text{Receivables} + \text{Inventory} - \text{Payables} = \frac{R}{365}\Big[\text{DSO} + c\,(\text{DIO} - \text{DPO})\Big]
+$$
+
+If the days and $$c$$ stay fixed, OWC is proportional to revenue. When revenue grows by $$\Delta R$$:
+
+$$
+\Delta\text{OWC} = \frac{\Delta R}{365}\Big[\text{DSO} + c\,(\text{DIO} - \text{DPO})\Big]
+$$
+
+A rise in operating working capital absorbs cash ([Lesson 4](/learn/accounting/cash-flow-statement) derives the sign). If the bracket is positive, growth consumes cash: each extra dollar of sales ties up more in receivables and inventory than suppliers finance. If it is negative, growth releases cash.
+
+Take the two companies in the figure, each with a cost ratio of 0.6 (an assumption), and add $1,000,000 of annual revenue. The manufacturer (DSO 60, DIO 90, DPO 30) must find <Calc expr="1000000 / 365 * (60 + 0.6 * (90 - 30))" fmt="usd" /> of extra working capital. The negative-cycle company (DSO 30, DIO 20, DPO 120) frees up <Calc expr="-1000000 / 365 * (30 + 0.6 * (20 - 120))" fmt="usd" />. The first must raise money to grow; the second is paid to grow.
+
+</Derivation>
+
+<WorkedExample title="Apple's working capital">
+
+**Step 1: days.** From Apple's fiscal 2026 year-end balances, DSO was <Calc expr="receivables.FY2026 / revenue.FY2026 * 365" fmt="num" digits={0} /> days, DIO <Calc expr="inventory.FY2026 / costOfSales.FY2026 * 365" fmt="num" digits={0} /> days and DPO <Calc expr="payables.FY2026 / costOfSales.FY2026 * 365" fmt="num" digits={0} /> days, a cash conversion cycle of about <Calc expr="(receivables.FY2026 / revenue.FY2026 + inventory.FY2026 / costOfSales.FY2026 - payables.FY2026 / costOfSales.FY2026) * 365" fmt="num" digits={0} /> days. Year-end balances can be unrepresentative of the whole year, so treat these as rough.
+
+**Step 2: the caveat.** Apple also carries <Apple k="vendorReceivables.FY2026" /> of vendor non-trade receivables. <Verify note="Apple 10-K, Note on concentrations / vendor non-trade receivables: Apple sells components to its manufacturing vendors, who assemble final products and sell them back to Apple">These arise because Apple buys components and sells them on to the contract manufacturers that assemble its products.</Verify> They come from the same supply chain as the payables and offset part of the float the payables provide, so a careful analyst counts them.
+
+**Step 3: the broad measure.** Leave out cash, securities and debt, and count every other current asset and liability, vendor receivables included. Apple's operating working capital was <Calc expr="(currentAssets.FY2024 - cash.FY2024 - securitiesCurrent.FY2024) - (currentLiabilities.FY2024 - commercialPaper.FY2024 - termDebtCurrent.FY2024)" fmt="usd-b" /> at the end of fiscal 2024, <Calc expr="(currentAssets.FY2025 - cash.FY2025 - securitiesCurrent.FY2025) - (currentLiabilities.FY2025 - commercialPaper.FY2025 - termDebtCurrent.FY2025)" fmt="usd-b" /> in fiscal 2025 and <Calc expr="(currentAssets.FY2026 - cash.FY2026 - securitiesCurrent.FY2026) - (currentLiabilities.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026)" fmt="usd-b" /> in fiscal 2026.
+
+**What it means.** Negative in all three years: Apple's suppliers and its other operating obligations fund all of its receivables, inventory and other operating assets, with tens of billions to spare. The cushion shrank over the two years, as receivables and inventory grew faster than payables and other current liabilities fell. Inventory alone went from <Apple k="inventory.FY2025" /> to <Apple k="inventory.FY2026" /> in fiscal 2026, so that year working capital absorbed cash rather than releasing it, as [Lesson 4](/learn/accounting/cash-flow-statement) shows. A negative cycle releases cash with growth only while the days hold steady.
+
+</WorkedExample>
+
+## PP&E and depreciation
+
+<Term id="property-plant-and-equipment">Property, plant and equipment</Term> (PP&E) is a company's long-lived physical assets: land, buildings, machinery, data centers, computers, store fit-outs. Buying one is a <Term>capital expenditure</Term>, or capex. The cost is recorded as an asset, not an expense, because the asset will serve for years; it reaches the income statement gradually, as <Term>depreciation</Term>. The simplest method is straight-line:
+
+$$
+\text{Annual depreciation} = \frac{\text{Cost} - \text{Salvage value}}{\text{Useful life}}
+$$
+
+Bitwise's $12,000 of equipment, with no salvage value and a 24-month life, depreciates by $500 a month. PP&E is carried at cost minus accumulated depreciation, its net book value: $11,500 after one month, $6,000 after twelve, zero after twenty-four, even if the machine is still running. Land isn't depreciated, because it doesn't wear out. Accelerated methods charge more depreciation early in an asset's life and less later; the total is the same and only the timing changes.
+
+Book value is a cost-based number, not a market value. A fully depreciated machine still in use, or a building bought decades ago, is carried far below what it would fetch. Apple's net PP&E was <Apple k="ppe.FY2026" /> at the end of fiscal 2026, only <Calc expr="ppe.FY2026 / totalAssets.FY2026" fmt="pct" /> of its total assets: a small physical base for a company with <Apple k="revenue.FY2026" /> of annual sales.
+
+<EngineersLens title="Depreciation is amortized analysis">
+
+A dynamic array occasionally pays for an expensive resize, yet over many appends each append costs O(1): the resize is spread across the operations that benefit from it. Capex is the resize, a lumpy cash outlay. Depreciation is its amortized cost, charged evenly to the periods that use the asset, so that each period's income statement shows what operating in that period really cost. The cash flow statement shows the actual, lumpy cost in the year it was paid. Neither view is wrong; they answer different questions.
+
+Where it breaks: an amortized bound is a theorem, and depreciation is an estimate. Management chooses the useful life and the salvage value. Assume a longer life and each year's expense falls and reported profit rises, with no change in the business, which is why a change in depreciation policy is a classic red flag. And nothing observed ties the schedule to reality: if the machine becomes obsolete early, the books find out only when the company writes the asset down.
+
+</EngineersLens>
+
+## Intangibles and goodwill
+
+<Term id="intangible-asset">Intangible assets</Term> are non-physical: patents, trademarks, software, licenses, customer relationships. Whether one appears on the balance sheet depends on how it was obtained. <Verify note="US GAAP: internally generated intangibles such as research and brand building are generally expensed (ASC 730, ASC 350); intangibles bought separately or in an acquisition are recognized at cost or acquisition-date fair value">An intangible bought from someone else, on its own or as part of an acquisition, is recorded as an asset. One built internally, through research or advertising, is mostly expensed as the money is spent.</Verify> A bought intangible with a finite life is then spread over that life by <Term>amortization</Term>, depreciation's counterpart for intangibles.
+
+That rule is why the most valuable things many companies own aren't on their balance sheets. Apple's brand, its software platforms and the engineering behind its chips were built, not bought, and their cost went through the income statement over the years as R&D and marketing.
+
+<Term>Goodwill</Term> appears only after an acquisition. It is the price paid minus the fair value of the identifiable net assets acquired: what the buyer paid for things it can't separately identify, such as a trained workforce or expected synergies. Suppose a company pays $900,000 for a business whose identifiable assets are worth $700,000 and whose liabilities are $200,000 (hypothetical numbers). It records goodwill of <Calc expr="900000 - (700000 - 200000)" fmt="usd" />. <Verify note="ASC 350: public companies do not amortize goodwill; they test it for impairment at least annually (private companies may elect to amortize it)">Under US GAAP, public companies don't amortize goodwill; they test it for impairment at least once a year and write it down if the acquired business is worth less than its carrying amount.</Verify> Large goodwill write-downs are how failed acquisitions eventually show up in the accounts. <Verify note="Apple's consolidated balance sheet has no separate goodwill or intangible asset lines; any such amounts are within other non-current assets">Apple's balance sheet has no separate line for either; whatever it has sits within other non-current assets.</Verify>
+
+## Debt
+
+Apple borrows in two ways that show on its balance sheet: commercial paper, and term debt, its bonds, split into the part due within a year and the rest. (Module 2 covers bonds as securities.) Its total debt was <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" /> at the end of fiscal 2026, down <Calc expr="1 - (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2024 + termDebtCurrent.FY2024 + termDebtNoncurrent.FY2024)" fmt="pct" /> from fiscal 2024, as Apple repaid more term debt than it issued. Against that it held <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026" fmt="usd-b" /> in cash and marketable securities, <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026)" fmt="usd-b" /> more than its debt.
+
+Not every debt-like obligation is labeled debt. <Verify note="ASC 842 (effective for US public companies from fiscal years beginning after December 15, 2018) puts most leases on the balance sheet as a right-of-use asset and a lease liability">Since 2019, US companies have recorded most leases on the balance sheet, as a right-of-use asset and a matching lease liability</Verify>, and many analysts add lease liabilities to debt when they measure leverage. Pensions, legal settlements and tax liabilities can also behave like debt. At Apple such items sit inside the "other" liability lines, so reading them means going to the footnotes, the subject of [Lesson 6](/learn/accounting/reading-a-10k).
+
+## Equity
+
+<Term id="shareholders-equity">Shareholders' equity</Term>, also called book value, has three parts at Apple:
+
+- **Common stock and additional paid-in capital**, or <Term id="paid-in-capital">paid-in capital</Term>: what shareholders paid the company for newly issued shares, plus the value of shares granted to employees as <Term>stock-based compensation</Term>, credited here as the expense is recorded.
+- <Term>Retained earnings</Term>: cumulative net income, minus dividends and, at Apple, the cost of the shares it buys back.
+- <Term id="accumulated-other-comprehensive-income">Accumulated other comprehensive income</Term> (AOCI): gains and losses that bypass the income statement, such as unrealized changes in the value of some securities and currency translation. Apple's is a loss of <Calc expr="-aoci.FY2026" fmt="usd-b" />.
+
+Companies that hold the shares they buy back, rather than retiring them, show a fourth line, treasury stock, as a negative number.
+
+<WorkedExample title="Why Apple's equity is so small">
+
+**Step 1: the proportions.** Equity funded <Calc expr="equity.FY2024 / totalAssets.FY2024" fmt="pct" /> of Apple's assets at the end of fiscal 2024 and <Calc expr="equity.FY2026 / totalAssets.FY2026" fmt="pct" /> at the end of fiscal 2026. Liabilities funded the rest.
+
+**Step 2: retained earnings.** Apple's retained earnings were <Apple k="retainedEarnings.FY2024" /> at the end of fiscal 2024 and <Apple k="retainedEarnings.FY2025" /> a year later: an accumulated deficit, in a year when Apple earned <Apple k="netIncome.FY2024" />. They turned positive, to <Apple k="retainedEarnings.FY2026" />, only at the end of fiscal 2026. A negative balance means that over the company's history, the amounts charged against retained earnings exceeded all the net income it had ever earned.
+
+**Step 3: where the earnings went.** Over fiscal 2024 to 2026 Apple earned <Calc expr="netIncome.FY2024 + netIncome.FY2025 + netIncome.FY2026" fmt="usd-b" /> and spent <Calc expr="dividendsPaid.FY2024 + dividendsPaid.FY2025 + dividendsPaid.FY2026 + buybacks.FY2024 + buybacks.FY2025 + buybacks.FY2026" fmt="usd-b" /> on dividends and buybacks: <Calc expr="(dividendsPaid.FY2024 + dividendsPaid.FY2025 + dividendsPaid.FY2026 + buybacks.FY2024 + buybacks.FY2025 + buybacks.FY2026) / (netIncome.FY2024 + netIncome.FY2025 + netIncome.FY2026)" fmt="pct" /> of its net income. In fiscal 2026 alone, net income of <Apple k="netIncome.FY2026" /> minus dividends paid of <Apple k="dividendsPaid.FY2026" /> and buybacks of <Apple k="buybacks.FY2026" /> leaves <Calc expr="netIncome.FY2026 - dividendsPaid.FY2026 - buybacks.FY2026" fmt="usd-b" />, close to the actual rise in retained earnings of <Calc expr="retainedEarnings.FY2026 - retainedEarnings.FY2025" fmt="usd-b" />. The numbers line up because <Verify note="Apple 10-K, consolidated statements of shareholders' equity: common stock repurchased, and common stock withheld for employee taxes on vested awards, are deducted from retained earnings">Apple deducts the cost of repurchased shares from retained earnings; most of the small gap is shares withheld to cover employees' taxes when their stock awards vest</Verify>.
+
+**What it means.** Apple's small equity is not a sign of weakness. It is the residue of paying out nearly everything it earns. Its assets are funded mostly by liabilities, and most of those come from operations, not borrowing: debt was <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / totalLiabilities.FY2026" fmt="pct" /> of total liabilities at the end of fiscal 2026. For the credit analyst in the opening, the useful comparisons are debt against cash and securities, and debt against the cash the business generates ([Lesson 4](/learn/accounting/cash-flow-statement)), not liabilities against book equity.
+
+</WorkedExample>
+
+<KeyTakeaways>
+
+- The balance sheet is the company's state at one date. Current items turn over within a year; non-current items serve longer. Assets always equal liabilities plus equity.
+- Operating working capital, which leaves out cash, securities and debt, shows the business model. When it's negative, suppliers and customers fund the company, and with stable days, growth releases cash instead of consuming it.
+- PP&E is carried at cost minus accumulated depreciation. Depreciation spreads capex over an estimated useful life, and the estimate is management's.
+- Bought intangibles and goodwill appear on the balance sheet; internally built ones, like Apple's brand, mostly don't. US GAAP tests goodwill for impairment instead of amortizing it.
+- Equity is paid-in capital plus retained earnings plus AOCI. Apple's is small because it has paid out nearly all its earnings in dividends and buybacks, not because the business is weak.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A company pays $500,000 for a business whose identifiable assets have a fair value of $450,000 and whose liabilities total $100,000. How much goodwill does it record?",
+      options: [
+        { text: "$150,000", correct: true, why: "Identifiable net assets are $450,000 − $100,000 = $350,000. Goodwill is the excess of the price over that: $500,000 − $350,000 = $150,000." },
+        { text: "$50,000", why: "This subtracts the assets but forgets that the buyer also takes on $100,000 of liabilities, which lowers the net assets it gets for its money." },
+        { text: "$500,000", why: "That's the whole price. Goodwill is only the part of the price not explained by identifiable net assets." },
+      ],
+    },
+    {
+      prompt: "A retailer is paid by customers at the register, holds inventory for 20 days and pays suppliers after 60 days. Next year its sales grow 25%, with the same days and margins. What happens to the cash tied up in its operating working capital?",
+      options: [
+        { text: "Working capital becomes more negative, releasing cash", correct: true, why: "Its cycle is 20 + 0 − 60 = −40 days, so payables exceed inventory and receivables. Scaling everything up by 25% makes the negative balance 25% larger: suppliers fund more of the business, which frees cash." },
+        { text: "Working capital grows with sales, absorbing cash", why: "That's true for a company with a positive cycle. Here payables are the biggest item, so growth adds more payables than inventory." },
+        { text: "Nothing changes, because the days are unchanged", why: "Fixed days keep the cycle the same length, but the balances scale with sales. A bigger negative balance means more supplier money in the business." },
+      ],
+    },
+    {
+      prompt: "A company has been profitable every year of its existence, yet its retained earnings are negative. Which explanation fits?",
+      options: [
+        { text: "Over its history it has charged more to retained earnings, through dividends and buybacks, than it has earned", correct: true, why: "Retained earnings are cumulative net income minus what is charged against them. A company that returns more than it earns, as Apple did for years by charging buybacks to retained earnings, ends up with an accumulated deficit despite steady profits." },
+        { text: "Its liabilities exceed its assets", why: "That would make total equity negative. Retained earnings are one part of equity; they can be negative while total equity stays positive, as Apple's did." },
+        { text: "Its losses are recorded in accumulated other comprehensive income", why: "AOCI holds gains and losses that bypass the income statement, such as some unrealized securities changes. It is a separate line and doesn't explain negative retained earnings at a profitable company." },
+      ],
+    },
+  ]}
+/>

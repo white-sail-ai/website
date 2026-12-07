@@ -1,0 +1,25 @@
+{
+  "title": "Spot the leak",
+  "estimatedMinutes": 20,
+  "intro": "A backtest is a claim about the past, and the most impressive ones are usually wrong. In this lab you audit one. The notebook builds a synthetic stock market in which, by construction, no strategy using only information available at the time can beat cash. Then it runs a hurried analyst's backtest of a simple rule, buying the companies with the fastest earnings growth, that reports a spectacular Sharpe ratio. Three bugs are planted in ordinary-looking pandas code: look-ahead bias, restated figures used as if they were known at the time, and survivorship bias. Find them before the notebook tells you, then fix them one at a time and watch the result fall to about zero. The last section connects the same leaks to AI models that were trained on text from after the decision date.",
+  "steps": [
+    "Download the notebook or open it in Colab, and run all cells. It needs no data files and finishes in well under a minute.",
+    "Read sections 1 and 2: how the market is built and which tables the analyst downloaded. Note why an honest backtest here should show a Sharpe ratio near zero.",
+    "Look at the analyst's result in section 3: annual return, Sharpe ratio, drawdown and the year-by-year returns. What makes it implausible?",
+    "Before opening any hint, list your suspects: for each one, the line of code and the information it might be leaking.",
+    "Open the hints one at a time, and revise your list after each.",
+    "Run the fixes in order and record the Sharpe ratio after each one. Which fix moved it most? Then compare with the **Each bug on its own** table: does the ranking change?",
+    "Read section 6 and try at least one exercise: the held-out period (exercise 2) or the missing lag (exercise 3)."
+  ],
+  "notebook": {
+    "file": "m09-spot-the-leak.ipynb",
+    "title": "Spot the leak",
+    "description": "A too-good backtest on a synthetic market where the right answer is known. Find the look-ahead and survivorship bugs, fix them one at a time, and measure what each was worth. Runs on Python 3.11 with numpy, pandas, matplotlib and scipy; all data is generated in the notebook from a fixed seed, so it needs no files or network.",
+    "data": []
+  },
+  "reflection": [
+    "Which bug had the biggest effect, and would you have caught it in a code review? What would have made it easier to catch?",
+    "How would you test whether an AI model's \"forecast\" was leaking information from after the decision date?",
+    "The leaks worked as well in the second half of the sample as in the first. What does that say about relying on a held-out period to validate a backtest?"
+  ]
+}

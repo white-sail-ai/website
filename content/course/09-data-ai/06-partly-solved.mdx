@@ -1,0 +1,166 @@
+---
+id: partly-solved
+title: What AI has partly solved
+description: Financial models, memo drafts, due-diligence workflows and comps selection, where AI tools help (speed, coverage, first drafts) and where they fail (numeric errors, plausible but wrong assumptions, stale data, peers chosen by name), with a checklist for verifying AI-generated analysis.
+estimatedMinutes: 11
+order: 6
+---
+
+A vice president at a mid-market private equity firm asks an AI tool to build a first-pass buyout model and draft the investment memo for a target company, working from the seller's data room. Ten minutes later both arrive, formatted and confident, and they look finished. What must she check before they go to the investment committee?
+
+The tasks in this lesson are partly solved: AI tools do much of the work, fast and broadly, and get enough of it wrong, in ways that are hard to see, that a person has to verify the result. This lesson shows where the tools help and where they fail in four common workflows, why errors are hard to spot in analysis, and ends with a checklist for verifying AI-generated work.
+
+## Why only partly
+
+Analysis is a chain. A buyout model pulls historical figures (extraction, largely solved), chooses assumptions for growth, margins, debt and exit (judgment), and computes dozens of linked formulas (arithmetic). A memo summarizes diligence findings, weighs them and argues for a decision. The solved steps sit inside a chain of choices and calculations, and the chain has two properties that keep it only partly solved.
+
+First, errors compound.
+
+<Derivation title="Reliability of a chain of steps">
+
+Suppose a task has $$k$$ steps and each is done correctly with probability $$p$$, independently of the others. The whole result is correct only if every step is:
+
+$$
+P(\text{all correct}) = p^k
+$$
+
+Taking logs, $$\ln P = k \ln p \approx -k(1 - p)$$ for $$p$$ near 1, so
+
+$$
+P(\text{all correct}) \approx e^{-k(1-p)}
+$$
+
+The expected number of errors is $$k(1-p)$$, and the chance of a clean result decays exponentially in it.
+
+</Derivation>
+
+A model with 50 linked steps, each 99% reliable, comes out fully right only <Calc expr="0.99^50" fmt="pct" digits={0} /> of the time; at 98% per step, <Calc expr="0.98^50" fmt="pct" digits={0} />. The independence assumption is rough, since errors cluster and some get caught downstream, but the shape is right: long chains need checks inside them, not only at the end.
+
+<FunctionChart
+  alt="Line chart of the probability that every step of a task is correct, against the number of steps from 1 to 100, for per-step reliability of 99%, 98% and 95%. At 50 steps the probabilities are about 61%, 36% and 8%; at 100 steps about 37%, 13% and under 1%."
+  caption="The chance that a chain of steps is entirely right falls exponentially with its length. Checks inside the chain, not only at the end, are what keep long analyses reliable."
+  x={{ name: "k", min: 1, max: 100, label: "Steps in the task", fmt: "num", digits: 0 }}
+  y={{ label: "Chance every step is right", fmt: "pct", digits: 0 }}
+  fns={[
+    { expr: "0.99^k", label: "99% per step" },
+    { expr: "0.98^k", label: "98% per step" },
+    { expr: "0.95^k", label: "95% per step" },
+  ]}
+/>
+
+Second, the output looks right when it is wrong. A wrong extraction usually breaks a check; a wrong assumption produces a model that balances, a memo that reads well, and a valuation that is merely different. Ground truth arrives years later, when the investment pays off or doesn't.
+
+## Building financial models
+
+**Where tools help.** Pulling historical statements into a template, writing consistent formulas, building scenario switches, tidying formats and finding broken links and hard-coded numbers in someone else's spreadsheet. What took an associate a day of setup takes minutes, which leaves more time for the assumptions.
+
+**Where they fail.** Arithmetic done in the model's head rather than in a spreadsheet or code, which produces numbers close to right; sign conventions (is that cash outflow negative?); circular links, such as interest that depends on debt that depends on cash that depends on interest; and, most dangerous, assumptions that are plausible and wrong. A tool will happily give a shrinking business 3% perpetual growth, or the industry's average margin to a company that has never earned it. The tool's training data has averages; it doesn't know this company. [Where valuations go wrong](/learn/valuation/where-valuations-go-wrong) covers what those assumptions do to the answer.
+
+## Drafting memos
+
+**Where tools help.** Structure, first drafts, consistent formatting, summarizing a stack of diligence reports, and turning bullet notes into prose. A drafted memo that a deal team then rewrites is faster than a blank page.
+
+**Where they fail.** Confident tone without evidence; facts that were never in the sources; generic risks ("competition may intensify") in place of the specific ones that matter; and a tilt toward whatever the prompt implies. Ask for the case for an investment and you will get one, well written. A memo is an argument, and a tool that agrees with its user is the opposite of what an <Term>investment committee</Term> needs.
+
+## Due-diligence workflows
+
+**Where tools help.** <Term>Due diligence</Term> is mostly reading: hundreds of contracts, financial statements, customer lists and reports in a data room. Tools read all of it rather than a sample, find clauses such as change-of-control terms and exclusivity, tabulate customer concentration, draft question lists for management and track open items. Coverage, not speed, is the biggest gain: a person sampling a data room misses what a tool reading every page can flag.
+
+**Where they fail.** Absence: a tool reports on what is in the data room and can't tell you what the seller left out. Cross-document reasoning: noticing that revenue in the seller's presentation doesn't match the audited accounts, or that a key customer's contract expires next year. And confidentiality: data room documents are confidential and may be material nonpublic information, so where the tool sends them and what it retains matter as much as what it finds.
+
+## Comps selection
+
+A comparable-company valuation prices a business from the multiples of similar public companies. Tools speed it up: they propose candidates from business descriptions and compute the multiples in seconds. The failure is in "similar". A tool may pick peers by name, by industry label or by text similarity, when the right peers share economics: business model, growth, margins, capital intensity and risk.
+
+<WorkedExample title="Who are Apple's peers?">
+
+**Step 1: by name.** A search keyed on the company's name can return firms that share it and nothing else: <Verify note="Apple Hospitality REIT (NYSE: APLE) is a listed real estate investment trust that owns hotels and is unrelated to Apple Inc.; check its filings">Apple Hospitality REIT, a listed owner of hotels, is one</Verify>. Obvious here, less obvious with a mid-market company whose name is generic.
+
+**Step 2: by industry label.** Apple makes phones and computers, so a label-based search returns hardware companies such as Dell and HP. Compare operating margins, operating income over revenue, in each company's latest fiscal year:
+
+<BarChart
+  alt="Bar chart of operating margins in each company's latest fiscal year: Apple about 33%, Dell about 7%, HP about 5%, Microsoft about 47%, Alphabet about 32% and Meta about 41%."
+  caption="Operating margins of Apple and five possible peers, latest fiscal year for each. The hardware peers a label search returns look nothing like Apple."
+  fmt="pct"
+  digits={0}
+  bars={[
+    { label: "Apple", expr: "operatingIncome.FY2026 / revenue.FY2026" },
+    { label: "Dell", expr: "peers.DELL.operatingIncome / peers.DELL.revenue" },
+    { label: "HP", expr: "peers.HPQ.operatingIncome / peers.HPQ.revenue" },
+    { label: "Microsoft", expr: "peers.MSFT.operatingIncome / peers.MSFT.revenue" },
+    { label: "Alphabet", expr: "peers.GOOGL.operatingIncome / peers.GOOGL.revenue" },
+    { label: "Meta", expr: "peers.META.operatingIncome / peers.META.revenue" },
+  ]}
+/>
+
+Apple's operating margin of <Calc expr="operatingIncome.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> is several times Dell's <Calc expr="peers.DELL.operatingIncome / peers.DELL.revenue" fmt="pct" digits={0} /> and HP's <Calc expr="peers.HPQ.operatingIncome / peers.HPQ.revenue" fmt="pct" digits={0} />, and closer to the software and platform companies.
+
+**Step 3: what the choice does.** Suppose, as an assumption for illustration, that hardware peers trade at 10 times operating income and platform peers at 25 times. Applied to Apple's FY2026 operating income of <Apple k="operatingIncome.FY2026" />, the first implies an enterprise value of <Calc expr="10 * operatingIncome.FY2026" fmt="usd-bn" digits={0} /> and the second <Calc expr="25 * operatingIncome.FY2026" fmt="usd-bn" digits={0} />. The peer list moved the answer by a factor of 2.5 before any other assumption.
+
+**Step 4: the periods.** <Verify note="Fiscal year ends from content/course/data/peers.json: Microsoft 2026-06-30, Alphabet and Meta 2025-12-31, Dell 2026-01-30, HP 2026-10-31">The peers' latest fiscal years end in different months, from December 2025 for Alphabet and Meta to October 2026 for HP</Verify>, while Apple's ended in September 2026. A tool that lines them up without adjusting compares different twelve-month periods.
+
+**What it means.** No single list of Apple's peers is right; analysts often show hardware and platform groups side by side and explain the difference. The tool's list is a starting point. Choosing peers is a judgment the analyst must be able to defend.
+
+</WorkedExample>
+
+## A checklist for verifying AI-generated analysis
+
+Use it on any model, memo or comps table a tool produced, before anyone relies on it.
+
+1. **Trace every number to a source.** Each figure should cite a document and page, or a data field with its date. No source, no number.
+2. **Recompute in code or a spreadsheet.** Check invariants: parts sum to totals, the balance sheet balances, cash ties out, EPS is close to net income over diluted shares.
+3. **Check periods and units.** Fiscal or calendar, quarter or year, millions or thousands, which currency.
+4. **Check dates.** Is each input the latest available? Would a backtest or historical comparison have known it then?
+5. **List the assumptions.** For each, write the defensible range and run a sensitivity table. Ask where the tool's value came from.
+6. **Challenge the peers.** Are they similar in business model, growth, margins and risk, or only in name and label?
+7. **Ask for the opposite case.** Have the tool argue against its conclusion, and see whether the conclusion survives.
+8. **Look for what is missing.** Risks not mentioned, documents not in the data room, segments not analyzed.
+9. **Spot-check at random.** Check a random sample of claims, not only the ones that look wrong; plausible errors don't look wrong.
+10. **Record what the tool did and what you changed.** An audit trail protects the decision and teaches you where the tool fails.
+
+<EngineersLens title="AI output is a pull request from a fast, confident junior">
+
+Review AI-generated analysis the way you review a pull request from a capable new colleague who never says "I'm not sure". Run the tests (the invariants in items 2 and 3), check the dependencies (sources and dates), read the diff against something known to be good (last year's model, the audited accounts), and ask why each design choice was made (the assumptions).
+
+The analogy breaks where it matters most. Code has tests that fail when behavior is wrong. A financial model can pass every test, balancing, tying out, internally consistent, while its growth assumption is fantasy. There is no test suite for judgment, and production feedback, the investment's actual result, arrives years later and once.
+
+</EngineersLens>
+
+<KeyTakeaways>
+
+- Partly solved tasks put solved steps inside chains of choices and calculations; the tool does much of the work, and a person must verify it.
+- Errors compound along a chain: $$k$$ steps each right with probability $$p$$ are all right with probability $$p^k$$. Put checks inside long chains.
+- Tools help most with speed, coverage and first drafts; they fail at arithmetic done without tools, plausible but wrong assumptions, stale data, and claims a memo's prompt invited.
+- Peers must share economics, not names or labels. The choice of peers can move a valuation more than any other assumption.
+- Verify AI-generated analysis with a checklist: sources, recomputation, periods and units, dates, assumptions, peers, the opposite case, omissions, random spot-checks and an audit trail.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A model-building agent performs 40 dependent steps, each correct 98% of the time, independently. Roughly how often is the finished model entirely correct?",
+      options: [
+        { text: "About 45% of the time", correct: true, why: "0.98 to the power 40 is about 0.446. Small per-step error rates add up over long chains." },
+        { text: "About 98% of the time", why: "That is the reliability of one step. The whole chain must get every step right." },
+        { text: "About 20% of the time", why: "That would need about 80 steps at 98%, or a lower per-step reliability. With 40 steps it is about 45%." },
+      ],
+    },
+    {
+      prompt: "An AI-built model balances, ties out and has no formula errors, but assumes 4% perpetual growth for a business whose sales have shrunk for five years. What kind of failure is this?",
+      options: [
+        { text: "A plausible but wrong assumption, which no internal check will catch", correct: true, why: "Invariants test consistency, not judgment. The growth rate must be challenged against the company's history and industry." },
+        { text: "An arithmetic error", why: "The arithmetic is fine. The input is the problem." },
+        { text: "Look-ahead bias", why: "Nothing here uses future information. The assumption is unjustified by the past." },
+      ],
+    },
+    {
+      prompt: "Why does the choice of comparable companies need a person's judgment rather than an automatic search?",
+      options: [
+        { text: "Similarity must be economic (business model, growth, margins, risk), and the chosen peers can move the valuation by a large factor", correct: true, why: "Names and industry labels miss what drives multiples. Apple's hardware and platform peers imply very different values." },
+        { text: "Search tools can't find public companies' financial data", why: "They find it easily. Deciding which companies are comparable is the hard part." },
+        { text: "Peers must always be in the same industry code", why: "Industry codes are exactly the shortcut that picks Dell and HP for Apple." },
+      ],
+    },
+  ]}
+/>

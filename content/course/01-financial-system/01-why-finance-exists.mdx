@@ -1,0 +1,258 @@
+---
+id: why-finance-exists
+title: Why finance exists
+description: The three problems the financial system solves (time, risk and information) and the first principle behind every price in it, the time value of money.
+estimatedMinutes: 15
+order: 1
+---
+
+A family office, the investment arm of a wealthy family, is offered a private two-year note by a mid-sized manufacturer: hand over $1,000 today and get $1,100 back in two years. Ten percent sounds generous. Should it say yes?
+
+You can't answer that from the deal alone. You need to know what else the money could be doing, how sure the payment is, and how much the lender can trust what the borrower says. Those three questions are the whole reason finance exists. This lesson gives you the map of the problems the system solves and the first tool for pricing them: the <Term>time value of money</Term>. By the end you'll be able to answer the family office's question in one line.
+
+## The three problems finance solves
+
+Strip away the jargon and the <Term>financial system</Term> does one job: it moves <Term>capital</Term> from people who have it but don't need it yet to people who need it now and can put it to work. Every bank, fund, exchange and regulator exists because that transfer runs into one of three problems.
+
+### Time
+
+The people with spare money and the people with good uses for it are rarely the same people at the same moment. A 45-year-old engineer earns more than she spends and wants that surplus back in her seventies. A 30-year-old couple wants a house now and will earn the money over thirty years. A company wants to build a factory this year that will pay for itself over the next fifteen.
+
+Without a way to trade money across time, each of them is stuck with their own timing: the saver stuffs cash in a mattress, the couple rents until they've saved the full price, and the factory doesn't get built. Finance lets each side swap money now for money later. The saver lends, the borrower borrows, and both are better off, as long as they can agree on a price for the swap. That price is the <Term>interest rate</Term>.
+
+### Risk
+
+Every promise of future money might not be kept, and every investment might not pay off. People differ in how much risk they can carry: a pension fund with obligations fifty years out can ride out a bad decade; a retiree living on her savings can't.
+
+Finance handles risk in three ways. It **pools** it: an insurer collects small premiums from many people so it can pay the few who suffer a loss. It **shares** it: a company sells shares so that many owners split its ups and downs. And it **transfers** it, through contracts that move a specific risk to whoever is most willing to bear it (Module 7 covers these). Underneath all three sits <Term>diversification</Term>: holding many risks that don't all go wrong together.
+
+Bearing risk is a service, and it is paid. The extra return investors demand for taking risk is the <Term>risk premium</Term>, and most of this course is about how to measure it.
+
+### Information
+
+The borrower always knows more than the lender about whether the money will come back. That gap, <Term>asymmetric information</Term>, breaks markets in two predictable ways:
+
+- **Before the deal**, the borrowers most eager to accept a high rate are often the riskiest ones. A lender that raises its rate to cover losses drives away its safest borrowers and is left with worse ones. This is <Term>adverse selection</Term>.
+- **After the deal**, a borrower who has the money and carries little of the downside may take risks the lender would never approve. This is <Term>moral hazard</Term>.
+
+Much of the system's machinery exists to shrink this gap. Banks screen borrowers and monitor loans. Securities law forces public companies to disclose audited accounts. Rating agencies grade debt. And markets turn many people's information into one public number, a price.
+
+<Figure caption="Money now flows from savers to users of capital; claims on money later flow back. Everything in the middle exists to solve problems of time, risk and information." alt="Diagram. On the left, savers: households, pension funds and cash-rich firms, who have money now and need it later. On the right, users: companies, homebuyers and governments, who need money now and can repay later. In the middle, intermediaries and markets solve three problems: time (moving spending across years), risk (pooling, sharing and pricing it) and information (screening, monitoring and disclosure). An arrow labeled money now runs from savers to users; a dashed arrow labeled claims, promises of money later such as deposits, bonds and shares, runs back.">
+  <ThreeProblems />
+</Figure>
+
+Each institution you'll meet in this module is a specialist in one or more of these problems. A bank solves time (it turns deposits you can withdraw tomorrow into 30-year mortgages, a trick called <Term>maturity transformation</Term>) and information (it screens borrowers). An insurer solves risk. An exchange solves <Term>liquidity</Term>: the ability to turn a claim back into cash quickly without moving its price. Each takes a cut for its service, and each cut is a price you can reason about.
+
+<EngineersLens title="A network of nodes with incentives">
+
+Model the financial system as a distributed system for allocating one scarce resource, capital, across two dimensions: time and uncertain future states of the world. Savers and users are endpoints. Intermediaries are nodes that each solve one hard sub-problem, such as matching, buffering, routing or verification, and charge for it like a paid API.
+
+Two design lessons carry over directly. First, follow the incentives, not the org chart: every node optimizes for its own fee, spread or carry, so ask what each one is paid for before trusting what it tells you. Second, prices are the system's signaling layer. An interest rate is a single number that tells every saver and borrower at once how scarce money-now is compared with money-later, much as a queue's backpressure tells producers to slow down.
+
+</EngineersLens>
+
+## The price of time
+
+Why should $1,000 today be worth more than $1,000 in two years? Four reasons, and every interest rate is built from them:
+
+1. **Opportunity cost.** Money you have today can be invested today. The return you give up by not doing so is your <Term>opportunity cost</Term>, and it's the benchmark every other choice must beat.
+2. **Inflation.** If prices rise, a future dollar buys less. <Term>Inflation</Term> erodes what money can buy.
+3. **Risk.** A promise of money later might not be kept. The less certain the payment, the more you discount it.
+4. **Impatience.** Most people would rather consume sooner than later, even with no risk and no inflation.
+
+Put together, these give the **time value of money**: a dollar today is worth more than a dollar tomorrow, and the interest rate measures how much more. Everything else in finance, from bond prices to startup valuations, is an application of that one idea.
+
+## Compounding: running the clock forward
+
+Suppose you invest an amount $$PV$$ (its <Term>present value</Term>) at a rate $$r$$ per year. After one year you have your money back plus interest: $$PV(1 + r)$$. In the second year, interest is earned on that whole amount, including last year's interest. That is <Term>compounding</Term>, and it is what makes long horizons so powerful.
+
+<Derivation title="Future value after n years">
+
+After one year:
+
+$$
+FV_1 = PV + r \cdot PV = PV(1 + r)
+$$
+
+Each year multiplies the balance by the same factor, so if $$FV_{k} = PV(1+r)^{k}$$ then
+
+$$
+FV_{k+1} = FV_k (1 + r) = PV (1 + r)^{k+1}
+$$
+
+By induction, the <Term>future value</Term> after $$n$$ years is
+
+$$
+FV_n = PV\,(1 + r)^n
+$$
+
+</Derivation>
+
+The growth is exponential, so small differences in rate become large differences in outcome. $10,000 invested for 30 years at 3% a year grows to <Calc expr="10000 * (1 + 3%)^30" fmt="usd" />; at 7% it grows to <Calc expr="10000 * (1 + 7%)^30" fmt="usd" />. Four percentage points a year more than triples the result.
+
+<FunctionChart
+  alt="Line chart of the value of one dollar over 0 to 40 years at 3%, 7% and 10% a year. All three start at $1. After 40 years the 3% line reaches about $3.26, the 7% line about $14.97 and the 10% line about $45.26; the gap widens every year."
+  caption="What $1 grows to at three annual rates. Exponential growth makes the rate matter far more over long horizons."
+  x={{ name: "t", min: 0, max: 40, label: "Years", fmt: "num" }}
+  y={{ label: "Value of $1", fmt: "usd-ps" }}
+  fns={[
+    { expr: "(1 + 3%)^t", label: "3% a year" },
+    { expr: "(1 + 7%)^t", label: "7% a year" },
+    { expr: "(1 + 10%)^t", label: "10% a year" },
+  ]}
+/>
+
+<Derivation title="The rule of 72">
+
+How long does money take to double at rate $$r$$? Set $$(1+r)^n = 2$$ and take logs:
+
+$$
+n = \frac{\ln 2}{\ln(1 + r)} \approx \frac{0.693}{r}
+$$
+
+using $$\ln(1+r) \approx r$$ for small $$r$$. That approximation slightly overstates growth, so practitioners round the numerator up to 72, which also divides neatly by 2, 3, 4, 6, 8, 9 and 12. This gives the <Term>rule of 72</Term>: doubling time in years is about 72 divided by the rate in percent. At 8% that's 9 years; the exact answer is <Calc expr="ln(2) / ln(1 + 8%)" fmt="years" digits={2} />.
+
+</Derivation>
+
+Interest can also compound more often than once a year. If a rate $$r$$ is quoted per year but paid $$m$$ times a year, each period earns $$r/m$$, and one year multiplies your money by $$(1 + r/m)^m$$. As $$m$$ grows without limit this approaches $$e^{r}$$, which is <Term>continuous compounding</Term>:
+
+$$
+\lim_{m \to \infty} \left(1 + \frac{r}{m}\right)^{m} = e^{r}
+$$
+
+At 5%, continuous compounding earns <Calc expr="exp(5%) - 1" fmt="pct" digits={3} /> over a year rather than 5%. The difference is small at low rates. Continuous compounding still shows up everywhere in finance because exponentials are easy to add, multiply and differentiate; you'll meet it again in Module 5 (log returns) and Module 7 (option pricing).
+
+<Callout type="warning" title="Quoted rates aren't always what you earn">
+
+A credit card charging 12% a year, compounded monthly, costs more than 12%. The quoted figure is the <Term>annual percentage rate</Term> (APR); what you actually pay over a year is the <Term>annual percentage yield</Term>, here <Calc expr="(1 + 12% / 12)^12 - 1" fmt="pct" digits={2} />. When you compare two rates, convert both to the same compounding basis first.
+
+</Callout>
+
+## Discounting: running the clock backward
+
+Compounding answers "what will this be worth later?" Investors usually face the reverse question: "what is a payment later worth to me now?" Invert the future-value formula and you get the present value of a single payment $$C$$ received in $$n$$ years:
+
+$$
+PV = \frac{C}{(1 + r)^n}
+$$
+
+Here $$r$$ is the <Term>discount rate</Term>: the return you could earn elsewhere on an investment of similar risk. It is the opportunity cost, written as a rate.
+
+A stream of payments is just a sum of single payments, each discounted for its own date:
+
+$$
+PV = \sum_{t=1}^{n} \frac{C_t}{(1 + r)^t}
+$$
+
+Subtract what the stream costs today, $$C_0$$, and you have its <Term>net present value</Term>:
+
+$$
+NPV = -C_0 + \sum_{t=1}^{n} \frac{C_t}{(1 + r)^t}
+$$
+
+The decision rule is the simplest in finance: **take an investment if its NPV is positive**, because it then beats the alternative you measured $$r$$ against. Module 4 builds whole company valuations on this one equation.
+
+The discount rate matters enormously, and more so the further away the cash is:
+
+<FunctionChart
+  alt="Line chart of the present value of $1,000 received in 10 years, for discount rates from 0% to 15%. It falls from $1,000 at 0% to about $614 at 5%, about $386 at 10% and about $247 at 15%."
+  caption="Present value of $1,000 received in 10 years. The same promise is worth less than half as much at 10% as at 0%."
+  x={{ name: "r", min: 0, max: 0.15, label: "Discount rate", fmt: "pct", digits: 0 }}
+  y={{ label: "Present value", fmt: "usd" }}
+  fns={[{ expr: "1000 / (1 + r)^10", label: "PV of $1,000 in 10 years" }]}
+  markers={[{ x: 0.05, label: "5%" }, { x: 0.1, label: "10%" }]}
+/>
+
+<WorkedExample title="Should the family office buy the note?">
+
+**The deal.** Pay $1,000 today, receive $1,100 in two years.
+
+**Step 1: the return it implies.** Solve $$1{,}000\,(1 + r)^2 = 1{,}100$$:
+
+$$
+r = \left(\frac{1{,}100}{1{,}000}\right)^{1/2} - 1
+$$
+
+That is <Calc expr="(1100 / 1000)^(1/2) - 1" fmt="pct" digits={2} /> a year, not 10%. The 10% is spread over two years, and compounding means it's less than 5% annually.
+
+**Step 2: compare it with the alternative.** Suppose the family office could instead buy a two-year US Treasury note, which is about as safe as a dollar promise gets, yielding 4% a year. (This rate is an assumption for the example; check today's on FRED, series DGS2.) At 4%, the note's $1,100 is worth
+
+$$
+PV = \frac{1{,}100}{(1.04)^2}
+$$
+
+or <Calc expr="1100 / (1 + 4%)^2" fmt="usd" digits={2} /> today. So the NPV is <Calc expr="1100 / (1 + 4%)^2 - 1000" fmt="usd" digits={2} />: slightly positive.
+
+**Step 3: price the risk.** The comparison in Step 2 is unfair. A mid-sized manufacturer is far likelier to miss a payment than the US government, so the right discount rate is the Treasury rate *plus* a risk premium. If the family office decides that this borrower's credit risk deserves 2 percentage points more, it should discount at 6%, and the NPV becomes <Calc expr="1100 / (1 + 6%)^2 - 1000" fmt="usd" digits={2} />.
+
+**The answer.** At a 6% hurdle, the family office should say no, or ask for more. The note is worth buying only if the family office believes the manufacturer is nearly as safe as the government. "Ten percent" was never the question. The question was: compared with what, and how risky?
+
+</WorkedExample>
+
+## Real and nominal rates
+
+Interest rates are normally quoted in dollars: the <Term>nominal interest rate</Term>. What savers care about is what those dollars will buy, the <Term>real interest rate</Term>. If the nominal rate is $$i$$ and inflation is $$\pi$$, then a dollar invested grows to $$1 + i$$ dollars while a basket of goods grows in price to $$1 + \pi$$. The number of baskets you can buy therefore grows by
+
+$$
+1 + r_{\text{real}} = \frac{1 + i}{1 + \pi} \quad\Rightarrow\quad r_{\text{real}} \approx i - \pi
+$$
+
+with the approximation good when both rates are small. A 5% deposit rate with 3% inflation is a real return of <Calc expr="(1 + 5%) / (1 + 3%) - 1" fmt="pct" digits={2} />, close to the 2% the shortcut gives. When inflation exceeds the nominal rate, real rates are negative and savers lose purchasing power even as their balance grows. Module 6 shows how central banks steer these rates and why every asset price moves when they do.
+
+## Apple: a company with more cash than projects
+
+The flows in the diagram don't only run one way. Mature, profitable companies are often net *suppliers* of capital: they generate more cash than they can reinvest at a good return, and the system routes the surplus back to investors, who lend or invest it elsewhere.
+
+<WorkedExample title="Where Apple's cash went in fiscal 2026">
+
+Apple's fiscal year ends in late September; fiscal 2026 ran from <ApplePeriod p="FY2026" />. Its 10-K reports:
+
+- Cash generated by operating activities: <Apple k="cfo.FY2026" />
+- Payments for property, plant and equipment: <Apple k="capex.FY2026" />
+
+So operations produced <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" /> more cash than Apple spent on physical investment. In the same year it paid <Apple k="dividendsPaid.FY2026" /> in dividends and spent <Apple k="buybacks.FY2026" /> buying back its own shares: <Calc expr="dividendsPaid.FY2026 + buybacks.FY2026" fmt="usd-b" /> in all, or <Calc expr="(dividendsPaid.FY2026 + buybacks.FY2026) / (cfo.FY2026 - capex.FY2026)" fmt="pct" digits={0} /> of the cash left after capital spending.
+
+**What it means.** By the reasoning of this lesson, Apple judged that its shareholders could earn more with that cash than Apple could earn by reinvesting it. The money went to the shareholders who sold their shares and to dividend recipients, who could put it to work elsewhere: in a startup, a bond fund or a mortgage. Module 3 shows where these lines sit in the cash flow statement, and Module 4 asks what the stream of future cash is worth.
+
+</WorkedExample>
+
+Hold on to this picture of Apple as a supplier of capital. You'll follow it through the whole course: its statements in Module 3, its value in Module 4, its risk in Module 5, and how five different investors would judge it in Module 8.
+
+<KeyTakeaways>
+
+- The financial system moves capital from those who have it to those who can use it, and it exists because that transfer runs into three problems: time, risk and information.
+- Each institution specializes in solving one or more of those problems and is paid for doing so. Follow the incentives.
+- A dollar today is worth more than a dollar later because of opportunity cost, inflation, risk and impatience. The interest rate is the price of that difference.
+- Compounding runs money forward, $$FV = PV(1+r)^n$$; discounting runs it back, $$PV = C/(1+r)^n$$. An investment is worth making when its NPV, at a discount rate that reflects its risk, is positive.
+- A quoted return means nothing until you ask "compared with what?" Use the opportunity cost of similar risk as the discount rate.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A safe bank deposit pays 5% a year. A friend who is exactly as safe offers to repay $1,050 in one year if you lend them $1,000 today. At a 5% discount rate, what is the NPV of the loan?",
+      options: [
+        { text: "$0", correct: true, why: "$1,050 discounted one year at 5% is $1,050 / 1.05 = $1,000, which is exactly what you hand over. The loan earns the same as your alternative, so it neither creates nor destroys value." },
+        { text: "$50", why: "$50 is the interest, but it arrives in a year. NPV compares today's value of what you get with what you pay, and the deposit would have earned the same $50." },
+        { text: "−$50", why: "Nothing is lost: you get your $1,000 back plus $50, which is exactly what the deposit would pay. The NPV is zero, not negative." },
+      ],
+    },
+    {
+      prompt: "A lender raises the interest rate on small-business loans to cover rising defaults. Its most creditworthy borrowers move to a cheaper lender, and defaults rise further. Which problem is this?",
+      options: [
+        { text: "Adverse selection", correct: true, why: "The higher price changed who applies: safe borrowers left and risky ones stayed. That is adverse selection, an information problem that arises before the deal." },
+        { text: "Moral hazard", why: "Moral hazard is about behavior after the deal, such as a borrower taking bigger risks with money already lent. Here the problem is which borrowers sign up in the first place." },
+        { text: "Maturity transformation", why: "Maturity transformation is a bank funding long loans with short deposits. It's about timing, not about which borrowers the rate attracts." },
+      ],
+    },
+    {
+      prompt: "Your salary rises 4% in a year when consumer prices rise 6%. What happened to your real pay?",
+      options: [
+        { text: "It fell by about 2%", correct: true, why: "Real growth is (1.04 / 1.06) − 1, about −1.9%. Your paycheck buys less than last year's, even though the number on it is bigger." },
+        { text: "It rose by about 4%", why: "4% is the nominal raise. Real pay measures what the money buys, so you must take out the 6% rise in prices." },
+        { text: "It rose by about 10%", why: "Inflation works against you here: you subtract it from the nominal raise, not add it." },
+      ],
+    },
+  ]}
+/>

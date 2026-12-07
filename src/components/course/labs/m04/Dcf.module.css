@@ -1,0 +1,218 @@
+/* Module 4 lab: the DCF sensitivity explorer. Shared controls and panels come from Lab.module.css;
+   this file adds the result tables, the sensitivity grid and its key. Grid fills are computed in
+   dcf.ts (diverging blue/orange around a neutral gray, or sequential navy) and keep ink text at
+   4.5:1 or more. */
+
+.stack {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.alert {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--error);
+  background: rgb(140 74 6 / 0.08);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.summary {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 20px 28px;
+  align-items: start;
+}
+
+.caption {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.compact th,
+.compact td {
+  padding: 7px 6px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.total th,
+.total td {
+  border-top: 1.5px solid var(--navy);
+  font-weight: 700;
+}
+
+/* ----- Sensitivity grid ----- */
+
+.legend {
+  display: grid;
+  gap: 8px;
+}
+
+.legendTitle {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.legendList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.legendList li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  height: 14px;
+  border: 1px solid rgb(26 50 99 / 0.35);
+  border-radius: 2px;
+}
+
+.swatchNa,
+.cell[data-na] {
+  background: repeating-linear-gradient(135deg, var(--raised) 0 5px, rgb(26 50 99 / 0.1) 5px 7px);
+}
+
+.grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid th {
+  padding: 6px 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.grid tbody th {
+  text-align: right;
+}
+
+.grid th[data-current] {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.grid .axisHead {
+  color: var(--ink);
+}
+
+.corner {
+  border: 0;
+}
+
+.cell {
+  padding: 8px 6px;
+  border-radius: 3px;
+  text-align: center;
+  vertical-align: middle;
+  color: var(--ink);
+}
+
+.cellValue {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cellGap {
+  display: block;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.cell[data-current] {
+  outline: 3px solid var(--navy);
+  outline-offset: -3px;
+}
+
+.cell[data-current] .cellValue {
+  font-weight: 800;
+}
+
+@media (max-width: 30rem) {
+  .compact {
+    font-size: 0.8125rem;
+  }
+
+  .compact th,
+  .compact td {
+    padding: 6px 4px;
+  }
+
+  .grid th {
+    padding: 4px 2px;
+    font-size: 0.75rem;
+  }
+
+  .cell {
+    padding: 6px 2px;
+  }
+
+  .cellValue {
+    font-size: 0.8125rem;
+  }
+
+  .cellGap {
+    font-size: 0.6875rem;
+  }
+}
+
+/* ----- Chart and notes ----- */
+
+.chartBlock {
+  display: grid;
+  min-width: 0;
+}
+
+.chartBlock > figure {
+  margin-top: 12px;
+}
+
+.notice {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: 1.55;
+}
+
+.notice li::marker {
+  color: var(--navy);
+}

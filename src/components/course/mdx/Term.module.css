@@ -1,0 +1,70 @@
+.term {
+  position: relative;
+}
+
+.link {
+  text-decoration: underline dotted !important;
+  text-decoration-color: rgb(26 50 99 / 0.55) !important;
+  text-decoration-thickness: 1.5px !important;
+  text-underline-offset: 4px;
+  cursor: help;
+}
+
+.tip {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 24px));
+  padding: 12px 14px;
+  border: 1.5px solid var(--navy);
+  border-radius: 6px;
+  background: var(--raised);
+  box-shadow: 0 16px 32px -16px rgb(18 34 74 / 0.4);
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  color: var(--navy);
+  text-align: left;
+  white-space: normal;
+  /* Closed tips take no space (a hidden but laid-out tip would widen the page on phones). */
+  display: none;
+  opacity: 0;
+  transition:
+    opacity 0.15s var(--ease),
+    display 0.15s allow-discrete;
+}
+
+.term:hover .tip,
+.term:focus-within .tip,
+.term[data-open] .tip {
+  display: block;
+  opacity: 1;
+}
+
+@starting-style {
+  .term:hover .tip,
+  .term:focus-within .tip,
+  .term[data-open] .tip {
+    opacity: 0;
+  }
+}
+
+.tipTerm {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tipLink {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tip {
+    transition: none;
+  }
+}

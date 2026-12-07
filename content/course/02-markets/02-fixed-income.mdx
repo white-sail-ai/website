@@ -1,0 +1,261 @@
+---
+id: fixed-income
+title: Fixed income
+description: How bonds are priced, what yield to maturity means, how duration and convexity measure a bond's sensitivity to rates, how credit ratings and spreads price default, and who gets paid first when a company fails.
+estimatedMinutes: 14
+order: 2
+---
+
+A pension fund is offered a five-year bond from a company as creditworthy as Apple, priced to yield 5%. Before it buys, the fund's risk committee asks two questions. If interest rates rise by one percentage point next month, how much will the bond lose? And if the company ever failed, where would the fund stand in line?
+
+This lesson gives you the machinery to answer both: how a bond's price follows from its cash flows, what its yield means, how to derive duration as the sensitivity of price to yield, how credit risk shows up in ratings and spreads, and how the capital structure decides who gets paid in default.
+
+## What a bond is
+
+A <Term>bond</Term> is a loan cut into tradable pieces. The issuer borrows money today and promises two kinds of payment: a <Term>coupon</Term>, interest paid on fixed dates, and the <Term>face value</Term> (also called par or principal), repaid on the maturity date. A five-year bond with a $1,000 face value and a 4% coupon pays $40 a year for five years and $1,000 at the end. Because the payments are fixed in advance, bonds and loans are called **fixed income**.
+
+Governments, companies and municipalities all issue bonds. <Verify note="Most US corporate bonds trade over the counter through dealers rather than on exchanges; check FINRA's TRACE documentation.">Most corporate bonds trade over the counter, through dealers, rather than on an exchange.</Verify> <Verify note="US Treasury notes and bonds and most US corporate bonds pay coupons semiannually; check TreasuryDirect and a sample corporate prospectus.">US Treasury and corporate bonds usually pay coupons twice a year.</Verify> This lesson uses annual coupons to keep the arithmetic readable; the method is identical with half-year periods.
+
+Apple borrows through two kinds of debt: <Term>commercial paper</Term>, short-term notes repaid within months, and term debt, its bonds.
+
+<StatementTable
+  caption="Apple's debt and liquid assets at fiscal year end, and its term debt repaid and issued during each year"
+  periods={["FY2026", "FY2025", "FY2024"]}
+  fmt="usd-b"
+  rows={[
+    { label: "Commercial paper", expr: "commercialPaper.{p}" },
+    { label: "Term debt, due within a year", expr: "termDebtCurrent.{p}" },
+    { label: "Term debt, due later", expr: "termDebtNoncurrent.{p}" },
+    { label: "Total debt", expr: "commercialPaper.{p} + termDebtCurrent.{p} + termDebtNoncurrent.{p}", bold: true },
+    { label: "Cash and marketable securities", expr: "cash.{p} + securitiesCurrent.{p} + securitiesNoncurrent.{p}" },
+    { label: "Term debt repaid during the year", expr: "debtRepaid.{p}" },
+    { label: "Term debt issued during the year", expr: "debtIssued.{p}" },
+  ]}
+/>
+
+Apple's cash and securities exceed its debt, and it repaid <Apple k="debtRepaid.FY2026" /> of term debt in fiscal 2026 without issuing any. So why borrow at all? Debt is the cheapest capital a company this safe can raise, far cheaper than equity, and its interest is tax-deductible, so some debt lowers the company's overall cost of capital; Module 4 puts numbers on that. <Verify note="Apple first issued bonds in 2013, partly to fund dividends and buybacks without repatriating cash held overseas, which before the Tax Cuts and Jobs Act of 2017 would have triggered US tax. Check Apple's 10-K filings for 2013 to 2017 and coverage of its April 2013 bond offering.">Apple also began borrowing at a time when much of its cash was held abroad, where bringing it home would have triggered US tax.</Verify>
+
+## Pricing a bond
+
+A bond's price is the present value of its promised cash flows, discounted at one rate $$y$$, the <Term>yield to maturity</Term> (YTM). With an annual coupon $$C$$, face value $$F$$ and $$T$$ years to maturity:
+
+$$
+P(y) = \sum_{t=1}^{T} \frac{C}{(1+y)^t} + \frac{F}{(1+y)^T}
+$$
+
+The coupons form a geometric series, so the sum has a closed form:
+
+$$
+P(y) = \frac{C}{y}\left(1 - \frac{1}{(1+y)^T}\right) + \frac{F}{(1+y)^T}
+$$
+
+You've seen the logic in [Why finance exists](/learn/financial-system/why-finance-exists): each payment is discounted for its own date. Three facts follow at once:
+
+- **Price and yield move in opposite directions.** Every term falls as $$y$$ rises.
+- **A bond trades at par when its coupon rate equals its yield**, above par (at a premium) when the coupon is higher, and below par (at a discount) when it's lower.
+- **Long bonds move more.** Distant cash flows are divided by higher powers of $$(1+y)$$, so they react more to a change in $$y$$.
+
+The pension fund's bond pays a 4% coupon on $1,000 for five years and is priced to yield 5%:
+
+$$
+P = \frac{40}{1.05} + \frac{40}{1.05^2} + \frac{40}{1.05^3} + \frac{40}{1.05^4} + \frac{1{,}040}{1.05^5}
+$$
+
+which is <Calc expr="40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5" fmt="usd-ps" />, a discount to par because the coupon is below the yield.
+
+### What the yield means
+
+Usually you know the price and solve for the yield. In general there's no closed form, but $$P(y)$$ is strictly decreasing for positive cash flows, so the equation has exactly one root and bisection or Newton's method finds it in a few iterations.
+
+The YTM is the return you earn if three assumptions hold: you hold the bond to maturity, every payment arrives in full and on time, and you reinvest each coupon at the same yield. For a government bond the second assumption is close to safe. For a risky company it isn't, so the YTM is the **promised** return, not the expected one. It is also different from the current yield, the coupon divided by the price (here <Calc expr="40 / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="pct" digits={2} />), which ignores the pull of the price toward par.
+
+## Duration: how much the price moves
+
+The risk committee's first question is about the slope of $$P(y)$$. The chart shows the price of two 4% bonds, one maturing in 5 years and one in 30, as their yield changes.
+
+<FunctionChart
+  alt="Line chart of bond price against yield to maturity from 1% to 11%, for two bonds with a 4% annual coupon and $1,000 face value. The 30-year bond falls steeply, from about $1,774 at 1% to $846 at 5% and $391 at 11%. The 5-year bond falls gently, from about $1,146 at 1% to $957 at 5% and $741 at 11%. A dashed straight line touches the 30-year curve at 5%: it lies below the curve everywhere else, reaching only about $1,391 at 1% and $29 at 11%."
+  caption="Price against yield for two 4% bonds. The 30-year bond's curve is steeper (more duration) and more curved (more convexity). The dashed tangent is the duration estimate for the 30-year bond, which understates its price whichever way yields move."
+  x={{ name: "y", min: 0.01, max: 0.11, label: "Yield to maturity", fmt: "pct", digits: 0 }}
+  y={{ label: "Bond price", fmt: "usd" }}
+  fns={[
+    { expr: "(40 / y) * (1 - 1 / (1 + y)^30) + 1000 / (1 + y)^30", label: "30-year bond" },
+    { expr: "40/(1+y) + 40/(1+y)^2 + 40/(1+y)^3 + 40/(1+y)^4 + 1040/(1+y)^5", label: "5-year bond" },
+    { expr: "846.2755 * (1 - 16.0942 * (y - 0.05))", label: "30-year: duration line", dashed: true },
+  ]}
+  markers={[{ x: 0.05, label: "5% yield", place: "sw" }]}
+/>
+
+The natural measure of sensitivity is the derivative of price with respect to yield, scaled by price so that it's a percentage and comparable across bonds.
+
+<Derivation title="Duration as the derivative of price with respect to yield">
+
+Write the bond's cash flows as $$CF_t$$ for $$t = 1, \dots, T$$: the coupon in every year, plus the face value in year $$T$$. Assume annual payments and a single yield $$y$$ for every date (the definition of YTM). Then
+
+$$
+P(y) = \sum_{t=1}^{T} CF_t\,(1+y)^{-t}
+$$
+
+**Step 1: differentiate term by term.** Each $$CF_t$$ is a constant, and $$\frac{d}{dy}(1+y)^{-t} = -t\,(1+y)^{-t-1}$$, so
+
+$$
+\frac{dP}{dy} = \sum_{t=1}^{T} -t\,CF_t\,(1+y)^{-t-1}
+$$
+
+**Step 2: factor out one power of $$(1+y)$$.**
+
+$$
+\frac{dP}{dy} = -\frac{1}{1+y} \sum_{t=1}^{T} t\,CF_t\,(1+y)^{-t}
+$$
+
+**Step 3: divide by $$-P$$** to get the percentage price change per unit of yield, with the sign flipped so that the number is positive:
+
+$$
+-\frac{1}{P}\frac{dP}{dy} = \frac{1}{1+y} \sum_{t=1}^{T} t \cdot \frac{CF_t\,(1+y)^{-t}}{P}
+$$
+
+**Step 4: recognize the weights.** Let $$w_t = CF_t(1+y)^{-t}/P$$, the share of the bond's present value that arrives at time $$t$$. The weights are positive and sum to 1, because the present values sum to $$P$$. So the sum is a weighted average of the payment times:
+
+$$
+D_{\text{Mac}} = \sum_{t=1}^{T} t\,w_t
+$$
+
+This is <Term>Macaulay duration</Term>: the present-value-weighted average time until the bond's cash arrives, in years.
+
+**Step 5: name the result.** Substituting into Step 3,
+
+$$
+D_{\text{mod}} \equiv -\frac{1}{P}\frac{dP}{dy} = \frac{D_{\text{Mac}}}{1+y}
+$$
+
+This is <Term>modified duration</Term>. A first-order Taylor expansion, $$\Delta P \approx \frac{dP}{dy}\Delta y$$, turns it into the rule practitioners use:
+
+$$
+\frac{\Delta P}{P} \approx -D_{\text{mod}}\,\Delta y
+$$
+
+With $$m$$ payments a year and $$y$$ quoted as an annual rate, the same steps give $$D_{\text{mod}} = D_{\text{Mac}}/(1 + y/m)$$.
+
+</Derivation>
+
+Two consequences are worth remembering. A zero-coupon bond has one cash flow, so its weight is 1 at $$T$$ and its Macaulay duration is exactly its maturity. And anything that moves cash earlier (a higher coupon, a shorter maturity) shortens duration and makes the bond less sensitive to rates. Desks also quote the dollar change for a one-basis-point move (a basis point is 0.01 percentage point), $$D_{\text{mod}} \times P \times 0.0001$$, called DV01.
+
+<WorkedExample title="The duration of the five-year bond">
+
+**Step 1: weights.** Discount each cash flow at 5% and divide by the price.
+
+| Year $$t$$ | Cash flow | Present value | Weight $$w_t$$ | $$t \times w_t$$ |
+| --- | --- | --- | --- | --- |
+| 1 | $40 | <Calc expr="40/1.05" fmt="usd-ps" /> | <Calc expr="(40/1.05) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="num" digits={4} /> | <Calc expr="1 * (40/1.05) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="num" digits={4} /> |
+| 2 | $40 | <Calc expr="40/1.05^2" fmt="usd-ps" /> | <Calc expr="(40/1.05^2) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="num" digits={4} /> | <Calc expr="2 * (40/1.05^2) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="num" digits={4} /> |
+| 3 | $40 | <Calc expr="40/1.05^3" fmt="usd-ps" /> | <Calc expr="(40/1.05^3) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="num" digits={4} /> | <Calc expr="3 * (40/1.05^3) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="num" digits={4} /> |
+| 4 | $40 | <Calc expr="40/1.05^4" fmt="usd-ps" /> | <Calc expr="(40/1.05^4) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="num" digits={4} /> | <Calc expr="4 * (40/1.05^4) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="num" digits={4} /> |
+| 5 | $1,040 | <Calc expr="1040/1.05^5" fmt="usd-ps" /> | <Calc expr="(1040/1.05^5) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="num" digits={4} /> | <Calc expr="5 * (1040/1.05^5) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="num" digits={4} /> |
+
+**Step 2: durations.** The last column sums to a Macaulay duration of <Calc expr="(1*40/1.05 + 2*40/1.05^2 + 3*40/1.05^3 + 4*40/1.05^4 + 5*1040/1.05^5) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="years" digits={2} />, a little under five because the coupons arrive earlier. Modified duration is that divided by 1.05: <Calc expr="(1*40/1.05 + 2*40/1.05^2 + 3*40/1.05^3 + 4*40/1.05^4 + 5*1040/1.05^5) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5) / 1.05" fmt="num" digits={2} />.
+
+**Step 3: the committee's answer.** If the yield rises one percentage point, the price should fall by about <Calc expr="(1*40/1.05 + 2*40/1.05^2 + 3*40/1.05^3 + 4*40/1.05^4 + 5*1040/1.05^5) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5) / 1.05 * 1%" fmt="pct" digits={2} />. Repricing at 6% exactly gives <Calc expr="40/1.06 + 40/1.06^2 + 40/1.06^3 + 40/1.06^4 + 1040/1.06^5" fmt="usd-ps" />, a fall of <Calc expr="1 - (40/1.06 + 40/1.06^2 + 40/1.06^3 + 40/1.06^4 + 1040/1.06^5) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="pct" digits={2} />. Duration slightly overstates the loss; the gap is convexity.
+
+</WorkedExample>
+
+### Convexity
+
+Duration is a tangent line, and the price curve bends away from it. The second-order correction uses <Term>convexity</Term>, the second derivative scaled by price. Differentiating Step 1 of the derivation once more:
+
+$$
+C = \frac{1}{P}\frac{d^2P}{dy^2} = \frac{1}{P}\sum_{t=1}^{T} t(t+1)\,CF_t\,(1+y)^{-t-2}
+\qquad
+\frac{\Delta P}{P} \approx -D_{\text{mod}}\,\Delta y + \tfrac{1}{2}\,C\,(\Delta y)^2
+$$
+
+The convexity term is positive whether yields rise or fall, so a bond with positive convexity gains more when yields fall than it loses when they rise by the same amount. For the five-year bond $$C$$ is <Calc expr="(1*2*40/1.05^3 + 2*3*40/1.05^4 + 3*4*40/1.05^5 + 4*5*40/1.05^6 + 5*6*1040/1.05^7) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="num" digits={1} />, which adds <Calc expr="0.5 * (1*2*40/1.05^3 + 2*3*40/1.05^4 + 3*4*40/1.05^5 + 4*5*40/1.05^6 + 5*6*1040/1.05^7) / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5) * 1%^2" fmt="pct" digits={2} /> back for a one-point move and brings the estimate to within 0.01 percentage point of the exact answer. For the 30-year bond in the chart the correction is far larger, which is why the dashed line misses so badly away from 5%.
+
+Duration and convexity are the two numbers bond investors use to hedge and compare rate risk. Module 6 uses them to show how a change in central-bank policy reprices bonds, equities and Apple's own valuation.
+
+## Credit: ratings and spreads
+
+The YTM above assumed the company pays. Credit risk is the chance it doesn't: a <Term>default</Term>, a missed payment or broken promise that lets creditors enforce their claims. Investors price it in two connected ways.
+
+A <Term>credit rating</Term> is a <Term>rating agency</Term>'s grade of default risk. <Verify note="Rating scales: S&P and Fitch use AAA, AA, A, BBB, BB, B, CCC and below (with + and -); Moody's uses Aaa, Aa, A, Baa, Ba, B, Caa and below (with 1 to 3). Investment grade is BBB- / Baa3 or better. Check the agencies' rating definitions.">S&P and Fitch grade from AAA down through AA, A, BBB, BB, B and CCC; Moody's uses Aaa, Aa, A, Baa and so on. Bonds rated BBB- (Baa3) or better are investment grade; lower-rated bonds are high yield.</Verify> The line matters in practice because many funds may only hold investment-grade debt, so a downgrade across it forces selling. Apple's senior unsecured rating is <Apple k="market.creditRating" />, <Verify note="Apple's senior unsecured ratings (for example S&P AA+ and Moody's Aaa); check the agencies' sites or Apple's latest debt prospectus supplement.">among the highest of any company</Verify>.
+
+The <Term>credit spread</Term> is the market's price for the same risk: the bond's yield minus the yield on a government bond of the same maturity. Suppose a five-year Treasury yields 4% (an assumption; check today's on FRED, series DGS5). The pension fund's 5% bond then has a spread of 1 percentage point, or 100 basis points.
+
+What does the spread pay for? Start with expected loss. If a borrower defaults with probability $$p$$ a year and creditors get back a fraction $$R$$, the <Term>recovery rate</Term>, the expected loss per year is about
+
+$$
+\text{expected loss} \approx p\,(1 - R)
+$$
+
+A borrower with a 2% annual default probability and a 40% recovery rate costs lenders about <Calc expr="2% * (1 - 40%)" fmt="pct" digits={1} /> a year, so its spread must be at least that. Observed spreads are usually wider than expected loss alone: investors also want a premium for bearing default risk, which tends to strike in recessions when everything else is falling, and for the lower <Term>liquidity</Term> of corporate bonds. Spreads widen when the economy weakens, which Module 6 picks up.
+
+## The capital-structure waterfall
+
+When a company defaults, its <Term>capital structure</Term>, the stack of claims it has issued, decides who gets what. Claims are ranked by <Term>seniority</Term>:
+
+1. **Secured debt**, such as bank loans backed by specific assets, which lenders can seize or sell.
+2. **Senior unsecured debt**, such as most corporate bonds, <Verify note="Apple's term debt consists of senior unsecured notes; check the term debt note in Apple's FY2026 10-K.">including Apple's</Verify>.
+3. **Subordinated debt**, which agrees by contract to be paid after senior debt.
+4. **Preferred stock**, then **common stock**, as in the [equity lesson](/learn/markets/equity).
+
+Before any of these, the costs of the bankruptcy itself (lawyers, advisers, administrators) are paid. The <Term>absolute priority rule</Term> says each class is paid in full before the next receives anything. Here is a hypothetical company whose business is worth 600 (in millions of dollars) when it fails.
+
+<Figure caption="A hypothetical default, in millions of dollars. Value flows down the stack and fills each claim in order of seniority. The senior unsecured bonds are the first class that is not paid in full; everything below them gets nothing." alt="Diagram of a capital-structure waterfall. A company worth 600 million dollars in default pays its claims from the top down. Bankruptcy costs of 40 are paid in full, leaving 560. Secured loans of 300 are paid in full, leaving 260. Senior unsecured bonds are owed 400 and receive the remaining 260, a 65% recovery. Subordinated notes owed 150, preferred stock of 50 and common stock receive nothing.">
+  <CapitalStructureWaterfall />
+</Figure>
+
+Recoveries follow seniority: here 100% for the secured lenders, <Calc expr="(600 - 40 - 300) / 400" fmt="pct" digits={0} /> for senior bondholders and zero for everyone below. The first class that isn't paid in full is the one that, in practice, ends up owning the reorganized company. Module 8 calls it the fulcrum security and shows how distressed investors hunt for it.
+
+<EngineersLens title="A capital structure is a priority queue for cash in default">
+
+Model default as draining a pool of value $$V$$ through a queue of claims ordered by seniority. Each claim is dequeued in turn and served in full while cash remains; the first claim that can't be served in full takes what's left; everything behind it gets nothing.
+
+Each tranche's payoff is a clipped ReLU. If a claim of size $$F$$ sits behind claims totaling $$A$$, it receives
+
+$$
+\min\left(\max(V - A,\ 0),\ F\right)
+$$
+
+Common equity is the last tranche with no cap, $$\max(V - A, 0)$$, which is the equity ReLU from the [equity lesson](/learn/markets/equity).
+
+Where the analogy breaks: a real bankruptcy is a negotiation, not a scheduler. $$V$$ isn't observed; it is argued over by appraisers and creditors with opposite incentives. Collateral is valued asset by asset, so a secured lender can be partly unsecured. And junior classes often get something they aren't strictly entitled to, because the senior classes would rather give it up than fight a long, costly court case. Treat strict priority as the starting point of the bargaining, not its result.
+
+</EngineersLens>
+
+<KeyTakeaways>
+
+- A bond's price is the present value of its coupons and face value at one discount rate, the yield to maturity. Price and yield move in opposite directions.
+- YTM is the promised return if you hold to maturity, every payment is made and coupons are reinvested at the same yield. For risky issuers it overstates the expected return.
+- Modified duration is $$-\frac{1}{P}\frac{dP}{dy}$$, which equals Macaulay duration (the PV-weighted average time of the cash flows) divided by $$1 + y$$. A price changes by about $$-D_{\text{mod}}\,\Delta y$$; convexity corrects the estimate upward in both directions.
+- Credit ratings grade default risk; credit spreads price it, covering expected loss, a premium for bearing it and illiquidity.
+- In default, value flows down the capital structure in order of seniority. Each claim's payoff is a clipped ReLU of firm value.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A bond has a modified duration of 6 and trades at $1,000. Its yield falls from 5% to 4.5%. Using duration alone, what is its new price?",
+      options: [
+        { text: "About $1,030", correct: true, why: "The price changes by about −6 × (−0.005) = +3%, so it rises to about $1,030. Convexity would add a little more." },
+        { text: "About $970", why: "That's the sign error: when yields fall, bond prices rise." },
+        { text: "About $1,060", why: "That uses a one-point change. The yield fell by half a percentage point, so the change is 6 × 0.5% = 3%." },
+      ],
+    },
+    {
+      prompt: "Two bonds mature in 10 years. One pays a 2% coupon, the other an 8% coupon. Which is more sensitive to a change in yields?",
+      options: [
+        { text: "The 2% coupon bond", correct: true, why: "Less of its value comes from early coupons and more from the distant face value, so its present-value-weighted average time, its duration, is longer." },
+        { text: "The 8% coupon bond", why: "Bigger coupons arrive early and pull the weighted average time forward, which shortens duration and reduces sensitivity." },
+        { text: "Neither: bonds with the same maturity have the same duration", why: "Only zero-coupon bonds have duration equal to maturity. Coupons shorten duration, and bigger coupons shorten it more." },
+      ],
+    },
+    {
+      prompt: "A company in default is worth 500. It owes 200 to secured lenders, 400 to senior unsecured bondholders and 100 to subordinated noteholders. Ignoring bankruptcy costs, what do senior bondholders recover?",
+      options: [
+        { text: "75%", correct: true, why: "Secured lenders take 200, leaving 300 for senior claims of 400: 300 / 400 = 75%. Subordinated holders get nothing." },
+        { text: "71%", why: "That is 500 / 700, splitting value pro rata across all debt. Strict priority pays secured lenders in full first." },
+        { text: "100%", why: "Senior unsecured debt ranks behind secured debt. After the secured lenders take 200, there isn't enough left to pay 400." },
+      ],
+    },
+  ]}
+/>

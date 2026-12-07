@@ -1,0 +1,18 @@
+{
+  "title": "Move the policy rate",
+  "estimatedMinutes": 15,
+  "intro": "When a central bank moves its policy rate, the move travels along the yield curve into the discount rates investors use, and every asset is repriced at once. This lab puts that dial in your hand. One slider sets the policy rate, and you watch three things respond, each indexed to 100 at the starting point: a 10-year bond, Apple's value per share from a simple DCF built on its FY2026 free cash flow, and a hypothetical growth company whose cash arrives mostly in the distant future.\n\nThe model is deliberately simple, and every assumption is labeled and editable: the 10-year yield moves by a fixed share of each policy move (the pass-through), and cash flows stay fixed while rates change. Its job is to show one mechanism clearly: **duration**. The rule of thumb you will test is $$\\Delta V / V \\approx -D \\times \\Delta r$$, where $$D$$ is duration in years and $$\\Delta r$$ is the change in the discount rate.",
+  "steps": [
+    "Before you touch anything, predict: if the policy rate rises one percentage point, which of the three falls most, and which least? Press **Hike 1 point** and check the readouts.",
+    "Set **pass-through** to 100%, so the 10-year yield moves one for one with policy, and hike 1 point again. For each asset, compare its percentage fall with its duration in the table. How well does the rule of thumb hold?",
+    "Move the slider 2 points below the start and note each change, then 2 points above. Predict first: are the gains and the losses the same size? Which asset shows the biggest gap between them, and why?",
+    "With the rate hiked, drag **Growth company: years of fast growth** from 5 to 20. Predict what happens to its duration and to its price-to-sales multiple before you look.",
+    "Set pass-through to 0% and move the policy rate. Why does nothing move? Name one real-world reason the 10-year yield might fall even as a central bank raises its policy rate."
+  ],
+  "interactive": "rate-slider",
+  "reflection": [
+    "Why are long bonds and young growth companies hit hardest when rates rise, and what does that mean for a portfolio that holds mostly both?",
+    "The lab holds cash flows fixed. Name one reason rates might rise that would also change Apple's cash flows, and say which way it would push them.",
+    "In this lab Apple's value moves about twice as much as the 10-year bond's. Is a stock a short-duration or a long-duration asset, and why might that surprise someone who thinks of bonds as the rate-sensitive asset?"
+  ]
+}

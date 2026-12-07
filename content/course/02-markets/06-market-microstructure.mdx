@@ -1,0 +1,168 @@
+---
+id: market-microstructure
+title: Market microstructure
+description: How trading actually happens. Order types, the limit order book and price-time priority, the bid-ask spread and why it exists, how a large order walks the book and slips, and what market makers and high-frequency traders do.
+estimatedMinutes: 12
+order: 6
+---
+
+A portfolio manager wants to buy 6,000 shares of a stock trading at about $100. She can send a market order and be filled in milliseconds, or post a limit order and wait. The first is certain to execute and certain to cost something; the second might be cheaper or might never fill while the price runs away. For a fund that trades every day, that small choice, repeated thousands of times, is a measurable slice of its return.
+
+This lesson opens up the machine that makes the choice matter: the order types, the limit order book that an exchange keeps for every stock, the rule that decides who trades first, and how to compute what a trade really costs. At the end you can try it yourself in the module's [order-book lab](/learn/markets/lab).
+
+## Orders
+
+Every trade on an <Term>exchange</Term> starts as an order: an instruction to buy or sell a quantity, with conditions attached. Two basic types cover almost everything:
+
+- A <Term>market order</Term> says "buy (or sell) this many shares now, at whatever prices are available." It is certain to execute in a normal market and uncertain in price.
+- A <Term>limit order</Term> says "buy this many shares at this price or lower" (or "sell at this price or higher"). It is certain in price and uncertain to execute: if no one will trade at the limit, the order waits.
+
+A limit order priced so that it can trade immediately, a buy limit at or above the best offer, is called **marketable**; it behaves like a market order with a price cap. Other order types are built on these two. A **stop order** becomes a market order once the price touches a trigger level, which is how a stop-loss works. Time-in-force conditions say how long an order lives: for the day, until cancelled, or **immediate-or-cancel**, which fills what it can at once and cancels the rest.
+
+## The limit order book
+
+Limit orders that can't trade immediately rest in the <Term>limit order book</Term>, one per security. The book has two sides:
+
+- **Bids**, the buy orders, sorted from the highest price down. The highest is the **best bid**.
+- **Asks** (or offers), the sell orders, sorted from the lowest price up. The lowest is the **best ask**.
+
+The gap between them is the <Term>bid-ask spread</Term>, and the average of the two is the **midpoint**, the usual reference for "the price". The quantity resting at each price is the book's <Term>market depth</Term>. The diagram shows a hypothetical book for a stock trading near $100.
+
+<Figure caption="A hypothetical limit order book. Bids (buy orders) are on the left, asks (sell orders) on the right, sizes in shares. The best bid is 100.00 and the best ask 100.02, so the spread is 0.02 and the midpoint 100.01. The amber part is what a market order to buy 6,000 shares takes from the ask side." alt="Diagram of a limit order book as a price ladder. Ask side, from the highest price down: 5,000 shares at 100.12, 3,000 at 100.08, 2,000 at 100.05, 1,000 at 100.03 and 500 at 100.02, the best ask. Bid side, from the best bid down: 800 shares at 100.00, 1,200 at 99.99, 2,000 at 99.97, 3,000 at 99.94 and 5,000 at 99.90. The spread is 0.02 and the midpoint 100.01. Shading shows a 6,000-share market buy taking all 500 shares at 100.02, all 1,000 at 100.03, all 2,000 at 100.05 and 2,500 of the 3,000 at 100.08.">
+  <OrderBookLadder />
+</Figure>
+
+### Who trades first: price-time priority
+
+When an order arrives that can trade against the book, the exchange's matching engine decides which resting orders fill it. Most stock exchanges use <Term>price-time priority</Term>: the best price trades first, and among orders at the same price, the one that arrived first trades first. Suppose two buyers rest at 100.00: A for 300 shares, posted at 9:30:01, and B for 500, posted a second later. A market sell of 400 shares fills A's 300 and then 100 of B's, leaving B with 400 waiting. Being early at a price is valuable, which is why speed matters so much to firms that post orders all day.
+
+The trade happens at the resting order's price. The order that was waiting **made** liquidity, the one that arrived and crossed **took** it, and <Verify note="Maker-taker pricing on US equity exchanges: takers pay an access fee and makers receive a rebate, with access fees capped under Regulation NMS Rule 610. Check exchange fee schedules and the current Rule 610 cap.">many exchanges charge the taker a fee and pay the maker a small rebate</Verify>.
+
+<EngineersLens title="An exchange is a matching engine over two priority queues">
+
+Strip away the networking and an exchange is a state machine with two priority queues per stock: bids keyed by (highest price, earliest time) and asks keyed by (lowest price, earliest time). Every incoming order runs the same loop:
+
+```python
+def on_order(order):
+    opposite = asks if order.side == "buy" else bids
+    while order.qty > 0 and opposite and crosses(order, opposite.peek()):
+        resting = opposite.peek()          # best price, then earliest arrival
+        qty = min(order.qty, resting.qty)
+        record_trade(price=resting.price, qty=qty)
+        order.qty -= qty
+        resting.qty -= qty
+        if resting.qty == 0:
+            opposite.pop()
+    if order.qty > 0 and order.kind == "limit":
+        same_side(order).push(order)       # rest behind earlier orders at its price
+```
+
+A market order always "crosses"; a limit order crosses while the opposite best price is at or better than its limit. The invariant the loop maintains is that the book is never crossed: after every event the best bid is below the best ask.
+
+Where the analogy breaks: production engines aren't binary heaps. Most messages are cancellations, so books are usually a sorted map from price to a FIFO queue with an index for O(1) cancels. Opening and closing auctions match orders in a single batch at one price instead of continuously. <Verify note="Some futures markets use pro-rata (size-based) allocation at a price level rather than strict time priority; check CME Group's matching algorithm documentation.">Some futures markets allocate fills at a price level in proportion to size rather than by time.</Verify> And in US equities there isn't one book but many venues, each with its own queue, stitched together by routing rules.
+
+</EngineersLens>
+
+## Walking the book: slippage
+
+A market order that is larger than the quantity at the best price keeps going: it takes the next level, then the next, until it is filled. Each level is a worse price, so the average price paid drifts away from the quote. That drift is <Term>slippage</Term>.
+
+<WorkedExample title="A 6,000-share market buy on the hypothetical book">
+
+**The book.** As in the diagram: best bid 100.00, best ask 100.02, midpoint 100.01. Asks of 500 at 100.02, 1,000 at 100.03, 2,000 at 100.05, 3,000 at 100.08 and 5,000 at 100.12.
+
+**Step 1: the fills.** The order takes, in priority order:
+
+| Price | Shares | Cost |
+| --- | --- | --- |
+| 100.02 | 500 | <Calc expr="500 * 100.02" fmt="usd" digits={2} /> |
+| 100.03 | 1,000 | <Calc expr="1000 * 100.03" fmt="usd" digits={2} /> |
+| 100.05 | 2,000 | <Calc expr="2000 * 100.05" fmt="usd" digits={2} /> |
+| 100.08 | 2,500 of 3,000 | <Calc expr="2500 * 100.08" fmt="usd" digits={2} /> |
+| **Total** | **6,000** | <Calc expr="500 * 100.02 + 1000 * 100.03 + 2000 * 100.05 + 2500 * 100.08" fmt="usd" digits={2} /> |
+
+**Step 2: the average price.** Total cost over shares:
+
+$$
+\bar p = \frac{500(100.02) + 1{,}000(100.03) + 2{,}000(100.05) + 2{,}500(100.08)}{6{,}000}
+$$
+
+or <Calc expr="(500 * 100.02 + 1000 * 100.03 + 2000 * 100.05 + 2500 * 100.08) / 6000" fmt="usd" digits={4} /> a share.
+
+**Step 3: the slippage.** Against the midpoint, the order paid <Calc expr="(500 * 100.02 + 1000 * 100.03 + 2000 * 100.05 + 2500 * 100.08) / 6000 - 100.01" fmt="usd" digits={4} /> a share more, which is <Calc expr="((500 * 100.02 + 1000 * 100.03 + 2000 * 100.05 + 2500 * 100.08) / 6000 - 100.01) / 100.01" fmt="bps" digits={2} />, or <Calc expr="500 * 100.02 + 1000 * 100.03 + 2000 * 100.05 + 2500 * 100.08 - 6000 * 100.01" fmt="usd" digits={2} /> in total. Of that, <Calc expr="6000 * (100.02 - 100.01)" fmt="usd" digits={2} /> is the half-spread that any buyer pays to trade at once; the other <Calc expr="500 * 100.02 + 1000 * 100.03 + 2000 * 100.05 + 2500 * 100.08 - 6000 * 100.02" fmt="usd" digits={2} /> is the cost of the book's limited depth.
+
+**Step 4: what the order left behind.** The best ask is now 100.08, with 500 shares left. The spread has widened from 0.02 to 0.08 until new sellers arrive, so the next buyer pays more too. That's the order's market impact.
+
+**Step 5: the alternative.** A limit buy for 6,000 at 100.05 would take the first three levels, 3,500 shares at an average of <Calc expr="(500 * 100.02 + 1000 * 100.03 + 2000 * 100.05) / 3500" fmt="usd" digits={4} />, and leave 2,500 resting as the new best bid at 100.05. It caps the price but leaves the manager with an unfilled position and the risk that the price moves away before it fills.
+
+**What it means.** The cost of trading isn't the commission; it is the spread plus the depth you consume. Large investors avoid walking the book by splitting orders into small pieces over time, using execution algorithms that Module 8 covers.
+
+</WorkedExample>
+
+Slippage depends on order size relative to depth, so the same order is cheap in a deep market and expensive in a thin one. Depth also changes from minute to minute: it is thinnest at the open, around news and in a crisis, exactly when traders most want to trade.
+
+### Measuring the cost of a trade
+
+Traders judge execution against a benchmark. The most honest is the one used above: the midpoint when the decision to trade was made, called the arrival price. The gap between the arrival price and the average fill, plus the cost of any shares that never filled, is the **implementation shortfall**. Measured this way a limit order isn't free: if the 2,500 unfilled shares from Step 5 are bought an hour later at a higher price, that difference counts against the trade. Other benchmarks, such as the volume-weighted average price over the day (VWAP), are easier to beat and easier to game, because a large order moves the benchmark it is measured against.
+
+## Why the spread exists
+
+Someone has to post the quotes that market orders hit. A <Term>market maker</Term> does it professionally: it quotes a bid and an ask continuously, buys from sellers and sells to buyers, and earns the spread. The spread pays for three costs:
+
+1. **Processing**: running the systems, paying exchange fees, financing positions.
+2. **Inventory risk**: after buying from a seller, the market maker holds stock it didn't choose, and the price may fall before it can sell.
+3. **Adverse selection**: some of the people it trades with know more than it does. A trader who buys because she has correctly worked out that the stock is worth more will, on average, cost the market maker money. This is the <Term>adverse selection</Term> problem from [Why finance exists](/learn/financial-system/why-finance-exists), and it sets a floor on the spread: the market maker must earn from uninformed traders what it loses to informed ones.
+
+The third cost explains how spreads behave. They widen before earnings announcements and other news, when the chance of trading against someone better informed is highest. They are wider for small, volatile, thinly traded companies than for large ones. And they are very tight for a stock like Apple: <Verify note="AAPL's quoted spread is usually the minimum price increment (one cent, or half a cent if the SEC's 2024 amendments to Rule 612 apply to AAPL); check consolidated quote data and the current status of Rule 612.">AAPL usually trades with a spread of the minimum price increment the rules allow</Verify>, a small fraction of a basis point of its price, because so many traders, most of them uninformed about any single trade, compete to fill its orders.
+
+The spread is also a round-trip cost: buying at the ask and selling straight back at the bid loses the full spread. On the hypothetical book, a 0.02 spread on a $100 stock is <Calc expr="0.02 / 100.01" fmt="bps" digits={1} /> per round trip.
+
+## Market makers and high-frequency trading
+
+Modern market making is mostly automated. <Term>High-frequency trading</Term> (HFT) firms use fast computers, often placed in the same data center as the exchange's matching engine, to update quotes thousands of times a second as conditions change. Their main businesses are:
+
+- **Market making**: posting bids and asks across many stocks and venues, earning spreads and rebates, and managing inventory tightly.
+- **Arbitrage across venues and related instruments**: when the same stock, or an ETF and the stocks inside it, briefly trades at inconsistent prices, buying the cheap one and selling the dear one.
+
+The debate about HFT is about the trade-off between those two. Competition among automated market makers has narrowed spreads for most investors. Critics point to liquidity that disappears exactly when it is needed, an arms race in speed that adds little social value, and episodes such as <Verify note="The 'Flash Crash' of May 6, 2010, when US equity indexes fell sharply and recovered within minutes. Check the joint SEC-CFTC report of September 30, 2010.">the May 2010 "flash crash", when US stock prices plunged and recovered within minutes</Verify>.
+
+The structure around them matters too. <Verify note="US equities trade on many registered exchanges and off-exchange venues (alternative trading systems including dark pools, and wholesalers); Regulation NMS's order protection rule requires orders to be routed to the best displayed prices. Check the SEC's Regulation NMS materials and the list of registered national securities exchanges.">US stocks trade on more than a dozen exchanges and on many off-exchange venues, and the rules require orders to be routed to the best displayed price across all of them.</Verify> Off-exchange venues include <Term>dark pools</Term>, which don't display orders before they execute, so institutions can trade large blocks without revealing their hand, and wholesale market makers that fill most retail orders directly. Most trading days also begin and end with an auction, in which orders are matched in one batch at a single price; the closing auction sets the official closing price that index funds use.
+
+<KeyTakeaways>
+
+- A market order is certain to execute and uncertain in price; a limit order is certain in price and uncertain to execute.
+- The limit order book holds resting bids (highest first) and asks (lowest first). Most exchanges match by price-time priority: best price, then earliest arrival.
+- An exchange is a matching engine over two priority queues; its invariant is that the book is never crossed.
+- A market order larger than the depth at the best price walks the book. Its cost is the half-spread plus the depth it consumes, and it leaves a wider spread behind.
+- Spreads pay market makers for processing, inventory risk and adverse selection, so they widen around news and for thinly traded stocks.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "On the lesson's hypothetical book (bids: 800 at 100.00, 1,200 at 99.99, 2,000 at 99.97), you send a market order to sell 1,000 shares. What is your average price?",
+      options: [
+        { text: "99.998", correct: true, why: "800 shares fill at 100.00 and the remaining 200 at 99.99: (800 × 100.00 + 200 × 99.99) / 1,000 = 99.998." },
+        { text: "100.00", why: "Only 800 shares rest at 100.00, so the last 200 have to take the next bid down." },
+        { text: "100.01", why: "100.01 is the midpoint. A market sell trades at the bids, below the midpoint." },
+      ],
+    },
+    {
+      prompt: "Two buy orders rest at 50.00: X for 1,000 shares, placed first, and Y for 5,000 shares, placed later. A market sell for 800 shares arrives. Under price-time priority, who trades?",
+      options: [
+        { text: "X, for all 800 shares", correct: true, why: "Both are at the same price, so time decides. X was first and has enough size to fill the whole order." },
+        { text: "Y, because its order is larger", why: "Size doesn't give priority under price-time rules. Some futures markets allocate by size, but most stock exchanges use time." },
+        { text: "Both, split in proportion to size", why: "That's pro-rata matching. Price-time priority serves the earliest order at a price first." },
+      ],
+    },
+    {
+      prompt: "A small biotech will announce trial results tomorrow. What would you expect to happen to its bid-ask spread today?",
+      options: [
+        { text: "It widens, because market makers fear trading against better-informed traders", correct: true, why: "The risk of adverse selection is highest right before news. Market makers widen the spread to cover expected losses to informed traders." },
+        { text: "It narrows, because more people want to trade", why: "More trading interest can help, but the dominant effect before binary news is the fear of informed trading, which widens spreads." },
+        { text: "It doesn't change, because spreads are set by the exchange", why: "Exchanges set the minimum price increment, not the spread. Spreads are set by whoever posts the best quotes." },
+      ],
+    },
+  ]}
+/>

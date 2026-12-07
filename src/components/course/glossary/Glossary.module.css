@@ -1,0 +1,136 @@
+.glossary {
+  display: grid;
+  gap: 28px;
+}
+
+.searchRow {
+  display: grid;
+  gap: 8px;
+  position: sticky;
+  top: var(--header-h);
+  z-index: 2;
+  padding: 14px 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.searchLabel {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.search {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--navy);
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+}
+
+.search:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.count {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.letters a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.letters a:hover {
+  border-color: var(--navy);
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.group {
+  display: grid;
+  gap: 10px;
+}
+
+.letter {
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--ink);
+  scroll-margin-top: calc(var(--header-h) + 140px);
+}
+
+.list {
+  display: grid;
+  margin: 0;
+}
+
+.entry {
+  display: grid;
+  gap: 4px;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: calc(var(--header-h) + 140px);
+}
+
+.entry:target {
+  background: rgb(250 185 91 / 0.18);
+  box-shadow: inset 4px 0 0 var(--amber);
+}
+
+.term {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+
+.aliases {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.definition {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.definition p {
+  margin: 0;
+}
+
+.meta {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.meta a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: rgb(26 50 99 / 0.4);
+  text-underline-offset: 3px;
+}

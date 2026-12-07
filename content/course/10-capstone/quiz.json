@@ -1,0 +1,119 @@
+{
+  "passMark": 0.7,
+  "estimatedMinutes": 10,
+  "countsTowardCertificate": false,
+  "questions": [
+    {
+      "id": "now-or-later",
+      "kind": "numeric",
+      "prompt": "A customer offers to pay you $1,000 now or $1,120 in two years. Your discount rate is 6% a year. Which is worth more today, and by how much?",
+      "options": [
+        { "id": "a", "text": "$1,000 now, by $3.20", "correct": true },
+        { "id": "b", "text": "$1,120 in two years, by $56.60" },
+        { "id": "c", "text": "Neither: 6% for two years is 12%, so they are equal" },
+        { "id": "d", "text": "$1,120 in two years, by $120.00" }
+      ],
+      "explanation": "Discount the later payment for two full years: $$1{,}120 / 1.06^2 = 996.80$$, which is $3.20 less than $1,000 now. Discounting for only one year gives $1,056.60 and the wrong choice. Treating 6% a year as 12% over two years ignores compounding: $1,000 grows to $$1{,}000 \\times 1.06^2 = 1{,}123.60$$, more than $1,120. (Module 1)"
+    },
+    {
+      "id": "waterfall-recovery",
+      "kind": "numeric",
+      "prompt": "A company is liquidated and its assets fetch $80 million. It owes $60 million of senior debt and $40 million of subordinated debt. How much do subordinated bondholders recover per dollar they are owed, and what do shareholders get?",
+      "options": [
+        { "id": "a", "text": "50 cents per dollar; shareholders get nothing", "correct": true },
+        { "id": "b", "text": "80 cents per dollar, the same as senior bondholders; shareholders get nothing" },
+        { "id": "c", "text": "Nothing; the senior bondholders take the whole $80 million" }
+      ],
+      "explanation": "Claims are paid in order of seniority. Senior debt is paid its $60 million in full, leaving $20 million for $40 million of subordinated debt: 50 cents per dollar. Nothing is left for shareholders. Splitting $80 million pro rata across all $100 million of debt (80 cents each) ignores the priority that seniority buys, and senior lenders can never take more than they are owed. (Module 2)"
+    },
+    {
+      "id": "depreciation-cash",
+      "kind": "what-if",
+      "prompt": "A company's depreciation rises by $10 million and nothing else changes. Its tax rate is 25%. What happens to net income and to cash from operations?",
+      "options": [
+        { "id": "a", "text": "Net income falls by $7.5 million; cash from operations rises by $2.5 million", "correct": true },
+        { "id": "b", "text": "Both fall by $7.5 million" },
+        { "id": "c", "text": "Net income falls by $10 million; cash from operations is unchanged" }
+      ],
+      "explanation": "Depreciation is an expense that uses no cash. Pre-tax income falls by $10 million and taxes by $2.5 million, so net income falls by $7.5 million. On the cash flow statement the $10 million is added back, so cash from operations is net income's change plus $10 million: up $2.5 million, the tax saved. Treating depreciation as a cash cost confuses profit with cash. (Module 3)"
+    },
+    {
+      "id": "terminal-value-wacc",
+      "kind": "numeric",
+      "prompt": "A DCF's terminal value is next year's free cash flow divided by (WACC − g). With a WACC of 9% and terminal growth of 3%, by how much does the terminal value rise if the WACC falls to 8%?",
+      "options": [
+        { "id": "a", "text": "20%", "correct": true },
+        { "id": "b", "text": "12.5%" },
+        { "id": "c", "text": "About 1%" }
+      ],
+      "explanation": "The terminal value is proportional to $$1/(\\text{WACC} - g)$$, which goes from 1/0.06 to 1/0.05: $$0.06/0.05 = 1.2$$, a 20% rise. 12.5% is 9/8 − 1, which forgets that growth is subtracted from the discount rate; a one-point cut shrinks the denominator from 6 points to 5. This is why the discount rate dominates a DCF's sensitivity table. (Module 4)"
+    },
+    {
+      "id": "ev-to-price",
+      "kind": "numeric",
+      "prompt": "A DCF values a company's operations (its enterprise value) at $500 million. It has $120 million of debt, $70 million of cash and 50 million shares. What is the value per share?",
+      "options": [
+        { "id": "a", "text": "$9.00", "correct": true },
+        { "id": "b", "text": "$11.00" },
+        { "id": "c", "text": "$10.00" }
+      ],
+      "explanation": "Equity value is enterprise value minus debt plus cash: $$500 - 120 + 70 = 450$$ million, or $9.00 a share. $11.00 gets the signs backward (lenders are paid before shareholders, so debt is subtracted), and $10.00 divides enterprise value by the shares as if it all belonged to shareholders. (Module 4)"
+    },
+    {
+      "id": "two-uncorrelated",
+      "kind": "numeric",
+      "prompt": "Two stocks each have an annual volatility of 20%, and their returns are uncorrelated. What is the volatility of a portfolio with half its money in each?",
+      "options": [
+        { "id": "a", "text": "About 14.1%", "correct": true },
+        { "id": "b", "text": "20.0%" },
+        { "id": "c", "text": "10.0%" }
+      ],
+      "explanation": "With zero correlation, variances add: $$\\sigma_p^2 = 0.5^2 \\times 0.2^2 + 0.5^2 \\times 0.2^2 = 0.02$$, so $$\\sigma_p = \\sqrt{0.02} \\approx 14.1\\%$$. Averaging the two volatilities (20%) would be right only if they were perfectly correlated; diversification is the gap between the two. 10% halves the volatility, which would need the risks to cancel more than independence allows. (Module 5)"
+    },
+    {
+      "id": "rates-and-duration",
+      "kind": "what-if",
+      "prompt": "Long-term interest rates rise by one percentage point, and nothing else about either company's prospects changes. Whose share price should fall more?",
+      "options": [
+        { "id": "a", "text": "A fast-growing company whose cash flows lie mostly ten or more years away", "correct": true },
+        { "id": "b", "text": "A mature company that pays out most of its earnings now" },
+        { "id": "c", "text": "Neither: interest rates move bond prices, not share prices" }
+      ],
+      "explanation": "A higher discount rate cuts the present value of distant cash flows far more than near ones, just as long bonds fall more than short ones. The growth company's value sits further in the future, so it has the longer duration and falls more. Shares are claims on future cash discounted at rates that include the risk-free rate, so they reprice too. (Module 6)"
+    },
+    {
+      "id": "protective-put-payoff",
+      "kind": "numeric",
+      "prompt": "You bought a share at $50 and later bought a put on it with a $45 strike for $2. At the put's expiry the share trades at $38. What is your total profit or loss on the share and the put together?",
+      "options": [
+        { "id": "a", "text": "A loss of $7", "correct": true },
+        { "id": "b", "text": "A loss of $12" },
+        { "id": "c", "text": "A loss of $5" },
+        { "id": "d", "text": "A loss of $14" }
+      ],
+      "explanation": "The share lost $12 ($50 to $38). The put pays its intrinsic value, $45 − $38 = $7, and cost $2, so the total is $$-12 + 7 - 2 = -7$$. Whatever the price below $45, the loss is capped at $50 − $45 + $2 = $7: that cap is what a protective put buys. Forgetting the premium gives −$5; forgetting the put's payoff gives −$12. (Module 7)"
+    },
+    {
+      "id": "buyout-objective",
+      "kind": "concept",
+      "prompt": "A buyout fund and a quality-focused long-only fund study the same steady, cash-generating company. Why does the buyout fund care even more about how stable its free cash flow is?",
+      "options": [
+        { "id": "a", "text": "It pays for most of the purchase with debt, which must be serviced from that cash flow", "correct": true },
+        { "id": "b", "text": "Long-only funds are not allowed to hold companies with volatile cash flows" },
+        { "id": "c", "text": "A buyout fund's management fee is paid out of the company's cash flow each year" }
+      ],
+      "explanation": "Strategies differ in their objectives and constraints. A buyout fund borrows heavily to buy the company, so a dip in cash flow can mean a missed interest payment and a lost investment; leverage turns steady cash into equity returns only if the cash stays steady. A long-only fund owns shares without that debt and can ride out a weak year. Fees are paid by the fund's investors, not by the company's cash flow. (Module 8)"
+    },
+    {
+      "id": "llm-forecast-leak",
+      "kind": "concept",
+      "prompt": "You ask a language model trained on data through 2025 to forecast companies' fiscal 2024 earnings from their fiscal 2023 10-Ks. Its forecasts are remarkably accurate. What is the most likely explanation?",
+      "options": [
+        { "id": "a", "text": "The model saw the fiscal 2024 results in its training data, so the test leaks the future", "correct": true },
+        { "id": "b", "text": "Language models forecast earnings well when given a full 10-K" },
+        { "id": "c", "text": "Survivorship bias: only companies that still exist were included" }
+      ],
+      "explanation": "This is look-ahead bias in its AI form: the answers were in the training data, so the test measures memory, not forecasting. A fair test uses a model whose training data ends before the forecast date. Survivorship bias is a real trap too, but it would distort which companies are tested, not make individual forecasts uncannily accurate. (Module 9)"
+    }
+  ]
+}

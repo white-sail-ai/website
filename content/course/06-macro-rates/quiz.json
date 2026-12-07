@@ -1,0 +1,117 @@
+{
+  "passMark": 0.7,
+  "estimatedMinutes": 15,
+  "questions": [
+    {
+      "id": "laspeyres-basket",
+      "kind": "numeric",
+      "prompt": "A household spends 50% of its budget on housing, 30% on food and 20% on energy. Over a year, housing prices rise 4%, food 2% and energy falls 10%. What is headline inflation on a fixed-basket (Laspeyres) index?",
+      "options": [
+        { "id": "a", "text": "0.6%", "correct": true },
+        { "id": "b", "text": "−1.3%" },
+        { "id": "c", "text": "3.3%" }
+      ],
+      "explanation": "A Laspeyres index is the spending-weighted average of price changes: 0.5 × 4% + 0.3 × 2% + 0.2 × (−10%) = 2% + 0.6% − 2% = 0.6%. −1.3% is the unweighted average of the three changes, which ignores that housing is half the budget. 3.3% (3.25% exactly) drops energy and reweights housing and food over the remaining 80% of the budget; headline inflation must include the falling energy prices."
+    },
+    {
+      "id": "revised-data-backtest",
+      "kind": "concept",
+      "prompt": "A strategy trades on each GDP release since 2000 and is tested using the GDP series downloaded today. Its backtest looks excellent. What is the most serious flaw?",
+      "options": [
+        { "id": "a", "text": "Today's series contains revisions that weren't known when each release came out", "correct": true },
+        { "id": "b", "text": "GDP is reported quarterly, so there are too few observations to trade on" },
+        { "id": "c", "text": "GDP measures nominal output, so the strategy is distorted by inflation" }
+      ],
+      "explanation": "GDP is revised for years after its first release, so the series available today differs from what traders saw on each release date. Testing on it uses information from the future: a look-ahead bias. The fix is to use each vintage as first published (ALFRED keeps them). Few observations is a real limitation, but it weakens confidence rather than making the result wrong; and real GDP is available, so inflation isn't the issue."
+    },
+    {
+      "id": "taylor-rule-reading",
+      "kind": "numeric",
+      "prompt": "A central bank uses the rule i = r* + π + 0.5(π − π*) + 0.5x, with a neutral real rate r* of 0.5%, inflation π of 4%, a target π* of 2% and an output gap x of +1%. What policy rate does the rule prescribe?",
+      "options": [
+        { "id": "a", "text": "6.0%", "correct": true },
+        { "id": "b", "text": "5.5%" },
+        { "id": "c", "text": "2.0%" }
+      ],
+      "explanation": "i = 0.5% + 4% + 0.5 × (4% − 2%) + 0.5 × 1% = 0.5% + 4% + 1% + 0.5% = 6.0%. 5.5% leaves out the output gap: the economy is running hot, which adds half a point. 2.0% forgets the π term, which keeps the real rate from falling as inflation rises; without it the rule would set the nominal rate below inflation and ease policy."
+    },
+    {
+      "id": "qe-channel",
+      "kind": "concept",
+      "prompt": "The policy rate is already near zero. The central bank announces it will buy large amounts of 10-year government bonds with newly created reserves. What is the most direct effect it is aiming for?",
+      "options": [
+        { "id": "a", "text": "Lower long-term yields, mainly by shrinking the term premium investors demand", "correct": true },
+        { "id": "b", "text": "A higher overnight rate, because banks have more reserves to lend" },
+        { "id": "c", "text": "Lower inflation, because the central bank absorbs money from the economy" }
+      ],
+      "explanation": "Quantitative easing removes long-dated bonds, and so interest-rate risk, from private portfolios, so investors demand a smaller term premium on what remains; it also signals that the policy rate will stay low. More reserves push the overnight rate down to the floor, not up. And QE adds reserves rather than absorbing money: it is an easing tool."
+    },
+    {
+      "id": "forward-from-spot",
+      "kind": "numeric",
+      "prompt": "The one-year spot rate is 2% and the two-year spot rate is 3%. What one-year rate, starting one year from now, can you lock in today?",
+      "options": [
+        { "id": "a", "text": "4.01%", "correct": true },
+        { "id": "b", "text": "2.50%" },
+        { "id": "c", "text": "3.00%" },
+        { "id": "d", "text": "1.00%" }
+      ],
+      "explanation": "No arbitrage requires (1.03)² = (1.02)(1 + f), so 1 + f = 1.0609 / 1.02 = 1.0401 and f = 4.01%. The two-year rate is roughly the average of the first year's 2% and the forward, so the forward must be about 4% to pull the average up to 3%. 2.50% averages the two spot rates instead, 3.00% is the two-year rate itself, and 1.00% is the difference between them."
+    },
+    {
+      "id": "expected-cut-two-year",
+      "kind": "what-if",
+      "prompt": "The one-year rate is unchanged, but markets now expect next year's one-year rate to be 1 percentage point lower than they did yesterday. Under the expectations hypothesis, what happens to the two-year yield?",
+      "options": [
+        { "id": "a", "text": "It falls by about half a percentage point", "correct": true },
+        { "id": "b", "text": "It falls by about a full percentage point" },
+        { "id": "c", "text": "It doesn't change, because today's one-year rate didn't change" }
+      ],
+      "explanation": "Under the expectations hypothesis the two-year yield is about the average of this year's one-year rate and next year's expected one-year rate. Lowering one of two equal-weighted terms by 1 point lowers the average by about 0.5 point. A full point would require both years' rates to fall. And long rates move on expectations alone, which is how forward guidance works."
+    },
+    {
+      "id": "bond-duration-move",
+      "kind": "numeric",
+      "prompt": "A bond trades at $1,000 and has a modified duration of 7. Its yield rises from 4.0% to 4.5%. Using duration alone, what is its new price?",
+      "options": [
+        { "id": "a", "text": "$965.00", "correct": true },
+        { "id": "b", "text": "$930.00" },
+        { "id": "c", "text": "$1,035.00" }
+      ],
+      "explanation": "The price changes by about −D × Δy = −7 × 0.5% = −3.5%, so it falls to $965.00. $930.00 treats the half-point rise as a full point. $1,035.00 has the sign wrong: bond prices fall when yields rise. Convexity would make the true price slightly higher than $965.00."
+    },
+    {
+      "id": "gordon-rate-shock",
+      "kind": "numeric",
+      "prompt": "A company is valued as a growing perpetuity with a 10% discount rate and 6% growth. The discount rate rises to 11% with growth unchanged. By how much does its value change?",
+      "options": [
+        { "id": "a", "text": "−20%", "correct": true },
+        { "id": "b", "text": "−9.1%" },
+        { "id": "c", "text": "−25%" }
+      ],
+      "explanation": "Value is proportional to 1/(r − g), which goes from 1/4% to 1/5%, so the new value is 4/5 of the old: −20%. −25% is the linear duration estimate, 1/(r − g) = 25 times one point; it overstates the fall because value is convex in the rate. −9.1% treats value as proportional to 1/r, which ignores growth; the small r − g is what makes this stock so sensitive."
+    },
+    {
+      "id": "cip-yen-forward",
+      "kind": "numeric",
+      "prompt": "The dollar trades at 150 yen. One-year interest rates are 5% on dollars and 1% on yen. By covered interest parity, what is the one-year forward rate in yen per dollar?",
+      "options": [
+        { "id": "a", "text": "144.29", "correct": true },
+        { "id": "b", "text": "155.94" },
+        { "id": "c", "text": "150.00" }
+      ],
+      "explanation": "Converting to yen now and investing at 1% must equal investing in dollars at 5% and converting forward: 150 × 1.01 = F × 1.05, so F = 150 × 1.01 / 1.05 = 144.29. The higher-rate currency, the dollar, trades at a forward discount that cancels its extra interest. 155.94 inverts the ratio, and 150.00 treats the forward as a forecast equal to today's spot rather than a price set by arbitrage."
+    },
+    {
+      "id": "bank-duration-run",
+      "kind": "what-if",
+      "prompt": "A bank's assets are long-term bonds with a modified duration of 6, funded 90% by deposits, most of them uninsured, and 10% by equity. Rates rise 3 percentage points. What is the bank's position?",
+      "options": [
+        { "id": "a", "text": "At market value its bonds have lost about 18%, more than its equity, so it is insolvent on that basis and exposed to a run", "correct": true },
+        { "id": "b", "text": "Its equity falls by about 1.8%, which it can absorb" },
+        { "id": "c", "text": "It is unaffected, because the bonds will repay their full face value at maturity" }
+      ],
+      "explanation": "The bonds lose about 6 × 3% = 18% of their value, which exceeds equity of 10% of assets, so marked to market the bank owes depositors more than its assets are worth. Holding to maturity would avoid the loss only if depositors wait; uninsured depositors who see the loss have every reason to withdraw first, forcing sales at the lower prices. 1.8% takes 18% of the equity stake instead of 18% of all the assets; the whole asset loss lands on equity first."
+    }
+  ]
+}

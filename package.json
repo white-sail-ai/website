@@ -6,17 +6,25 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "course:check": "node scripts/course/validate.mjs",
+    "course:verify": "node scripts/course/verify-report.mjs",
+    "course:glossary": "node scripts/course/merge-glossary.mjs"
   },
   "dependencies": {
+    "@mdx-js/mdx": "^3.1.1",
+    "katex": "^0.16.47",
     "next": "16.4.6",
     "posthog-js": "^1.450.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1"
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0"
   },
   "devDependencies": {
+    "@types/mdx": "^2.0.14",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

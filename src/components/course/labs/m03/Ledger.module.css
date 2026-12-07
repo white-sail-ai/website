@@ -1,0 +1,358 @@
+/* Module 3 lab: "Break the ledger". Shared panel, choice and table styles come from ../Lab.module.css;
+   these are the ledger's own pieces. Site tokens only. */
+
+/* ----- Progress through the ten transactions ----- */
+
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress li {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid rgb(26 50 99 / 0.35);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.progress li[data-state="posted"] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.progress li[data-state="current"] {
+  border: 2px solid var(--navy);
+  background: rgb(250 185 91 / 0.45);
+  color: var(--ink);
+}
+
+/* ----- The transaction in hand ----- */
+
+.txn {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.txnTag {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.txnTitle,
+.breakTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.txnText {
+  margin: 0 0 4px;
+  line-height: 1.55;
+}
+
+.caption {
+  padding-bottom: 6px;
+  caption-side: top;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.captionNote {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.journal {
+  background: var(--paper);
+}
+
+.journal th[scope="row"] {
+  font-weight: 500;
+}
+
+.journal td {
+  width: 7rem;
+}
+
+.creditAccount {
+  padding-left: 2em !important;
+}
+
+.editedTag,
+.totalsNote {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.journal tfoot th,
+.journal tfoot td,
+.stmt tfoot th,
+.stmt tfoot td {
+  border-top: 1.5px solid var(--navy);
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.journal tr[data-edited] th[scope="row"] {
+  box-shadow: inset 4px 0 0 var(--amber);
+}
+
+.journal tr[data-error] th,
+.journal tr[data-error] td,
+.stmt tr[data-error] th,
+.stmt tr[data-error] td,
+.journal tr[data-error] .totalsNote,
+.stmt tr[data-error] .totalsNote {
+  color: var(--error);
+}
+
+.journal tr[data-error] th,
+.stmt tr[data-error] th {
+  box-shadow: inset 4px 0 0 var(--error);
+}
+
+.amount {
+  width: 100%;
+  max-width: 6.5rem;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--navy);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.amount:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+/* ----- After posting ----- */
+
+.reveal {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--navy);
+  background: rgb(26 50 99 / 0.05);
+}
+
+.reveal p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.nav,
+.breakControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.navButton:disabled {
+  border-color: rgb(26 50 99 / 0.35);
+  background: transparent;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.blocked {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.breakBox {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1.5px dashed var(--navy);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+/* ----- The check line ----- */
+
+.check {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  background: var(--raised);
+  line-height: 1.55;
+}
+
+.check p {
+  margin: 0;
+}
+
+.check[data-state="ok"] {
+  box-shadow: inset 4px 0 0 var(--navy);
+}
+
+.check[data-state="fail"] {
+  border: 2px solid var(--error);
+  background: rgb(140 74 6 / 0.07);
+  box-shadow: inset 6px 0 0 var(--error);
+}
+
+.check[data-state="fail"] strong,
+.check[data-state="fail"] .checkIcon {
+  color: var(--error);
+}
+
+.checkIcon {
+  display: inline-block;
+  width: 1.4em;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.explain {
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+}
+
+/* ----- The three statements ----- */
+
+.statementsWrap {
+  container-type: inline-size;
+}
+
+/* One column on phones; on a wide enough lab, the balance sheet and income statement on the left
+   and the cash flow statement on the right, so all three are in view together. */
+.statements,
+.stack {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+@container (min-width: 38rem) {
+  .statements {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.statement {
+  min-width: 0;
+  padding: 12px 12px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--raised);
+}
+
+.stmt {
+  font-size: 0.875rem;
+}
+
+.stmt th,
+.stmt td {
+  padding: 6px 6px;
+}
+
+.stmt th[scope="row"] {
+  width: 100%;
+  font-weight: 500;
+}
+
+.stmt thead th,
+.stmt td {
+  white-space: nowrap;
+}
+
+.stmt tr[data-total] th,
+.stmt tr[data-total] td {
+  border-top: 1px solid rgb(26 50 99 / 0.45);
+  font-weight: 700;
+}
+
+.sub {
+  padding-left: 1.4em !important;
+}
+
+.stmt tr[data-changed] th,
+.stmt tr[data-changed] td {
+  background: rgb(250 185 91 / 0.24);
+}
+
+.stmt tr[data-changed] th {
+  box-shadow: inset 4px 0 0 var(--navy);
+}
+
+.deltaCell {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.marker {
+  font-size: 0.6875rem;
+  color: var(--navy);
+}
+
+/* ----- The journal so far ----- */
+
+.log {
+  padding: 12px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--raised);
+}
+
+.log summary {
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.log ol {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 4px;
+  padding-left: 1.4em;
+  line-height: 1.5;
+}
+
+.summary {
+  border-radius: 2px;
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}

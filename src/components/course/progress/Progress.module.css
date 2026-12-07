@@ -1,0 +1,185 @@
+/* Progress marks: a hairline track with a navy fill, round ticks, and the export/import controls. */
+
+.bar {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.barHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8125rem;
+}
+
+.barLabel {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.barValue {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.barCount {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.track {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgb(26 50 99 / 0.12);
+}
+
+.bar[data-compact] .track {
+  height: 4px;
+}
+
+.bar[data-compact] .barHead {
+  justify-content: flex-end;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--navy);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}
+
+.tick {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.tick svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: rgb(26 50 99 / 0.4);
+  stroke-width: 1.4;
+}
+
+.tick[data-done] svg circle {
+  fill: var(--navy);
+  stroke: var(--navy);
+}
+
+.tick[data-done] svg path {
+  stroke: var(--cream);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.resume {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.resumeNext {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.complete {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.completeNote {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.linkButton {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-decoration-color: rgb(26 50 99 / 0.45);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.linkButton:hover {
+  text-decoration-color: currentColor;
+}
+
+.notice {
+  padding: 12px 16px;
+  border: 1.5px dashed rgb(26 50 99 / 0.45);
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.controls {
+  display: grid;
+  gap: 8px;
+}
+
+.controlRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.fileLabel {
+  position: relative;
+}
+
+/* The file input sits behind its label: still keyboard-focusable via the label's for. */
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fileInput:focus-visible + .fileLabel {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.controlMessage {
+  min-height: 1.5em;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.controlMessage[data-error] {
+  color: var(--error);
+}
+
+.status {
+  font-size: 0.875rem;
+  color: var(--muted);
+}

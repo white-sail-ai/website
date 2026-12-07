@@ -1,0 +1,151 @@
+---
+id: uses-and-2008
+title: Uses and 2008
+description: Hedging, speculation and structured products; how derivatives lever a position; and what went wrong in 2008, from securitization and CDO tranches to correlation and an insurer's uncollateralized CDS book, and what changed after.
+estimatedMinutes: 11
+order: 5
+---
+
+A bank offers a pension fund a five-year note linked to a stock index: the fund gets its $1,000 back for certain, plus nearly two-thirds of any rise in the index (a hypothetical offer). No downside, a share of the upside. Should the fund buy it? In the years before 2008, banks and insurers faced a sharper version of the same question: a AAA-rated slice of a pool of mortgages that paid more than other AAA bonds. Should they have bought that?
+
+Both answers start by taking the product apart. This lesson sorts derivatives by use, shows how they lever a position, decomposes a structured note into parts you can price, and then reads the 2008 crisis the same way: what was in the package, what it assumed, and who was left holding it.
+
+## Hedge, speculate or structure
+
+The same contract serves different ends. The airline in [Lesson 1](/learn/derivatives/forwards-and-futures) bought fuel futures to offset an exposure it already had: <Term>hedging</Term>. A trader with no fuel bill who buys the same futures because she expects prices to rise is engaged in <Term>speculation</Term>: taking on risk for an expected profit. The contract is identical; the difference is whether it reduces or adds to the risk the holder already carries. Markets need both, because every hedger needs someone on the other side, and a speculator, or a dealer who passes the risk on, is often it.
+
+A third use is structuring: combining derivatives with bonds or shares into a <Term>structured product</Term> with a payoff an investor wants and can't easily build. Every structured product can be taken apart into the payoffs of Lessons 1 to 4, and priced piece by piece.
+
+## Leverage
+
+Derivatives let you hold a large exposure for little money down, which is <Term>leverage</Term> without a loan.
+
+- **Futures.** The trader in Lesson 1 controlled 1,000 barrels at $70, worth <Calc expr="1000 * 70" fmt="usd" />, with <Calc expr="6000" fmt="usd" /> of margin: <Calc expr="1000 * 70 / 6000" fmt="x" /> leverage. A 1% move in oil is <Calc expr="1000 * 70 * 1%" fmt="usd" />, or <Calc expr="1000 * 70 * 1% / 6000" fmt="pct" /> of the margin.
+- **Options.** A three-month call struck at $200, on a stock at $200, costs <Calc expr="200 * N((0.04 + 0.25^2 / 2) * 0.25 / (0.25 * sqrt(0.25))) - 200 * exp(-0.04 * 0.25) * N((0.04 + 0.25^2 / 2) * 0.25 / (0.25 * sqrt(0.25)) - 0.25 * sqrt(0.25))" fmt="usd-ps" /> at Lesson 3's assumptions. If the stock ends 10% higher, at $220, the call pays $20, a return of <Calc expr="(20 - (200 * N((0.04 + 0.25^2 / 2) * 0.25 / (0.25 * sqrt(0.25))) - 200 * exp(-0.04 * 0.25) * N((0.04 + 0.25^2 / 2) * 0.25 / (0.25 * sqrt(0.25)) - 0.25 * sqrt(0.25)))) / (200 * N((0.04 + 0.25^2 / 2) * 0.25 / (0.25 * sqrt(0.25))) - 200 * exp(-0.04 * 0.25) * N((0.04 + 0.25^2 / 2) * 0.25 / (0.25 * sqrt(0.25)) - 0.25 * sqrt(0.25)))" fmt="pct" digits={0} /> against the stock's 10%. If the stock ends flat, the call loses everything while the stock loses nothing. At the start, the call's value moves about <Calc expr="N((0.04 + 0.25^2 / 2) * 0.25 / (0.25 * sqrt(0.25))) * 200 / (200 * N((0.04 + 0.25^2 / 2) * 0.25 / (0.25 * sqrt(0.25))) - 200 * exp(-0.04 * 0.25) * N((0.04 + 0.25^2 / 2) * 0.25 / (0.25 * sqrt(0.25)) - 0.25 * sqrt(0.25)))" fmt="x" /> as much as the stock in percentage terms: delta times the price, divided by the premium.
+
+Leverage is why the exposure of a derivatives book is measured by its notional and its sensitivities (the Greeks, a swap's value per point of rates), not by the cash it took to open. The cash can be small while the exposure is enormous.
+
+## Structured products: a principal-protected note
+
+<WorkedExample title="Taking apart a principal-protected note">
+
+**The note.** Pay $1,000 today. In five years receive $1,000 plus a share $$p$$ of any rise in an index: $$1{,}000 + p \times 1{,}000 \times \max(I_T/I_0 - 1,\ 0)$$, where $$I$$ is the index level.
+
+**The assumptions** (hypothetical). The five-year risk-free rate is 4% with continuous compounding; the index pays no dividends and has 18% volatility; the issuer keeps $20 as its fee.
+
+**Step 1: buy the guarantee.** A <Term>zero-coupon bond</Term> paying $1,000 in five years costs $$1{,}000\,e^{-0.04 \times 5}$$ = <Calc expr="1000 * exp(-0.04 * 5)" fmt="usd" digits={2} />.
+
+**Step 2: take the fee.** That leaves <Calc expr="1000 - 1000 * exp(-0.04 * 5) - 20" fmt="usd" digits={2} /> to spend on options.
+
+**Step 3: buy the upside.** The payoff above $1,000 is $$p$$ at-the-money calls on $1,000 of index. By Black-Scholes, one such five-year call costs <Calc expr="1000 * (N((0.04 + 0.18^2 / 2) * 5 / (0.18 * sqrt(5))) - exp(-0.04 * 5) * N((0.04 + 0.18^2 / 2) * 5 / (0.18 * sqrt(5)) - 0.18 * sqrt(5)))" fmt="usd" digits={2} />.
+
+**Step 4: solve for the share of upside.** The money left buys $$p$$ = <Calc expr="(1000 - 1000 * exp(-0.04 * 5) - 20) / (1000 * (N((0.04 + 0.18^2 / 2) * 5 / (0.18 * sqrt(5))) - exp(-0.04 * 5) * N((0.04 + 0.18^2 / 2) * 5 / (0.18 * sqrt(5)) - 0.18 * sqrt(5))))" fmt="pct" digits={1} /> of a call. That is the participation the bank can offer.
+
+**What the buyer gives up.** The note is a bond plus a fraction of a call, less a fee. Compared with holding the index, the buyer forgoes about a third of the upside and any dividends, and earns no interest on the $1,000 for five years. And the "guarantee" is only as good as the issuer, because the bond in Step 1 is the issuer's own promise. <Verify note="Holders of principal-protected notes issued by Lehman Brothers became unsecured creditors when Lehman filed for bankruptcy in September 2008 and recovered only part of their principal; check FINRA and SEC actions on sales of Lehman principal-protected notes">When Lehman Brothers failed in 2008, buyers of its principal-protected notes became unsecured creditors.</Verify>
+
+</WorkedExample>
+
+<FunctionChart
+  alt="Line chart of the value at maturity of $1,000 invested for five years, against the index level at maturity as a multiple of its starting level, from 0.5 to 1.8. Investing in the index directly is a straight line from $500 to $1,800. The principal-protected note is flat at $1,000 up to 1.0, then rises at 63.8% of the index's slope, reaching about $1,510 at 1.8. The note beats the index below 1.0 and lags it above."
+  caption="A principal-protected note against investing $1,000 in the index directly, five years on (hypothetical terms from the worked example). The floor costs about a third of the upside."
+  x={{ name: "x", min: 0.5, max: 1.8, label: "Index at maturity, as a multiple of today", fmt: "x" }}
+  y={{ label: "Value of $1,000 at maturity", fmt: "usd" }}
+  fns={[
+    { expr: "1000 + (1000 - 1000 * exp(-0.04 * 5) - 20) / (1000 * (N((0.04 + 0.18^2 / 2) * 5 / (0.18 * sqrt(5))) - exp(-0.04 * 5) * N((0.04 + 0.18^2 / 2) * 5 / (0.18 * sqrt(5)) - 0.18 * sqrt(5)))) * 1000 * max(x - 1, 0)", label: "Protected note" },
+    { expr: "1000 * x", label: "Index directly", dashed: true },
+  ]}
+/>
+
+## What went wrong in 2008
+
+The 2008 crisis began with American mortgages, but derivatives and structured products decided where the losses landed and how far they spread.
+
+### Securitization and tranching
+
+<Term>Securitization</Term> pools many loans and sells securities backed by their payments. A <Term>mortgage-backed security</Term> passes homeowners' payments through to investors. Most pools are cut into <Term id="tranche">tranches</Term> with different priority. The senior tranche is paid first and loses last; the equity tranche, the first-loss piece, is paid last and loses first; the mezzanine sits between. It is the capital-structure waterfall from [Fixed income](/learn/markets/fixed-income), applied to a pool of loans.
+
+<Figure caption="Tranching. Cash from the pool pays the senior tranche first; losses hit the equity tranche first. Sizes are illustrative, and the boxes are not to scale." alt="Diagram. On the left, a pool of loans: $100 of mortgages whose borrowers pay interest and principal. An arrow labeled cash leads to a stack of three tranches. At the top, the senior tranche, $85, hit only if losses exceed 15%, paid first and rated highest. In the middle, the mezzanine, $10, which absorbs losses from 5% to 15%. At the bottom, the equity tranche, $5, marked in amber, which absorbs the first 5% of losses. On the right, a downward arrow: cash pays from the top down. Below it, an upward arrow: losses hit from the bottom up.">
+  <TrancheWaterfall />
+</Figure>
+
+<WorkedExample title="Tranche losses, and what correlation does to them">
+
+**The structure** (illustrative). A $100 pool: equity takes the first $5 of losses, mezzanine the next $10, and senior the rest. Each tranche's loss, as a share of its size, for several pool losses:
+
+| Pool loss | Equity ($5) | Mezzanine ($10) | Senior ($85) |
+| --- | --- | --- | --- |
+| 2% | <Calc expr="min(2, 5) / 5" fmt="pct" digits={0} /> | <Calc expr="min(max(2 - 5, 0), 10) / 10" fmt="pct" digits={0} /> | <Calc expr="max(2 - 15, 0) / 85" fmt="pct" digits={1} /> |
+| 5% | <Calc expr="min(5, 5) / 5" fmt="pct" digits={0} /> | <Calc expr="min(max(5 - 5, 0), 10) / 10" fmt="pct" digits={0} /> | <Calc expr="max(5 - 15, 0) / 85" fmt="pct" digits={1} /> |
+| 10% | <Calc expr="min(10, 5) / 5" fmt="pct" digits={0} /> | <Calc expr="min(max(10 - 5, 0), 10) / 10" fmt="pct" digits={0} /> | <Calc expr="max(10 - 15, 0) / 85" fmt="pct" digits={1} /> |
+| 20% | <Calc expr="min(20, 5) / 5" fmt="pct" digits={0} /> | <Calc expr="min(max(20 - 5, 0), 10) / 10" fmt="pct" digits={0} /> | <Calc expr="max(20 - 15, 0) / 85" fmt="pct" digits={1} /> |
+| 30% | <Calc expr="min(30, 5) / 5" fmt="pct" digits={0} /> | <Calc expr="min(max(30 - 5, 0), 10) / 10" fmt="pct" digits={0} /> | <Calc expr="max(30 - 15, 0) / 85" fmt="pct" digits={1} /> |
+
+**Two pools with the same expected loss.** Suppose both pools expect to lose 4%.
+
+- *Independent defaults.* With thousands of loans whose defaults are unrelated, the pool's loss lands very close to 4% every time. Equity loses <Calc expr="4 / 5" fmt="pct" digits={0} /> of its value; mezzanine and senior lose nothing.
+- *Correlated defaults.* Now every loan depends on one shared factor, the national housing market. With 80% probability the pool loses nothing; with 20%, a nationwide bust, it loses 20%. The expected loss is still <Calc expr="0.2 * 20%" fmt="pct" digits={0} />. But equity's expected loss falls to <Calc expr="0.2 * 1" fmt="pct" digits={0} />, mezzanine's rises from zero to <Calc expr="0.2 * 1" fmt="pct" digits={0} />, and senior's from zero to <Calc expr="0.2 * (20 - 15) / 85" fmt="pct" digits={2} />, all of it in the bust.
+
+**What it means.** Correlation doesn't change the pool's expected loss; it changes who bears it. It moves risk up the stack to the tranches sold as safe, and concentrates their losses in the one state of the world where everything else is losing too. A senior tranche's rating rests less on the quality of the loans than on an assumption about <Term>correlation</Term>.
+
+</WorkedExample>
+
+<EngineersLens title="Tranching is RAID, and 2008 was a common-mode failure">
+
+A senior tranche is like data on a RAID array that survives as long as fewer than $$k$$ disks fail. If failures are independent, losing $$k$$ disks at once is vanishingly rare, so the data is safe, and the tranche earns its AAA. Every storage engineer knows the catch: disks from the same batch, in the same chassis, on the same power supply fail together. Redundancy protects against independent failures, not common-mode ones. A nationwide fall in house prices was the shared power supply.
+
+The analogy breaks because disk failures don't cause each other, and mortgage defaults do. Foreclosures push house prices down, which causes more defaults; forced sellers of mortgage securities push prices down for every other holder. The correlation wasn't a fixed parameter waiting to be measured. It rose in the crisis because of how the system was built.
+
+</EngineersLens>
+
+### Tranches of tranches
+
+A <Term>collateralized debt obligation</Term> (CDO) pools bonds and tranches them again. <Verify note="Before 2008 many CDOs were built mainly from BBB-rated (mezzanine) tranches of subprime and other mortgage-backed securities, and most of each CDO's principal was rated AAA; check the Financial Crisis Inquiry Commission report (2011), chapters on CDOs">Many pre-crisis CDOs were built from the mezzanine tranches of mortgage pools, yet most of each CDO was rated AAA.</Verify> That works only if the underlying tranches fail independently. A mezzanine tranche is thin: in the table above it goes from no loss to total loss as pool losses move from 5% to 15%. Mezzanine tranches of many pools therefore tend to fail together, at the same pool loss, when house prices fall everywhere at once. <Verify note="US house prices peaked in 2006 and fell nationwide through about 2011-2012 (S&P CoreLogic Case-Shiller US National Home Price Index, FRED series CSUSHPINSA)">From 2006 they did</Verify>, and <Verify note="Large-scale downgrades of AAA-rated mortgage-backed securities and CDO tranches in 2007-2008; rating agency models had assumed low correlation and no nationwide house-price decline; check the FCIC report and the SEC's July 2008 staff examination report on rating agencies">tranches rated AAA were downgraded in large numbers once it became clear the ratings had assumed correlations far too low.</Verify>
+
+### Protection without collateral
+
+Many holders hedged their senior tranches with <Term id="credit-default-swap">credit default swaps</Term>, and someone had to sell that protection. <Verify note="AIG Financial Products sold CDS protection on super-senior tranches of multi-sector CDOs, with notional in the hundreds of billions of dollars, and posted little collateral while AIG's rating was AAA; check the FCIC report and the Congressional Oversight Panel's June 2010 report on AIG">A large seller was a unit of the insurer AIG, which wrote protection on the senior tranches of CDOs and, while AIG was rated AAA, posted little collateral against it.</Verify> In the independent world, senior tranches never lose, so selling protection on them looked like free premium income. In the correlated world, tranche values fell together, the contracts' value moved against the seller, and the contracts required more collateral as values fell and as the seller's own rating was cut. <Verify note="AIG faced collateral calls on its CDS book as CDO values fell and its credit rating was downgraded; on September 16, 2008 the Federal Reserve Bank of New York agreed to lend AIG up to 85 billion dollars, later expanded; check the FCIC report">In September 2008 AIG couldn't meet those calls, and the US government rescued it, in part so that the banks that had bought its protection weren't left unhedged.</Verify> This is the wrong-way risk of [Swaps](/learn/derivatives/swaps) at the scale of the whole system: protection was worth least exactly when it was needed, and because the contracts were bilateral and not reported centrally, no one outside saw how large the exposure had grown.
+
+Derivatives didn't cause the housing bust. They spread its losses and concentrated them: securitization passed mortgage risk to investors far from the loans, CDOs levered it, and uncollateralized CDS piled it onto a few sellers, turning a large loss into <Term>systemic risk</Term>.
+
+## What changed
+
+Each reform answers one of those failures. <Verify note="Dodd-Frank Act (July 2010) Title VII: mandatory central clearing and trading on exchanges or swap execution facilities for standardized swaps, reporting of all swaps to swap data repositories, registration and capital rules for swap dealers; the EU's EMIR (2012) is similar; check CFTC and SEC rules">The US Dodd-Frank Act of 2010 and the EU's EMIR rules require standardized swaps to be cleared through central counterparties, every swap to be reported to a trade repository, and swap dealers to register and hold capital.</Verify> <Verify note="BCBS-IOSCO margin requirements for non-centrally cleared derivatives, phased in from September 2016 to 2022: variation margin, and two-way initial margin for large firms">Swaps that stay uncleared now require both sides to post initial and variation margin.</Verify> <Verify note="Dodd-Frank section 941 credit risk retention rule: securitizers must generally retain at least 5% of the credit risk of assets they securitize; final rule adopted October 2014, effective December 2015 for residential mortgage securitizations and December 2016 for others">Securitizers must generally keep at least 5% of the credit risk of what they sell.</Verify> Clearing and margin answer the uncollateralized CDS book; reporting answers the hidden exposures; risk retention answers lenders who stopped caring about loan quality because they no longer held the loans. [Plumbing and rules](/learn/financial-system/plumbing-and-rules) covers clearing and the bank capital rules in more detail.
+
+<KeyTakeaways>
+
+- The same contract hedges or speculates; what differs is whether it offsets an exposure the holder already has.
+- Derivatives are leverage without a loan. Futures need only margin, and an option moves many times as much as its stock in percentage terms, so measure exposure by notional and sensitivities, not cash down.
+- A principal-protected note is a zero-coupon bond plus calls, less a fee. The buyer pays in forgone upside, dividends and interest, and bears the issuer's credit risk.
+- Tranching moves losses to the bottom of the stack, but correlation decides who bears them: correlated defaults shift risk from the equity tranche to the senior one, and into the worst state of the world.
+- In 2008, uncollateralized CDS written on senior tranches concentrated that risk in a few sellers. Central clearing, margin on uncleared swaps, trade reporting and risk retention were the responses.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A $100 pool is split into equity (the first $5 of losses), mezzanine (the next $10) and senior ($85). The pool loses 12%. What share of the mezzanine tranche is lost?",
+      options: [
+        { text: "70%", correct: true, why: "Equity absorbs the first $5 and is wiped out. The next $7 of the $12 loss falls on the $10 mezzanine tranche: 7 / 10 = 70%." },
+        { text: "12%", why: "That is the pool's loss rate. Tranching doesn't spread losses evenly; it stacks them from the bottom up." },
+        { text: "100%", why: "That is the equity tranche. The mezzanine is wiped out only when pool losses reach 15%." },
+      ],
+    },
+    {
+      prompt: "Two loan pools have the same expected loss. In one, defaults are independent; in the other, all loans depend on one nationwide housing factor. Which tranche is worth more in the correlated pool?",
+      options: [
+        { text: "The equity tranche", correct: true, why: "With correlated defaults there is a good chance of no losses at all, so the first-loss piece often survives intact. Its expected loss falls, while risk moves to the senior tranches." },
+        { text: "The senior tranche", why: "Correlation hurts the senior tranche: it makes large pool losses, the only ones that reach it, much more likely." },
+        { text: "Neither, because the expected loss is the same", why: "The pool's expected loss is the same, but correlation changes how it is shared among tranches. That is the whole point of the 2008 lesson." },
+      ],
+    },
+    {
+      prompt: "A bank sells a five-year note that returns your $1,000 for certain plus 60% of any rise in an index. What does it buy to deliver that payoff?",
+      options: [
+        { text: "A zero-coupon bond paying $1,000 in five years, plus call options on the index", correct: true, why: "The bond guarantees the $1,000; the calls pay a share of any rise and nothing if the index falls. The fee and the calls' price set the participation." },
+        { text: "A zero-coupon bond plus put options on the index", why: "Puts pay when the index falls, which the note doesn't pass on. The upside the note promises comes from calls." },
+        { text: "The index itself, financed with a loan", why: "A levered index position loses money when the index falls, so it can't guarantee the $1,000." },
+      ],
+    },
+  ]}
+/>

@@ -1,0 +1,120 @@
+.wrap {
+  display: grid;
+  gap: 28px;
+}
+
+.panel {
+  display: grid;
+  gap: 14px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1.5px solid var(--navy);
+  border-top: 4px solid var(--amber);
+  border-radius: 2px;
+  background: var(--raised);
+  line-height: 1.6;
+}
+
+.panel p {
+  margin: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  max-width: 28rem;
+}
+
+.field label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.input {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--navy);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.missing {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.missing a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.figure {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.4142;
+  border: 1px solid var(--rule);
+  box-shadow: 0 10px 30px rgb(18 34 74 / 0.12);
+  background: #fcf7f3;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

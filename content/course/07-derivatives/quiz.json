@@ -1,0 +1,116 @@
+{
+  "passMark": 0.7,
+  "estimatedMinutes": 15,
+  "questions": [
+    {
+      "id": "forward-price-with-dividends",
+      "kind": "numeric",
+      "prompt": "A stock index trades at 4,000. It pays dividends at a yield of 2% a year, and the one-year risk-free rate is 5%, both continuously compounded. What is the no-arbitrage one-year forward price?",
+      "options": [
+        { "id": "a", "text": "4,121.82", "correct": true },
+        { "id": "b", "text": "4,205.08" },
+        { "id": "c", "text": "4,290.03" }
+      ],
+      "explanation": "The forward price is the cost of carry: $$F = S_0 e^{(r-q)T} = 4{,}000\\,e^{0.03} = 4{,}121.82$$. Financing costs 5%, but holding the index earns 2% in dividends, so the net carry is 3%. 4,205.08 grows the index at the full 5% and forgets that the holder collects dividends; 4,290.03 adds the dividend yield instead of subtracting it."
+    },
+    {
+      "id": "futures-margin-call",
+      "kind": "numeric",
+      "prompt": "You buy one futures contract on 5,000 bushels of wheat at $5.00 a bushel. Initial margin is $3,000 and the maintenance level is $2,000. The next day the contract settles at $4.75. How much must you deposit?",
+      "options": [
+        { "id": "a", "text": "$250" },
+        { "id": "b", "text": "$1,250", "correct": true },
+        { "id": "c", "text": "$0" }
+      ],
+      "explanation": "The day's loss is 5,000 × $0.25 = $1,250, leaving $1,750 in the account. That is below the $2,000 maintenance level, so you get a margin call and must restore the account to the initial $3,000: a deposit of $1,250. $250 would only bring it back to the maintenance level, which isn't how a margin call works. $0 would be right only if the balance had stayed above $2,000."
+    },
+    {
+      "id": "put-call-parity-put-price",
+      "kind": "numeric",
+      "prompt": "A stock that pays no dividends trades at $50. A one-year European call struck at $50 costs $5.00, and the risk-free rate is 4%, continuously compounded. What must a one-year European put struck at $50 cost?",
+      "options": [
+        { "id": "a", "text": "$3.04", "correct": true },
+        { "id": "b", "text": "$5.00" },
+        { "id": "c", "text": "$6.96" }
+      ],
+      "explanation": "Put-call parity: $$P = C + Ke^{-rT} - S_0 = 5 + 50e^{-0.04} - 50 = 5 + 48.04 - 50 = 3.04$$. Equal prices ($5.00) would hold only if the strike weren't discounted; because the strike is paid in a year, the call is worth more than the put when the strike equals today's price. $6.96 comes from flipping the sign of the parity terms."
+    },
+    {
+      "id": "covered-call-at-expiry",
+      "kind": "numeric",
+      "prompt": "You own 100 shares bought at $80 and sell one call contract (100 shares) struck at $90 for $2.50 a share. At expiry the stock is at $100. What is your total profit?",
+      "options": [
+        { "id": "a", "text": "$1,250", "correct": true },
+        { "id": "b", "text": "$2,250" },
+        { "id": "c", "text": "$1,000" }
+      ],
+      "explanation": "The shares are called away at $90, so per share you gain $90 − $80 = $10 plus the $2.50 premium: $12.50, or $1,250 on 100 shares. $2,250 counts the full rise to $100 plus the premium, forgetting that above the strike the gain belongs to the call buyer. $1,000 forgets the premium you collected."
+    },
+    {
+      "id": "volatility-rises-put",
+      "kind": "what-if",
+      "prompt": "You own a put on a stock. Before an announcement, implied volatility on the stock's options jumps from 20% to 35%, while the share price, rate and strike are unchanged. What happens to the value of your put?",
+      "options": [
+        { "id": "a", "text": "It rises", "correct": true },
+        { "id": "b", "text": "It falls, because the stock is now likelier to rise" },
+        { "id": "c", "text": "It doesn't change, because the share price didn't move" }
+      ],
+      "explanation": "Vega is positive for puts as well as calls. More volatility widens the range of possible prices at expiry, and because the put's payoff is cut off at zero, the holder gains from the extra spread on the downside without losing from it on the upside. The tempting answer treats volatility as direction: higher volatility makes large moves likelier both ways, which helps every option holder."
+    },
+    {
+      "id": "why-drift-drops-out",
+      "kind": "concept",
+      "prompt": "Why doesn't the Black-Scholes formula need the stock's expected return?",
+      "options": [
+        { "id": "a", "text": "The option can be replicated with the stock and a bond, so its price is pinned by theirs, and the stock price already reflects the expected return", "correct": true },
+        { "id": "b", "text": "The model assumes that real investors don't care about risk" },
+        { "id": "c", "text": "In practice every stock's expected return equals the risk-free rate" }
+      ],
+      "explanation": "A continuously rebalanced position in the stock and a bond reproduces the option's payoff, so no-arbitrage fixes the option's price to the cost of that position. Whatever investors expect, and the risk premium they demand, is already in the stock price. Pricing with risk-neutral probabilities is a computing device that gives the same answer; it doesn't assume investors are indifferent to risk, and stocks' actual expected returns usually exceed the risk-free rate."
+    },
+    {
+      "id": "par-swap-rate",
+      "kind": "numeric",
+      "prompt": "The discount factors for one, two and three years are 0.97, 0.94 and 0.90. What is the three-year par swap rate with annual payments?",
+      "options": [
+        { "id": "a", "text": "3.56%", "correct": true },
+        { "id": "b", "text": "3.33%" },
+        { "id": "c", "text": "10.00%" }
+      ],
+      "explanation": "The par rate makes the fixed leg worth par: $$s = (1 - D_3)/(D_1 + D_2 + D_3) = 0.10/2.81 = 3.56\\%$$. 3.33% divides by 3, treating each year's payment as worth a full dollar today instead of discounting it. 10% is the total discount over three years, not a rate per year."
+    },
+    {
+      "id": "cds-recovery-falls",
+      "kind": "what-if",
+      "prompt": "The market's expected recovery rate on a company's debt falls from 40% to 20%, and its hazard rate of default doesn't change. Using the credit triangle, what happens to its CDS spread?",
+      "options": [
+        { "id": "a", "text": "It rises by a third", "correct": true },
+        { "id": "b", "text": "It halves, because recovery halved" },
+        { "id": "c", "text": "It doesn't change, because default is no more likely" }
+      ],
+      "explanation": "The spread is $$s = (1 - R)\\lambda$$. The loss given default rises from 60% to 80% of the notional, so with the same hazard rate the spread rises by a factor of 0.8 / 0.6, a third. Default is no more likely, but the protection seller now pays more when it happens, so it charges more. Recovery and spread move in opposite directions, which rules out the halving answer."
+    },
+    {
+      "id": "correlation-senior-tranche",
+      "kind": "what-if",
+      "prompt": "Defaults in a mortgage pool become much more correlated, while the pool's expected loss stays the same. What happens to the value of the senior tranche?",
+      "options": [
+        { "id": "a", "text": "It falls", "correct": true },
+        { "id": "b", "text": "It rises" },
+        { "id": "c", "text": "It doesn't change, because the expected loss is unchanged" }
+      ],
+      "explanation": "The senior tranche loses only when pool losses are large. With independent defaults, large losses are very rare; with correlated defaults, the whole pool can fail at once, so the senior tranche's expected loss rises and its value falls. The pool's expected loss is unchanged, but correlation shifts it up the stack, from the equity tranche to the senior one, and into the worst states of the world."
+    },
+    {
+      "id": "protected-note-lower-rates",
+      "kind": "what-if",
+      "prompt": "A bank builds a five-year principal-protected note from a zero-coupon bond and index calls, keeping a fixed fee. If interest rates were lower, with volatility and the fee unchanged, what share of the index's rise could it offer?",
+      "options": [
+        { "id": "a", "text": "A smaller share", "correct": true },
+        { "id": "b", "text": "A larger share, because lower rates make the calls cheaper" },
+        { "id": "c", "text": "The same share, because the guarantee is still $1,000" }
+      ],
+      "explanation": "The bank must first buy a zero-coupon bond that repays the $1,000. At lower rates that bond costs more, leaving less money for calls. The calls do get a little cheaper as rates fall, but much less than the bond's cost rises, so participation falls: at the lesson's assumptions it drops from about 64% at a 4% rate to about 37% at 2%. That is why these notes are hard to sell when rates are low."
+    }
+  ]
+}

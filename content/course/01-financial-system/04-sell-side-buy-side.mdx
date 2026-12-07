@@ -1,0 +1,132 @@
+---
+id: sell-side-buy-side
+title: Sell side and buy side
+description: Investment banks, brokers, market makers, equity research and rating agencies, what each sells, who pays for it, and the conflicts those payments create.
+estimatedMinutes: 11
+order: 4
+---
+
+Apple's treasury team decides to borrow by selling new bonds. A group of banks will find buyers for the whole issue, rating agencies will grade it, and analysts will write about it. A portfolio manager at a bond fund then gets a call offering her a slice of the deal at a price the banks call attractive. Whose interests is each of those people serving?
+
+Every one of them is paid by someone, and not always by the party they appear to work for. This lesson maps the two sides of the market, what each sell-side business sells and who pays for it, and the conflicts the payments create, so you can tell advice from a sales pitch.
+
+## Two sides of every trade
+
+The <Term>buy side</Term> is everyone who invests money: the asset owners and managers of [Lesson 2](/learn/financial-system/the-players) and [Lesson 3](/learn/financial-system/asset-management-chain), such as pension funds, mutual funds, hedge funds, insurers and endowments. They buy securities to earn a return, and they are paid by their clients through management fees and carry.
+
+The <Term>sell side</Term> is everyone who sells services and securities to the buy side and to issuers: investment banks, brokers, market makers and research departments. They are paid per transaction, through fees, commissions and spreads.
+
+A useful rule: **the buy side is paid on the money it manages; the sell side is paid on the business it does.** Each sell-side business sells one of five things: access to capital, advice, execution, liquidity or information.
+
+## Investment banks
+
+An <Term>investment bank</Term> runs three main businesses.
+
+**Underwriting.** When a company or government sells new securities, the sale happens in the <Term>primary market</Term>: the issuer receives the cash. Banks advise on size, price and timing, market the deal to investors and collect their orders, a process called bookbuilding. In a firm-commitment <Term>underwriting</Term>, the banks buy the whole issue from the issuer at an agreed price and resell it, so they, not the issuer, lose if it won't sell at that price. Their pay is the <Term>gross spread</Term>: the difference between what investors pay and what the issuer receives, quoted as a percentage of the amount raised. A large deal is shared by a syndicate: lead banks, called bookrunners, run the order book, and others help sell. A company's first sale of shares to the public is an <Term id="initial-public-offering">initial public offering</Term> (IPO); <Verify note="Underwriting fees on IPOs (often several percent of proceeds for mid-sized US IPOs) are far higher than on investment-grade corporate bonds (typically well under 1%); check a recent fee study">fees on IPOs, as a share of the money raised, are many times those on high-grade bonds</Verify>, because an IPO is far harder to price and sell.
+
+Pricing puts the underwriter between two clients. The issuer wants the highest price; the buy-side investors, who also send the bank trading business, want a lower one that leaves room for the price to rise after the deal. A deal priced a little low sells easily and pleases investors, at the issuer's expense.
+
+Once issued, securities trade between investors in the <Term>secondary market</Term>, and the issuer receives nothing from those trades. When you buy Apple shares in a brokerage app, your money goes to whoever sold them to you.
+
+**Advisory.** Banks advise companies on mergers and acquisitions. Most of the fee is a success fee, paid only if the deal closes, so the adviser has a reason to see deals happen. Bankers working on an unannounced deal hold <Term>material nonpublic information</Term>; internal information barriers are supposed to keep it from the bank's traders and analysts.
+
+**Trading.** Sales and trading desks execute clients' trades, make markets in stocks, bonds, currencies and derivatives, and lend to hedge funds. The revenue is commissions, spreads and interest.
+
+## Brokers and market makers
+
+A <Term>broker</Term> is an agent: it executes trades on a client's behalf, against someone else, for a commission. It doesn't take the other side.
+
+A <Term>market maker</Term> is a principal: it stands ready to buy from anyone at its bid price and sell to anyone at its ask price, so buyers and sellers can trade at once without waiting for each other. Its revenue is the <Term>bid-ask spread</Term>. Its two risks are **inventory risk** (the price moves while it holds shares) and **adverse selection**, the information problem from [Lesson 1](/learn/financial-system/why-finance-exists): the traders keenest to trade with it are often the ones who know the price is about to move. Many firms do both jobs and are called broker-dealers. <Verify note="US retail brokers offering zero-commission stock trades and receiving payment for order flow from market makers; check the SEC's materials on payment for order flow and best execution">Many US retail brokers now charge no commission on stock trades and are paid instead by the market makers that fill their customers' orders, a practice called payment for order flow.</Verify> The trade is still paid for, through the spread, and the broker has a reason to route orders to whoever pays it most rather than whoever gives the best price.
+
+Suppose a market maker quotes a stock at $20.00 bid and $20.02 ask (hypothetical quotes). It buys 5,000 shares from a seller at $20.00 and a minute later sells them to a buyer at $20.02, earning <Calc expr="5000 * (20.02 - 20.00)" fmt="usd" />. Now suppose that before a buyer arrives, news pushes the price down and it has to move its quotes to $19.90 and $19.92. It sells the shares at its new ask of $19.92, and the round trip loses <Calc expr="5000 * (20.00 - 19.92)" fmt="usd" />: one bad trade wipes out the spread on <Calc expr="round((20.00 - 19.92) / (20.02 - 20.00))" fmt="num" /> good ones. The seller who hit its bid may have known the news was coming. The spread has to pay for those losses as well as for the market maker's costs.
+
+<EngineersLens title="A market maker is a buffer with stale entries">
+
+Buyers and sellers arrive at random times, like bursty producers and consumers. A market maker is the buffer between them: it absorbs the imbalance so neither side waits, and it charges the spread for the service. The spread pays for two costs. One is occupancy: inventory held while the price can move. The other is staleness: a quote is a cache entry, and a trader who knows the underlying value has changed can read the stale entry before it is updated. That is adverse selection, and it is why spreads widen when news is expected.
+
+Where the analogy breaks: a stale entry costs a buffer nothing, but it costs a market maker real money, so it protects itself by choice. When risk rises it widens its quotes or stops quoting, and liquidity can vanish exactly when everyone wants it.
+
+</EngineersLens>
+
+## Equity research
+
+Sell-side <Term>equity research</Term> analysts each cover a set of companies. They build financial models, publish reports with a rating (buy, hold, sell) and a price target, and talk to buy-side clients. Buy-side analysts do similar work inside a fund, but their research is private and they are judged by the fund's returns.
+
+Who pays for sell-side research? <Verify note="Historically paid for through trading commissions ('bundled' or soft-dollar payments); MiFID II required EU investment firms to pay for research separately from execution from January 2018; check the ESMA and FCA rules">Traditionally, funds paid for it indirectly, by sending their trades and commissions to the bank whose research they valued; European rules introduced in 2018 required many fund managers to pay for research separately.</Verify> The conflict is with the bank's other businesses. A company the analyst rates "sell" may take its next bond deal or acquisition to another bank. <Verify note="The 2003 Global Research Analyst Settlement between U.S. regulators and ten investment banks, which required separating research from investment banking; check sec.gov">In the US, a 2003 settlement between regulators and ten large banks forced research to be separated from investment banking.</Verify> A practical rule: use sell-side research for its facts and models, and discount its ratings.
+
+## Rating agencies
+
+A <Term>rating agency</Term> grades the risk that a borrower won't repay. A <Term>credit rating</Term> is a letter grade, from AAA down to default. <Verify note="Investment grade means BBB- or higher at S&P and Fitch and Baa3 or higher at Moody's; many fund mandates and regulations restrict holdings to investment-grade bonds; check the agencies' rating definitions">Bonds rated BBB− or higher (Baa3 at Moody's) are called investment grade, and many funds may hold only those</Verify>, so a downgrade below that line can force sales and raise the borrower's cost of debt. <Verify note="S&P Global Ratings, Moody's and Fitch Ratings as the three largest credit rating agencies; check the SEC's annual report on nationally recognized statistical rating organizations">The three largest agencies are S&P Global Ratings, Moody's and Fitch.</Verify>
+
+The business model is **issuer pays**: the company or government whose bonds are being rated pays for the rating. That creates the conflict. An issuer can shop for the agency likely to grade it most generously, and an agency that is too strict can lose the business. <Verify note="Rating agencies' high ratings of mortgage-backed securities and CDOs before 2008, many later downgraded sharply, and the role of the issuer-pays model; check the Financial Crisis Inquiry Commission report (2011)">Before the 2008 crisis, agencies gave top ratings to many mortgage-backed securities that were later downgraded sharply or defaulted, and the issuer-pays model was widely blamed.</Verify> Investors still rely on ratings because the alternative, analyzing every bond themselves, is expensive. [Module 2](/learn/markets) shows how ratings feed into a bond's yield.
+
+## Who pays whom
+
+| Service | Seller | Who pays | How | The conflict to watch |
+| --- | --- | --- | --- | --- |
+| Underwriting | investment bank | issuer | gross spread | pricing low so the deal sells easily and pleases investor clients |
+| M&A advice | investment bank | company | success fee | paid to close the deal, not to stop a bad one |
+| Execution | broker | investor | commission | routing orders where the broker earns most |
+| Liquidity | market maker | investor, implicitly | bid-ask spread | quotes widen or vanish under stress |
+| Research | bank analyst | investor, often through trading | commissions or research fees | soft ratings on companies the bank wants as clients |
+| Credit ratings | rating agency | issuer | rating fee | lenient grades to keep the issuer's business |
+| Investment management | asset manager | asset owner | management fee, carry | the incentives of [Lesson 3](/learn/financial-system/asset-management-chain) |
+
+<WorkedExample title="Apple sells a bond: who earns what">
+
+**What Apple owes now.** At the end of fiscal 2026, Apple had <Apple k="commercialPaper.FY2026" /> of commercial paper, <Apple k="termDebtCurrent.FY2026" /> of term debt due within a year and <Apple k="termDebtNoncurrent.FY2026" /> due later: <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" /> in all. In fiscal 2025 it raised <Apple k="debtIssued.FY2025" /> of new term debt; in fiscal 2026 it repaid <Apple k="debtRepaid.FY2026" />. Its senior unsecured debt is rated <Apple k="market.creditRating" /> (check the current ratings on the Moody's and S&P websites).
+
+**A hypothetical deal.** Every number from here on is an assumption for the example. Apple sells <Calc expr="5e9" fmt="usd-b" digits={0} /> of 10-year notes at their face value through a syndicate of banks. The 10-year Treasury yields 4.25% (check today's on FRED, series DGS10), and investors demand 0.70 percentage points more for Apple's credit risk.
+
+**Step 1: the price.** The bookrunners collect orders and, with the book well covered, price the notes at the Treasury yield plus 0.70 points: a coupon of 4.25% + 0.70% = 4.95%. Apple pays <Calc expr="5e9 * (4.25% + 0.70%)" fmt="usd-m" digits={1} /> of interest a year.
+
+**Step 2: the banks' fee.** With a gross spread of 0.45% of the amount raised, the syndicate earns <Calc expr="5e9 * 0.45%" fmt="usd-m" digits={1} />, and Apple receives <Calc expr="5e9 * (1 - 0.45%)" fmt="usd-b" digits={3} />.
+
+**Step 3: what the rating is worth.** If a weaker rating meant investors demanded 0.50 percentage points more, Apple would pay <Calc expr="5e9 * 0.50%" fmt="usd-m" /> more each year, or <Calc expr="5e9 * 0.50% * 10" fmt="usd-m" /> over the life of the notes before discounting. That is why issuers pay for ratings, and why the payment is a conflict.
+
+**Step 4: who's who.** Apple and its banks are on one side; bond funds, insurers and pension funds on the buy side are on the other. After the deal, the notes trade in the secondary market through dealers who earn the bid-ask spread, and Apple receives nothing more. [Module 2](/learn/markets) shows how a bond's coupon and yield relate.
+
+</WorkedExample>
+
+<Figure caption="A new bond issue. Bonds flow from the issuer through the underwriters to investors; cash flows back, less the banks' fee. The issuer also pays the rating agency, whose rating investors read. Later trades between investors send the issuer nothing." alt="Diagram. Three boxes in a row: Apple as issuer, which sells new bonds; the underwriters, a syndicate of banks that earns the gross spread; and the buy side, meaning bond funds, insurers and pension funds. Solid arrows carry new bonds from Apple to the underwriters and on to the buy side. Dashed arrows carry cash back from the buy side to the underwriters and net cash on to Apple, labeled primary market: Apple receives the cash. Above, a rating agency that grades the credit: a dashed arrow labeled rating fee runs from Apple to it, and one labeled published rating runs from it to the buy side. Below the buy side, a two-way arrow labeled resale leads to the secondary market, where dealers quote bid and ask prices and Apple receives nothing.">
+  <BondDeal />
+</Figure>
+
+<KeyTakeaways>
+
+- The buy side invests money and is paid on what it manages; the sell side sells capital-raising, advice, execution, liquidity and information, and is paid per transaction.
+- Issuers receive cash only in the primary market. Secondary-market trades move money between investors.
+- Underwriters take the risk of selling a new issue in exchange for the gross spread; advisers are paid mostly when deals close.
+- Market makers earn the bid-ask spread and pay for it with inventory risk and adverse selection; brokers act as agents for a commission.
+- The issuer pays for its own credit rating, and sell-side research lives next to banking: in both, ask who pays before trusting the output.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A market maker quotes $50.00 bid and $50.04 ask and buys 1,000 shares at its bid. News then moves its quotes to $49.90 bid and $49.94 ask, and it sells the 1,000 shares at its new ask. What is its profit or loss?",
+      options: [
+        { text: "A loss of $60", correct: true, why: "It bought at $50.00 and sold at $49.94: −$0.06 × 1,000 = −$60. The spread it captured on the sale couldn't make up for the price move while it held the shares." },
+        { text: "A profit of $40", why: "$40 is the spread on 1,000 shares if quotes stay put. Here the price moved against its inventory before it could sell." },
+        { text: "A loss of $100", why: "That assumes it sold at the new bid, $49.90. A market maker sells at its ask, so it earns the spread on that side, which cuts the loss to $60." },
+      ],
+    },
+    {
+      prompt: "Why does the issuer-pays model create a conflict for rating agencies?",
+      options: [
+        { text: "The agency's revenue comes from the companies it grades, which can take their business to a more generous agency", correct: true, why: "An issuer wants the highest rating it can get, because a better rating lowers its borrowing cost. If it can choose who rates it, agencies compete partly on leniency." },
+        { text: "Investors pay the agency and want ratings to be as low as possible", why: "Under issuer pays, investors don't pay for the rating at all. The conflict comes from the issuer's payment, not the investors'." },
+        { text: "Agencies must buy the bonds they rate", why: "Agencies don't buy the bonds. Their incentive problem is about who pays for the rating." },
+      ],
+    },
+    {
+      prompt: "Banks agree to buy a company's new bonds at 99.5% of face value on a firm-commitment basis. Demand turns out weak, and the bonds can only be sold to investors at 98%. Who bears the shortfall?",
+      options: [
+        { text: "The underwriting banks", correct: true, why: "In a firm commitment the banks buy the whole issue at the agreed price, so the company receives its money regardless. The banks absorb the loss on resale; that risk is part of what the gross spread pays for." },
+        { text: "The company, which must refund the difference", why: "The company sold its bonds to the banks at an agreed price. Transferring that risk is the point of a firm-commitment underwriting." },
+        { text: "The investors who bought at 98%", why: "They paid 98% and own bonds worth that price. The loss falls on whoever bought at 99.5% and had to sell lower: the banks." },
+      ],
+    },
+  ]}
+/>

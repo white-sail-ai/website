@@ -1,0 +1,20 @@
+{
+  "id": "strategies",
+  "number": 8,
+  "title": "Investment strategies, public and private",
+  "part": "IV",
+  "hours": 2.5,
+  "coreQuestion": "How do different investors make decisions?",
+  "keyIdea": "Investors differ less in what they buy than in how they decide: horizon, data, edge and risk tolerance.",
+  "objectives": [
+    "Describe each major strategy by its thesis, edge, data, process and return profile.",
+    "Contrast long-only, long/short, macro and quant approaches in public markets.",
+    "Explain venture capital's power law and how buyout funds create value.",
+    "Follow an M&A deal from teaser to close, and find the fulcrum security in a restructuring.",
+    "Explain private credit and direct lending.",
+    "Walk through the investment process from sourcing to exit, and view Apple through each lens."
+  ],
+  "engineersLens": "Each strategy is a different objective function with different constraints and inputs. Same company, different loss function: a growth investor, a buyout fund and a distressed investor look at Apple and see three different problems.",
+  "publicPreview": false,
+  "description": "How real investors decide: long-only, long/short, macro, quant, venture capital, buyouts, M&A, distressed and private credit, each with its thesis, edge, data and process."
+}

@@ -1,0 +1,252 @@
+{
+  "passMark": 0.7,
+  "estimatedMinutes": 15,
+  "questions": [
+    {
+      "id": "a-long-only-underweight",
+      "kind": "numeric",
+      "prompt": "A long-only fund's benchmark holds Stock X at a weight of 0.2%. The manager expects X to fall 40% over the year while the rest of the benchmark is flat, and the fund may not sell short. What is the most active return this view can add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.08 percentage points",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "0.2 percentage points"
+        },
+        {
+          "id": "c",
+          "text": "2 percentage points, from a 5% underweight"
+        },
+        {
+          "id": "d",
+          "text": "40 percentage points"
+        }
+      ],
+      "explanation": "Weights can't go below zero, so the largest possible underweight is the benchmark weight: an active weight of −0.2%. Its contribution is (−0.2%) × (−40%) = +0.08 percentage points. A 5% underweight would need a short position of 4.8% of the fund, which a long-only fund can't hold. 0.2 points confuses the weight with the contribution, and 40 points ignores the weight altogether. This is why long-only managers express their skill mostly through what they own."
+    },
+    {
+      "id": "a-beta-adjusted-net",
+      "kind": "what-if",
+      "prompt": "A hypothetical fund has $100 of capital, $150 of longs with an average beta of 1.2 and $100 of shorts with an average beta of 0.8. If the market falls 10% and no stock has a stock-specific move, about how much does the book lose, ignoring financing and fees?",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 10%",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "About 5%, its net exposure of 50% times the market's fall"
+        },
+        {
+          "id": "c",
+          "text": "About 25%, its gross exposure of 250% times the market's fall"
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because the shorts hedge the longs"
+        }
+      ],
+      "explanation": "The market bet is the beta-adjusted net exposure: (150 × 1.2 − 100 × 0.8) / 100 = (180 − 80) / 100 = 100%. So a 10% fall costs about 10%: the longs lose $18 and the shorts gain $8. Dollar net exposure of 50% understates the market bet because the longs have higher betas than the shorts. Gross exposure measures how much is at work, not the direction of the bet, and the hedge covers only part of the longs' market risk."
+    },
+    {
+      "id": "a-theme-priced-in",
+      "kind": "numeric",
+      "prompt": "A company at the center of a popular theme trades at 40 times earnings. Over the next five years its earnings grow 15% a year, exactly as everyone expected, and its P/E falls to 20 as growth slows. Ignoring dividends, what is the investor's annual return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 0.1% a year",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "About 15% a year"
+        },
+        {
+          "id": "c",
+          "text": "About 7.5% a year"
+        },
+        {
+          "id": "d",
+          "text": "About −12.9% a year"
+        }
+      ],
+      "explanation": "The price is earnings times the multiple, so over five years it changes by 1.15^5 × 20 / 40 = 2.011 × 0.5 = 1.006, an annual return of 1.006^(1/5) − 1, about 0.1%. Earnings doubled and the stock went nowhere, because the halving multiple took back the growth. 15% counts the earnings growth but ignores the multiple; −12.9% counts the multiple's fall (0.5^(1/5) − 1) but ignores the growth; 7.5% halves the growth rate instead of the price. A theme's return depends on growth relative to what the price assumed."
+    },
+    {
+      "id": "a-backtest-trials",
+      "kind": "concept",
+      "prompt": "A researcher tries 200 variations of a signal on the same ten years of data and reports the best one, with an annual Sharpe ratio of 1.0. What is the most reasonable conclusion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is close to what the best of 200 signals with no edge would show by luck, so it means little until tested on untouched data",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It is strong evidence: a Sharpe ratio of 1.0 over ten years is about three standard errors from zero"
+        },
+        {
+          "id": "c",
+          "text": "It is reliable as long as every figure in the backtest was point-in-time"
+        },
+        {
+          "id": "d",
+          "text": "It is worthless, because no signal with a Sharpe ratio below 2 is worth trading"
+        }
+      ],
+      "explanation": "One signal with a Sharpe ratio of 1.0 over ten years would be about 1.0 × √10 ≈ 3.2 standard errors from zero. But this is the best of 200 tries: the expected best of 200 signals with no edge is about 2.7 standard errors, or a Sharpe ratio of about 0.87 over ten years, and the best exceeds 1.0 by luck alone in roughly one case in seven. The three-standard-error reading ignores the 199 other tries. Point-in-time data prevents look-ahead bias but not overfitting, and a modest true Sharpe ratio can be worth trading; the problem is that this result can't yet be told apart from luck."
+    },
+    {
+      "id": "a-power-law-portfolio",
+      "kind": "numeric",
+      "prompt": "A venture fund invests equal amounts in 20 companies. Twelve fail, five return 1x, two return 4x and one returns 60x. What is the fund's gross multiple, and what would it have been if the 60x company had failed instead?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.65x, and 0.65x without the best company",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "3.65x, and 2.65x without the best company"
+        },
+        {
+          "id": "c",
+          "text": "3.4x, and 0.4x without the best company"
+        },
+        {
+          "id": "d",
+          "text": "16.25x, and 1.25x without the best company"
+        }
+      ],
+      "explanation": "Per unit invested in each company, the fund gets back 0 + 5 × 1 + 2 × 4 + 60 = 73 on 20, or 3.65x. Without the 60x it gets 13 on 20, or 0.65x: it loses money. One company in twenty decides the fund, which is the power law at work. 2.65x subtracts one turn for one company, but that company carried 60 of the 73; 3.4x and 0.4x forget the five companies that returned their money; 16.25x averages the four outcome types without weighting them by how many companies had each."
+    },
+    {
+      "id": "b-lbo-exit-multiple",
+      "kind": "what-if",
+      "prompt": "A fund buys a company with EBITDA of 50 at 9x, an enterprise value of 450, funded with 270 of debt and 180 of equity (all in $ millions). Over five years EBITDA grows to 70 and the debt is paid down to 170. Exiting at 9x would return a MOIC of 2.56x. What if the exit multiple is 7x instead?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.78x",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "1.99x"
+        },
+        {
+          "id": "c",
+          "text": "1.22x"
+        },
+        {
+          "id": "d",
+          "text": "2.56x, because EBITDA growth and debt paydown are unchanged"
+        }
+      ],
+      "explanation": "At 7x the business sells for 7 × 70 = 490. The remaining debt of 170 is repaid first, leaving 320 of equity against 180 invested: 320 ÷ 180 = 1.78x. The tempting 1.99x scales the planned MOIC by 7/9, but the multiple applies to enterprise value and the debt doesn't shrink with it: a 22% fall in enterprise value (630 to 490) is a 30% fall in equity (460 to 320). That is leverage working in reverse, and why a committee asks how much of a plan depends on multiple arbitrage. 1.22x forgets the debt paydown, and 2.56x forgets that the exit multiple sets the sale price."
+    },
+    {
+      "id": "b-synergy-max-price",
+      "kind": "numeric",
+      "prompt": "A target is worth 1,200 on its own (in $ millions). An acquirer expects cost synergies of 50 a year before tax, starting next year and lasting indefinitely. The tax rate is 25%, the discount rate is 10%, and integration will cost 60 after tax, paid now. What is the most the acquirer can pay without destroying value for its own shareholders?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1,515",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "1,575"
+        },
+        {
+          "id": "c",
+          "text": "1,640"
+        },
+        {
+          "id": "d",
+          "text": "1,237.5"
+        }
+      ],
+      "explanation": "After tax the synergies are 50 × 0.75 = 37.5 a year; as a perpetuity at 10% they are worth 37.5 ÷ 0.10 = 375. Net of the 60 of integration costs the synergy is worth 315, so the maximum price is 1,200 + 315 = 1,515, a premium of 26.25%. At any higher price the target's shareholders receive more than the whole synergy. 1,640 values the synergies before tax, but the acquirer keeps only the after-tax savings; 1,575 forgets the integration costs; 1,237.5 adds one year of savings instead of their present value."
+    },
+    {
+      "id": "b-fulcrum",
+      "kind": "numeric",
+      "prompt": "A company in Chapter 11 is valued at 6x its EBITDA of 110 (in $ millions), and restructuring costs of 20 are paid first. It owes 300 of first-lien loans, 250 of senior unsecured notes and 100 of subordinated notes. Which class is the fulcrum security?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The subordinated notes, which recover 90 cents on the dollar",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The senior unsecured notes, the most senior class without collateral"
+        },
+        {
+          "id": "c",
+          "text": "The old equity, which keeps 10 after all the debt is repaid"
+        },
+        {
+          "id": "d",
+          "text": "The first-lien loans, which recover the most in dollars"
+        }
+      ],
+      "explanation": "The business is worth 6 × 110 = 660, and 640 is left after costs. The first lien takes 300 in full, leaving 340; the senior notes take 250 in full, leaving 90; the subordinated notes are owed 100 and receive 90, a recovery of 90%. They are the most senior class not paid in full, so they are the fulcrum and would usually receive the new equity. Being unsecured doesn't make the senior notes the fulcrum: what matters is where the value runs out, and here it runs out one class lower. The old equity keeps 10 only if you forget the restructuring costs."
+    },
+    {
+      "id": "b-expected-loss-recession",
+      "kind": "what-if",
+      "prompt": "A private credit fund lends at a spread of 5.5 percentage points over the base rate, assuming a 2% annual probability of default and a 60% recovery rate. In a recession the default probability rises to 6% and the recovery rate falls to 40%. Approximately, what is the expected annual loss now, and how much of the spread is left above it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.6%, leaving about 1.9 points",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "2.4%, leaving about 3.1 points"
+        },
+        {
+          "id": "c",
+          "text": "6.0%, so the spread no longer covers losses"
+        }
+      ],
+      "explanation": "Expected loss is the probability of default times the loss given default, which is one minus the recovery rate. Before the recession: 2% × 40% = 0.8%, leaving 4.7 points of spread above expected loss. In the recession: 6% × 60% = 3.6%, leaving about 1.9 points. Both inputs moved against the lender at once, so expected loss rose 4.5-fold, not threefold. 2.4% triples the default rate but keeps the old 40% loss given default (or multiplies by the recovery rate instead of the loss). 6.0% ignores recoveries altogether. Defaults and recoveries tend to worsen together, which is why lenders price for a bad year, not an average one."
+    },
+    {
+      "id": "b-deal-fever",
+      "kind": "concept",
+      "prompt": "In the final round of an auction, a deal team that has worked on a company for five months learns that a rival has bid more. The team finds new upside in its model and asks to raise its bid for the second time. Which safeguard best protects the fund?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A walk-away price set before the final round from the base and downside cases, with a committee member assigned to argue against the deal",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Letting the deal team re-run its model with the latest information before each new bid"
+        },
+        {
+          "id": "c",
+          "text": "Matching the rival's bid, since another buyer's price is evidence of what the company is worth"
+        },
+        {
+          "id": "d",
+          "text": "Shortening due diligence so the fund can sign before the rival improves its offer"
+        }
+      ],
+      "explanation": "This is deal fever: after months of work, with a rival in the room, the question shifts from whether to buy to how to win. A walk-away price fixed before the final round, from cases built without auction pressure, and a partner whose job is to argue the other side keep the decision tied to value. Re-running the model sounds rigorous, but a team that wants to win will find upside it didn't believe in last week. A rival's higher bid isn't evidence of value: in an auction the winner tends to be the bidder with the most optimistic estimate, the winner's curse. Cutting diligence to win faster makes the same mistake with less information."
+    }
+  ]
+}

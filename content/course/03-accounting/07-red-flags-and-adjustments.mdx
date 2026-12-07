@@ -1,0 +1,236 @@
+---
+id: red-flags-and-adjustments
+title: Red flags and adjustments
+description: How to judge the quality of reported earnings, with accruals against cash, non-GAAP measures, stock-based compensation, one-off charges, and the patterns that signal revenue pulled forward or costs pushed back.
+estimatedMinutes: 16
+order: 7
+---
+
+Two companies in the same industry each report earnings per share up 20%. One turned almost all of its profit into cash. The other's receivables grew three times as fast as its sales, and it excludes a "one-time" restructuring charge for the fourth year running. A portfolio manager deciding which to own needs to know which profit will still be there next year.
+
+This lesson gives you the tests: how to measure how much of a company's profit is backed by cash, how to read adjusted earnings, what to do about stock-based compensation, and the patterns that show revenue pulled forward or costs pushed into the future. Every example of bad behavior here is hypothetical; the point is to recognize the pattern, not to accuse anyone.
+
+## Earnings are an estimate; cash is a count
+
+Under <Term>accrual accounting</Term>, the [income statement](/learn/accounting/income-statement) records revenue when it is earned and expenses when they are incurred, not when cash moves. That is the right way to measure a period's performance, and it requires judgment at every step: how many customers will return the goods, how many receivables will never be collected, how long a machine will last, how much inventory is obsolete, what a lawsuit will cost. Each judgment is an estimate, and every estimate can be tilted.
+
+Cash is different. The cash balance is counted, and the bank confirms it. So the gap between profit and cash is where the judgment lives. That gap is what the accounting literature calls accruals:
+
+$$
+\text{Accruals} = \text{Net income} - \text{Operating cash flow}
+$$
+
+<Term>Earnings quality</Term> is the degree to which reported earnings reflect the business's real economic performance and predict its future cash flows. High-quality earnings are backed by cash, come from the core business and recur. Low-quality earnings lean on estimates, one-off gains and accounting choices.
+
+## The accruals ratio
+
+To compare companies of different sizes, scale accruals by assets. The <Term>accruals ratio</Term> used here is the cash-flow version:
+
+$$
+\text{Accruals ratio} = \frac{\text{Net income} - \text{Operating cash flow}}{\text{Average total assets}}
+$$
+
+There are variants. Some subtract investing cash flow as well; the original balance-sheet version measures the change in non-cash working capital minus depreciation. They all ask the same question: how much of this year's profit hasn't turned into cash? <Verify note="Sloan (1996), 'Do Stock Prices Fully Reflect Information in Accruals and Cash Flows about Future Earnings?', The Accounting Review: high-accrual firms had lower subsequent earnings persistence and returns">Research going back to the 1990s found that companies with high accruals tended to have less persistent earnings and lower subsequent stock returns, a pattern known as the accrual anomaly.</Verify>
+
+Why accruals rise is clear from the [previous lesson's](/learn/accounting/linking-the-statements) bridge from net income to operating cash flow:
+
+<Derivation title="What drives accruals">
+
+The indirect method gives operating cash flow as net income, plus non-cash charges $$N$$ (depreciation, amortization, stock-based compensation), minus the increase in operating working capital $$\Delta W$$:
+
+$$
+\text{CFO} = NI + N - \Delta W
+$$
+
+Subtract both sides from net income:
+
+$$
+NI - \text{CFO} = \Delta W - N
+$$
+
+Accruals are positive when the build-up in working capital exceeds the non-cash charges. A company with large depreciation and stock-based compensation and stable working capital has negative accruals: its cash flow exceeds its profit. A company whose receivables or inventory balloon has positive accruals, because it is booking profit that hasn't arrived as cash.
+
+</Derivation>
+
+<WorkedExample title="Apple's accruals, fiscal 2025 and 2026">
+
+**Fiscal 2026.** Net income was <Apple k="netIncome.FY2026" /> and operating cash flow <Apple k="cfo.FY2026" />, so accruals were <Calc expr="netIncome.FY2026 - cfo.FY2026" fmt="usd-b" />. Average total assets were <Calc expr="(totalAssets.FY2026 + totalAssets.FY2025) / 2" fmt="usd-b" />, which gives an accruals ratio of <Calc expr="(netIncome.FY2026 - cfo.FY2026) / ((totalAssets.FY2026 + totalAssets.FY2025) / 2)" fmt="pct" />. Negative: cash exceeded profit.
+
+**Fiscal 2025.** Accruals were <Calc expr="netIncome.FY2025 - cfo.FY2025" fmt="usd-b" />, and the ratio <Calc expr="(netIncome.FY2025 - cfo.FY2025) / ((totalAssets.FY2025 + totalAssets.FY2024) / 2)" fmt="pct" />: profit and cash almost equal.
+
+**Reading it.** Operating cash flow was <Calc expr="cfo.FY2026 / netIncome.FY2026" fmt="x" digits={2} /> times net income in fiscal 2026 and <Calc expr="cfo.FY2025 / netIncome.FY2025" fmt="x" digits={2} /> in fiscal 2025. On this test Apple's profit is backed by cash. The derivation explains the fiscal 2026 sign: the two largest non-cash charges, D&A and stock-based compensation, came to <Calc expr="da.FY2026 + sbc.FY2026" fmt="usd-b" />, more than the <Calc expr="change.receivables.FY2026 + change.vendorReceivables.FY2026 + change.inventory.FY2026 - change.payables.FY2026" fmt="usd-b" /> net build-up in receivables, inventory and payables that the [previous lesson](/learn/accounting/linking-the-statements) traced. A single year's ratio says little, though; the signal is a ratio that stays high, or climbs, year after year, especially when peers' don't.
+
+</WorkedExample>
+
+## Non-GAAP measures and adjusted earnings
+
+A <Term id="non-gaap-measure">non-GAAP measure</Term> is any measure of performance that departs from generally accepted accounting principles: adjusted earnings per share, adjusted <Term>EBITDA</Term>, "organic" growth, and even free cash flow, which no accounting standard defines. Companies use them to show what they consider the underlying business, and sometimes they succeed. <Verify note="SEC Regulation G and Regulation S-K Item 10(e): non-GAAP measures must be reconciled to the most directly comparable GAAP measure, which in filings must be presented with equal or greater prominence">SEC rules require a company that presents one to show the most directly comparable GAAP measure and reconcile the two.</Verify> That reconciliation is the most useful table in an earnings release. Read every line of it.
+
+The common add-backs, and the question to ask of each:
+
+- **Stock-based compensation.** Employees are paid with it. The next section argues it is a real cost.
+- **Amortization of acquired intangibles.** A non-cash charge from past acquisitions. Excluding it can make an acquirer comparable with a company that grew without buying; the acquisitions themselves still cost cash, in investing.
+- **Restructuring, impairment, litigation.** Real costs, sometimes rare. The question is whether they recur.
+- **Gains and losses on investments, acquisition costs.** Often legitimately outside operations. Check that losses and gains are excluded symmetrically.
+
+### Recurring non-recurring items
+
+A charge labeled one-time that appears every year isn't one-time. Consider a hypothetical industrial company that reports a restructuring charge every year and excludes it from adjusted operating income ($ millions):
+
+| Year | GAAP operating income | "One-time" restructuring | Adjusted operating income |
+| --- | ---: | ---: | ---: |
+| 1 | 80 | 12 | 92 |
+| 2 | 85 | 10 | 95 |
+| 3 | 78 | 15 | 93 |
+| 4 | 90 | 11 | 101 |
+| 5 | 88 | 14 | 102 |
+| **Total** | **421** | **62** | **483** |
+
+Over five years the excluded charges add up to <Calc expr="62 / 483" fmt="pct" /> of the adjusted total, and adjusted operating income overstates GAAP by <Calc expr="483 / 421 - 1" fmt="pct" />. An analyst should treat the average charge, about 12 a year, as a cost of running this business and value the company on the GAAP line, or on the adjusted line minus that average.
+
+Real one-offs exist, and adjusting for them is legitimate. Apple's effective tax rate was <Apple k="effectiveTaxRate.FY2024" /> in fiscal 2024, against <Apple k="effectiveTaxRate.FY2025" /> in fiscal 2025 and <Apple k="effectiveTaxRate.FY2026" /> in fiscal 2026. <Verify note="Apple FY2024 10-K, MD&A and income taxes note: one-time income tax charge related to the European Commission's State Aid decision raised the FY2024 effective tax rate">Apple's fiscal 2024 report attributes the high fiscal 2024 rate mainly to a one-time tax charge related to a European Commission State Aid decision.</Verify> To estimate normal earnings, an analyst might tax fiscal 2024's pretax income at the following year's rate: net income would have been <Calc expr="pretaxIncome.FY2024 * (1 - effectiveTaxRate.FY2025)" fmt="usd-b" /> instead of the reported <Apple k="netIncome.FY2024" />. What makes the adjustment defensible is that the item didn't recur. (The cash side of the same charge, paid the following year, appears in [the cash flow statement lesson](/learn/accounting/cash-flow-statement).)
+
+<EngineersLens title="Excluded tests in a CI pipeline">
+
+A team whose build keeps failing starts marking tests as "flaky" and excluding them from the pass rate. One exclusion with a written reason is reasonable; a new exclusion every week means the suite is failing and the dashboard is lying. Non-GAAP adjustments work the same way. Each add-back can be defensible on its own, so judge the pattern: how many there are, whether they recur, whether they only ever remove costs, and whether the gap between adjusted and GAAP earnings keeps widening.
+
+The analogy breaks in one direction. A flaky test carries no information, so excluding it is always about noise. Some adjustments do carry information: removing the amortization of acquired intangibles can make two companies more comparable, not less. The test isn't "never adjust"; it's "adjust symmetrically, consistently and for a reason you could defend to a buyer of the whole company".
+
+</EngineersLens>
+
+## Stock-based compensation
+
+<Term id="stock-based-compensation">Stock-based compensation</Term> (SBC) is pay in the form of shares or options. <Verify note="ASC 718: share-based payment awards to employees are measured at grant-date fair value and expensed over the requisite service (vesting) period">The expense is the awards' fair value when granted, spread over the period in which employees earn them.</Verify> It reduces net income like any other wage, but no cash leaves the company, so the cash flow statement adds it back, which raises operating cash flow and free cash flow.
+
+At Apple, SBC was <Apple k="sbc.FY2026" /> in fiscal 2026 (the [cash flow statement lesson](/learn/accounting/cash-flow-statement) subtracted it from free cash flow): <Calc expr="sbc.FY2026 / netIncome.FY2026" fmt="pct" /> of net income and <Calc expr="sbc.FY2026 / revenue.FY2026" fmt="pct" /> of revenue. <Term>Free cash flow</Term>, operating cash flow minus capex, was <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" />, of which SBC's add-back was <Calc expr="sbc.FY2026 / (cfo.FY2026 - capex.FY2026)" fmt="pct" />.
+
+<BarChart
+  alt="Bar chart of Apple's fiscal 2026 net income $132.2B, operating cash flow $145.1B, free cash flow $136.1B, and free cash flow less stock-based compensation $122.3B."
+  caption="Apple, fiscal 2026. Treating stock-based compensation as a cash cost lowers free cash flow by about a tenth."
+  fmt="usd-bn"
+  bars={[
+    { label: "Net income", k: "netIncome.FY2026" },
+    { label: "Operating CF", k: "cfo.FY2026" },
+    { label: "Free cash flow", expr: "cfo.FY2026 - capex.FY2026" },
+    { label: "FCF less SBC", expr: "cfo.FY2026 - capex.FY2026 - sbc.FY2026" },
+  ]}
+/>
+
+Is SBC a real cost? Both sides have an argument.
+
+**The case that it isn't.** No cash leaves the business. The cost falls on existing shareholders through dilution, and per-share figures already capture dilution, because the share count rises. Deduct SBC as an expense *and* divide by a larger share count, and you count it twice.
+
+**The case that it is.** Employees supply labor, and the company pays for it with an asset, its own shares, that it could have sold for cash. Compare two ways to pay an engineer $100. In the first, the company grants $100 of stock. In the second, it sells $100 of stock to investors and pays the engineer $100 in cash. The economics are identical: same work, same dilution, same cash at the end. But in the second case operating cash flow is $100 lower and financing cash flow $100 higher. Adding SBC back makes operating cash flow depend on the form of payment, not its substance. And many companies buy back shares to offset the dilution, so the cash leaves after all, through financing.
+
+**The answer.** SBC is a real operating cost. Treat it as one: subtract it from free cash flow (or don't add it back) when you judge profitability or value a company, and compare companies on that basis, because heavy users of SBC otherwise look more cash-generative than they are. Then count it once. If you deduct SBC as an expense, use today's diluted share count, which includes awards already granted, and don't also project the share count rising with future grants.
+
+At Apple the data shows buybacks far larger than SBC: <Apple k="buybacks.FY2026" /> against <Apple k="sbc.FY2026" /> in fiscal 2026, and shares outstanding fell <Calc expr="1 - sharesOutstanding.FY2026 / sharesOutstanding.FY2025" fmt="pct" /> over the year. The buybacks did more than offset the year's dilution; that says nothing about whether SBC was a cost, only that Apple paid cash to shrink the share count.
+
+### Earnings per share and the share count
+
+Buybacks raise a related question. Earnings per share is net income divided by shares, so its growth splits into two parts:
+
+$$
+1 + g_{\text{EPS}} = \frac{1 + g_{NI}}{1 + g_{\text{shares}}}
+$$
+
+A company whose net income is flat but whose share count falls 5% a year reports EPS growth of <Calc expr="1 / (1 - 5%) - 1" fmt="pct" /> a year without the business improving at all. Buybacks aren't a red flag; they return cash to owners. But EPS growth that runs persistently ahead of net income growth is coming from the balance sheet, not the business, and buybacks funded with new debt add leverage as well. Compare the two growth rates before crediting management with the EPS line.
+
+## Pulling revenue forward, pushing costs back
+
+Much earnings management is a matter of timing: recognize revenue sooner or expenses later. Since cash can't be moved in time the same way, each trick leaves a mark on the balance sheet and in the gap between profit and cash. The patterns, with hypothetical examples:
+
+- **Revenue pulled forward.** A company books a sale before it has delivered, ships early, or offers unusually long payment terms at quarter end so customers buy now rather than next quarter. The mark: receivables grow faster than revenue, and days sales outstanding rise. In a subscription business, deferred revenue grows slower than sales or shrinks.
+- **Channel stuffing.** A manufacturer ships its distributors more than end customers are buying, often with generous rights to return unsold goods, and records the shipments as sales. The mark: receivables and distributors' inventory rise, returns rise later, and the next quarter's revenue disappoints.
+- **Capitalizing costs.** Spending that should be an expense is recorded as an asset and expensed slowly through amortization. <Verify note="ASC 350-40 (internal-use software) and ASC 985-20 (software to be sold): qualifying development costs must be capitalized">Some capitalization is required, such as for software development costs that meet the accounting criteria</Verify>, which is why the judgment calls at the edges matter. The mark: capitalized costs grow faster than revenue, or amortization periods get longer.
+- **Reserves and estimates.** A company over-reserves for warranties or bad debts in a good year and releases the reserves in a bad one, smoothing profit. Extending a machine's estimated useful life cuts depreciation at a stroke. The mark: reserves falling relative to sales, and changes in estimates disclosed in the notes.
+
+The most useful single number for the first two is <Term>days sales outstanding</Term> (DSO), the average number of days customers take to pay:
+
+$$
+\text{DSO} = \frac{\text{Accounts receivable}}{\text{Revenue}} \times 365
+$$
+
+Apple's DSO, at year-end balances, was <Calc expr="receivables.FY2025 / revenue.FY2025 * 365" fmt="num" digits={1} /> days in fiscal 2025 and <Calc expr="receivables.FY2026 / revenue.FY2026 * 365" fmt="num" digits={1} /> in fiscal 2026: receivables moved in step with sales.
+
+<WorkedExample title="Spotting a pull-forward (hypothetical)">
+
+Sprocket, a hypothetical industrial supplier, reports two years ($ millions):
+
+| | Year 1 | Year 2 |
+| --- | ---: | ---: |
+| Revenue | 400 | 480 |
+| Accounts receivable at year end | 50 | 80 |
+| Net income | 40 | 48 |
+| Operating cash flow | 42 | 25 |
+
+**Step 1: growth.** Revenue rose <Calc expr="480 / 400 - 1" fmt="pct" digits={0} />; receivables rose <Calc expr="80 / 50 - 1" fmt="pct" digits={0} />.
+
+**Step 2: days sales outstanding.** DSO went from <Calc expr="50 / 400 * 365" fmt="num" digits={1} /> days to <Calc expr="80 / 480 * 365" fmt="num" digits={1} /> days. On average, customers now take about two weeks longer to pay.
+
+**Step 3: cash conversion.** Operating cash flow fell from <Calc expr="42 / 40" fmt="x" digits={2} /> times net income to <Calc expr="25 / 48" fmt="x" digits={2} />. Earnings grew 20%; the cash behind them fell by <Calc expr="1 - 25 / 42" fmt="pct" digits={0} />.
+
+**What to do with it.** This isn't proof of anything. A large new customer on longer terms produces the same numbers. But it is the pattern a pull-forward leaves, and it tells you where to look: payment terms in MD&A, the receivables and allowance notes, sales in the final weeks of the quarter, and whether next year's revenue holds up.
+
+</WorkedExample>
+
+Capitalizing costs has a cleaner tell, because it moves spending between sections of the cash flow statement. Suppose a company spends $20 developing software it will use for four years (hypothetical, tax ignored):
+
+| Year 1 effect | Expensed | Capitalized, amortized over 4 years |
+| --- | ---: | ---: |
+| Operating income | −20 | −5 |
+| Operating cash flow | −20 | 0 |
+| Investing cash flow | 0 | −20 |
+| Free cash flow, if capitalized software counts as capex | −20 | −20 |
+
+Capitalizing raises operating income and operating cash flow, and leaves free cash flow unchanged, as long as you subtract the capitalized spending along with ordinary capex. That makes free cash flow, measured carefully, one of the hardest numbers to flatter.
+
+## An earnings-quality checklist
+
+- Operating cash flow against net income, over several years, and the accruals ratio against peers.
+- Receivables, inventory and payables in days, and their trends against revenue.
+- The non-GAAP reconciliation: how big the gap is, whether it is widening, and which items recur.
+- SBC as a share of revenue and of free cash flow.
+- Capitalized costs and amortization periods; changes in accounting estimates and policies in the notes.
+- Item 9A for material weaknesses; auditor changes; late filings.
+
+None of these proves manipulation. Each one tells you where to read more closely.
+
+<KeyTakeaways>
+
+- Profit rests on estimates; cash is counted. The gap between them, accruals, is where judgment and manipulation live: accruals equal the build-up in working capital minus non-cash charges.
+- Apple's operating cash flow exceeded its net income in fiscal 2026, a negative accruals ratio: its profit is backed by cash.
+- Non-GAAP measures are only as good as their reconciliation. A "one-time" charge that recurs is a cost of the business.
+- Stock-based compensation is a real operating cost: subtract it from free cash flow, and count it once by using today's diluted share count.
+- Timing tricks leave marks: receivables outgrowing revenue, rising days sales outstanding, falling cash conversion, growing capitalized costs, shrinking reserves.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A company reports net income of $50 and operating cash flow of $20; its average total assets are $500. What is its accruals ratio, and what does it suggest?",
+      options: [
+        { text: "6%: a large share of profit hasn't turned into cash", correct: true, why: "(50 − 20) / 500 = 6%. Positive accruals mean profit is running ahead of cash, often because receivables or inventory are building up." },
+        { text: "−6%: cash is running ahead of profit", why: "The sign is reversed. Accruals are net income minus operating cash flow, here 50 − 20 = +30." },
+        { text: "4%: operating cash flow is 4% of assets", why: "20 / 500 is operating cash flow scaled by assets, a different measure. The accruals ratio scales the gap between profit and cash." },
+      ],
+    },
+    {
+      prompt: "A company starts capitalizing $10 of software development a year that it used to expense. Ignoring tax, what happens to this year's operating cash flow and free cash flow, if free cash flow subtracts capitalized software?",
+      options: [
+        { text: "Operating cash flow rises by $10; free cash flow is unchanged", correct: true, why: "The $10 moves from operating to investing. Operating cash flow rises, but free cash flow subtracts the capitalized spending, so it doesn't change." },
+        { text: "Both rise by $10", why: "That would be true only if free cash flow ignored capitalized software. Subtracting all capital spending is what makes free cash flow robust to this choice." },
+        { text: "Neither changes, because no cash moved differently", why: "The cash is the same, but its classification changes, from operating to investing, so operating cash flow does rise." },
+      ],
+    },
+    {
+      prompt: "You value a company on free cash flow and want to treat stock-based compensation as a real cost without double counting. Which approach does that?",
+      options: [
+        { text: "Subtract SBC from free cash flow and use today's diluted share count", correct: true, why: "Subtracting SBC charges the cost of future grants once, as if paid in cash. Today's diluted count covers awards already granted." },
+        { text: "Add SBC back, as the cash flow statement does, and use basic shares", why: "That treats paying employees in shares as free, and basic shares also ignore awards already granted." },
+        { text: "Subtract SBC and also increase the share count for expected future grants", why: "That charges future grants twice: once as an expense and again as dilution." },
+      ],
+    },
+  ]}
+/>

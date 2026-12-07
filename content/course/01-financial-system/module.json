@@ -1,0 +1,20 @@
+{
+  "id": "financial-system",
+  "number": 1,
+  "title": "The financial system: players and incentives",
+  "part": "I",
+  "hours": 1.5,
+  "coreQuestion": "Who moves money, and why?",
+  "keyIdea": "The system moves capital from those who have it to those who can use it, and each player takes a cut for solving a specific problem.",
+  "objectives": [
+    "Explain the three problems finance solves: time, risk and information.",
+    "Use the time value of money to compare cash at different dates.",
+    "Name the main players, what each buys and sells, and what each optimizes for.",
+    "Describe the asset-management chain from LPs to GPs, and how fees and carry are paid.",
+    "Tell the sell side from the buy side, and say who earns what along the way.",
+    "Explain what exchanges, clearing houses, custodians and regulators do, and how 2008 changed them."
+  ],
+  "engineersLens": "Treat the system as a network of nodes with incentives. Follow one dollar from a pension contribution, through a pension fund, a venture fund and a startup, to an engineer's payroll, and note who takes a cut at each hop and why.",
+  "publicPreview": true,
+  "description": "Who moves money and why: the players of the financial system, what each optimizes for, and how one dollar travels from a pension contribution to a startup's payroll."
+}

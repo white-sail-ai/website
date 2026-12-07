@@ -1,0 +1,20 @@
+{
+  "id": "valuation",
+  "number": 4,
+  "title": "Valuation",
+  "part": "II",
+  "hours": 3,
+  "coreQuestion": "What is this thing worth?",
+  "keyIdea": "Value is the present value of future cash; every valuation method is a shortcut to estimating it.",
+  "objectives": [
+    "Discount and compound cash flows; compute NPV and IRR.",
+    "Estimate a cost of capital with WACC and CAPM, and see why the discount rate dominates.",
+    "Build a DCF: forecast free cash flow, add a terminal value, run sensitivities.",
+    "Value a company with comps and precedent transactions.",
+    "Bridge enterprise value to equity value.",
+    "Value a startup with the VC method and read a cap table; explain how leverage drives LBO returns."
+  ],
+  "engineersLens": "A DCF is a function of a few parameters. Run sensitivity analysis the way you would sweep hyperparameters, and find out which inputs the output is actually sensitive to before you argue about the decimals.",
+  "publicPreview": false,
+  "description": "What a business is worth: time value of money, cost of capital, DCF, comps, the EV-to-equity bridge, startup and LBO valuation, and where valuations go wrong. Worked on Apple."
+}

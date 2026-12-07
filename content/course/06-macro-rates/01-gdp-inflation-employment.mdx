@@ -1,0 +1,199 @@
+---
+id: gdp-inflation-employment
+title: GDP, inflation and employment
+description: What the three numbers that move every market measure, how each is built (the spending identity, a weighted price basket, two labor surveys), how often they arrive, and why the first print is only a draft.
+estimatedMinutes: 12
+order: 1
+---
+
+The monthly US jobs report comes out far stronger than forecasters expected. Within minutes, two-year Treasury yields jump, the dollar rises and growth stocks fall. A bond portfolio manager has to decide whether the move is a buying opportunity or the start of a trend, and the answer depends on what the number actually measured, how noisy it is, and how much it is likely to be revised next month.
+
+Three statistics move markets more than any others: output, inflation and employment. Central banks steer by them, and when they surprise, the expected path of interest rates shifts and every asset is repriced. This lesson gives you what each one measures, how it is built, how often it arrives and how far the first print can be trusted.
+
+## Output: gross domestic product
+
+<Term>Gross domestic product</Term> (GDP) is the market value of all *final* goods and services produced in a country over a period. "Final" matters: the steel in a car is counted once, inside the car's price, not again when the steelmaker sells it. Equivalently, GDP is the sum of the value each producer adds to what it buys.
+
+The most useful way to split it is by who buys the output:
+
+$$
+Y = C + I + G + NX, \qquad NX = X - M
+$$
+
+- $$C$$, **consumption**: household spending on goods and services.
+- $$I$$, **investment**: businesses' spending on equipment, software and buildings, new housing, and additions to inventories. Buying shares is not investment in this sense; it moves ownership of existing capital without producing anything.
+- $$G$$, **government purchases** of goods and services. Transfers such as pensions are excluded, because nothing is produced in exchange; they count when the recipients spend them.
+- $$NX$$, **net exports**: exports $$X$$ minus imports $$M$$.
+
+Imports are subtracted for an accounting reason, not because they hurt the economy. When a household buys an imported phone, the whole price lands in $$C$$, but only the domestic part (shipping, the retailer's margin) was produced at home. Subtracting $$M$$ removes the foreign part. The identity holds by construction, which makes it a bookkeeping check, not a theory of what drives growth.
+
+### Real and nominal GDP
+
+Nominal GDP values this year's output at this year's prices, so it rises if the economy makes more *or* if prices go up. Real GDP values output at a fixed set of prices, so it moves only with quantities. Their ratio is a price index for everything produced, the <Term>GDP deflator</Term>:
+
+$$
+\text{deflator}_t = 100 \times \frac{\text{nominal GDP}_t}{\text{real GDP}_t}
+\quad\Rightarrow\quad
+1 + g_{\text{nominal}} = (1 + g_{\text{real}})(1 + \pi_{\text{deflator}})
+$$
+
+This is the same decomposition you met for interest rates in [Why finance exists](/learn/financial-system/why-finance-exists): nominal growth is real growth compounded with inflation.
+
+<Verify note="BEA publishes US GDP quarterly: an advance estimate about a month after the quarter ends, then two further monthly estimates, then annual and comprehensive revisions; quarterly growth is reported at an annualized rate; real GDP is chain-weighted (chained 2017 dollars). FRED ids: GDP (nominal), GDPC1 (real), GDPDEF (deflator). Check bea.gov and fred.stlouisfed.org.">In the United States, the Bureau of Economic Analysis publishes GDP every quarter: a first "advance" estimate about a month after the quarter ends, two more estimates over the following two months, then annual and occasional comprehensive revisions. Real GDP is FRED series GDPC1, nominal GDP is GDP, and the deflator is GDPDEF. Quarterly growth is quoted at an annualized rate</Verify>, so a quarter in which real GDP grows 0.5% is reported as <Calc expr="(1 + 0.5%)^4 - 1" fmt="pct" digits={1} />.
+
+## Inflation: the price of a basket
+
+<Term>Inflation</Term> is the rate at which the general price level rises. There is no single "price level" to observe, so statistical agencies build one: they price a basket of goods and services each month and track its cost.
+
+<Figure caption="How a consumer price index is built. A spending survey sets the weights, monthly price collection gives each item's price change, and the index is their weighted average. Inflation is its percentage change, usually over twelve months." alt="Diagram. Two inputs on the left. Top: a spending survey of what households buy, which gives the weights, each item's share of spending. Bottom: monthly price collection for the same items, which gives each item's price change since the base period. Both feed a box in the middle, the weighted average of price changes, which is the index level. An arrow leads to a box on the right: inflation, the twelve-month percentage change in the index; core inflation drops food and energy.">
+  <PriceIndexPipeline />
+</Figure>
+
+<Derivation title="A price index is a weighted average of price changes">
+
+Fix a base period 0 and the quantities $$q_{i,0}$$ of each item $$i$$ the typical household bought then. The <Term>Laspeyres index</Term> asks what that same basket costs today, relative to what it cost then:
+
+$$
+L_t = \frac{\sum_i p_{i,t}\, q_{i,0}}{\sum_i p_{i,0}\, q_{i,0}}
+$$
+
+Multiply and divide each term in the numerator by $$p_{i,0}$$:
+
+$$
+L_t = \frac{\sum_i \left(p_{i,0}\, q_{i,0}\right) \dfrac{p_{i,t}}{p_{i,0}}}{\sum_j p_{j,0}\, q_{j,0}}
+= \sum_i w_i \,\frac{p_{i,t}}{p_{i,0}},
+\qquad
+w_i = \frac{p_{i,0}\, q_{i,0}}{\sum_j p_{j,0}\, q_{j,0}}
+$$
+
+Each weight $$w_i$$ is the item's share of base-period spending, and the weights sum to 1. So the index is the spending-weighted average of each item's price relative. You never need the quantities themselves, only spending shares, which is why agencies run spending surveys. Inflation between two dates is the ratio of index levels minus one: $$\pi = L_t / L_{t-12} - 1$$ for twelve months of monthly data.
+
+</Derivation>
+
+The fixed basket has a known bias. When beef gets dearer, households buy more chicken, so the cost of keeping the same standard of living rises by less than the cost of the *old* basket. The Laspeyres index ignores that substitution and overstates the rise in living costs. A Fisher index, which averages the old basket with the current one, reduces the bias.
+
+### CPI and PCE
+
+The United States publishes two main consumer price measures. <Verify note="CPI: published monthly by BLS, covers out-of-pocket spending of urban consumers, weights from the Consumer Expenditure Surveys; FRED CPIAUCSL (all items) and CPILFESL (core). PCE price index: published monthly by BEA, broader scope including spending on households' behalf such as employer-paid health insurance, Fisher chain-weighted formula; FRED PCEPI and PCEPILFE (core). PCE inflation has usually run a few tenths of a point below CPI inflation. Check bls.gov and bea.gov.">The <Term>consumer price index</Term> (CPI), from the Bureau of Labor Statistics, prices what urban households pay out of pocket (FRED series CPIAUCSL; CPILFESL for core). The <Term>personal consumption expenditures price index</Term> (PCE), from the Bureau of Economic Analysis, also covers spending made on households' behalf, such as employer-paid health insurance, and uses a Fisher formula whose weights shift as spending shifts (FRED series PCEPI; PCEPILFE for core). The two usually differ by a few tenths of a point.</Verify> The latest twelve-month CPI inflation in the course data is <Macro k="CPIAUCSL" />.
+
+Both come in two flavors. **Headline** inflation includes everything. <Term>Core inflation</Term> excludes food and energy, whose prices swing with harvests, weather and oil markets. Core is the better guide to where inflation is heading, because energy spikes tend to reverse; headline is what households actually pay, so central banks watch both.
+
+<WorkedExample title="Building a price index from a four-item basket">
+
+**The basket.** A household spent $30,000 last year: $12,000 on rent, $6,000 on food, $2,000 on gasoline and $10,000 on everything else (hypothetical numbers). Over the year, rent rises 5%, food 3%, gasoline falls 10% and everything else rises 2%.
+
+**Step 1: weights.** Spending shares are 40% rent, 20% food, <Calc expr="2000 / 30000" fmt="pct" digits={1} /> gasoline and <Calc expr="10000 / 30000" fmt="pct" digits={1} /> other.
+
+**Step 2: headline inflation.** The Laspeyres index is the weighted average of price relatives:
+
+$$
+L = 0.40(1.05) + 0.20(1.03) + 0.067(0.90) + 0.333(1.02)
+$$
+
+which gives headline inflation of <Calc expr="(12000 * 1.05 + 6000 * 1.03 + 2000 * 0.90 + 10000 * 1.02) / 30000 - 1" fmt="pct" digits={1} />.
+
+**Step 3: core inflation.** Drop food and gasoline and reweight the rest: rent is now <Calc expr="12000 / 22000" fmt="pct" digits={1} /> of the core basket. Core inflation is <Calc expr="(12000 * 1.05 + 10000 * 1.02) / 22000 - 1" fmt="pct" digits={1} />.
+
+**What it means.** Core is a full point above headline because the cheap gasoline that pulled headline down is excluded. A central bank that saw only the headline number would think inflation was close to a 2% target; the core number says the underlying trend, led by rent, is well above it. When energy prices stop falling, headline will catch up.
+
+</WorkedExample>
+
+## Employment: who is working
+
+Labor statistics come from two separate monthly surveys. <Verify note="The Employment Situation report (BLS) combines the establishment survey (Current Employment Statistics: payroll jobs, hours, earnings; FRED PAYEMS) and the household survey (Current Population Survey: unemployment and participation rates; FRED UNRATE, CIVPART). Unemployed means without a job, available, and having looked for work in the past four weeks; the population is the civilian noninstitutional population aged 16 and over. Check bls.gov.">A survey of employers counts jobs on payrolls, giving <Term>nonfarm payrolls</Term> (FRED series PAYEMS). A survey of households asks people whether they worked or looked for work, giving the unemployment and participation rates (FRED series UNRATE and CIVPART). To count as unemployed, a person must have no job, be available to work and have looked for one in the past four weeks.</Verify>
+
+The household survey splits the working-age population into three groups: employed $$E$$, unemployed $$U$$ (looking) and not in the labor force (not looking). Then
+
+$$
+\text{labor force} = E + U, \qquad
+u = \frac{U}{E + U}, \qquad
+\text{participation} = \frac{E + U}{\text{working-age population}}
+$$
+
+where $$u$$ is the <Term>unemployment rate</Term> and the last ratio is the <Term>labor force participation rate</Term>. The latest unemployment rate in the course data is <Macro k="UNRATE" />.
+
+The two ratios must be read together, because the unemployment rate can fall for a bad reason. Take 1,000 working-age people, 590 employed and 30 looking for work (hypothetical). Unemployment is <Calc expr="30 / 620" fmt="pct" digits={1} /> and participation 62%. Now 10 of the job seekers give up. Nobody found a job, yet unemployment falls to <Calc expr="20 / 610" fmt="pct" digits={1} />, because those 10 left the labor force. Participation, down to 61%, is what reveals it.
+
+## The first print is a draft
+
+Every number above is an estimate from incomplete data, and most are revised. GDP's advance estimate is built before many source data arrive and is revised for years. <Verify note="BLS revises each month's payroll estimate in the following two monthly reports and benchmarks the level annually to unemployment-insurance tax records (QCEW); CPI not seasonally adjusted is not revised, but seasonal factors are revised each year. Check bls.gov.">Payroll estimates are revised in each of the next two monthly reports and benchmarked once a year against tax records; CPI itself is not revised, but its seasonal adjustment is.</Verify> A quarter first reported as modest growth can later turn out to have been a contraction, and the reverse.
+
+<LineChart
+  alt="Illustrative line chart of quarterly GDP growth at an annualized rate over eight quarters, as first published and after revisions. The first estimates are 2.1%, 1.4%, 3.0%, 2.6%, 0.8%, 1.9%, 2.4% and 3.1%. The revised figures are 2.6%, 1.0%, 3.4%, 2.0%, −0.3%, 1.5%, 2.8% and 2.9%. In quarter 5 the first print showed growth of 0.8% but the revised figure is a contraction of 0.3%."
+  caption="Illustrative, not real data: the same eight quarters as first published and after revisions. Revisions of a point or so are common, and they can flip the sign of a quarter."
+  x={{ label: "Quarter", fmt: "num", digits: 0 }}
+  y={{ label: "GDP growth, annualized", fmt: "pct", digits: 1 }}
+  series={[
+    { label: "First estimate", points: [[1, 0.021], [2, 0.014], [3, 0.030], [4, 0.026], [5, 0.008], [6, 0.019], [7, 0.024], [8, 0.031]] },
+    { label: "After revisions", points: [[1, 0.026], [2, 0.010], [3, 0.034], [4, 0.020], [5, -0.003], [6, 0.015], [7, 0.028], [8, 0.029]] },
+  ]}
+/>
+
+Revisions matter to anyone who tests a strategy on history. A model that "predicted" recessions from today's revised GDP series was using data no one had at the time. <Verify note="ALFRED (Archival FRED, alfred.stlouisfed.org) stores past vintages of FRED series as they were first published and later revised.">The St. Louis Fed's ALFRED archive keeps each vintage of a series as it was published</Verify>, so a backtest can use only what was known on each date. Module 9 treats this as one of finance's central [data traps](/learn/data-ai/data-traps).
+
+<EngineersLens title="Macro data is telemetry with late events and backfills">
+
+Think of the statistical agencies as a monitoring pipeline over a very large distributed system. GDP is a quarterly aggregate computed before all the logs have arrived: the advance estimate fills gaps with models, and later releases backfill as surveys and tax records land. Payrolls are a sampled metric with known sampling error. Core inflation is a filtered signal: drop the two noisiest channels so the trend shows through.
+
+The same habits apply: never alert on one data point, and store every vintage, or your history will silently rewrite itself. Where the analogy breaks: in a monitoring system the definitions are fixed and only the data arrive late. Here the definitions change too. Baskets are reweighted, seasonal factors re-estimated and whole GDP histories rebased, so a long series is several measurement systems stitched together.
+
+</EngineersLens>
+
+## Apple in the national accounts
+
+<WorkedExample title="Apple's revenue growth, nominal and real">
+
+**Step 1: nominal growth.** Apple's net sales rose from <Apple k="revenue.FY2025" /> in fiscal 2025 to <Apple k="revenue.FY2026" /> in fiscal 2026, nominal growth of <Calc expr="revenue.FY2026 / revenue.FY2025 - 1" fmt="pct" digits={1} />.
+
+**Step 2: deflate.** Suppose consumer prices rose 3% over the same twelve months (an assumption for this example; for the actual figure, take CPIAUCSL for the months of Apple's fiscal year). Real growth, in constant consumer dollars, is
+
+$$
+\frac{1 + g_{\text{nominal}}}{1 + \pi} - 1
+$$
+
+or <Calc expr="(revenue.FY2026 / revenue.FY2025) / (1 + 3%) - 1" fmt="pct" digits={1} />.
+
+**Step 3: read it carefully.** Deflating by the CPI measures Apple's revenue in terms of what consumers' money buys. It is not unit volume: Apple's own prices may have moved quite differently from the average basket. GDP statisticians deflate each product with its own price index for exactly this reason.
+
+**Where the sale lands in GDP.** A phone sold to a US household adds its full price to $$C$$; if it was assembled abroad, its import value comes back out through $$M$$, leaving only the value added at home.
+
+</WorkedExample>
+
+<KeyTakeaways>
+
+- GDP is the value of final output, split by spending as $$Y = C + I + G + NX$$. Imports are subtracted only to remove foreign production already counted in the other terms.
+- Real GDP measures quantities at fixed prices; the ratio of nominal to real GDP is the deflator, and nominal growth compounds real growth with inflation.
+- A price index is a spending-weighted average of price changes. A fixed basket (Laspeyres) overstates living-cost inflation because people substitute toward what got cheaper. CPI and PCE differ in scope and formula; core strips out food and energy.
+- The unemployment rate counts only people looking for work, so read it next to participation. Payrolls come from a separate employer survey.
+- First releases are drafts. Revisions can flip a quarter's sign, so backtests must use the data as first published.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A US household buys a $1,000 phone that a retailer imported for $700. By how much does this sale raise US GDP?",
+      options: [
+        { text: "$300", correct: true, why: "Consumption rises by $1,000 and imports by $700, which are subtracted. GDP rises by the $300 of value added at home: transport, retail and the retailer's margin." },
+        { text: "$1,000", why: "That counts the foreign-made $700 as US production. The import line exists to remove it from GDP." },
+        { text: "−$700", why: "Imports are subtracted only to offset their inclusion in consumption. The sale doesn't shrink GDP; it adds the domestic value added." },
+      ],
+    },
+    {
+      prompt: "Energy prices fall 15% over a year while every other price rises 3%. How do headline and core inflation compare?",
+      options: [
+        { text: "Headline is below core", correct: true, why: "Core excludes energy, so it shows the 3% rise in everything else. Headline includes the falling energy prices, which pull the weighted average down." },
+        { text: "Headline is above core", why: "Energy prices fell, so including them lowers the average. Headline would be above core only if food or energy prices rose faster than the rest." },
+        { text: "They are equal, because core and headline price the same basket", why: "Core drops food and energy from the basket and reweights what's left, so the two diverge whenever food or energy prices move differently from everything else." },
+      ],
+    },
+    {
+      prompt: "The unemployment rate falls from 5.0% to 4.6% in a month in which employment is unchanged. What most likely happened?",
+      options: [
+        { text: "Some job seekers stopped looking and left the labor force, so participation fell", correct: true, why: "With employment flat, unemployment can fall only if the unemployed leave the labor force. The participation rate shows it." },
+        { text: "Payrolls grew strongly, pulling people out of unemployment", why: "If people had found jobs, employment would have risen. It didn't, so they left the count of job seekers instead." },
+        { text: "The economy's output gap closed", why: "Nothing in the numbers says output changed. A falling unemployment rate with flat employment is a change in who is counted as looking." },
+      ],
+    },
+  ]}
+/>

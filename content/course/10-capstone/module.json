@@ -1,0 +1,19 @@
+{
+  "id": "capstone",
+  "number": 10,
+  "title": "Capstone: the investment memo",
+  "part": "IV",
+  "hours": 1,
+  "coreQuestion": "Can you put it all together into a decision?",
+  "keyIdea": "An investment memo turns analysis into a decision: a thesis, a valuation, the risks, and the few facts that would change your mind.",
+  "objectives": [
+    "Pick a company and a strategy lens, and summarize the business and its financials.",
+    "Value it two ways and state the key sensitivities.",
+    "Name its macro and risk exposures and one hedge.",
+    "Recommend invest, pass or watch, with the three things that would change the decision.",
+    "Record where AI tools helped and where they were wrong."
+  ],
+  "engineersLens": "A memo is a design doc for a capital decision: context, options, a recommendation, the risks, and the conditions under which you would roll it back.",
+  "publicPreview": false,
+  "description": "The ungraded capstone: write a short investment memo on a company of your choice, with a template, a self-review checklist and a fully worked example on Apple."
+}

@@ -1,0 +1,49 @@
+{
+  "id": "intro-financial-markets-for-engineers",
+  "title": "Intro to Financial Markets for Engineers",
+  "tagline": "How money moves, how assets are valued, and where AI helps, for engineers who know the math but not the finance.",
+  "description": "A free, self-paced, 20-hour course for software, ML and data engineers. Ten modules take you from who moves money and why, through accounting, valuation, risk and derivatives, to how real investors decide and where AI works in markets. Apple runs through the whole course as a worked case.",
+  "organization": "WhiteSail AI",
+  "language": "en-US",
+  "totalHours": 20,
+  "version": "1.0",
+  "published": "2026-12-07",
+  "audience": [
+    "Software, ML and data engineers with strong math and no finance background",
+    "Candidates joining WhiteSail, for whom the course is required onboarding",
+    "Anyone technical who wants to read a 10-K, a DCF or an options quote with confidence"
+  ],
+  "prerequisites": "Comfort with algebra, basic probability and statistics, and reading a little Python. No finance background.",
+  "outcomes": [
+    "Explain who the players in the financial system are, what each optimizes for, and how money flows between them.",
+    "Read the three financial statements and trace one transaction through all three.",
+    "Build a simple DCF and a comps table, and say which assumptions drive the answer.",
+    "Reason about risk, return and diversification in numbers.",
+    "Connect a macro event to its likely effect on asset prices.",
+    "Describe options, futures and swaps as payoff functions and what they are used for.",
+    "Describe how a growth investor, a buyout fund, a distressed investor and a quant fund each make decisions, and with what data.",
+    "Map where AI already works in investing, where it fails and why, including finance-specific data traps."
+  ],
+  "parts": [
+    { "id": "I", "title": "How the system works", "modules": ["financial-system", "markets"] },
+    { "id": "II", "title": "The analyst's toolkit", "modules": ["accounting", "valuation", "risk-return"] },
+    { "id": "III", "title": "The forces and instruments", "modules": ["macro-rates", "derivatives"] },
+    { "id": "IV", "title": "How investors decide", "modules": ["strategies", "data-ai", "capstone"] }
+  ],
+  "modules": [
+    "01-financial-system",
+    "02-markets",
+    "03-accounting",
+    "04-valuation",
+    "05-risk-return",
+    "06-macro-rates",
+    "07-derivatives",
+    "08-strategies",
+    "09-data-ai",
+    "10-capstone"
+  ],
+  "certificate": {
+    "requiredModules": ["financial-system", "markets", "accounting", "valuation", "risk-return", "macro-rates", "derivatives", "strategies", "data-ai"],
+    "note": "Awarded for completing every lesson in Modules 1 to 9 and passing their nine quizzes. The capstone is encouraged but not required."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "derivatives",
+  "number": 7,
+  "title": "Derivatives",
+  "part": "III",
+  "hours": 1.5,
+  "coreQuestion": "How do you buy or sell a specific slice of risk?",
+  "keyIdea": "A derivative's payoff is a function of another asset, used to hedge, to lever or to express a precise view.",
+  "objectives": [
+    "Explain forwards and futures, margin and mark-to-market.",
+    "Draw payoff diagrams for calls, puts and their combinations.",
+    "Derive put-call parity from a no-arbitrage argument.",
+    "Use Black-Scholes, implied volatility and the Greeks.",
+    "Describe interest-rate swaps and credit default swaps.",
+    "Explain how derivatives hedge and speculate, and what went wrong in 2008."
+  ],
+  "engineersLens": "An option is a piecewise-linear payoff function of the underlying price. Its price is the expected value of that function under a probability model, and the Greeks are its partial derivatives.",
+  "publicPreview": false,
+  "description": "Derivatives as payoff functions: futures, options, Black-Scholes and the Greeks, swaps and credit default swaps, and how they hedge, lever and blow up. Worked on AAPL options."
+}

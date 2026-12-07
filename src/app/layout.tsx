@@ -8,6 +8,10 @@ const zenKaku = Zen_Kaku_Gothic_Antique({
   variable: "--font-zen",
   weight: ["400", "500", "700"],
   subsets: ["latin"],
+  // Google's stylesheet for this Japanese family doesn't label its ~120 character-range files the way
+  // next/font expects, so preloading would fetch all of them (2.4 MB, 240 requests) on every page.
+  // Without preloading, the browser downloads only the ranges a page uses.
+  preload: false,
 });
 
 // Cormorant Garamond: the logo's wordmark, in spaced capitals, and the blog's titles.

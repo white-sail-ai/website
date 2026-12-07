@@ -1,0 +1,69 @@
+{
+  "_readme": "Module 9's company landscape, by category. Every entry has status VERIFY until a person checks the name, description and URL against the company's own site. Refresh quarterly and update lastReviewed. Module 9's lesson on the landscape fills the companies in.",
+  "lastReviewed": "2026-12-07",
+  "reviewCadence": "quarterly",
+  "categories": [
+    {
+      "id": "data-terminals",
+      "title": "Data and terminals",
+      "description": "Market and fundamental data, and the desktops investors read it on.",
+      "companies": [
+        {"name": "Bloomberg", "description": "Financial data, news and analytics, delivered mainly through the Bloomberg Terminal and data feeds.", "url": "https://www.bloomberg.com", "status": "VERIFY"},
+        {"name": "LSEG", "description": "London Stock Exchange Group, whose data and analytics business, formerly Refinitiv, sells market data, the Workspace desktop and data feeds.", "url": "https://www.lseg.com", "status": "VERIFY"},
+        {"name": "FactSet", "description": "Financial data and analytics for investment professionals: company fundamentals, estimates, ownership and portfolio analytics.", "url": "https://www.factset.com", "status": "VERIFY"},
+        {"name": "S&P Global Market Intelligence", "description": "Company, credit and market data, including the Capital IQ platform; part of S&P Global.", "url": "https://www.spglobal.com", "status": "VERIFY"},
+        {"name": "Morningstar", "description": "Investment research and data on funds, stocks and portfolios.", "url": "https://www.morningstar.com", "status": "VERIFY"},
+        {"name": "PitchBook", "description": "Data on private companies, venture capital, private equity and M&A deals; owned by Morningstar.", "url": "https://pitchbook.com", "status": "VERIFY"},
+        {"name": "MSCI", "description": "Indexes, portfolio risk models and analytics, and sustainability and climate data.", "url": "https://www.msci.com", "status": "VERIFY"}
+      ]
+    },
+    {
+      "id": "research-copilots",
+      "title": "Research and search copilots",
+      "description": "Search, summarization and question answering over filings, transcripts and news.",
+      "companies": [
+        {"name": "AlphaSense", "description": "Search and AI summaries across filings, earnings call transcripts, broker research, news and expert-call transcripts.", "url": "https://www.alpha-sense.com", "status": "VERIFY"},
+        {"name": "Hebbia", "description": "AI platform for analyzing large sets of documents, used by investment firms, banks and law firms.", "url": "https://www.hebbia.com", "status": "VERIFY"},
+        {"name": "Kensho", "description": "S&P Global's AI unit, with tools for transcription, document extraction and linking text to company identifiers.", "url": "https://kensho.com", "status": "VERIFY"},
+        {"name": "Quartr", "description": "Earnings call audio, live transcripts, filings and slides from investor-relations sources, with AI search over them.", "url": "https://quartr.com", "status": "VERIFY"}
+      ]
+    },
+    {
+      "id": "quant-funds",
+      "title": "Quant and systematic funds",
+      "description": "Investment firms whose decisions are made mostly by models.",
+      "companies": [
+        {"name": "Renaissance Technologies", "description": "Investment firm whose funds trade on mathematical and statistical models.", "url": "https://www.rentec.com", "status": "VERIFY"},
+        {"name": "Two Sigma", "description": "Investment manager applying data science and engineering to systematic strategies.", "url": "https://www.twosigma.com", "status": "VERIFY"},
+        {"name": "D. E. Shaw & Co.", "description": "Investment and technology firm running quantitative and discretionary strategies.", "url": "https://www.deshaw.com", "status": "VERIFY"},
+        {"name": "AQR Capital Management", "description": "Investment manager known for systematic, factor-based strategies across asset classes.", "url": "https://www.aqr.com", "status": "VERIFY"},
+        {"name": "Man Group", "description": "Investment manager whose quantitative units, including Man AHL, run systematic strategies.", "url": "https://www.man.com", "status": "VERIFY"}
+      ]
+    },
+    {
+      "id": "model-vendors",
+      "title": "Foundation-model vendors with finance products",
+      "description": "General AI labs that sell finance-specific products or programs.",
+      "companies": [
+        {"name": "Anthropic", "description": "Developer of the Claude models; offers Claude for Financial Services, which connects Claude to financial data providers.", "url": "https://www.anthropic.com", "status": "VERIFY"},
+        {"name": "OpenAI", "description": "Developer of the GPT models and ChatGPT; offers ChatGPT for Financial Services to banks and investment firms.", "url": "https://openai.com", "status": "VERIFY"},
+        {"name": "Google Cloud", "description": "Offers Google's Gemini models through its cloud platform, with solutions for financial services firms.", "url": "https://cloud.google.com", "status": "VERIFY"},
+        {"name": "Microsoft", "description": "Offers AI models through Azure and Copilot in Microsoft 365, including Copilot features for finance teams.", "url": "https://www.microsoft.com", "status": "VERIFY"},
+        {"name": "Cohere", "description": "Enterprise language models and the North workspace, deployable in a firm's own environment, with a version for banks.", "url": "https://cohere.com", "status": "VERIFY"}
+      ]
+    },
+    {
+      "id": "workflow-tools",
+      "title": "Workflow tools for private equity and banking",
+      "description": "Software for deal sourcing, diligence, modeling and memo writing.",
+      "companies": [
+        {"name": "Intapp", "description": "Software for professional and financial services firms, including DealCloud for deal and relationship management.", "url": "https://www.intapp.com", "status": "VERIFY"},
+        {"name": "Datasite", "description": "Virtual data rooms and software for preparing M&A deals and running due diligence.", "url": "https://www.datasite.com", "status": "VERIFY"},
+        {"name": "Intralinks", "description": "Virtual data rooms and secure document sharing for deals and fund reporting; part of SS&C.", "url": "https://www.intralinks.com", "status": "VERIFY"},
+        {"name": "Affinity", "description": "Relationship-intelligence CRM for dealmakers, built from email and calendar data.", "url": "https://www.affinity.co", "status": "VERIFY"},
+        {"name": "Grata", "description": "Search engine for private companies, used for deal sourcing.", "url": "https://grata.com", "status": "VERIFY"},
+        {"name": "Rogo", "description": "AI platform for bankers and investors that works inside Excel, PowerPoint and Word.", "url": "https://rogo.ai", "status": "VERIFY"}
+      ]
+    }
+  ]
+}

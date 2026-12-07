@@ -1,0 +1,116 @@
+{
+  "passMark": 0.7,
+  "estimatedMinutes": 15,
+  "questions": [
+    {
+      "id": "log-returns-over-time",
+      "kind": "numeric",
+      "prompt": "A stock's log return is +20% in the first year and −20% in the second. What is its simple return over the two years?",
+      "options": [
+        { "id": "a", "text": "0%", "correct": true },
+        { "id": "b", "text": "−4.0%" },
+        { "id": "c", "text": "+4.0%" }
+      ],
+      "explanation": "Log returns add over time, so the two-year log return is $$0.20 - 0.20 = 0$$ and the simple return is $$e^0 - 1 = 0\\%$$. −4.0% treats the figures as simple returns, $$1.2 \\times 0.8 - 1$$. +4.0% converts each year to a simple return (+22.1% and −18.1%) and then adds them, but simple returns compound over time rather than add."
+    },
+    {
+      "id": "volatility-drag",
+      "kind": "what-if",
+      "prompt": "Two funds both have an arithmetic average return of 10% a year. Fund A's annual volatility is 10%; Fund B's is 35%. Roughly what compound annual growth rate should you expect from Fund B over a long period?",
+      "options": [
+        { "id": "a", "text": "About 10%, the same as its average" },
+        { "id": "b", "text": "About 3.9%", "correct": true },
+        { "id": "c", "text": "About −2.3%" }
+      ],
+      "explanation": "Compound growth is about the arithmetic mean minus half the variance: $$10\\% - 0.35^2/2 \\approx 3.9\\%$$, against about 9.5% for Fund A. An equal average doesn't mean equal growth. −2.3% subtracts the whole variance instead of half of it."
+    },
+    {
+      "id": "annualizing-volatility",
+      "kind": "numeric",
+      "prompt": "A stock's daily volatility is 1.5%. Assuming i.i.d. returns and 252 trading days a year, what is its annual volatility?",
+      "options": [
+        { "id": "a", "text": "23.8%", "correct": true },
+        { "id": "b", "text": "378.0%" },
+        { "id": "c", "text": "18.0%" }
+      ],
+      "explanation": "With independent returns, variance grows linearly with time, so volatility grows with its square root: $$1.5\\% \\times \\sqrt{252} \\approx 23.8\\%$$. 378% scales volatility linearly, which is right for variance, not standard deviation. 18% multiplies by 12, confusing trading days with months."
+    },
+    {
+      "id": "var-versus-expected-shortfall",
+      "kind": "concept",
+      "prompt": "Two portfolios have the same one-day 99% VaR. Portfolio X's losses beyond that level are usually only slightly larger than the VaR; Portfolio Y occasionally loses five times its VaR. Which statement is correct?",
+      "options": [
+        { "id": "a", "text": "Y has the higher expected shortfall, a difference VaR cannot show", "correct": true },
+        { "id": "b", "text": "They carry the same tail risk, because their VaRs are equal" },
+        { "id": "c", "text": "X is riskier, because it exceeds its VaR more often" }
+      ],
+      "explanation": "VaR marks only the edge of the tail: both portfolios exceed it on about 1% of days. Expected shortfall averages the losses beyond VaR, so it is much larger for Y. Equal VaR says nothing about how bad the worst days are, and by construction both exceed their VaR equally often."
+    },
+    {
+      "id": "two-asset-volatility",
+      "kind": "numeric",
+      "prompt": "Asset A has 10% volatility and asset B has 30%. Their correlation is zero. What is the volatility of a portfolio with 75% in A and 25% in B?",
+      "options": [
+        { "id": "a", "text": "15.00%" },
+        { "id": "b", "text": "10.61%", "correct": true },
+        { "id": "c", "text": "17.32%" }
+      ],
+      "explanation": "With zero correlation the covariance term drops out: $$\\sigma_p^2 = 0.75^2(0.10)^2 + 0.25^2(0.30)^2 = 0.01125$$, so $$\\sigma_p \\approx 10.61\\%$$. 15% is the weighted average of the volatilities, which is right only at correlation 1. 17.32% forgets to square the weights."
+    },
+    {
+      "id": "correlation-falls",
+      "kind": "what-if",
+      "prompt": "An equal-weighted portfolio holds several hundred stocks, each with 30% volatility. If the average pairwise correlation falls from 0.4 to 0.1, what happens to the portfolio's volatility, approximately?",
+      "options": [
+        { "id": "a", "text": "It roughly halves, from about 19% to about 9.5%", "correct": true },
+        { "id": "b", "text": "It barely changes, because the portfolio is already diversified" },
+        { "id": "c", "text": "It falls to nearly zero" }
+      ],
+      "explanation": "In a large equal-weighted portfolio, variance approaches the average covariance, $$\\bar\\rho\\,\\bar\\sigma^2$$, so volatility approaches $$\\sqrt{\\bar\\rho}\\,\\bar\\sigma$$: $$\\sqrt{0.4} \\times 30\\% \\approx 19\\%$$ before and $$\\sqrt{0.1} \\times 30\\% \\approx 9.5\\%$$ after. Diversification has already removed the stocks' own variances, so the remaining risk is exactly the covariance that changed. Only with zero correlation would it fall to nearly zero."
+    },
+    {
+      "id": "capm-alpha",
+      "kind": "numeric",
+      "prompt": "A fund with a beta of 1.3 returned 12% in a year when the market returned 9% and Treasury bills returned 4%. What was its CAPM alpha for the year?",
+      "options": [
+        { "id": "a", "text": "+3.0 percentage points" },
+        { "id": "b", "text": "+1.5 percentage points", "correct": true },
+        { "id": "c", "text": "+0.3 percentage points" }
+      ],
+      "explanation": "CAPM's expected return for a beta of 1.3 is $$4\\% + 1.3 \\times (9\\% - 4\\%) = 10.5\\%$$, so alpha is $$12\\% - 10.5\\% = 1.5$$ points. +3.0 compares the fund with the market and ignores its higher beta. +0.3 multiplies the market's whole return by beta, $$12\\% - 1.3 \\times 9\\%$$, forgetting that beta scales only the excess return over the risk-free rate."
+    },
+    {
+      "id": "beta-not-volatility",
+      "kind": "concept",
+      "prompt": "Two stocks both have a beta of 1.0. Stock X has 20% volatility; stock Y has 45%. Under CAPM, which has the higher expected return?",
+      "options": [
+        { "id": "a", "text": "Neither: they have the same expected return", "correct": true },
+        { "id": "b", "text": "Y, because investors must be paid for its extra volatility" },
+        { "id": "c", "text": "X, because its risk is easier to diversify" }
+      ],
+      "explanation": "CAPM prices only systematic risk, measured by beta. Y's extra volatility is idiosyncratic: it disappears in a diversified portfolio, so in equilibrium no one is paid to bear it. Equal betas mean equal expected returns. X's lower volatility doesn't earn it anything extra either."
+    },
+    {
+      "id": "track-record-length",
+      "kind": "what-if",
+      "prompt": "A manager's true annual Sharpe ratio is 0.4. Roughly how many years of returns would you need before her estimated Sharpe ratio is about two standard errors above zero?",
+      "options": [
+        { "id": "a", "text": "About 5 years" },
+        { "id": "b", "text": "About 6 years" },
+        { "id": "c", "text": "About 25 years", "correct": true }
+      ],
+      "explanation": "The standard error of an annual Sharpe ratio after $$n$$ years is about $$1/\\sqrt n$$, so you need $$0.4\\sqrt n \\ge 2$$, or $$n \\ge 4/0.4^2 = 25$$ years. 5 years is $$2/0.4$$, which forgets that the standard error shrinks with the square root of time. About 6 years is $$1/0.4^2$$, a one-standard-error test, which luck passes about one time in six."
+    },
+    {
+      "id": "joint-hypothesis",
+      "kind": "concept",
+      "prompt": "A study finds that stocks with low price-to-book ratios earned more than CAPM predicts over many decades. An efficient-markets economist and a behavioral economist both accept the data. How can they still disagree?",
+      "options": [
+        { "id": "a", "text": "One reads the extra return as pay for a risk CAPM misses; the other as mispricing that limits to arbitrage let persist", "correct": true },
+        { "id": "b", "text": "One of them must be misreading the statistics" },
+        { "id": "c", "text": "They disagree about whether the returns were measured before or after fees" }
+      ],
+      "explanation": "An abnormal return is abnormal only relative to a model of expected returns. Positive alpha against CAPM rejects the pair 'efficient market and CAPM', but the data can't say which half failed: either value stocks carry a risk CAPM leaves out, or investors misprice them. That is the joint-hypothesis problem, and it is why both readings survive the same evidence."
+    }
+  ]
+}

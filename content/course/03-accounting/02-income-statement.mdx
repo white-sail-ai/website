@@ -1,0 +1,227 @@
+---
+id: income-statement
+title: The income statement
+description: From revenue to earnings per share, covering how revenue is recognized, what each line and margin measures, why EBITDA is computed rather than reported, and what Apple's income statement says about its business.
+estimatedMinutes: 17
+order: 2
+---
+
+Between fiscal 2024 and fiscal 2026, Apple's net income grew by <Calc expr="netIncome.FY2026 / netIncome.FY2024 - 1" fmt="pct" /> and its diluted earnings per share by <Calc expr="eps.diluted.FY2026 / eps.diluted.FY2024 - 1" fmt="pct" />. An analyst deciding whether Apple has become a more profitable business, or only a bigger one with fewer shares, has to take that headline apart: how much came from selling more, how much from fatter margins, how much from a lower tax bill, and how much from a shrinking share count.
+
+This lesson walks down the income statement from revenue to earnings per share, line by line, so you can do that decomposition yourself. Along the way it covers when revenue counts as revenue, what each margin measures, and why one of the most quoted profit numbers in finance, EBITDA, appears nowhere in Apple's statements.
+
+## What the income statement measures
+
+The <Term>income statement</Term> reports a company's revenue and expenses over a period, usually a quarter or a fiscal year, and the profit left over. In the terms of [Lesson 1](/learn/accounting/double-entry), it is a diff: it explains the change in retained earnings over the period, before dividends. It is prepared on the accrual basis, so it answers "what did the company earn?" rather than "how much cash came in?" The cash flow statement answers the second question.
+
+It reads as a cascade. Each subtotal subtracts one class of cost from the one above it, and each answers a different question:
+
+- **Gross profit**, after the direct cost of what was sold: do the products make money?
+- **Operating income**, after the cost of running the company: does the business make money?
+- **Pre-tax income**, after interest and other non-operating items: what do the company's debt and investments add or take away?
+- **Net income**, after tax: what did shareholders earn?
+
+Here is Apple's, for its last three fiscal years. Apple's year ends on the last Saturday of September, so fiscal 2026 ran from <ApplePeriod p="FY2026" />.
+
+<StatementTable
+  caption="Apple's income statement, fiscal 2024 to 2026"
+  periods={["FY2026", "FY2025", "FY2024"]}
+  rows={[
+    { label: "Net sales: products", expr: "revenue.products.{p}", indent: 1 },
+    { label: "Net sales: services", expr: "revenue.services.{p}", indent: 1 },
+    { label: "Total net sales", expr: "revenue.{p}", bold: true },
+    { label: "Cost of sales: products", expr: "costOfSales.products.{p}", indent: 1 },
+    { label: "Cost of sales: services", expr: "costOfSales.services.{p}", indent: 1 },
+    { label: "Total cost of sales", expr: "costOfSales.{p}", bold: true },
+    { label: "Gross margin (gross profit)", expr: "grossProfit.{p}", bold: true },
+    { label: "Research and development", expr: "rnd.{p}", indent: 1 },
+    { label: "Selling, general and administrative", expr: "sga.{p}", indent: 1 },
+    { label: "Total operating expenses", expr: "opex.{p}", bold: true },
+    { label: "Operating income", expr: "operatingIncome.{p}", bold: true },
+    { label: "Other income/(expense), net", expr: "otherIncome.{p}" },
+    { label: "Income before provision for income taxes", expr: "pretaxIncome.{p}", bold: true },
+    { label: "Provision for income taxes", expr: "incomeTax.{p}" },
+    { label: "Net income", expr: "netIncome.{p}", bold: true },
+    { label: "Earnings per share, basic", expr: "eps.basic.{p}", fmt: "usd-ps" },
+    { label: "Earnings per share, diluted", expr: "eps.diluted.{p}", fmt: "usd-ps" },
+  ]}
+/>
+
+<StatementTable
+  caption="Apple's margins, each as a share of total net sales"
+  periods={["FY2026", "FY2025", "FY2024"]}
+  fmt="pct"
+  rows={[
+    { label: "Gross margin", expr: "grossProfit.{p} / revenue.{p}" },
+    { label: "Research and development", expr: "rnd.{p} / revenue.{p}", indent: 1 },
+    { label: "Selling, general and administrative", expr: "sga.{p} / revenue.{p}", indent: 1 },
+    { label: "Operating margin", expr: "operatingIncome.{p} / revenue.{p}", bold: true },
+    { label: "Net margin", expr: "netIncome.{p} / revenue.{p}", bold: true },
+  ]}
+/>
+
+<Figure caption="Apple's fiscal 2026 income statement as a waterfall: each subtotal is a full bar, and each cost floats down from the subtotal above it." alt="Waterfall diagram of Apple's fiscal 2026 income statement. Net sales is the longest bar. Cost of sales takes away roughly half of it, leaving gross margin. Research and development and selling, general and administrative expenses take smaller amounts, leaving operating income of about a third of net sales. Other income adds a barely visible sliver. Income taxes take about a sixth of pre-tax income, leaving net income, a little over a quarter of net sales. Exact values are in the table above.">
+  <AppleIncomeWaterfall />
+</Figure>
+
+## Revenue recognition
+
+<Term>Revenue recognition</Term> decides when a sale counts as revenue, and how much. The rules are the same in outline under US and international standards: <Verify note="ASC 606 (US GAAP) and IFRS 15, Revenue from Contracts with Customers, share the five-step model; check the FASB and IFRS Foundation summaries">ASC 606 in the US and IFRS 15 elsewhere share one five-step model</Verify>.
+
+1. **Identify the contract** with the customer.
+2. **Identify the performance obligations**: each distinct good or service promised.
+3. **Determine the transaction price**: what the company expects to receive, after discounts, rebates and expected returns.
+4. **Allocate the price** across the obligations, in proportion to what each would sell for on its own.
+5. **Recognize revenue when, or as, each obligation is satisfied**: at a point in time when control of a good passes to the customer, or over time for a service delivered continuously.
+
+Take a $1,200 one-year software subscription, paid upfront on October 1 to a company whose fiscal year ends on December 31 (all numbers hypothetical). There's one obligation, delivered evenly over twelve months. On October 1 the company debits cash $1,200 and credits <Term>deferred revenue</Term>, a liability: it owes the customer a year of service. Each month it moves $100 from deferred revenue to revenue. By December 31 it has recognized <Calc expr="1200 / 12 * 3" fmt="usd" /> of revenue, and <Calc expr="1200 - 1200 / 12 * 3" fmt="usd" /> still sits on the balance sheet as a liability.
+
+Step 4 matters most when one price buys several things. <Verify note="Apple 10-K, Note 1 (Revenue): allocation of iPhone, Mac and iPad sale prices among the hardware, bundled services and the right to receive unspecified software upgrades, with the deferred portion recognized over the estimated period">When Apple sells an iPhone, it treats the phone, the right to future software updates and certain bundled services as separate obligations. It recognizes the part of the price allocated to the phone when the phone is delivered, and defers the rest, recognizing it over the period in which the updates and services are provided.</Verify> Deferrals like this are why Apple's balance sheet carries deferred revenue: <Apple k="deferredRevenue.FY2026" /> in current deferred revenue at the end of fiscal 2026.
+
+Revenue is the largest number on the statement and the one with the most judgment in it: when control passed, what the customer will really pay, how to split a bundle. That makes it the most common place for aggressive accounting, which [Lesson 7](/learn/accounting/red-flags-and-adjustments) takes up.
+
+<EngineersLens title="Event time, not processing time">
+
+Stream processing distinguishes event time, when something happened, from processing time, when the system learns of it or settles it. Accrual accounting books by event time: revenue when an obligation is satisfied, cost when a resource is used up. Cash runs on processing time: when the money actually moves. Receivables and deferred revenue are the buffers between the two clocks. A receivable is an event that has happened but not settled (shipped, not yet paid). Deferred revenue is a settlement that arrived before its event (paid, not yet delivered). The income statement and the cash flow statement aggregate the same stream by different clocks, which is why they disagree in any one period and converge over long ones.
+
+Where it breaks: a stream processor's events are facts with timestamps. Many accounting "events" are judgments. Revenue recognized over time is an allocation, not an observation; the split of an iPhone's price between hardware and software updates is an estimate; and an expense such as depreciation ([Lesson 3](/learn/accounting/balance-sheet)) has no event at all, only a rule for spreading a cost.
+
+</EngineersLens>
+
+## Cost of goods sold and gross margin
+
+<Term>Cost of goods sold</Term>, which Apple calls cost of sales, is the direct cost of what was sold in the period. For a manufacturer that means components, assembly, freight, warranty costs and the depreciation of production equipment; for a service, the cost of delivering it. By the <Term>matching principle</Term>, it is recorded in the same period as the revenue it produced, which is why the hypothetical Bitwise's $12,000 of parts sat in inventory until its keyboards shipped. Revenue minus cost of goods sold is gross profit, and gross profit as a share of revenue is the <Term>gross margin</Term>. Apple uses "gross margin" for the dollar amount; this course uses it for the percentage and "gross profit" for the dollars.
+
+Gross margin measures pricing power and production cost together. Software can carry very high gross margins, because one more copy costs almost nothing to deliver; a grocer's are thin, because most of the price pays for the goods themselves. Within one company, a change in gross margin is often a change in mix.
+
+<WorkedExample title="Apple's two businesses, and the mix effect">
+
+**Step 1: margins by business.** Apple reports cost of sales separately for products and services. Products earned a gross margin of <Calc expr="(revenue.products.FY2024 - costOfSales.products.FY2024) / revenue.products.FY2024" fmt="pct" /> in fiscal 2024 and <Calc expr="(revenue.products.FY2026 - costOfSales.products.FY2026) / revenue.products.FY2026" fmt="pct" /> in fiscal 2026. Services earned <Calc expr="(revenue.services.FY2024 - costOfSales.services.FY2024) / revenue.services.FY2024" fmt="pct" /> and <Calc expr="(revenue.services.FY2026 - costOfSales.services.FY2026) / revenue.services.FY2026" fmt="pct" />: roughly twice the margin of the hardware.
+
+**Step 2: the total is a weighted average.** With $$w$$ the services share of revenue and $$m_p$$, $$m_s$$ the two margins, Apple's total gross margin is
+
+$$
+m = (1 - w)\,m_p + w\,m_s
+$$
+
+It rose from <Calc expr="grossProfit.FY2024 / revenue.FY2024" fmt="pct" /> in fiscal 2024 to <Calc expr="grossProfit.FY2026 / revenue.FY2026" fmt="pct" /> in fiscal 2026, an increase of <Calc expr="grossProfit.FY2026 / revenue.FY2026 - grossProfit.FY2024 / revenue.FY2024" fmt="pp" />.
+
+**Step 3: rate versus mix.** Split the change between year 0 and year 1 into two parts:
+
+$$
+\Delta m = \underbrace{(1 - w_0)\,\Delta m_p + w_0\,\Delta m_s}_{\text{rate}} \; + \; \underbrace{\Delta w\,\left(m_{s,1} - m_{p,1}\right)}_{\text{mix}}
+$$
+
+Expand the right-hand side and everything cancels except $$m_1 - m_0$$, so the split is exact. The rate effect is the margin improvement within each business, at last year's mix. The mix effect is the shift in revenue toward the higher-margin business, at this year's margins. For Apple, the rate effect was <Calc expr="revenue.products.FY2024 / revenue.FY2024 * ((revenue.products.FY2026 - costOfSales.products.FY2026) / revenue.products.FY2026 - (revenue.products.FY2024 - costOfSales.products.FY2024) / revenue.products.FY2024) + revenue.services.FY2024 / revenue.FY2024 * ((revenue.services.FY2026 - costOfSales.services.FY2026) / revenue.services.FY2026 - (revenue.services.FY2024 - costOfSales.services.FY2024) / revenue.services.FY2024)" fmt="pp" /> and the mix effect <Calc expr="(revenue.services.FY2026 / revenue.FY2026 - revenue.services.FY2024 / revenue.FY2024) * ((revenue.services.FY2026 - costOfSales.services.FY2026) / revenue.services.FY2026 - (revenue.products.FY2026 - costOfSales.products.FY2026) / revenue.products.FY2026)" fmt="pp" />.
+
+**What it means.** Most of the improvement came from better margins within both businesses, not from a shift toward services. Services' share of revenue rose only from <Calc expr="revenue.services.FY2024 / revenue.FY2024" fmt="pct" /> to <Calc expr="revenue.services.FY2026 / revenue.FY2026" fmt="pct" />, because product sales grew strongly too. An analyst who credited the whole gain to "the shift to services" would have the story mostly wrong.
+
+</WorkedExample>
+
+## Operating expenses and operating income
+
+Below gross profit come <Term id="operating-expense">operating expenses</Term>: the costs of running the business that don't vary directly with each unit sold. Most companies report two lines:
+
+- **Research and development (R&D)**: the engineers, prototypes and labs working on future products. <Verify note="ASC 730: research and development costs are generally expensed as incurred under US GAAP (software development costs have specific capitalization rules)">Under US rules, most R&D is expensed as it is incurred rather than recorded as an asset</Verify>, so a company investing heavily in its future shows lower profit today.
+- **Selling, general and administrative (SG&A)**: sales and marketing, retail stores, executives, finance, legal and the rest of the overhead.
+
+Gross profit minus operating expenses is <Term>operating income</Term>, the profit of the core business, and operating income over revenue is the operating margin. Apple's operating margin rose from <Calc expr="operatingIncome.FY2024 / revenue.FY2024" fmt="pct" /> in fiscal 2024 to <Calc expr="operatingIncome.FY2026 / revenue.FY2026" fmt="pct" /> in fiscal 2026, less than its gross margin rose, because R&D grew <Calc expr="rnd.FY2026 / rnd.FY2024 - 1" fmt="pct" /> over those two years while revenue grew <Calc expr="revenue.FY2026 / revenue.FY2024 - 1" fmt="pct" />.
+
+Two costs you might look for have no line of their own. <Verify note="Apple's income statement has no separate depreciation and amortization line; D&A is reported in the cash flow statement">Depreciation and amortization don't appear separately on Apple's income statement</Verify>: they're charged within cost of sales and operating expenses, wherever the assets are used, and their total appears on the cash flow statement. The same is true of <Term>stock-based compensation</Term>, pay in shares rather than cash, which is a real expense spread across cost of sales, R&D and SG&A, but uses no cash ([Lesson 4](/learn/accounting/cash-flow-statement)).
+
+## EBITDA: computed, not reported
+
+<Term>EBITDA</Term>, earnings before interest, taxes, depreciation and amortization, is one of the most quoted profit numbers in finance, and it appears nowhere in Apple's financial statements. It is a <Term>non-GAAP measure</Term>: a number defined by a company or an analyst, not by accounting standards. <Verify note="SEC Regulation G and Item 10(e) of Regulation S-K require a reconciliation of a non-GAAP measure to the most directly comparable GAAP measure">US rules require a public company that publishes one to reconcile it to the closest standard measure</Verify>. Apple's statements don't show it, so you compute it:
+
+$$
+\text{EBITDA} = \text{Operating income} + \text{Depreciation and amortization}
+$$
+
+taking D&A from the cash flow statement. For fiscal 2026, operating income of <Apple k="operatingIncome.FY2026" /> plus D&A of <Apple k="da.FY2026" /> gives EBITDA of <Calc expr="operatingIncome.FY2026 + da.FY2026" fmt="usd-b" />, an EBITDA margin of <Calc expr="(operatingIncome.FY2026 + da.FY2026) / revenue.FY2026" fmt="pct" />. Some analysts start from net income and add back interest, taxes and D&A instead; for a company with large non-operating income the two routes give different answers, so always ask how an EBITDA was built.
+
+Why people use it: it compares operating performance across companies with different debt, tax positions and depreciation policies; it is a rough proxy for the cash operations generate before reinvestment; lenders write loan covenants on multiples of it; and it is the denominator of the EV/EBITDA multiple you'll meet in Module 4. Why it misleads: depreciation is the accounting echo of past capital spending, and that spending was real cash. Two companies with the same EBITDA, one of which must replace its machines every few years, are not worth the same. EBITDA also ignores working capital, taxes and stock-based compensation. Treat it as a starting point, never as cash.
+
+## Interest, other income and taxes
+
+Operating income is often called EBIT, earnings before interest and taxes. Strictly, EBIT is pre-tax income with interest expense added back, so it also includes non-operating items such as investment gains; most analysts use operating income and say so. <Verify note="Apple 10-K, note on other income/(expense), net: it combines interest and dividend income, interest expense and other items">Apple shows no separate interest expense line: its other income/(expense), net combines the interest it earns on its marketable securities, the interest it pays on its debt, and other items.</Verify> In fiscal 2026 that line was <Apple k="otherIncome.FY2026" />, small beside operating income.
+
+Tax comes last. The provision for income taxes is the tax expense on the period's profit, which can differ a lot from the tax paid in cash that year (Lesson 4 shows by how much). The <Term>effective tax rate</Term> is the provision divided by pre-tax income. Apple's was <Apple k="effectiveTaxRate.FY2024" /> in fiscal 2024, <Apple k="effectiveTaxRate.FY2025" /> in fiscal 2025 and <Apple k="effectiveTaxRate.FY2026" /> in fiscal 2026.
+
+Effective rates differ from the <Verify note="US federal statutory corporate income tax rate: 21% since the Tax Cuts and Jobs Act took effect in 2018">21% US federal statutory rate</Verify> because of foreign earnings taxed at other rates, tax credits, deductions for employee stock awards, and one-off items; the tax footnote in the 10-K reconciles the two. <Verify note="Apple FY2024 10-K: a one-time income tax charge recorded in Q4 FY2024 after the European Court of Justice's September 2024 judgment on the European Commission's State Aid decision concerning Ireland">Apple's fiscal 2024 rate was raised by a one-time charge after the European Union's highest court ruled against it in a long-running dispute over its taxes in Ireland.</Verify> Strip items like that out before comparing years: from fiscal 2024 to fiscal 2025, pre-tax income grew <Calc expr="pretaxIncome.FY2025 / pretaxIncome.FY2024 - 1" fmt="pct" /> while net income grew <Calc expr="netIncome.FY2025 / netIncome.FY2024 - 1" fmt="pct" />. Most of that year's profit growth came from the tax line, not the business.
+
+## Net income and earnings per share
+
+<Term>Net income</Term> is what's left for shareholders; it is the number that closes into retained earnings. Divided by the number of shares, it becomes <Term>earnings per share</Term> (EPS), the figure most quoted on results day.
+
+Basic EPS divides net income, minus any preferred dividends, by the weighted-average number of common shares outstanding in the period. Each share counts in proportion to the time it was outstanding, so a company with 100 shares for half the year and 120 for the other half has a weighted average of 110. Diluted EPS also counts the shares that would exist if employee options, restricted stock units and convertible securities turned into shares, whenever counting them lowers EPS. It answers the question "what if every claim on new shares were exercised?"
+
+<Derivation title="Diluted shares by the treasury stock method">
+
+Suppose employees hold $$n$$ options to buy shares at a strike price $$K$$, and the average share price over the period is $$P > K$$. If they exercised, the company would issue $$n$$ new shares and receive $$nK$$ in cash. The treasury stock method assumes the company uses that cash to buy back shares at the average price, retiring $$nK/P$$ of them. The net number of extra shares is
+
+$$
+\Delta N = n - \frac{nK}{P} = n\left(1 - \frac{K}{P}\right)
+$$
+
+and diluted EPS is net income divided by $$N + \Delta N$$, where $$N$$ is the weighted-average basic share count. Two consequences follow. Options add more shares the higher the share price, approaching $$n$$ as $$P$$ rises far above $$K$$. And options with $$P \le K$$ add none, because no one would exercise them; they are left out as anti-dilutive. Restricted stock units, which have no strike price, add up to one share each.
+
+Hypothetical example: net income of $2,000,000, 1,000,000 basic shares, and 100,000 options with a $30 strike when the average price is $50. The options add <Calc expr="100000 * (1 - 30 / 50)" fmt="num" /> shares, so basic EPS is <Calc expr="2000000 / 1000000" fmt="usd-ps" /> and diluted EPS is <Calc expr="2000000 / (1000000 + 100000 * (1 - 30 / 50))" fmt="usd-ps" />.
+
+</Derivation>
+
+<WorkedExample title="Why Apple's EPS grew faster than its profit">
+
+**Step 1: the share count.** Apple's weighted-average diluted shares fell from <Apple k="shares.weightedDiluted.FY2024" /> in fiscal 2024 to <Apple k="shares.weightedDiluted.FY2026" /> in fiscal 2026, a change of <Calc expr="shares.weightedDiluted.FY2026 / shares.weightedDiluted.FY2024 - 1" fmt="pct" />, because it bought back far more shares than it issued to employees.
+
+**Step 2: growth rates multiply.** EPS is net income over shares, so with $$g$$ for each growth rate,
+
+$$
+1 + g_{EPS} = \frac{1 + g_{NI}}{1 + g_{N}}
+$$
+
+Net income grew <Calc expr="netIncome.FY2026 / netIncome.FY2024 - 1" fmt="pct" />, and dividing by the shrunken share count gives <Calc expr="(netIncome.FY2026 / netIncome.FY2024) / (shares.weightedDiluted.FY2026 / shares.weightedDiluted.FY2024) - 1" fmt="pct" />, which matches the reported EPS growth up to the rounding of EPS to the cent.
+
+**Step 3: basic versus diluted.** Apple's diluted share count was only <Calc expr="shares.weightedDiluted.FY2026 / shares.weightedBasic.FY2026 - 1" fmt="pct" /> above its basic count in fiscal 2026, so basic EPS of <Apple k="eps.basic.FY2026" /> and diluted EPS of <Apple k="eps.diluted.FY2026" /> are close. At a company that pays heavily in options, the gap can be much wider.
+
+**What it means.** Most of Apple's EPS growth came from higher profit; the shrinking share count added a few percentage points on top. Buybacks raise EPS mechanically, without the business earning a dollar more, which is why [Lesson 7](/learn/accounting/red-flags-and-adjustments) asks whether EPS growth comes from the business or from the share count.
+
+</WorkedExample>
+
+<KeyTakeaways>
+
+- The income statement is an accrual-basis diff, read as a cascade: gross profit tests the products, operating income the business, pre-tax income the financing and investments, and net income what shareholders earned.
+- Revenue is recognized when each promise to the customer is fulfilled, not when cash arrives. Cash received early is deferred revenue, a liability.
+- A total margin is a weighted average of segment margins, so a change splits exactly into a rate effect and a mix effect. Apple's gross margin gain from fiscal 2024 to 2026 was mostly rate.
+- EBITDA is operating income plus D&A: a non-GAAP measure you usually compute yourself. It ignores capital spending, working capital, taxes and stock-based compensation.
+- EPS growth is profit growth divided by share-count growth. Buybacks raise EPS without raising profit; diluted EPS counts potential shares by the treasury stock method.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A company sells a $1,200 one-year subscription, paid in full on July 1. Its fiscal year ends on December 31. How much revenue does it recognize from this contract in the fiscal year?",
+      options: [
+        { text: "$600", correct: true, why: "The service is delivered evenly over twelve months, and six of them fall in this fiscal year: $1,200 × 6/12 = $600. The other $600 stays on the balance sheet as deferred revenue." },
+        { text: "$1,200", why: "All the cash arrived this year, but revenue follows delivery, not payment. Recognizing all $1,200 would book revenue for six months of service not yet provided." },
+        { text: "$0", why: "Revenue for a service delivered over time is recognized as it is delivered. Half the service has been provided by year end, so half the revenue is earned." },
+      ],
+    },
+    {
+      prompt: "Two companies report the same EBITDA. Company A must spend heavily every year to replace worn-out equipment; Company B spends almost nothing on equipment. Everything else is equal. Which generates more cash for its shareholders?",
+      options: [
+        { text: "Company B", correct: true, why: "EBITDA adds back depreciation, the accounting echo of capital spending, but the spending itself is real cash. A's heavy replacement spending comes out of the same EBITDA, leaving less for shareholders." },
+        { text: "They generate the same, since EBITDA is equal", why: "EBITDA ignores capital spending entirely. Equal EBITDA with very different reinvestment needs means very different cash left over." },
+        { text: "Company A, because its new equipment raises EBITDA", why: "New equipment doesn't add to EBITDA when it's bought, and its cost leaves as cash immediately. Higher capex means less cash today, not more." },
+      ],
+    },
+    {
+      prompt: "A company's net income is unchanged from last year, but its diluted EPS rose 5%. What is the most likely explanation?",
+      options: [
+        { text: "Its diluted share count fell by about 5%, for example through buybacks", correct: true, why: "With profit flat, EPS can only rise if the share count falls: 1 / (1 − 0.048) ≈ 1.05. Buybacks raise EPS without the business earning more." },
+        { text: "Its revenue grew 5%", why: "Revenue growth only reaches EPS through net income, and net income was flat. Higher revenue with flat profit means lower margins, not higher EPS." },
+        { text: "Its effective tax rate fell", why: "A lower tax rate would raise net income, but net income was unchanged. The change has to be in the denominator, the share count." },
+      ],
+    },
+  ]}
+/>

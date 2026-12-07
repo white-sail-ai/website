@@ -1,0 +1,229 @@
+---
+id: linking-the-statements
+title: How the three statements link
+description: The links that make the income statement, balance sheet and cash flow statement one system, one purchase traced through all three, and Apple's fiscal 2026 cash reconciled.
+estimatedMinutes: 16
+order: 5
+---
+
+A bank's credit analyst is reviewing a manufacturer's request for a loan to buy new equipment. The company's projections show net income falling next year while cash from operations rises. Is the model broken, or is that exactly what the statements should do?
+
+You can only answer if you know how the three statements are wired together. This lesson gives you the wiring: every link between the income statement, the balance sheet and the cash flow statement; a derivation showing that the cash flow statement follows from the balance sheet identity; one purchase traced step by step through all three; and Apple's fiscal 2026 cash reconciled from its annual report.
+
+## Three views of one ledger
+
+The first four lessons built the statements one at a time. [Double entry](/learn/accounting/double-entry) records every transaction so that the <Term>accounting equation</Term>, Assets = Liabilities + Equity, holds after every entry. The [balance sheet](/learn/accounting/balance-sheet) reports the balances at one instant. The [income statement](/learn/accounting/income-statement) reports the profit earned over a period, on the accrual basis. The [cash flow statement](/learn/accounting/cash-flow-statement) reports the cash that moved over the same period, in three sections: operating, investing and financing.
+
+Two of those statements describe a period and one describes a moment. That is the key to linking them. The balance sheet at the end of a year equals the balance sheet at the start plus everything that happened in between, and the income statement and the cash flow statement are two different summaries of "everything that happened". Every link below is one line of a roll-forward: opening balance, plus the flows, equals closing balance.
+
+<EngineersLens title="Two snapshots and two change logs">
+
+Treat the balance sheet as a database snapshot taken at year end, and the other two statements as aggregated change logs between consecutive snapshots. The income statement logs the changes to one column, equity, that come from running the business. The cash flow statement logs every change to another column, cash, grouped by cause. Linking the statements is checking referential integrity: each log's total must equal the difference between the two snapshots for its column.
+
+The analogy breaks in a useful place. A database log records every write; the cash flow statement records only writes that move cash. Equipment bought on credit, an acquisition paid for in shares and a currency translation all change balances without appearing in it. So when you rebuild a balance-sheet line from published flows you will often find a gap, and the notes to the statements are where the non-cash transactions that explain it are disclosed.
+
+</EngineersLens>
+
+## The links
+
+Seven links tie the statements together. Each is a roll-forward of one balance-sheet line.
+
+1. **Net income to retained earnings.** <Term>Net income</Term>, the bottom line of the income statement, is added to <Term>retained earnings</Term>, the part of equity that accumulates profit not paid out. Dividends are subtracted. Retained earnings at the end of the year equal retained earnings at the start, plus net income, minus dividends (and, at many companies, minus part of the cost of share buybacks).
+2. **Net income to operating cash flow.** The indirect method starts the cash flow statement from the same net income and adjusts it to cash.
+3. **Depreciation through all three.** <Term>Depreciation</Term> is an expense on the income statement, an add-back in operating cash flow (no cash left the business when it was booked), and a reduction in net <Term id="property-plant-and-equipment">PP&E</Term> on the balance sheet.
+4. **Capital expenditure to PP&E.** <Term id="capital-expenditure">Capital expenditure</Term> (capex) is an investing outflow and an addition to PP&E. Together with link 3: PP&E at the end equals PP&E at the start, plus capex, minus depreciation, minus anything sold or written down.
+5. **Working capital to operating cash flow.** A rise in receivables or inventory ties up cash and is subtracted; a rise in payables is cash not yet paid out and is added. Each working-capital line in the operating section is, apart from non-cash movements, the change in one balance-sheet line.
+6. **Debt.** Borrowing is a financing inflow and raises debt; repaying is a financing outflow and lowers it. The interest on the debt is an expense on the income statement.
+7. **Dividends and buybacks.** Both are financing outflows and both reduce equity. Neither touches the income statement: paying the owners is not an expense of the business.
+
+Over all of these sits one check: the change in cash that the cash flow statement reports must equal the change in the cash line between the two balance sheets.
+
+<Figure caption="Each balance-sheet line at the end of the year is its opening balance plus the flows the other two statements report. The accounting equation holds in both snapshots." alt="Diagram in three columns. On the left, five balance-sheet lines at the start of the year: cash, working capital, PP&E, debt and equity. On the right, the same five lines at the end of the year. In the middle, the flows that connect each pair. Cash: plus the net change in cash, which is CFO plus CFI plus CFF from the cash flow statement. Working capital: plus the change in operating working capital, from the operating section of the cash flow statement. PP&E: plus capital expenditure, from the investing section of the cash flow statement, minus depreciation, from the income statement. Debt: plus debt issued minus debt repaid, from the financing section. Equity: plus net income, from the income statement, minus dividends and buybacks, from the cash flow statement. Under both balance-sheet columns: A equals L plus E. A note at the bottom: operating cash flow starts from net income and adds back depreciation, two more links between the flow statements.">
+  <StatementLinks />
+</Figure>
+
+### Why the cash flow statement has to reconcile
+
+The last check is not a convention. It follows from the accounting equation.
+
+<Derivation title="The cash flow statement from the balance sheet identity">
+
+Split the balance sheet into six pieces: cash $$C$$, operating working-capital assets $$W_A$$ (receivables, inventory), PP&E $$K$$, operating working-capital liabilities $$W_L$$ (payables), debt $$D$$ and equity $$E$$:
+
+$$
+C + W_A + K = W_L + D + E
+$$
+
+This holds at the start and at the end of the year, so it holds for the changes:
+
+$$
+\Delta C + \Delta W_A + \Delta K = \Delta W_L + \Delta D + \Delta E
+$$
+
+Solve for the change in cash:
+
+$$
+\Delta C = \Delta E - (\Delta W_A - \Delta W_L) - \Delta K + \Delta D
+$$
+
+Now replace each change with the flows that caused it. Equity rises with net income $$NI$$ and falls with dividends $$\mathit{Div}$$ and buybacks $$B$$; PP&E rises with capex and falls with depreciation $$\mathit{Dep}$$:
+
+$$
+\Delta E = NI - \mathit{Div} - B, \qquad \Delta K = \mathit{Capex} - \mathit{Dep}
+$$
+
+Substitute both and group the terms:
+
+$$
+\Delta C = \underbrace{NI + \mathit{Dep} - (\Delta W_A - \Delta W_L)}_{\text{operating}} \; \underbrace{-\, \mathit{Capex}}_{\text{investing}} \; + \underbrace{\Delta D - \mathit{Div} - B}_{\text{financing}}
+$$
+
+The three groups are the three sections of the cash flow statement. The assumptions: all capex was paid in cash, no shares were issued, there are no other balance-sheet lines and no foreign currency. Real statements relax each assumption with more lines, but nothing changes in principle: the cash flow statement is the accounting equation, differenced over a year and rearranged.
+
+</Derivation>
+
+## One purchase through all three statements
+
+Now trace one transaction. Northwind Tools, a hypothetical manufacturer, buys a machine for $1,200. The assumptions for this example:
+
+- The supplier delivers on 30-day credit.
+- The machine is depreciated straight-line over three years to zero.
+- The tax rate is 25%, and tax depreciation matches book depreciation, so there are no deferred taxes.
+- Northwind has plenty of other profit, so a smaller taxable income means a smaller tax bill.
+- To isolate the machine, the tables show only its effects; the revenue it helps produce, and everything else Northwind does, is held fixed.
+
+Before the purchase, Northwind's balance sheet shows cash of $2,000, PP&E of $3,000, debt of $1,000 and equity of $4,000.
+
+**Step 1: the machine arrives.** Northwind owns a new asset and owes the supplier for it. PP&E rises $1,200 and a payable rises $1,200. Nothing reaches the income statement, because buying an asset is not an expense, and nothing reaches the cash flow statement, because no cash moved. <Verify note="ASC 230-10-50-3: non-cash investing and financing activities are disclosed, not presented in the cash flow statement">Purchases like this are disclosed in a note as non-cash investing activities.</Verify>
+
+**Step 2: Northwind pays the supplier.** Cash falls $1,200 and the payable disappears. The cash flow statement records a $1,200 investing outflow. That payment is the capex: capex is reported when the cash is paid, not when the machine arrives. <Verify note="ASC 230-10-45-13: payments at the time of purchase or soon before or after it to acquire PP&E are investing outflows; seller-financed purchases paid over time are financing outflows">Because the payment came soon after delivery, it counts as investing; had the supplier financed the machine over several years, the payments would be financing outflows instead.</Verify>
+
+**Step 3: year-end depreciation.** A third of the machine's cost, $400, is expensed. Pretax income falls $400, so the tax bill falls by 25% of that, <Calc expr="400 * 25%" fmt="usd" />, and net income falls <Calc expr="400 * (1 - 25%)" fmt="usd" />. On the cash flow statement, net income (down $300) is the first line and depreciation ($400) is added back, so operating cash flow *rises* by $100: the tax saving. On the balance sheet, PP&E falls $400, cash is $100 higher than it would otherwise be, and retained earnings fall $300.
+
+| Balance sheet | Before | After step 1 | After step 2 | After step 3 |
+| --- | ---: | ---: | ---: | ---: |
+| Cash | 2,000 | 2,000 | 800 | 900 |
+| PP&E, net | 3,000 | 4,200 | 4,200 | 3,800 |
+| **Total assets** | **5,000** | **6,200** | **5,000** | **4,700** |
+| Payable to supplier | 0 | 1,200 | 0 | 0 |
+| Debt | 1,000 | 1,000 | 1,000 | 1,000 |
+| Equity | 4,000 | 4,000 | 4,000 | 3,700 |
+| **Liabilities and equity** | **5,000** | **6,200** | **5,000** | **4,700** |
+
+| Year 1, the machine's effect only | $ |
+| --- | ---: |
+| **Income statement** | |
+| Depreciation expense | −400 |
+| Lower income tax (25% of 400) | +100 |
+| Net income | −300 |
+| **Cash flow statement** | |
+| Net income | −300 |
+| Add back depreciation | +400 |
+| Cash from operations | +100 |
+| Capital expenditure (investing) | −1,200 |
+| Change in cash | −1,100 |
+
+Now check every link. The invariant holds in every column of the balance sheet. The cash flow statement's −$1,100 equals the change in the cash line, from $2,000 to $900. Equity fell by exactly the $300 of lost net income. And PP&E rolls forward: $3,000 + $1,200 − $400 = $3,800.
+
+Run the clock to the end of the machine's life. In years 2 and 3 the depreciation entry repeats: net income down $300 a year, operating cash up $100 a year, and no more capex.
+
+| The machine's effect | Year 1 | Year 2 | Year 3 | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Net income | −300 | −300 | −300 | −900 |
+| Change in cash | −1,100 | +100 | +100 | −900 |
+| Machine's net book value at year end | 800 | 400 | 0 | |
+
+Over the machine's life, profit and cash agree exactly: both are down $900, the $1,200 cost less <Calc expr="1200 * 25%" fmt="usd" /> of tax saved. Accrual accounting doesn't change how much the machine costs, only when the cost is recognized. As cash, the cost lands in year 1; as expense, it is spread over the years the machine works. Profit and cash drift apart year by year and meet again over a whole life.
+
+That answers the credit analyst. A projection in which net income falls while operating cash flow rises is what a large equipment purchase should produce: depreciation lowers profit, uses no cash and lowers the tax bill. The machine's cost appears in investing, and the loan that pays for it in financing.
+
+### Working capital: a sale on credit
+
+The same discipline handles working capital. Suppose Northwind sells goods for $500 on 30-day terms at the end of a quarter. The goods cost $300 and were paid for last quarter; ignore tax. This quarter, revenue is $500, cost of sales is $300 and net income is $200. On the balance sheet, receivables rise $500 and inventory falls $300: assets up $200, equity up $200. Operating cash flow is net income of $200, minus the $500 rise in receivables, plus the $300 fall in inventory: zero. No cash came in.
+
+Next quarter the customer pays. Cash rises $500 and receivables fall $500; the income statement shows nothing, and operating cash flow is +$500 from the fall in receivables. Across the three quarters, from paying for the goods to collecting for them, cash and profit both come to $200. The working-capital lines are what move the cash from the quarter of the sale to the quarter of the collection.
+
+## Apple's fiscal 2026, linked
+
+Apple's statements are far larger, but they obey the same identities. Here is the check every analyst runs first.
+
+<WorkedExample title="Reconciling Apple's change in cash, fiscal 2026">
+
+<StatementTable
+  caption="Apple's cash flow sections and balance-sheet cash, fiscal 2026"
+  periods={["FY2026"]}
+  rows={[
+    { label: "Cash generated by operating activities", expr: "cfo.{p}" },
+    { label: "Cash used in investing activities", expr: "cfi.{p}" },
+    { label: "Cash used in financing activities", expr: "cff.{p}" },
+    { label: "Sum of the three sections", expr: "cfo.{p} + cfi.{p} + cff.{p}", bold: true },
+    { label: "Cash and cash equivalents, start of year", expr: "cash.FY2025" },
+    { label: "Cash and cash equivalents, end of year", expr: "cash.{p}" },
+    { label: "Change in balance-sheet cash", expr: "cash.FY2026 - cash.FY2025", bold: true },
+  ]}
+/>
+
+**Step 1: add the sections.** Operations generated <Apple k="cfo.FY2026" />; investing used <Calc expr="abs(cfi.FY2026)" fmt="usd-b" />; financing used <Calc expr="abs(cff.FY2026)" fmt="usd-b" />. The net change in cash is <Calc expr="cfo.FY2026 + cfi.FY2026 + cff.FY2026" fmt="usd-m" />: Apple paid out or invested almost everything its operations produced.
+
+**Step 2: compare with the balance sheet.** Cash and cash equivalents went from <Apple k="cash.FY2025" /> to <Apple k="cash.FY2026" />, a change of <Calc expr="cash.FY2026 - cash.FY2025" fmt="usd-m" />. The two agree to the million. Fiscal 2025 does too: <Calc expr="cfo.FY2025 + cfi.FY2025 + cff.FY2025" fmt="usd-m" /> from the three sections, against <Calc expr="cash.FY2025 - cash.FY2024" fmt="usd-m" /> on the balance sheet.
+
+**Step 3: know why it might not.** The tie is worth checking because it isn't guaranteed. <Verify note="ASU 2016-18 (ASC 230-10-45-4): the cash flow statement explains the change in cash, cash equivalents and restricted cash; check the heading of Apple's FY2026 cash flow statement and its restricted-cash disclosure">Under US GAAP the cash flow statement explains the change in cash, cash equivalents *and restricted cash* (cash held as collateral or in escrow, for example), while the balance-sheet cash line excludes restricted amounts and reports them elsewhere. A company whose restricted cash changes during the year shows a difference between the two, and a note reconciles it.</Verify> In this course's Apple data the two agree for both years, so restricted cash doesn't disturb the comparison here.
+
+</WorkedExample>
+
+The other links can be tested the same way, and they are more instructive because they don't close from the published totals alone.
+
+<WorkedExample title="Testing three more links on Apple">
+
+**Net income to retained earnings.** Retained earnings went from <Apple k="retainedEarnings.FY2025" /> to <Apple k="retainedEarnings.FY2026" />, up <Calc expr="retainedEarnings.FY2026 - retainedEarnings.FY2025" fmt="usd-b" />. Net income was <Apple k="netIncome.FY2026" />; subtracting dividends paid (<Apple k="dividendsPaid.FY2026" />) and buybacks (<Apple k="buybacks.FY2026" />) predicts a rise of <Calc expr="netIncome.FY2026 - dividendsPaid.FY2026 - buybacks.FY2026" fmt="usd-b" />, off by <Calc expr="abs(retainedEarnings.FY2026 - retainedEarnings.FY2025 - (netIncome.FY2026 - dividendsPaid.FY2026 - buybacks.FY2026))" fmt="usd-b" />. The statement of shareholders' equity itemizes the difference. <Verify note="Check Apple's FY2026 statement of shareholders' equity: dividends declared vs paid, how repurchases are split between paid-in capital and retained earnings, and taxes withheld on net share settlement of employee awards">Dividends are recorded when declared rather than when paid, part of the cost of buybacks can be charged to paid-in capital instead of retained earnings, and taxes withheld when employee share awards vest also reduce equity.</Verify>
+
+**Capex and depreciation to PP&E.** Start from net PP&E of <Apple k="ppe.FY2025" />, add capex of <Apple k="capex.FY2026" /> and subtract depreciation and amortization of <Apple k="da.FY2026" />: <Calc expr="ppe.FY2025 + capex.FY2026 - da.FY2026" fmt="usd-b" />. The balance sheet reports <Apple k="ppe.FY2026" />, or <Calc expr="ppe.FY2026 - (ppe.FY2025 + capex.FY2026 - da.FY2026)" fmt="usd-b" /> more. Published totals rarely close this roll-forward. Step 1 of Northwind's trace is one reason: the capex line counts only cash paid, so equipment received but not yet paid for is missing from it. Two more: "depreciation and amortization" can include amortization of assets that aren't PP&E, and assets can arrive through leases or acquisitions without passing through capex. The PP&E note, with gross cost and accumulated depreciation, is where you close the gap.
+
+**Working capital to operating cash flow.** [The cash flow statement lesson](/learn/accounting/cash-flow-statement) walked Apple's bridge from net income to operating cash flow line by line. Its working-capital lines should be the changes in the balance-sheet lines, and they nearly are. The cash flow statement shows receivables rising <Apple k="change.receivables.FY2026" fmt="usd-m" />, against <Calc expr="receivables.FY2026 - receivables.FY2025" fmt="usd-m" /> between the two balance sheets; inventories <Apple k="change.inventory.FY2026" fmt="usd-m" /> against <Calc expr="inventory.FY2026 - inventory.FY2025" fmt="usd-m" />; payables <Apple k="change.payables.FY2026" fmt="usd-m" /> against <Calc expr="payables.FY2026 - payables.FY2025" fmt="usd-m" />. Close, not equal, and for the same kind of reason: anything that moves a balance without an operating cash flow stays out of the operating section. Money owed for equipment, as in Northwind's step 1, belongs to investing; currency translation and acquired businesses change balances with no operating cash at all.
+
+</WorkedExample>
+
+<Callout type="warning" title="Never plug a model">
+
+When a forecast balance sheet doesn't balance, something is missing a link: usually a cash flow line with no balance-sheet counterpart, or a balance-sheet line that changes with no flow behind it. A "plug" that forces assets to equal liabilities plus equity hides the error instead of fixing it. Build two checks into every period of a model: assets minus liabilities minus equity is zero, and ending cash on the cash flow statement equals cash on the balance sheet.
+
+</Callout>
+
+<KeyTakeaways>
+
+- The balance sheet is a snapshot; the income statement and the cash flow statement explain how equity and cash changed between two snapshots. Every link is a roll-forward: opening balance plus flows equals closing balance.
+- Net income feeds both retained earnings and the top of operating cash flow. Depreciation touches all three statements. Capex and depreciation roll PP&E forward; working capital, debt, dividends and buybacks each tie a cash flow line to a balance-sheet line.
+- The cash flow statement is the accounting equation differenced and rearranged, so operating, investing and financing cash flows must sum to the change in cash.
+- Accruals change when costs and revenues are recognized, not how much. Over a whole asset life, profit and cash agree.
+- Apple's fiscal 2026 cash ties exactly. Its PP&E and retained-earnings roll-forwards don't close from totals alone, because non-cash transactions and other equity items sit in the notes.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A company revises a machine's useful life, and annual depreciation rises by $100. Its tax rate is 25% and tax depreciation follows book depreciation. What happens to this year's cash?",
+      options: [
+        { text: "Cash rises by $25", correct: true, why: "Pretax income falls $100, so tax falls $25 and net income falls $75. The cash flow statement starts from −$75 and adds back the $100 of depreciation: operating cash flow is $25 higher, the tax saving." },
+        { text: "Cash falls by $75", why: "−$75 is the change in net income. Depreciation uses no cash, so it is added back on the cash flow statement, which leaves only the lower tax bill." },
+        { text: "Cash doesn't change, because depreciation isn't cash", why: "Depreciation itself isn't cash, but it is deductible, so it lowers the tax bill. That tax saving is real cash." },
+      ],
+    },
+    {
+      prompt: "On the last day of a quarter, a company ships $1,000 of goods to a customer on 60-day terms. What does the sale do to that quarter's statements?",
+      options: [
+        { text: "Revenue and receivables rise; operating cash flow is not increased by the sale", correct: true, why: "Revenue is recognized when the goods are delivered. The cash flow statement starts from the higher net income and subtracts the $1,000 rise in receivables, so the sale adds nothing to operating cash until the customer pays." },
+        { text: "Operating cash flow rises by $1,000, because revenue flows into net income", why: "Net income does start the cash flow statement, but the rise in receivables is subtracted in the working-capital lines, cancelling the revenue." },
+        { text: "Nothing is recorded until the customer pays", why: "That is cash accounting. Under accrual accounting the sale is recorded when it is earned, and the receivable carries it until collection." },
+      ],
+    },
+    {
+      prompt: "A company's operating, investing and financing cash flows sum to −$2,000, but the cash line on its balance sheet fell by $2,300 (all figures in $ millions). Which explanation fits?",
+      options: [
+        { text: "Cash moved into restricted accounts, or currency moves cut the dollar value of foreign cash", correct: true, why: "The three sections explain the change in cash plus restricted cash, and currency effects on cash get a line of their own. A rise in restricted cash or a currency loss makes the balance-sheet cash line fall more than the three sections add up to." },
+        { text: "The company paid a dividend, which is not on the cash flow statement", why: "Dividends paid are a financing outflow, so they are already in the −$2,000." },
+        { text: "Depreciation reduced cash without appearing in the cash flow statement", why: "Depreciation never reduces cash. It is added back in operating cash flow precisely because no cash moved." },
+      ],
+    },
+  ]}
+/>

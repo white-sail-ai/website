@@ -1,0 +1,198 @@
+---
+id: reading-a-10k
+title: Reading a 10-K
+description: How an annual report on Form 10-K is organized, how to read MD&A, the notes and segment data, where XBRL data comes from, and a guided first pass through Apple's latest filing.
+estimatedMinutes: 15
+order: 6
+---
+
+Your team is deciding whether to add Apple to a long-only portfolio, and the first job is yours: read its annual report and tell the team what drives the business and what could go wrong. The filing is long and dense, written by lawyers and accountants, and it is the most reliable document about the company that exists. Where do you start, and what can you safely skim?
+
+This lesson gives you a map of the 10-K, a method for reading management's discussion, the notes and the segment data, an introduction to the machine-readable version of the filing that every number in this course comes from, and a checklist for a first pass, using Apple's latest filing as the example.
+
+## What a 10-K is
+
+A <Term id="form-10-k">Form 10-K</Term> is the annual report a US public company files with the Securities and Exchange Commission (SEC). It contains the audited financial statements, management's discussion of them and a prescribed set of disclosures about the business, its risks and its governance. For each of the first three quarters of its fiscal year it files a <Term id="form-10-q">Form 10-Q</Term>, with condensed financial statements that are reviewed but not audited, and it reports material events between those dates on Form 8-K. <Verify note="SEC Form 10-K and Form 10-Q General Instructions: deadlines for large accelerated filers are 60 days after fiscal year end (10-K) and 40 days after quarter end (10-Q)">A large company must file its 10-K within 60 days of its fiscal year end, and each 10-Q within 40 days of the quarter's end.</Verify>
+
+The 10-K is rarely where the numbers first appear. <Verify note="Form 8-K Item 2.02 (results of operations): companies furnish earnings releases on 8-K; the 10-K typically follows the release by days or weeks">A company usually announces its results in an earnings press release, furnished to the SEC on Form 8-K, and discusses them on a call with analysts the same day; the 10-K follows days or weeks later.</Verify> The release moves the share price. The 10-K adds what the release leaves out: the full notes, the risk factors, the segment detail and the auditor's opinion. Analysts who stop at the release miss most of what they need to judge the numbers.
+
+Many companies also publish a designed "annual report to shareholders" with photographs and a letter from the chief executive. The 10-K is the legal document, and it is the one to read. <Verify note="Sarbanes-Oxley Act sections 302 and 906: CEO and CFO certifications attached to periodic reports">Its chief executive and chief financial officer certify it personally</Verify>, and misstatements carry legal liability. That is why its language is careful, and why changes in that language carry information.
+
+Everything is free on the SEC's EDGAR system. Apple's latest annual report is its [Form 10-K for fiscal 2026](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm), covering <ApplePeriod p="FY2026" />. It is the source of every Apple number in this module; open it in another tab as you read.
+
+## The map
+
+<Verify note="Check item numbers and titles against the current SEC Form 10-K and Regulation S-K">The SEC fixes the order of a 10-K: four parts divided into numbered items</Verify>, so every filer's report has the same skeleton. The items worth an analyst's time:
+
+| Item | What it covers | Read it for |
+| --- | --- | --- |
+| 1. Business | Products, customers, markets, competition, seasonality, employees | One sentence on how the company makes money |
+| 1A. Risk factors | What management thinks could hurt the business | What changed since last year |
+| 3. Legal proceedings | Material lawsuits and investigations | Cases big enough to matter |
+| 5. Market for the company's equity | Where the shares trade, dividends, recent buybacks | How much stock the company is buying back |
+| 7. Management's discussion and analysis | Results, liquidity, critical accounting estimates | Why each number moved |
+| 7A. Market risk | Sensitivity to interest rates, currencies and prices | How exposed earnings are to markets |
+| 8. Financial statements | The statements, the notes and the auditor's report | The numbers and the judgments behind them |
+| 9A. Controls and procedures | Management's and the auditor's assessment of internal control | Any material weakness |
+| 10 to 14 | Directors, executive pay, ownership, auditor fees | Pay and governance, usually in the proxy statement |
+| 15. Exhibits | Material contracts, debt agreements, subsidiaries, certifications | Covenants and key contracts |
+
+Few analysts read it front to back. A faster order: the statements in Item 8 to see the numbers, MD&A to learn why they moved, the notes to learn how they were measured, and then Business and Risk factors with specific questions in hand.
+
+## Reading MD&A
+
+<Term id="management-discussion-and-analysis">Management's discussion and analysis</Term> (MD&A) is management's own explanation of the numbers. <Verify note="Regulation S-K Item 303: MD&A must cover results of operations, liquidity and capital resources, and critical accounting estimates">The SEC requires it to cover results of operations, liquidity and capital resources, and critical accounting estimates.</Verify> Three ways to read it well:
+
+- **Decompose every change.** A change in revenue comes from price, volume, mix or currency. Look for which one management names, and whether it puts a number on it. "Higher net sales of iPhone" describes; "higher average selling prices more than offset lower unit sales" explains.
+- **Follow the cash.** The liquidity section says where cash comes from and where it goes: debt maturities, purchase commitments, the buyback program, tax payments. Check each claim against the [cash flow statement](/learn/accounting/cash-flow-statement).
+- **Find the judgment.** The critical accounting estimates are the numbers that depend most on management's assumptions: revenue allowances, uncertain tax positions, inventory valuation, legal reserves. They are where earnings can bend, and they point you to the red flags of the [next lesson](/learn/accounting/red-flags-and-adjustments).
+
+MD&A is also where companies present adjusted figures that aren't defined by accounting rules. Read them with the GAAP numbers beside them.
+
+<EngineersLens title="Read a 10-K as a diff">
+
+A 10-K is a versioned document. Each year's draft starts from last year's, and lawyers edit it line by line because every sentence carries liability. So the most informative way to read it is as a diff against last year's: a new risk factor, a deleted sentence about a key customer, a changed revenue-recognition policy, a redefined segment. Run the two years' text through a diff tool and read the changes first, as you would review a pull request before reading the whole codebase.
+
+Where the analogy breaks: some changes are noise, such as rewording because the SEC changed a rule. The year's biggest news may already have come out in 8-Ks and 10-Qs, so the annual diff confirms it rather than reveals it. And the numbers need more care than the text, because a later filing can recast an earlier year's figures, so a diff of two years' tables can show changes that are restatements rather than events.
+
+</EngineersLens>
+
+## Reading the notes
+
+The notes to the financial statements break each single number into its parts and state the accounting choices behind it. The statements tell you what; the notes tell you how. Read these first:
+
+- **Accounting policies and revenue.** When revenue is recognized, how a bundle of hardware and services is split, and what is deferred. This note explains the <Term>deferred revenue</Term> on the balance sheet: at Apple, <Apple k="deferredRevenue.FY2026" /> of current deferred revenue at the end of fiscal 2026.
+- **Income taxes.** The reconciliation from the statutory to the effective tax rate, and uncertain tax positions. Apple reported gross unrecognized tax benefits of <Apple k="unrecognizedTaxBenefits.FY2026" />: tax benefits from positions it has taken, or expects to take, on its returns that it has not recognized in its accounts because they might not be sustained if challenged. You won't find that number on the face of any statement.
+- **Debt.** Interest rates, currencies and the maturity schedule: what comes due, and when.
+- **Leases, commitments and contingencies.** Obligations that aren't debt but behave like it, and legal exposures.
+- **Stock-based compensation and earnings per share.** Grants, unvested awards and the reconciliation from basic to diluted share counts.
+- **Segment information.** Where the profit is made.
+
+Then read the auditor's report, which sits in Item 8 with the statements. A clean, or unqualified, opinion says the statements present the company's position fairly in all material respects; a qualified or adverse opinion, or a paragraph doubting that the company can continue as a going concern, is rare and serious. <Verify note="Sarbanes-Oxley section 404(b): auditor attestation on internal control over financial reporting for accelerated and large accelerated filers">For larger companies the auditor also gives an opinion on internal control over financial reporting.</Verify> <Verify note="PCAOB AS 3101: auditors of large accelerated filers report critical audit matters (from fiscal years ending on or after June 30, 2019; later for other filers)">The report also lists critical audit matters: the areas that involved the auditor's most challenging, subjective or complex judgments.</Verify> Those are the auditor's own map of where the estimates are, and a good list of notes to read twice.
+
+## Segments: where the profit is made
+
+A company reports its results by <Term id="segment">segment</Term>, and the segments follow how management runs the business: <Verify note="ASC 280: an operating segment is a component whose operating results are regularly reviewed by the chief operating decision maker to allocate resources and assess performance">an operating segment is a part of the business whose results the chief operating decision maker reviews regularly to decide where resources go</Verify>. That makes segment data revealing: it shows the company the way its own leadership sees it.
+
+Apple's reportable segments are geographic: <Verify note="Apple FY2026 10-K, segment note: the Americas include North and South America; Europe includes European countries, India, the Middle East and Africa; Greater China includes mainland China, Hong Kong and Taiwan; Rest of Asia Pacific includes Australia and Asian countries not in other segments">the Americas; Europe, which also includes India, the Middle East and Africa; Greater China, which is mainland China, Hong Kong and Taiwan; Japan; and Rest of Asia Pacific</Verify>.
+
+<BarChart
+  alt="Horizontal bar chart of Apple's net sales by geographic segment in fiscal 2026: Americas $198.1B, Europe $127.6B, Greater China $82.4B, Rest of Asia Pacific $39.9B, Japan $30.9B."
+  caption="Apple's net sales by segment, fiscal 2026. The Americas are the largest, but more than half of sales come from outside them."
+  fmt="usd-bn"
+  horizontal
+  valueLabel="Net sales"
+  bars={[
+    { label: "Americas", k: "revenue.americas.FY2026" },
+    { label: "Europe", k: "revenue.europe.FY2026" },
+    { label: "Greater China", k: "revenue.greaterChina.FY2026" },
+    { label: "Rest of Asia Pacific", k: "revenue.restOfAsiaPacific.FY2026" },
+    { label: "Japan", k: "revenue.japan.FY2026" },
+  ]}
+/>
+
+<BarChart
+  alt="Horizontal bar chart of Apple's operating income by geographic segment in fiscal 2026: Americas $86.0B, Europe $58.1B, Greater China $35.3B, Rest of Asia Pacific $18.4B, Japan $14.7B."
+  caption="Apple's segment operating income, fiscal 2026, in the same order. The bars are close to proportional to sales: margins are similar across regions."
+  fmt="usd-bn"
+  horizontal
+  valueLabel="Operating income"
+  bars={[
+    { label: "Americas", k: "operatingIncome.americas.FY2026" },
+    { label: "Europe", k: "operatingIncome.europe.FY2026" },
+    { label: "Greater China", k: "operatingIncome.greaterChina.FY2026" },
+    { label: "Rest of Asia Pacific", k: "operatingIncome.restOfAsiaPacific.FY2026" },
+    { label: "Japan", k: "operatingIncome.japan.FY2026" },
+  ]}
+/>
+
+<WorkedExample title="What Apple's segment note says, fiscal 2026">
+
+**Step 1: where sales come from.** The Americas made <Calc expr="revenue.americas.FY2026 / revenue.FY2026" fmt="pct" /> of net sales, Europe <Calc expr="revenue.europe.FY2026 / revenue.FY2026" fmt="pct" /> and Greater China <Calc expr="revenue.greaterChina.FY2026 / revenue.FY2026" fmt="pct" />. The five segments add up to <Calc expr="revenue.americas.FY2026 + revenue.europe.FY2026 + revenue.greaterChina.FY2026 + revenue.japan.FY2026 + revenue.restOfAsiaPacific.FY2026" fmt="usd-b" />, exactly total net sales of <Apple k="revenue.FY2026" />.
+
+**Step 2: margins by region.** Divide each segment's operating income by its sales: the Americas earned <Calc expr="operatingIncome.americas.FY2026 / revenue.americas.FY2026" fmt="pct" />, Europe <Calc expr="operatingIncome.europe.FY2026 / revenue.europe.FY2026" fmt="pct" />, Greater China <Calc expr="operatingIncome.greaterChina.FY2026 / revenue.greaterChina.FY2026" fmt="pct" />, Japan <Calc expr="operatingIncome.japan.FY2026 / revenue.japan.FY2026" fmt="pct" /> and Rest of Asia Pacific <Calc expr="operatingIncome.restOfAsiaPacific.FY2026 / revenue.restOfAsiaPacific.FY2026" fmt="pct" />. The spread is narrow.
+
+**Step 3: growth.** Compared with fiscal 2025, Greater China's sales grew <Calc expr="revenue.greaterChina.FY2026 / revenue.greaterChina.FY2025 - 1" fmt="pct" />, the fastest of the five, and Japan's <Calc expr="revenue.japan.FY2026 / revenue.japan.FY2025 - 1" fmt="pct" />, the slowest. A single year proves little; the segment table gives three years, and MD&A should explain the difference.
+
+**Step 4: reconcile to the company.** The segments' operating income adds up to <Calc expr="operatingIncome.americas.FY2026 + operatingIncome.europe.FY2026 + operatingIncome.greaterChina.FY2026 + operatingIncome.japan.FY2026 + operatingIncome.restOfAsiaPacific.FY2026" fmt="usd-b" />, but Apple's consolidated operating income was <Apple k="operatingIncome.FY2026" />. The gap of <Calc expr="operatingIncome.americas.FY2026 + operatingIncome.europe.FY2026 + operatingIncome.greaterChina.FY2026 + operatingIncome.japan.FY2026 + operatingIncome.restOfAsiaPacific.FY2026 - operatingIncome.FY2026" fmt="usd-b" /> is cost that no segment carries. <Verify note="Apple FY2026 10-K segment note: segment operating income excludes R&D and other corporate expenses not directly attributable to a segment; check the reconciling items">Apple doesn't allocate research and development or certain corporate costs to its segments.</Verify> R&D was <Apple k="rnd.FY2026" />, which leaves <Calc expr="operatingIncome.americas.FY2026 + operatingIncome.europe.FY2026 + operatingIncome.greaterChina.FY2026 + operatingIncome.japan.FY2026 + operatingIncome.restOfAsiaPacific.FY2026 - operatingIncome.FY2026 - rnd.FY2026" fmt="usd-b" /> of other unallocated expense.
+
+**What it means.** Segment profit is a management view, not a slice of company profit. If you value a region on its segment operating income, you have quietly assumed it bears none of the R&D that designs its products.
+
+</WorkedExample>
+
+Segments aren't the only breakdown. Apple also reports net sales by product category, which is not a segment: iPhone was <Calc expr="revenue.iphone.FY2026 / revenue.FY2026" fmt="pct" /> of net sales and Services <Calc expr="revenue.services.FY2026 / revenue.FY2026" fmt="pct" />. The income statement splits cost of sales between products and services, so you can compute each one's gross margin: <Calc expr="(revenue.products.FY2026 - costOfSales.products.FY2026) / revenue.products.FY2026" fmt="pct" /> on products and <Calc expr="(revenue.services.FY2026 - costOfSales.services.FY2026) / revenue.services.FY2026" fmt="pct" /> on services. Services made about a quarter of sales and <Calc expr="(revenue.services.FY2026 - costOfSales.services.FY2026) / grossProfit.FY2026" fmt="pct" /> of gross profit. That single comparison says more about Apple's economics than any paragraph in Item 1.
+
+## Finding things in Apple's filing
+
+Every 10-K puts the same information in the same places. <Verify note="Check these locations against the table of contents and notes of Apple's FY2026 10-K">In Apple's filing, as in most, this is where to look:</Verify>
+
+| Question | Where to look |
+| --- | --- |
+| How much did each product category sell? | MD&A, and the revenue note |
+| How much cash and investment does Apple hold? | Balance sheet, and the financial instruments note, which splits cash, current and non-current marketable securities |
+| How much debt comes due next year? | Balance sheet (current term debt, commercial paper), and the debt note's maturity schedule |
+| How much stock did it buy back? | Cash flow statement, Item 5 for the final quarter, and the shareholders' equity note |
+| What are its uncertain tax positions? | The income taxes note |
+| What do its executives earn? | The proxy statement, which Part III incorporates |
+| What could go wrong? | Item 1A, compared with last year's |
+
+## XBRL: the filing as data
+
+The 10-K you read in a browser is also a dataset. In <Term id="xbrl">XBRL</Term> (eXtensible Business Reporting Language), every number in the statements and notes carries machine-readable tags: a concept from a standard taxonomy, such as `us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax` for net sales; the period it covers; its unit; and, for breakdowns, dimensions such as a segment. <Verify note="SEC inline XBRL rules: operating companies tag financial statements and notes within the filing itself; phased in from 2019">The SEC requires companies to embed these tags in the filing document itself, as inline XBRL</Verify>, and EDGAR publishes them through free APIs, including a "company facts" file per company that holds every tagged value it has reported.
+
+This course's Apple figures come from there. A script reads Apple's company facts and the latest 10-K's XBRL instance document from SEC EDGAR and writes each figure with its concept and source filing; hover over any Apple number in these lessons to see them. Three things to know when you use XBRL yourself:
+
+- **The same idea can carry different tags.** Companies choose among similar concepts and can define their own: Apple's segment members carry an `aapl:` prefix. Check the concept before you compare two companies.
+- **Signs follow the concept, not the page.** `us-gaap:IncreaseDecreaseInAccountsReceivable` is positive when receivables rose, even though the cash flow statement shows that rise as a subtraction.
+- **Prior years get recast.** A 10-K reports two or three years, and a later filing can restate an earlier one. The company-facts file keeps every version, so you must choose: the latest, or the one that was public on a given date. This course takes each year from the latest 10-K that reports it. A backtest needs the other choice, as [Module 9](/learn/data-ai) explains.
+
+## A checklist for a first pass
+
+1. **Business.** Write one sentence on how the company makes money and who pays it.
+2. **Statements.** Three years of revenue growth, margins, net income against operating cash flow, capex and free cash flow, debt and cash.
+3. **Segments and categories.** Where sales and profit come from, and what the segments don't carry.
+4. **MD&A.** For each big change: price, volume, mix or currency? Then the liquidity section and the critical accounting estimates.
+5. **Notes.** Revenue recognition, debt maturities, leases and commitments, taxes, stock-based compensation, contingencies, subsequent events.
+6. **Risk factors.** Read the diff against last year's, not the whole list.
+7. **Auditor and controls.** The opinion, any critical audit matters, and Item 9A.
+8. **Shareholders.** Buybacks, dividends and the change in share count.
+9. **Questions.** Write down the three things you couldn't answer. They are your agenda for the earnings call, the 10-Qs and the next lessons.
+
+<KeyTakeaways>
+
+- A 10-K is the audited, certified, legally binding annual report; its fixed structure means the same information is always in the same place.
+- Read in the order that answers questions: statements, then MD&A for why, then the notes for how, then business and risks with questions in hand.
+- Segments follow how management runs the business. Apple's five geographic segments add up to total sales, but their operating income adds up to more than the company's, because R&D and other corporate costs sit outside them.
+- The most informative reading of a 10-K is a diff against last year's.
+- XBRL makes every number a tagged data point. Check the concept, the sign convention and which version of a restated year you are using.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A company's segment sales add up exactly to its total sales, but its segment operating income adds up to 30% more than its consolidated operating income. What is the most likely explanation?",
+      options: [
+        { text: "Costs such as R&D and corporate overhead are not allocated to the segments", correct: true, why: "Segment profit is measured the way management reviews it, and many companies leave shared costs at the corporate level. The reconciliation in the segment note subtracts them to reach consolidated operating income." },
+        { text: "Sales between segments are counted twice", why: "Intersegment sales would inflate segment revenue, and the reconciliation would eliminate them. But a large gap in operating income, with segment sales adding up to the total, points to unallocated costs." },
+        { text: "Segment figures are reported before income taxes", why: "Operating income is before tax at both levels, so taxes can't explain a gap between them." },
+      ],
+    },
+    {
+      prompt: "You want to know whether a software company recognizes a three-year license up front or spreads it over the contract. Where do you look first?",
+      options: [
+        { text: "The revenue and accounting policies notes", correct: true, why: "The notes state when and how revenue is recognized, how bundled contracts are split, and what is deferred." },
+        { text: "Item 1A, risk factors", why: "Risk factors describe what could hurt the business. They rarely state accounting policy." },
+        { text: "Item 5, the market for the company's equity", why: "Item 5 covers the shares: listing, dividends and buybacks. It says nothing about revenue recognition." },
+      ],
+    },
+    {
+      prompt: "An analyst takes each year's revenue from that year's own 10-K; a colleague takes every year from the latest XBRL company-facts data. Their figures differ for two older years. What is the most likely reason?",
+      options: [
+        { text: "Later filings recast earlier years, and the latest data carries the recast figures", correct: true, why: "When a company changes an accounting policy, reorganizes segments or discontinues an operation, later 10-Ks restate prior years so they are comparable. The colleague has the restated numbers; the analyst has the numbers as first published." },
+        { text: "XBRL values are rounded differently from the HTML filing", why: "The tags carry the same values as the document. Rounding can't explain a genuine difference between two filings." },
+        { text: "The SEC adjusts older values for inflation", why: "The SEC doesn't adjust company data. Every value is as reported in a filing." },
+      ],
+    },
+  ]}
+/>

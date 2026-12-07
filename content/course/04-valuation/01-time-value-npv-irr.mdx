@@ -206,7 +206,7 @@ $$
   x={{ name: "r", min: 0, max: 0.8, label: "Discount rate", fmt: "pct", digits: 0 }}
   y={{ label: "NPV", fmt: "usd" }}
   fns={[{ expr: "-1000 + 2600 / (1 + r) - 1650 / (1 + r)^2", label: "NPV" }]}
-  markers={[{ x: 0.1, label: "10%" }, { x: 0.5, label: "50%" }]}
+  markers={[{ x: 0.1, label: "10%", place: "nw" }, { x: 0.5, label: "50%" }]}
 />
 
 **Scale.** IRR is a rate, so it ignores size. Suppose you can take only one of two projects and your required return is 10%. Project A costs $100 and returns $150 in a year: IRR 50%, NPV <Calc expr="150 / 1.1 - 100" fmt="usd" digits={2} />. Project B costs $1,000 and returns $1,300: IRR 30%, NPV <Calc expr="1300 / 1.1 - 1000" fmt="usd" digits={2} />. IRR ranks A first; NPV ranks B first, and B leaves you <Calc expr="(1300 / 1.1 - 1000) - (150 / 1.1 - 100)" fmt="usd" digits={2} /> richer. If you must use IRR, apply it to the difference: B minus A costs $900 more and returns $1,150 more, an incremental IRR of <Calc expr="1150 / 900 - 1" fmt="pct" />, well above 10%, so the extra money is well spent.

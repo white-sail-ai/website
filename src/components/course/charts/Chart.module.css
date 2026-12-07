@@ -177,6 +177,16 @@
   gap: 8px;
 }
 
+/* In a lesson, the text's list rules (.prose ul, .prose li + li) would indent the legend and drop
+   every item after the first; these selectors outrank them. */
+ul.legend[class] {
+  padding: 0;
+}
+
+ul.legend[class] li + li {
+  margin-top: 0;
+}
+
 .key {
   width: 24px;
   height: 8px;

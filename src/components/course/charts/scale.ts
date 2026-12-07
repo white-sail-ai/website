@@ -33,6 +33,24 @@ export function nice(min: number, max: number, count = 5): [number, number] {
   return [Math.floor(min / step) * step, Math.ceil(max / step) * step];
 }
 
+/**
+ * Like nice(), but also makes the ends of the range fall on the ticks that ticks() will draw for it:
+ * widening a range can change the tick step (a step of 20 on [-80, 40] becomes 50), so it widens
+ * again with the new step until the two agree.
+ */
+export function niceDomain(min: number, max: number, count = 5): [number, number] {
+  let d = nice(min, max, count);
+  for (let i = 0; i < 4; i++) {
+    const t = ticks(d[0], d[1], count);
+    if (t.length < 2) break;
+    const step = t[1] - t[0];
+    const next: [number, number] = [Math.floor(d[0] / step + 1e-9) * step, Math.ceil(d[1] / step - 1e-9) * step];
+    if (Math.abs(next[0] - d[0]) < step * 1e-9 && Math.abs(next[1] - d[1]) < step * 1e-9) break;
+    d = next;
+  }
+  return d;
+}
+
 /** The categorical order, validated on the paper surface (#fbf8f1): blue, orange, teal, violet. */
 export const SERIES = ["#2f62b5", "#e07b1f", "#0a9a8a", "#8a5cd6"];
 /** A chart with one series uses the brand navy. */

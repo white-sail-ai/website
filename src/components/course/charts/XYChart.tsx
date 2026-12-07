@@ -2,13 +2,14 @@
 
 import { useId, useRef, useState } from "react";
 import { formatNumber, type Fmt } from "@/lib/course/format";
-import { linear, nice, seriesColor, ticks } from "./scale";
+import { linear, niceDomain, seriesColor, ticks } from "./scale";
 import { useChartWidth } from "./useChartWidth";
 import styles from "./Chart.module.css";
 
 export type Axis = { label?: string; fmt?: Fmt; digits?: number; min?: number; max?: number };
 export type Series = { label: string; points: [number, number][]; dashed?: boolean };
-export type Marker = { x: number; y: number; label: string };
+/** A labeled point. `place` puts the label up-right of the point (the default), up-left, down-right or down-left. */
+export type Marker = { x: number; y: number; label: string; place?: "ne" | "nw" | "se" | "sw" };
 export type RefLine = { at: number; label?: string };
 
 export type XYChartProps = {
@@ -26,8 +27,14 @@ export type XYChartProps = {
 };
 
 // The right margin holds the end labels, which only multi-series charts have, sized to the
-// longest label (about 7 px a character at 12.5 px bold).
-const margins = (labelRoom: number) => ({ top: 20, right: labelRoom ? labelRoom : 24, bottom: 52, left: 68 });
+// longest label (about 7 px a character at 12.5 px bold). The left margin holds the y tick labels
+// (about 6.8 px a character at 12.5 px) and the rotated axis title outside them.
+const margins = (labelRoom: number, tickChars: number) => ({
+  top: 20,
+  right: labelRoom ? labelRoom : 24,
+  bottom: 52,
+  left: Math.max(68, Math.ceil(tickChars * 6.8) + 34),
+});
 
 const fmt = (v: number, a: Axis) => formatNumber(v, a.fmt ?? "num", "", a.digits);
 
@@ -49,18 +56,20 @@ export function XYChart({ alt, caption, series, markers = [], xLines = [], yLine
   const longest = Math.max(0, ...series.map((s) => s.label.length));
   const labelRoom = Math.max(56, Math.ceil(longest * 7.2) + 16);
   const labelled = series.length > 1 && series.length <= 4 && !narrow && labelRoom <= 170;
-  const M = margins(labelled ? labelRoom : 0);
   const all = series.flatMap((s) => s.points);
   const xs = all.map((p) => p[0]).concat(markers.map((m) => m.x), xLines.map((l) => l.at));
   const ys = all.map((p) => p[1]).concat(markers.map((m) => m.y), yLines.map((l) => l.at));
   const xDomain: [number, number] = [x.min ?? Math.min(...xs), x.max ?? Math.max(...xs)];
   const yRaw: [number, number] = [y.min ?? Math.min(0, ...ys), y.max ?? Math.max(...ys)];
-  const yDomain = y.min !== undefined && y.max !== undefined ? yRaw : nice(yRaw[0], yRaw[1]);
+  const yCount = narrow ? 4 : 5;
+  // Rounded out so that both ends of the axis carry a tick, unless the lesson fixed the range.
+  const yDomain = y.min !== undefined && y.max !== undefined ? yRaw : niceDomain(yRaw[0], yRaw[1], yCount);
+  const xt = ticks(xDomain[0], xDomain[1], narrow ? 4 : 6);
+  const yt = ticks(yDomain[0], yDomain[1], yCount);
+  const M = margins(labelled ? labelRoom : 0, Math.max(...yt.map((v) => fmt(v, y).length)));
   const H = height;
   const sx = linear(xDomain, [M.left, W - M.right]);
   const sy = linear(yDomain, [H - M.bottom, M.top]);
-  const xt = ticks(xDomain[0], xDomain[1], narrow ? 4 : 6);
-  const yt = ticks(yDomain[0], yDomain[1], narrow ? 4 : 5);
   const clampY = (v: number) => Math.max(M.top - 6, Math.min(H - M.bottom + 6, sy(v)));
 
   const path = (pts: [number, number][]) =>
@@ -191,20 +200,24 @@ export function XYChart({ alt, caption, series, markers = [], xLines = [], yLine
                 {series[e.i].label}
               </text>
             ))}
-          {markers.map((m) => (
-            <g key={`m${m.x}-${m.y}`}>
-              <circle cx={sx(m.x)} cy={sy(m.y)} r={5} className={styles.marker} />
-              {/* Near the right edge, the label goes to the left of its point. */}
-              <text
-                x={sx(m.x) > W - M.right - m.label.length * 7 - 12 ? sx(m.x) - 9 : sx(m.x) + 9}
-                y={sy(m.y) - 9}
-                textAnchor={sx(m.x) > W - M.right - m.label.length * 7 - 12 ? "end" : "start"}
-                className={styles.markerLabel}
-              >
-                {m.label}
-              </text>
-            </g>
-          ))}
+          {markers.map((m) => {
+            // Near the right edge, a label goes to the left of its point whatever its placement.
+            const left = m.place === "nw" || m.place === "sw" || sx(m.x) > W - M.right - m.label.length * 7 - 12;
+            const below = m.place === "se" || m.place === "sw";
+            return (
+              <g key={`m${m.x}-${m.y}`}>
+                <circle cx={sx(m.x)} cy={sy(m.y)} r={5} className={styles.marker} />
+                <text
+                  x={left ? sx(m.x) - 9 : sx(m.x) + 9}
+                  y={below ? sy(m.y) + 20 : sy(m.y) - 9}
+                  textAnchor={left ? "end" : "start"}
+                  className={styles.markerLabel}
+                >
+                  {m.label}
+                </text>
+              </g>
+            );
+          })}
           {hover !== null && (
             <g pointerEvents="none">
               <line x1={sx(hover)} x2={sx(hover)} y1={M.top} y2={H - M.bottom} className={styles.crosshair} />

@@ -48,14 +48,16 @@ export function BarsChart({ alt, caption, bars, fmt = "num", digits, valueLabel,
     const right = narrow ? 72 : 90;
     const row = above ? 52 : 34;
     const top = above ? 18 : 0;
-    const H = bars.length * row + 44;
+    // The value axis's title, when there is one, goes below the tick labels with room for descenders.
+    const foot = valueLabel ? 20 : 0;
+    const H = bars.length * row + 44 + foot;
     const s = linear([lo, hi], [left, W - right]);
     chart = (
       <svg viewBox={`0 0 ${W} ${H}`} className={styles.svg} role="img" aria-label={alt} onPointerLeave={() => setHover(null)}>
         {ticks(lo, hi, 5).map((v) => (
           <g key={v}>
-            <line x1={s(v)} x2={s(v)} y1={8} y2={H - 30} className={v === 0 ? styles.zero : styles.grid} />
-            <text x={s(v)} y={H - 12} className={styles.tickX}>
+            <line x1={s(v)} x2={s(v)} y1={8} y2={H - 30 - foot} className={v === 0 ? styles.zero : styles.grid} />
+            <text x={s(v)} y={H - 12 - foot} className={styles.tickX}>
               {formatNumber(v, fmt, "", digits)}
             </text>
           </g>
@@ -68,7 +70,7 @@ export function BarsChart({ alt, caption, bars, fmt = "num", digits, valueLabel,
           const r = Math.min(4, w / 2);
           const end = v >= 0 ? x0 + w : x0;
           return (
-            <g key={b.label} onPointerEnter={() => setHover(i)} opacity={hover === null || hover === i ? 1 : 0.55}>
+            <g key={`${b.label}|${b.group ?? ""}|${i}`} onPointerEnter={() => setHover(i)} opacity={hover === null || hover === i ? 1 : 0.55}>
               {above ? (
                 <text x={left} y={y - 8} className={styles.barLabelAbove}>
                   {b.label}
@@ -93,7 +95,7 @@ export function BarsChart({ alt, caption, bars, fmt = "num", digits, valueLabel,
           );
         })}
         {valueLabel && (
-          <text x={(left + W - right) / 2} y={H} className={styles.axisLabel}>
+          <text x={(left + W - right) / 2} y={H - 6} className={styles.axisLabel}>
             {valueLabel}
           </text>
         )}
@@ -103,8 +105,16 @@ export function BarsChart({ alt, caption, bars, fmt = "num", digits, valueLabel,
     const H = 320;
     const M = { top: 24, bottom: 52, left: 64, right: 16 };
     const s = linear([lo, hi], [H - M.bottom, M.top]);
-    const band = (W - M.left - M.right) / bars.length;
-    const bw = Math.min(24 * 2, band * 0.56);
+    // Grouped bars that share labels (FY2024 dividends, FY2024 buybacks) stand side by side in one
+    // band per label; otherwise each bar has its own band.
+    const cats = [...new Set(bars.map((b) => b.label))];
+    const clustered = groups.length > 1 && cats.length < bars.length;
+    const band = (W - M.left - M.right) / (clustered ? cats.length : bars.length);
+    const bw = clustered ? Math.min(40, (band * 0.8) / groups.length - 4) : Math.min(24 * 2, band * 0.56);
+    const centerOf = (b: Bar, i: number) =>
+      clustered
+        ? M.left + band * (cats.indexOf(b.label) + 0.5) + (groups.indexOf(b.group!) - (groups.length - 1) / 2) * (bw + 4)
+        : M.left + band * (i + 0.5);
     chart = (
       <svg viewBox={`0 0 ${W} ${H}`} className={styles.svg} role="img" aria-label={alt} onPointerLeave={() => setHover(null)}>
         {ticks(lo, hi, 5).map((v) => (
@@ -116,14 +126,14 @@ export function BarsChart({ alt, caption, bars, fmt = "num", digits, valueLabel,
           </g>
         ))}
         {bars.map((b, i) => {
-          const cx = M.left + band * (i + 0.5);
+          const cx = centerOf(b, i);
           const v = b.value ?? 0;
           const top = s(Math.max(0, v));
           const h = Math.max(1, Math.abs(s(v) - s(0)));
           const r = Math.min(4, h / 2, bw / 2);
           const x = cx - bw / 2;
           return (
-            <g key={b.label} onPointerEnter={() => setHover(i)} opacity={hover === null || hover === i ? 1 : 0.55}>
+            <g key={`${b.label}|${b.group ?? ""}|${i}`} onPointerEnter={() => setHover(i)} opacity={hover === null || hover === i ? 1 : 0.55}>
               <path
                 d={
                   v >= 0
@@ -135,12 +145,20 @@ export function BarsChart({ alt, caption, bars, fmt = "num", digits, valueLabel,
               <text x={cx} y={v >= 0 ? top - 8 : top + h + 16} className={styles.valueCenter}>
                 {show(b.value)}
               </text>
-              <text x={cx} y={H - M.bottom + 20} className={styles.tickX}>
-                {b.label}
-              </text>
+              {!clustered && (
+                <text x={cx} y={H - M.bottom + 20} className={styles.tickX}>
+                  {b.label}
+                </text>
+              )}
             </g>
           );
         })}
+        {clustered &&
+          cats.map((c, ci) => (
+            <text key={`cat-${c}`} x={M.left + band * (ci + 0.5)} y={H - M.bottom + 20} className={styles.tickX}>
+              {c}
+            </text>
+          ))}
         {valueLabel && (
           <text x={14} y={(M.top + H - M.bottom) / 2} className={styles.axisLabel} transform={`rotate(-90 14 ${(M.top + H - M.bottom) / 2})`}>
             {valueLabel}
@@ -181,8 +199,8 @@ export function BarsChart({ alt, caption, bars, fmt = "num", digits, valueLabel,
               </tr>
             </thead>
             <tbody>
-              {bars.map((b) => (
-                <tr key={b.label}>
+              {bars.map((b, i) => (
+                <tr key={`${b.label}|${b.group ?? ""}|${i}`}>
                   <td>{b.label}</td>
                   {groups.length > 1 && <td>{b.group}</td>}
                   <td>{show(b.value)}</td>

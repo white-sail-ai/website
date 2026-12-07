@@ -83,7 +83,7 @@ The risk committee's first question is about the slope of $$P(y)$$. The chart sh
     { expr: "40/(1+y) + 40/(1+y)^2 + 40/(1+y)^3 + 40/(1+y)^4 + 1040/(1+y)^5", label: "5-year bond" },
     { expr: "846.2755 * (1 - 16.0942 * (y - 0.05))", label: "30-year: duration line", dashed: true },
   ]}
-  markers={[{ x: 0.05, label: "5% yield" }]}
+  markers={[{ x: 0.05, label: "5% yield", place: "sw" }]}
 />
 
 The natural measure of sensitivity is the derivative of price with respect to yield, scaled by price so that it's a percentage and comparable across bonds.

@@ -20,7 +20,7 @@ const mutedFill = { fill: "var(--muted)" };
 /** Lesson 1: an annuity, a perpetuity and a growing perpetuity as cash flow timelines. */
 export function CashFlowPatterns() {
   const rows = [
-    { name: "Annuity", note: "n equal payments", growth: 1, periods: 5, forever: false, pv: ["PV = C/r ×", "[1 − 1/(1 + r)ⁿ]"] },
+    { name: "Annuity", note: "n equal payments", growth: 1, periods: 5, forever: false, pv: ["PV = C/r ×", "[1 − 1/(1 + r)ⁿ]"], formulaContinues: true },
     { name: "Perpetuity", note: "equal, forever", growth: 1, periods: 6, forever: true, pv: ["PV = C/r"] },
     { name: "Growing perpetuity", note: "rising by 1 + g, forever", growth: 1.15, periods: 6, forever: true, pv: ["PV = C/(r − g)", "only if g < r"] },
   ];
@@ -72,8 +72,9 @@ export function CashFlowPatterns() {
                 key={line}
                 x="525"
                 y={y0 + 40 + j * 22}
-                className={j === 0 ? styles.title : styles.text}
-                style={j === 0 ? undefined : mutedFill}
+                // A second line continues the formula (the annuity) or is a condition on it (muted).
+                className={j === 0 || row.formulaContinues ? styles.title : styles.text}
+                style={j === 0 || row.formulaContinues ? undefined : mutedFill}
               >
                 {line}
               </text>

@@ -1,0 +1,12 @@
+{
+  "_readme": "Module 9's company landscape, by category. Every entry has status VERIFY until a person checks the name, description and URL against the company's own site. Refresh quarterly and update lastReviewed. Module 9's lesson on the landscape fills the companies in.",
+  "lastReviewed": "2026-12-07",
+  "reviewCadence": "quarterly",
+  "categories": [
+    { "id": "data-terminals", "title": "Data and terminals", "description": "Market and fundamental data, and the desktops investors read it on.", "companies": [] },
+    { "id": "research-copilots", "title": "Research and search copilots", "description": "Search, summarization and question answering over filings, transcripts and news.", "companies": [] },
+    { "id": "quant-funds", "title": "Quant and systematic funds", "description": "Investment firms whose decisions are made mostly by models.", "companies": [] },
+    { "id": "model-vendors", "title": "Foundation-model vendors with finance products", "description": "General AI labs that sell finance-specific products or programs.", "companies": [] },
+    { "id": "workflow-tools", "title": "Workflow tools for private equity and banking", "description": "Software for deal sourcing, diligence, modeling and memo writing.", "companies": [] }
+  ]
+}

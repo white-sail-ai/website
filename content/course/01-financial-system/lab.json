@@ -1,0 +1,18 @@
+{
+  "title": "Follow the money",
+  "estimatedMinutes": 20,
+  "intro": "The financial system is easier to understand as a map than as a list of institutions. In this lab you explore that map in two ways: first player by player, asking what each one buys, sells and is paid for; then by following a single dollar through seven everyday scenarios and predicting, before you look, whether anyone ends up with new money to spend.",
+  "steps": [
+    "In **Explore the players**, open every box on the map. For each, note in one line what problem it solves: time, risk or information.",
+    "Switch to **Follow a dollar**. For each scenario, make your prediction *before* reading the path.",
+    "For every scenario, find who bears the risk if things go wrong, and who is paid along the way.",
+    "Compare **Buy Apple stock** with **A new Apple bond**. Write one sentence on why one sends Apple money and the other doesn't.",
+    "Trace **Venture capital** and count the layers between your paycheck and the startup's payroll. At which layer is the fee charged as a share of profits rather than of assets?"
+  ],
+  "interactive": "money-flow-map",
+  "reflection": [
+    "Which player on the map is paid most like a software company (a recurring fee on assets), and which most like a startup founder (a share of upside)?",
+    "Apple's buyback sends cash *out* of a company. Where in the map does that money go next?",
+    "If deposit insurance didn't exist, how would the **Deposit a paycheck** scenario change for you as a saver?"
+  ]
+}

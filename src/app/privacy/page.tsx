@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import { site } from "@/lib/site";
@@ -14,7 +15,7 @@ export default function Privacy() {
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
 
   return (
-    <LegalPage title="Privacy policy" updated="November 15, 2026">
+    <LegalPage title="Privacy policy" updated="December 7, 2026">
       <p>
         This policy explains what personal information {site.name} (“we”) collects through this
         website, why we collect it, and what you can ask us to do with it.
@@ -37,13 +38,21 @@ export default function Privacy() {
       <p>
         <strong>Visit statistics:</strong> which pages you view, which buttons you click, and
         technical details such as your browser, device type, approximate location (country and
-        city, derived from your IP address), and the page that referred you. We use this only in
-        aggregate, to understand how the website is used. It isn’t linked to your name or email,
-        even if you fill in a form.
+        city, derived from your IP address), and the page that referred you. In our free course,
+        it also includes when you start the course, complete a lesson or lab, pass a quiz, or earn
+        the certificate. We use this only in aggregate, to understand how the website is used. It
+        isn’t linked to your name or email, even if you fill in a form.
       </p>
       <p>
-        This website doesn’t use cookies or store anything on your device, and it doesn’t use
-        advertising trackers.
+        <strong>Course progress:</strong> the course at <Link href="/learn">/learn</Link> keeps your
+        progress (lessons completed, quiz scores, notes you write in labs, and the name you type
+        for your certificate) in your browser’s local storage, on your device. It isn’t sent to
+        us. You can export it, or delete it with the course’s reset button or by clearing this
+        site’s data in your browser.
+      </p>
+      <p>
+        This website doesn’t use cookies or advertising trackers, and apart from course progress
+        it doesn’t store anything on your device.
       </p>
 
       <h2>How we use it</h2>

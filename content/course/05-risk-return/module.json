@@ -1,0 +1,20 @@
+{
+  "id": "risk-return",
+  "number": 5,
+  "title": "Risk, return and portfolios",
+  "part": "II",
+  "hours": 2,
+  "coreQuestion": "How much risk am I taking, and am I paid for it?",
+  "keyIdea": "Return is pay for bearing risk; diversification is the only free lunch.",
+  "objectives": [
+    "Compute simple, log, annualized and total returns.",
+    "Measure risk with volatility, drawdown and VaR, and explain fat tails.",
+    "Derive the mean-variance efficient frontier and explain why diversification works.",
+    "Use CAPM and factor models to separate beta from alpha.",
+    "Compare managers with Sharpe and information ratios.",
+    "Explain market efficiency and the main behavioral biases."
+  ],
+  "engineersLens": "A portfolio is a weight vector, risk is a covariance matrix, and portfolio variance is a quadratic form. Alpha is signal, the market is noise, and most of what looks like signal is overfitting.",
+  "publicPreview": false,
+  "description": "Measuring return and risk, the math of diversification and the efficient frontier, CAPM and factor models, and how to judge risk-adjusted performance."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "markets",
+  "number": 2,
+  "title": "Markets and asset classes",
+  "part": "I",
+  "hours": 2,
+  "coreQuestion": "What can you own, and how does trading actually happen?",
+  "keyIdea": "Every asset is a claim on future cash flows; asset classes differ in the priority, size and liquidity of those claims.",
+  "objectives": [
+    "Describe equity, fixed income, cash, FX, commodities and alternatives as claims on cash flows.",
+    "Price a bond from its cash flows and explain yield and duration.",
+    "Place each security in the capital-structure waterfall.",
+    "Compare public and private markets on liquidity, disclosure and valuation frequency.",
+    "Explain how a limit order book matches orders, and what spread and slippage cost."
+  ],
+  "engineersLens": "An exchange is a matching engine over a priority queue of orders. A capital structure is a priority queue for cash in default: senior claims are paid in full before junior claims see a cent.",
+  "publicPreview": false,
+  "description": "What you can own and how trading works: equity, bonds, cash, FX, commodities and alternatives as claims on future cash, and the order book that matches buyers and sellers."
+}

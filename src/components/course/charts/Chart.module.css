@@ -1,0 +1,221 @@
+/* Charts on the chart paper: hairline grid one step off the surface, text in the text inks only,
+   data in the validated series colors. */
+
+.figure {
+  margin: 2em 0 0;
+  padding: clamp(14px, 2.6vw, 22px);
+  border: 1.5px solid var(--navy);
+  border-radius: 2px;
+  background: var(--raised);
+}
+
+.plot {
+  position: relative;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-body);
+  touch-action: pan-y;
+}
+
+.grid {
+  stroke: rgb(26 50 99 / 0.12);
+  stroke-width: 1;
+}
+
+.zero,
+.axis {
+  stroke: rgb(26 50 99 / 0.55);
+  stroke-width: 1;
+}
+
+.tickY,
+.tickX {
+  font-size: 12.5px;
+  fill: rgb(26 50 99 / 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+.tickY {
+  text-anchor: end;
+  dominant-baseline: middle;
+}
+
+.tickX {
+  text-anchor: middle;
+}
+
+.axisLabel {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+
+.ref {
+  stroke: var(--navy);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.6;
+}
+
+.refLabel {
+  font-size: 12px;
+  fill: var(--ink);
+}
+
+.endLabel {
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: var(--ink);
+  dominant-baseline: middle;
+}
+
+.marker {
+  fill: var(--amber);
+  stroke: var(--raised);
+  stroke-width: 2;
+  paint-order: stroke;
+}
+
+.markerLabel {
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--raised);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.crosshair {
+  stroke: rgb(26 50 99 / 0.45);
+  stroke-width: 1;
+}
+
+.dot {
+  stroke: var(--raised);
+  stroke-width: 2;
+}
+
+.value,
+.valueCenter {
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: var(--ink);
+  dominant-baseline: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.valueCenter {
+  text-anchor: middle;
+}
+
+.tooltip {
+  position: absolute;
+  top: 8px;
+  z-index: 2;
+  min-width: 140px;
+  padding: 8px 10px;
+  border: 1px solid rgb(26 50 99 / 0.3);
+  border-radius: 6px;
+  background: var(--raised);
+  box-shadow: 0 10px 24px -14px rgb(18 34 74 / 0.45);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  transform: translateX(12px);
+  pointer-events: none;
+}
+
+.tooltip[data-flip] {
+  transform: translateX(calc(-100% - 12px));
+}
+
+.tooltipHead {
+  color: var(--muted);
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.key {
+  width: 24px;
+  height: 8px;
+}
+
+.caption {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.table {
+  margin-top: 10px;
+  font-size: 0.8125rem;
+}
+
+.table summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: rgb(26 50 99 / 0.4);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  margin-top: 6px;
+}
+
+.table table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 4px 14px 4px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+.table th {
+  color: var(--ink);
+}

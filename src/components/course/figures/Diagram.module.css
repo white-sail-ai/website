@@ -1,0 +1,59 @@
+/* Shared look for lesson diagrams (figures/mNN.tsx). */
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 760px;
+  margin: 0 auto;
+  font-family: var(--font-body);
+}
+
+.box {
+  fill: var(--raised);
+  stroke: var(--navy);
+  stroke-width: 1.5;
+}
+
+.boxSoft {
+  fill: var(--paper);
+  stroke: rgb(26 50 99 / 0.35);
+  stroke-width: 1.2;
+}
+
+.accent {
+  fill: var(--amber);
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.text {
+  font-size: 13px;
+  fill: var(--ink);
+}
+
+.muted {
+  font-size: 12px;
+  fill: var(--muted);
+}
+
+.line {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 2;
+}
+
+.lineSoft {
+  fill: none;
+  stroke: rgb(26 50 99 / 0.45);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.arrowHead {
+  fill: var(--navy);
+}

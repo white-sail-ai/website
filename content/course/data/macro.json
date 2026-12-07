@@ -1,0 +1,55 @@
+{
+  "_readme": "Macro and market series used in the course, keyed by FRED series ID where one exists. The build machine cannot reach FRED, so every value is null with status VERIFY: fill in value and asOf from the FRED page in url, then set status to FRED. Lessons read these with <Macro k=\"DGS10\" /> or in <Calc> as macro.DGS10.",
+  "series": {
+    "DGS10": {
+      "label": "10-year U.S. Treasury constant-maturity yield",
+      "fredId": "DGS10",
+      "units": "percent",
+      "frequency": "daily",
+      "value": null,
+      "asOf": null,
+      "status": "VERIFY",
+      "url": "https://fred.stlouisfed.org/series/DGS10"
+    },
+    "DGS2": {
+      "label": "2-year U.S. Treasury constant-maturity yield",
+      "fredId": "DGS2",
+      "units": "percent",
+      "frequency": "daily",
+      "value": null,
+      "asOf": null,
+      "status": "VERIFY",
+      "url": "https://fred.stlouisfed.org/series/DGS2"
+    },
+    "DFF": {
+      "label": "Effective federal funds rate",
+      "fredId": "DFF",
+      "units": "percent",
+      "frequency": "daily",
+      "value": null,
+      "asOf": null,
+      "status": "VERIFY",
+      "url": "https://fred.stlouisfed.org/series/DFF"
+    },
+    "CPIAUCSL": {
+      "label": "CPI for all urban consumers, all items, year-over-year change",
+      "fredId": "CPIAUCSL",
+      "units": "percent change from a year earlier",
+      "frequency": "monthly",
+      "value": null,
+      "asOf": null,
+      "status": "VERIFY",
+      "url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    "UNRATE": {
+      "label": "U.S. unemployment rate",
+      "fredId": "UNRATE",
+      "units": "percent",
+      "frequency": "monthly",
+      "value": null,
+      "asOf": null,
+      "status": "VERIFY",
+      "url": "https://fred.stlouisfed.org/series/UNRATE"
+    }
+  }
+}

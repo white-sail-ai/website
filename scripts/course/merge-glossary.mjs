@@ -2,7 +2,8 @@
 // Merges staged glossary additions (docs/course/_staging/glossary-*.json, one per module, written while
 // modules are drafted in parallel) into content/course/glossary.json, sorted by id. A term already in
 // the glossary is kept as is; a conflicting duplicate is reported so a person can choose. Merged
-// staging files are deleted. `npm run course:glossary`.
+// staging files are deleted. `npm run course:glossary` merges every staged file;
+// `npm run course:glossary -- <module id> …` merges only those modules' files (glossary-<id>*.json).
 
 import fs from "node:fs";
 import path from "node:path";
@@ -13,7 +14,10 @@ const STAGING = path.join(ROOT, "docs/course/_staging");
 
 const glossary = JSON.parse(fs.readFileSync(GLOSSARY, "utf8"));
 const byId = new Map(glossary.map((t) => [t.id, t]));
-const files = fs.existsSync(STAGING) ? fs.readdirSync(STAGING).filter((n) => /^glossary-.*\.json$/.test(n)) : [];
+const only = process.argv.slice(2);
+const files = (fs.existsSync(STAGING) ? fs.readdirSync(STAGING).filter((n) => /^glossary-.*\.json$/.test(n)) : [])
+  .filter((n) => !only.length || only.some((id) => n.startsWith(`glossary-${id}`)))
+  .sort();
 let added = 0;
 for (const name of files) {
   const file = path.join(STAGING, name);

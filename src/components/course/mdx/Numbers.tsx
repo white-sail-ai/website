@@ -184,7 +184,7 @@ export function figureKeysIn(source: string): string[] {
   for (const m of source.matchAll(/<(Apple|Macro|Peer)\s+[^>]*?k="([^"]+)"/g)) {
     keys.add(m[1] === "Macro" ? `macro.${m[2]}` : m[1] === "Peer" ? `peers.${m[2]}` : m[2]);
   }
-  for (const m of source.matchAll(/expr="([^"]+)"/g)) {
+  for (const m of source.matchAll(/expr(?:=|:\s*)"([^"]+)"/g)) {
     try {
       for (const n of namesIn(m[1].replaceAll("{p}", "FY2026"))) if (getFigure(n)) keys.add(n);
     } catch {

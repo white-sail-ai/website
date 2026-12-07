@@ -360,7 +360,13 @@ for (const m of modules) {
     }
     for (const c of raw.matchAll(/<Calc\s+expr="([^"]+)"/g))
       for (const n of namesIn(c[1])) if (!figureExists(n)) err(file, `line ${lineOf(raw, c.index)}: <Calc> names unknown figure "${n}"`);
-    for (const k of raw.matchAll(/\bk:\s*"([^"]+)"/g)) if (!figureExists(k[1])) err(file, `line ${lineOf(raw, k.index)}: no figure "${k[1]}"`);
+    // k: in chart bars names a full key; in StatementTable rows a key without its period ("cash").
+    const PERIODS = Object.keys(apple?.periods ?? {});
+    for (const k of raw.matchAll(/\bk:\s*"([^"]+)"/g))
+      if (!figureExists(k[1]) && !PERIODS.some((p) => figureExists(`${k[1]}.${p}`))) err(file, `line ${lineOf(raw, k.index)}: no figure "${k[1]}"`);
+    for (const x of raw.matchAll(/\bexpr:\s*"([^"]+)"/g))
+      // Chart functions use free variables ("r", "S"); figure keys have a dot ("revenue.FY2026").
+      for (const n of namesIn(x[1].replaceAll("{p}", "FY2026"))) if (n.includes(".") && !figureExists(n)) err(file, `line ${lineOf(raw, x.index)}: expression names unknown figure "${n}"`);
     // Links
     for (const a of raw.matchAll(/\]\((\/[^)\s]*)\)|href="(\/[^"]*)"/g)) checkLink(file, a[1] ?? a[2], lineOf(raw, a.index));
     // Structure

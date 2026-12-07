@@ -1,0 +1,135 @@
+---
+id: data-landscape
+title: The data landscape
+description: Filings, market data, transcripts, news, alternative data and private-market data, described by what each measures, how often and how fast it arrives, how much of the market it covers, and where it misleads.
+estimatedMinutes: 11
+order: 1
+---
+
+A portfolio manager is offered a dataset of anonymized credit and debit card transactions that, the vendor says, tracks a retailer's sales weeks before the company reports them. The license costs about as much as an analyst's salary. Is it worth buying, and if so, what will it actually tell her?
+
+She can't answer from the sales pitch. She needs to know what the data measures directly and what it only stands in for, how often and how fast it arrives, which companies it covers, and what was knowable on each date. This lesson asks those four questions of every major kind of financial data, from audited filings to satellite images, so you can place any dataset on the map and know where it is likely to mislead.
+
+## Four questions for every dataset
+
+1. **What does it measure?** Some data is the thing itself (a company's reported revenue). Most is a proxy: card spend at a retailer's stores stands in for its revenue, but isn't it.
+2. **How often, and how fast?** Frequency is how often a value updates; latency is the delay between the event and the moment you can read it. Annual reports are slow and authoritative; trade data is instant and narrow.
+3. **What does it cover?** Every listed US company files a 10-K. A card panel sees only consumer-facing businesses, and only the shoppers in its sample.
+4. **What was known when?** A value that was later corrected, or a company that later disappeared, changes what a dataset says about the past. The [next lesson](/learn/data-ai/data-traps) is about this question.
+
+<Figure caption="A qualitative map of financial data by how often it updates and how much of the market it covers. Traditional public data is broad; alternative data is frequent but narrow; private-market data is slow and sparse." alt="Diagram. A map with update frequency across, from quarterly or slower on the left to continuous on the right, and market coverage up, from narrow at the bottom to broad at the top. Public, traditional data sits high: filings (10-K, 10-Q) and earnings call transcripts on the left, daily prices in the middle, trades, quotes and order books on the right, and news and press releases slightly lower toward the right. Alternative data sits lower and toward the middle: web traffic and app data, card spend panels, and satellite and geolocation. Private-market data sits low on the left: private-company data and private fund valuations, drawn with dashed outlines.">
+  <DataLandscapeMap />
+</Figure>
+
+## Filings
+
+Public companies must disclose, and in the US the disclosures land on the SEC's EDGAR system, free to anyone. The annual <Term id="form-10-k">10-K</Term> carries audited statements; the quarterly <Term id="form-10-q">10-Q</Term> carries reviewed ones. Around them sit faster, narrower filings: <Verify note="SEC forms and deadlines: Form 8-K generally within four business days of the event; Form 4 within two business days of the insider's trade; Form 13F within 45 days after each calendar quarter, for institutional managers above the 13F reporting threshold; check sec.gov">current reports on Form 8-K, due within days of a material event such as an acquisition or an executive's departure; Form 4, which reports an insider's trade within two business days; and Form 13F, a quarterly list of the stock holdings of large institutional managers, filed up to 45 days after the quarter ends</Verify>.
+
+Filings are the most trusted data in finance: standardized, legally binding and, for the 10-K, audited. They are also slow. Apple's fiscal 2026 ran from <ApplePeriod p="FY2026" />, and <Verify note="Filing date of Apple's FY2026 10-K, 2026-11-03, from the sources list in content/course/data/apple.json and EDGAR">its 10-K was filed on November 3, 2026</Verify>, more than five weeks after the year closed. <Verify note="Common practice: quarterly results are announced in a press release furnished on Form 8-K before the 10-Q or 10-K is filed; check a recent Apple earnings release on EDGAR">Most large companies announce results earlier, in a press release furnished on Form 8-K</Verify>, so the first public moment for a number is often not the filing a database cites.
+
+Since the SEC began requiring machine-readable tags, the numbers inside filings are also data. You met <Term id="xbrl">XBRL</Term> in [Reading a 10-K](/learn/accounting/reading-a-10k): each value carries a concept, a period, a unit and, for breakdowns, a <Term>segment</Term>. Every Apple figure in this course came from EDGAR's XBRL company facts; hover over <Apple k="revenue.FY2026" /> and you'll see its concept and the filing it came from. XBRL makes extraction close to a lookup, which is why Lesson 5 counts it among the solved problems.
+
+## Market data
+
+Market data is what trading produces. From coarsest to finest:
+
+- **Daily bars:** each day's open, high, low and close prices and volume. Enough for most long-horizon research.
+- **Trades and quotes:** every trade, and every change in the best bid and ask, each with a timestamp. Finer timestamps matter for anyone trading within the day.
+- **Depth of book:** every resting order at every price, the full <Term>limit order book</Term> you met in [Module 2](/learn/markets). Its volume is enormous, and it is the raw material of market makers and <Term id="high-frequency-trading">high-frequency traders</Term>.
+
+Exchanges sell their own feeds; consolidated feeds combine venues; data vendors and terminals clean, store and redistribute all of it, along with history. Coverage is broad (every listed security trades) and frequency is as high as you can afford.
+
+Two details catch everyone. First, raw prices jump at stock splits and dividends: a four-for-one split looks like a 75% one-day crash in an unadjusted series. Research uses prices adjusted for corporate actions, but trading uses raw ones, so you need both. Second, a ticker is not a primary key. Companies change tickers, tickers get reused by unrelated companies, and share classes trade under different symbols. Serious datasets key on permanent identifiers and keep a history of which ticker meant which company on which date.
+
+## Transcripts and news
+
+Text is the third pillar. On an <Term>earnings call</Term>, management walks through the quarter and then takes analysts' questions; transcripts are available within hours. The prepared remarks are scripted, so researchers often look harder at the question-and-answer session: which questions management deflects, how its language shifts from one quarter to the next, how hedged its guidance sounds.
+
+News arrives continuously: wire services, company press releases, regulators' announcements, and social media. Machine-readable news feeds tag each story with the companies it mentions and a timestamp. For research, the timestamp you need is when the story became available to you, not when the event happened or when a vendor later archived it. Coverage is broad but skewed: large companies get many stories a day, small ones a few a year.
+
+## Alternative data
+
+<Term>Alternative data</Term> is anything outside filings, prices and company announcements that helps estimate how a business is doing before it reports. Almost all of it is a proxy, and each proxy has its own way of going wrong.
+
+| Dataset | What it stands in for | Where it misleads |
+| --- | --- | --- |
+| Card transaction panels | Consumer spending at a company, so revenue | The panel's cardholders aren't the population; cash, other cards and indirect channels are missing; mapping merchant names to companies is error-prone |
+| Web traffic and search | Customer interest and demand | Bots; measurement changes when browsers or platforms change; traffic shifts between web and apps |
+| App downloads and usage | Engagement with app-based businesses | Estimated from samples; downloads aren't revenue |
+| Satellite and geolocation | Activity: cars in parking lots, oil in storage tanks, ships at sea, phones at stores | Cloud cover, revisit gaps, and what a count actually means for sales |
+| Job postings and web-scraped prices | Hiring plans, pricing power, inflation | Postings that are never filled; site redesigns break scrapers |
+
+Three properties make alternative data harder than it looks. Coverage is narrow: a card panel says a lot about restaurants and little about a chipmaker. History is short, often a few years, which is too few business cycles to test anything properly (Lesson 2 shows why). And value decays: once many funds buy the same dataset, the information is in the price before any one of them can trade on it. There are legal limits too. Data scraped against a site's terms, data containing personal information, and data that amounts to a company's confidential information all carry risk, and Lesson 7 returns to the last of these.
+
+<EngineersLens title="Every dataset is a sensor">
+
+Treat a company's true state, its sales, costs and orders this quarter, as a hidden variable. Each dataset is a sensor on it with its own sampling rate, latency, field of view and bias: filings are a precise sensor read four times a year with a five-week lag; card panels are a noisy, biased sensor read daily. Nowcasting, estimating this quarter before it is reported, is sensor fusion, and Kalman-filter thinking applies: weight each reading by how much you trust it and correct when the precise sensor reports.
+
+The analogy breaks in two places. A thermometer doesn't change the temperature when many people read it, but a dataset that many funds read stops paying, because its information is traded into the price. And the thing being measured can respond: companies learn which metrics investors watch and manage them.
+
+</EngineersLens>
+
+<WorkedExample title="How much of Apple can a US card panel see?">
+
+**The question.** A vendor offers a panel of US consumer card transactions and claims it tracks Apple's sales. What share of Apple's revenue could such a panel see at all?
+
+**Step 1: geography.** Apple's FY2026 net sales were <Apple k="revenue.FY2026" />, of which <Apple k="revenue.unitedStates.FY2026" /> came from the United States: <Calc expr="revenue.unitedStates.FY2026 / revenue.FY2026" fmt="pct" digits={0} />. A US panel sees none of the rest.
+
+**Step 2: channel.** Apple sells directly, in its stores and online, and indirectly, through carriers, retailers and resellers. <Verify note="Apple's 10-K discloses the share of net sales made through indirect distribution channels (a majority in recent years); check the Business section of the FY2026 10-K">Its 10-K reports that a majority of net sales go through indirect channels</Verify>. An iPhone bought on a carrier's installment plan shows up in card data, if at all, as payments to the carrier. Purchases on corporate cards and by businesses are mostly outside a consumer panel too.
+
+**Step 3: services.** <Apple k="revenue.services.FY2026" /> of revenue was services. Subscriptions and App Store purchases charged to a card on file are visible; other services revenue, such as licensing, is not.
+
+**Step 4: what the vendor's model does.** Suppose, as an assumption for this example, that 35% of US sales pass through channels the panel can see. Then the panel's slice is about <Calc expr="revenue.unitedStates.FY2026 / revenue.FY2026 * 35%" fmt="pct" digits={0} /> of Apple's total. The vendor scales that slice up to a revenue estimate using a ratio fitted on past quarters. If the visible slice grows 10% while everything else is flat, total revenue grows only <Calc expr="revenue.unitedStates.FY2026 / revenue.FY2026 * 35% * 10%" fmt="pct" digits={1} />, yet a model that assumes a stable mix will report 10%.
+
+**What it means.** The panel can be useful for a direct-to-consumer retailer and close to useless for Apple's quarterly total. Before buying, ask what share of the company's revenue the data can see, and test how the vendor's estimates did in quarters when the mix shifted.
+
+</WorkedExample>
+
+## Private-market data
+
+Private companies don't file with the SEC, so most of what investors know about them is sparse, self-reported and lagged:
+
+- **Sparse:** a private company may produce a public price only when it raises money or is sold, years apart. Databases of private companies are assembled from press releases, regulatory notices, websites and the companies themselves, and coverage thins out quickly below the best-known names.
+- **Self-reported:** private funds report performance to their investors, and to commercial databases only if they choose. Funds with good numbers are likelier to report, so database averages flatter the typical fund.
+- **Lagged and smoothed:** fund holdings are valued by appraisal, usually quarterly, and reported weeks or months later. Appraisals move slowly, so private returns look less volatile than they are, the <Term>mark-to-model</Term> problem from [Public vs private markets](/learn/markets/public-vs-private).
+
+For a buyer of a private company, the decisive data arrives only during a deal: the seller's management accounts, customer contracts and the virtual data room opened for <Term>due diligence</Term>. That information is rich, confidential and available for weeks. Much of the AI work in private markets, which Lessons 6 and 8 return to, is about reading it faster and more completely.
+
+<KeyTakeaways>
+
+- Ask four questions of any dataset: what it measures, how often and how fast it arrives, what it covers, and what was known when.
+- Filings are authoritative but slow; market data is fast and broad but needs adjusting for splits and dividends, and tickers are not stable identifiers.
+- Text, from earnings calls and news, is broad and timely; the timestamp that matters is when you could have read it.
+- Alternative data is a set of proxies with narrow coverage, short histories and decaying value. Before using one, work out what share of the company it can see.
+- Private-market data is sparse, self-reported and lagged, so private returns look smoother than the risk underneath them.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A card panel shows a retailer's spending up 12% on the year, but the company reports sales growth of 3%. Which explanation is most likely?",
+      options: [
+        { text: "The panel sees one slice of sales, such as online card purchases by its own cardholders, and that slice grew faster than the rest", correct: true, why: "A panel is a proxy with partial coverage. If its slice grows faster than the sales it can't see, scaling it up overstates total growth." },
+        { text: "The company misreported its sales", why: "Reported sales are audited or reviewed and legally binding. A gap with a proxy is far more likely to come from the proxy." },
+        { text: "Card data updates daily, so it is more accurate than the company's report", why: "Frequency is not accuracy. Daily data about a slice can still be a poor estimate of the whole." },
+      ],
+    },
+    {
+      prompt: "Why do private equity funds' reported returns usually look less volatile than public stock returns?",
+      options: [
+        { text: "Their holdings are valued by appraisal, quarterly and with a lag, which smooths the series", correct: true, why: "Appraisals move slowly and are reported late, so measured volatility understates the risk of the underlying companies." },
+        { text: "Private companies are less risky than public ones", why: "Private companies are often smaller and more indebted. The smoothness comes from how they are valued, not from lower risk." },
+        { text: "Private funds report daily, which averages out the noise", why: "They report quarterly at most, and the reports come weeks or months after the quarter ends." },
+      ],
+    },
+    {
+      prompt: "You join ten years of daily prices to company fundamentals using the ticker symbol. What is the main risk?",
+      options: [
+        { text: "Tickers change and get reused, so you may stitch two different companies into one history", correct: true, why: "A ticker identifies a listing on a date, not a company forever. Join on a permanent identifier with a history of tickers." },
+        { text: "Ticker symbols are too short to be unique on any given day", why: "On a given exchange and date a ticker is unique. The problem is across time." },
+        { text: "Fundamentals are reported in dollars and prices in cents", why: "Units need checking, but the structural risk of a ticker join is identity over time." },
+      ],
+    },
+  ]}
+/>

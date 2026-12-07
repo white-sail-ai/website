@@ -1,0 +1,196 @@
+---
+id: data-traps
+title: Data traps unique to finance
+description: Look-ahead bias, survivorship bias, point-in-time data and restatements, low signal-to-noise, non-stationarity and multiple testing, with the math of how much evidence a claimed edge needs.
+estimatedMinutes: 12
+order: 2
+---
+
+A junior quant shows you a backtest: a rule that buys the companies whose earnings beat expectations, rebalanced monthly over twenty years, with a Sharpe ratio of 2.5 and barely a losing year. Before you put money behind it, what would you check?
+
+Almost every too-good backtest fails for one of a handful of reasons, and they are specific to finance: the data knows things the strategy couldn't have known, the dead companies are missing, the figures were revised after the fact, or the "edge" is the best of many lucky tries. This lesson gives you each trap, how to detect it, and the arithmetic of how much evidence a real edge needs.
+
+## Look-ahead bias
+
+A <Term>backtest</Term> simulates a strategy on historical data. <Term>Look-ahead bias</Term> is any use, at a simulated decision time, of information that wasn't available until later. It is easy to commit by accident:
+
+- **Period date instead of release date.** Apple's fiscal 2024 ended in late September 2024, but its annual figures weren't public until weeks later. A backtest that uses fiscal 2024 revenue at the period end trades on numbers nobody had.
+- **Same-bar execution.** Choosing trades with today's closing price and filling them at that same close assumes you could act on a price in the instant it formed.
+- **Today's lists.** Using today's index membership, today's sector labels or today's list of listed companies to define a universe twenty years ago.
+- **Revised data.** Economic statistics such as GDP are revised for years; the first estimate is what traders saw.
+
+The rule: every value needs two timestamps, the period it describes and the moment it became known, and a backtest may only read values whose second timestamp is before the decision.
+
+## Survivorship bias
+
+<Term>Survivorship bias</Term> is look-ahead bias about existence. If your universe is "companies listed today", you have silently excluded every company that went bankrupt, was taken private or was acquired along the way, and the excluded ones are not random.
+
+Suppose, as an illustration, that ten years ago a universe held 100 stocks. Eighty are still listed and returned 8% a year each; twenty were delisted after losing 60% of their value on average. A backtest on today's survivors reports 8% a year. An equal-weighted portfolio of the stocks that actually existed at the start grew to $$0.8 \times 1.08^{10} + 0.2 \times 0.4$$ times its starting value, an annual return of <Calc expr="(0.8 * 1.08^10 + 0.2 * 0.4)^(1/10) - 1" fmt="pct" digits={1} />. The bias is about two percentage points a year, from a data choice nobody wrote down. Fund databases have the same problem: funds that close stop reporting, so the funds left in the database look better than the ones investors actually owned.
+
+## Point-in-time data and restatements
+
+Companies revise what they reported. A <Term>restatement</Term> corrects an error, applies a new accounting rule to earlier years, or recasts history for a stock split or a change in segments. Even without one, every annual report repeats earlier years as comparatives, so the same fiscal year appears in several filings. <Term>Point-in-time data</Term> keeps every version with the date it became public, so you can ask what was known on any past date.
+
+<Figure caption="Apple's fiscal 2024 is reported three times: as the current year, then twice as a comparative. A backtest may use only the latest version filed before its own date." alt="Diagram. A box for fiscal 2024, the period, ends at the year end on a time axis. Three later filings sit on the axis: the FY2024 10-K, with fiscal 2024 as first reported; the FY2025 10-K, with fiscal 2024 again as a comparative; and the FY2026 10-K, which reports fiscal 2024 a third time and is the source this course uses. Four backtest dates are marked: A, after the year end but before the first filing, may use nothing for fiscal 2024 yet; B, between the first and second filings, may use the value as first reported; C, between the second and third, the value in the FY2025 10-K; D, after the third, the value in the FY2026 10-K.">
+  <SameYearThreeFilings />
+</Figure>
+
+<WorkedExample title="Which Apple figure may a backtest use?">
+
+**The facts.** Fiscal 2024 ran from <ApplePeriod p="FY2024" />. Its income statement and cash flows appear in three 10-Ks (balance sheets show two years, so its year-end balances appear in two): <Verify note="Filing dates of Apple's 10-Ks: FY2024 on 2024-11-01 (EDGAR company facts), FY2025 on 2025-10-31 and FY2026 on 2026-11-03 (apple.json sources)">the FY2024 10-K, filed November 1, 2024; the FY2025 10-K, filed October 31, 2025; and the FY2026 10-K, filed November 3, 2026</Verify>.
+
+**Step 1: what this course stores.** This course takes each year from the latest 10-K that reports it, so its fiscal 2024 revenue, <Apple k="revenue.FY2024" />, comes from the FY2026 10-K (hover to see). That is right for describing Apple today. A backtest dated in 2025 must instead read whichever 10-K was the latest on its date; for revenue the answer happens to be the same, but the rule can't depend on luck.
+
+**Step 2: a backtest dated mid-October 2024.** The year is over, but no fiscal 2024 annual figure is public. The latest annual revenue the strategy may use is fiscal 2023's, as reported in the FY2023 10-K.
+
+**Step 3: a backtest dated December 2024.** It may use fiscal 2024 as first reported in the FY2024 10-K. For revenue, the three filings agree. Not every line does: <Verify note="EDGAR company facts for IncomeTaxesPaidNet, period 2023-10-01 to 2024-09-28: reported to the million in the 10-Ks filed 2024-11-01 and 2025-10-31, and rounded to the nearest hundred million dollars in the 10-K filed 2026-11-03">fiscal 2024's income taxes paid were given to the nearest million in the first two filings and rounded to the nearest hundred million in the FY2026 10-K</Verify>, which is why this course shows <Apple k="taxesPaid.FY2024" />. A database that overwrote old values would record a change in a number that never changed.
+
+**Step 4: bigger revisions.** Apple's history has larger ones. <Verify note="Apple's 7-for-1 stock split (June 2014) and 4-for-1 split (August 2020); later 10-Ks restate per-share data and share counts for earlier years; check Apple's 10-Ks for fiscal 2014 and 2020">After its seven-for-one split in 2014 and its four-for-one split in 2020, later 10-Ks restated earlier years' per-share figures and share counts</Verify>, and <Verify note="Apple retrospectively adopted amended revenue-recognition guidance (ASU 2009-13 and 2009-14) in early fiscal 2010, restating fiscal 2008 and 2009 results; check the FY2010 10-K">in fiscal 2010 it adopted new revenue-recognition rules retroactively, raising the revenue and profit it had reported for the two previous years</Verify>. A backtest that used the restated figures for decisions in 2009 would have known something that became public only in 2010.
+
+**Step 5: one more trap in the source.** In EDGAR's company facts, each value carries a fiscal-year field, and <Verify note="In data.sec.gov companyfacts JSON, the 'fy' and 'fp' fields describe the filing that reported the value, not the period the value covers; check Apple's RevenueFromContractWithCustomerExcludingAssessedTax entries">that field belongs to the filing, not to the period: fiscal 2024 revenue appears tagged as fiscal 2025 and fiscal 2026 in the later reports</Verify>. Filter on the period's end date instead.
+
+</WorkedExample>
+
+The storage rule follows. Never overwrite a reported value. Store one row per company, concept, period and filing, with the filing's acceptance time, and answer every historical query "as of" a date:
+
+```sql
+-- What was known about each period on :as_of
+SELECT DISTINCT ON (concept, period_end)
+       concept, period_end, value, accession, accepted_at
+FROM facts
+WHERE company = 'AAPL' AND accepted_at <= :as_of
+ORDER BY concept, period_end, accepted_at DESC;
+```
+
+Then assume you trade no earlier than the session after acceptance: a filing accepted after the close can't be acted on at that close.
+
+<EngineersLens title="Bitemporal data, and checking out the right commit">
+
+Database engineers call this a bitemporal table: each row has a valid time (the period it describes) and a transaction time (when the system learned it). A backtest is a replay, and it must read the database as it stood at each decision, as if checking out the commit from that date. Look-ahead bias is reading from HEAD.
+
+The analogy breaks in two places. Survivorship bias is a repository whose deleted files were purged from history, so no checkout can recover them: you have to keep delisted companies deliberately. And adjusting prices for splits is a rewrite of history, like a rebase: right for computing returns, wrong for replaying what a trader saw on the screen. Keep both versions.
+
+</EngineersLens>
+
+## Low signal-to-noise
+
+Suppose a strategy has a real edge. How long before the data shows it? The <Term>Sharpe ratio</Term> is a <Term>signal-to-noise ratio</Term>: mean excess return over its volatility. For returns it is small, and that sets the sample size.
+
+<Derivation title="The t-statistic of a Sharpe ratio grows with the square root of time">
+
+Let monthly excess returns $$r_1, \dots, r_T$$ be independent with mean $$\mu$$ and standard deviation $$\sigma$$, so the monthly Sharpe ratio is $$S_m = \mu / \sigma$$. The t-statistic for "the mean is above zero" is the sample mean over its standard error:
+
+$$
+t = \frac{\bar r}{\hat\sigma / \sqrt{T}} \approx \frac{\mu}{\sigma}\sqrt{T} = S_m \sqrt{T}
+$$
+
+using $$\bar r \approx \mu$$ and $$\hat\sigma \approx \sigma$$. With $$n$$ years of data, $$T = 12n$$, and the annual Sharpe ratio is $$S = \sqrt{12}\, S_m$$, so
+
+$$
+t \approx \frac{S}{\sqrt{12}} \sqrt{12\,n} = S \sqrt{n}
+$$
+
+To reach $$t = 2$$, about two standard errors, you need
+
+$$
+n = \frac{4}{S^2} \text{ years}
+$$
+
+Sampling more often doesn't help: with daily data $$T = 252\,n$$ but $$S_d = S/\sqrt{252}$$, and the product is the same $$S\sqrt{n}$$.
+
+</Derivation>
+
+A true annual Sharpe ratio of 0.5, which would be excellent, takes <Calc expr="4 / 0.5^2" fmt="num" digits={0} /> years to distinguish from zero; a ratio of 0.2 takes <Calc expr="4 / 0.2^2" fmt="num" digits={0} />. Each month, a Sharpe-0.5 strategy's expected return is only <Calc expr="0.5 / sqrt(12)" fmt="num" digits={2} /> standard deviations: most of what you see in any month is noise. [Risk-adjusted performance](/learn/risk-return/risk-adjusted-performance) derives the standard error more carefully and reaches the same rule.
+
+## Non-stationarity
+
+Sixteen years would be fine if the world held still for sixteen years. It doesn't. Financial data shows <Term>non-stationarity</Term>: means, volatilities and correlations change as inflation regimes, interest rates, regulation and market structure change, and crises arrive that have no precedent in the sample. <Verify note="McLean and Pontiff (2016), 'Does Academic Research Destroy Stock Return Predictability?', Journal of Finance: anomaly returns are lower out of sample and after publication">Research on published return patterns has found that they weaken after publication</Verify>, which is what you'd expect when investors read the papers and trade on them.
+
+This is the central tension of the module. Detecting a modest edge needs decades of data, but the process that generates the data changes on a shorter timescale, partly because other people are hunting the same edges. More history isn't always better evidence; some of it describes a market that no longer exists.
+
+## Multiple testing and overfitting
+
+The last trap is in the researcher, not the data. Try enough strategies on the same history and one will look brilliant by luck. That is <Term>multiple testing</Term>, and tuning parameters (lookback windows, thresholds, which stocks to exclude) counts, since every setting is another try. The model that wins has <Term id="overfitting">overfit</Term> the noise of one sample.
+
+<Derivation title="How good the best of N useless strategies looks">
+
+Take $$N$$ independent strategies with no edge, each tested on $$n$$ years. From the previous derivation, each estimated annual Sharpe ratio is approximately $$\hat S_i = Z_i / \sqrt{n}$$ with $$Z_i$$ independent standard normals. The best is $$\max_i Z_i / \sqrt{n}$$, so we need the size of the largest of $$N$$ standard normals, $$M_N$$.
+
+Its distribution is $$P(M_N \le x) = \Phi(x)^N$$. The maximum sits near the $$x$$ at which you expect about one of the $$N$$ draws to land above it:
+
+$$
+N\,\bigl(1 - \Phi(x)\bigr) \approx 1
+$$
+
+For large $$x$$ the normal tail is $$1 - \Phi(x) \approx \dfrac{e^{-x^2/2}}{x\sqrt{2\pi}}$$. Substituting and taking logs:
+
+$$
+\frac{x^2}{2} \approx \ln N - \ln\!\bigl(x\sqrt{2\pi}\bigr)
+$$
+
+The second term grows far more slowly than the first, so to leading order $$x \approx \sqrt{2\ln N}$$, and the best useless strategy shows
+
+$$
+\hat S_{\max} \approx \sqrt{\frac{2 \ln N}{n}}
+$$
+
+The leading-order term runs high for moderate $$N$$. A simulation gives an expected maximum of about 1.54, 2.51 and 3.24 for $$N$$ = 10, 100 and 1,000, against $$\sqrt{2\ln N}$$ of 2.15, 3.03 and 3.72.
+
+</Derivation>
+
+Test 1,000 ideas on ten years of data and the best will show a Sharpe ratio of about <Calc expr="3.24 / sqrt(10)" fmt="num" digits={1} /> with no edge at all. The growth in $$N$$ is slow, like $$\sqrt{\ln N}$$, which is exactly why it is easy to ignore: the hundredth idea barely raises the bar, but nobody counts the hundred.
+
+<FunctionChart
+  alt="Line chart of the expected best annual Sharpe ratio among N strategies with no edge, against years of data from 2 to 30, for N of 10, 100 and 1,000. With 5 years of data the best of 1,000 shows about 1.45, the best of 100 about 1.12 and the best of 10 about 0.69. With 20 years they show about 0.72, 0.56 and 0.34."
+  caption="The best of many useless strategies looks good, and only a long sample shrinks it. Expected best Sharpe ratio is the simulated expected maximum of N standard normals divided by the square root of the years tested."
+  x={{ name: "n", min: 2, max: 30, label: "Years of data", fmt: "num", digits: 0 }}
+  y={{ label: "Expected best Sharpe ratio", fmt: "num", digits: 2 }}
+  fns={[
+    { expr: "3.24 / sqrt(n)", label: "Best of 1,000" },
+    { expr: "2.51 / sqrt(n)", label: "Best of 100" },
+    { expr: "1.54 / sqrt(n)", label: "Best of 10" },
+  ]}
+/>
+
+The defenses are bookkeeping and humility. Record every test you run, not only the winner. Judge the winner against the best you'd expect from that many tries; <Verify note="Bailey and López de Prado (2014), 'The Deflated Sharpe Ratio', Journal of Portfolio Management; Harvey, Liu and Zhu (2016), '... and the Cross-Section of Expected Returns', Review of Financial Studies, which argued for a t-statistic hurdle of about 3">researchers have proposed a "deflated" Sharpe ratio for this, and a t-statistic hurdle of about 3 rather than 2 for new factors</Verify>. Keep a final test period untouched until the end, and use it once: a holdout you check after every change has become training data.
+
+The module's lab, [Spot the leak](/learn/data-ai/lab), puts these traps in your hands. A notebook builds a synthetic market in which no honest strategy can beat cash, then hides three bugs in an analyst's backtest: look-ahead, restated figures used as if known at the time, and survivorship. Find them, fix them one at a time, and watch the Sharpe ratio fall.
+
+<KeyTakeaways>
+
+- Every value needs two timestamps: the period it describes and when it became public. A backtest may use only values public before each decision; anything else is look-ahead bias.
+- Universes built from today's survivors overstate past returns. Keep delisted companies and their final returns.
+- Store every reported version of every figure with its filing time and query "as of" a date; never overwrite. Apple's own 10-Ks restate earlier years.
+- A Sharpe ratio's t-statistic is about $$S\sqrt{n}$$, so a true Sharpe of 0.5 needs about 16 years to show, and the market changes faster than that.
+- The best of $$N$$ useless strategies shows a Sharpe ratio of about $$\sqrt{2\ln N / n}$$. Count your trials and judge winners against that bar.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "A backtest uses each day's closing price to rank stocks and fills its trades at that same closing price. What is wrong?",
+      options: [
+        { text: "It acts on a price in the instant it formed, which is look-ahead bias", correct: true, why: "The ranking needs the close, which isn't known until the close has happened. Trade at the next open or later, or rank on the previous close." },
+        { text: "Nothing: closing prices are public", why: "They are public once formed. The problem is using one to decide a trade at that same price." },
+        { text: "It is survivorship bias", why: "Survivorship bias is about which companies are in the universe. This is about when the strategy could know a value." },
+      ],
+    },
+    {
+      prompt: "A strategy's true annual Sharpe ratio is 0.3. About how many years of returns does a backtest need before its t-statistic reaches 2?",
+      options: [
+        { text: "About 44", correct: true, why: "The t-statistic is about S times the square root of n, so n = 4 / S² = 4 / 0.09, about 44 years." },
+        { text: "About 7", why: "That is 2 / 0.3, which forgets that t grows with the square root of n, not with n." },
+        { text: "About 1, with daily data", why: "Daily data gives more observations but a proportionally smaller Sharpe ratio per day; the product is unchanged." },
+      ],
+    },
+    {
+      prompt: "A researcher tries 200 parameter settings on 8 years of data and reports the best, with a Sharpe ratio of 1.2. What should you conclude?",
+      options: [
+        { text: "Little: the best of 200 settings with no edge would be expected to show a Sharpe ratio near 1", correct: true, why: "The expected maximum of 200 standard normals is about 2.75; divided by the square root of 8 that is about 0.97. A 1.2 is barely above what luck alone delivers." },
+        { text: "Strong evidence: 1.2 over 8 years is a t-statistic above 3", why: "That would be true for a single test. After 200 tries the bar is the best of 200, not zero." },
+        { text: "Nothing at all: backtests are never evidence", why: "A backtest is evidence when you account for the number of tries and the data's timing. Here the count of tries swamps it." },
+      ],
+    },
+  ]}
+/>

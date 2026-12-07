@@ -1,0 +1,113 @@
+---
+id: where-whitesail-fits
+title: Where WhiteSail fits
+description: How White Sail Labs, which publishes this course, describes its work, mapped onto the module's largely solved, partly solved and open problems, and where research automation stops and a person's decision begins.
+estimatedMinutes: 9
+order: 8
+---
+
+You have now seen what AI does reliably in investing, what it does under supervision, and what it can't do. If you were building research tools for investors, which of those problems would you take on, and what would you decline to promise? This lesson answers that question for White Sail Labs (WhiteSail for short), the company that publishes this course, using only what the company says about itself, so you can test its description against the module.
+
+## What the company says it does
+
+The company's [website](/) describes White Sail Labs as "an independent market research lab." In its words: "Our applied AI engineers and domain experts build research agents that follow every company, market, and trend you care about, around the clock." The headline is "Human decisions. Better informed."
+
+The site lists four capabilities, each in one line:
+
+- **In depth:** "Integrate signals once reserved for quant hedge funds."
+- **At scale:** "Research every company and market you care about. No more shortlists."
+- **All the time:** "Research agents work your questions 24/7."
+- **Your judgment:** "Manage your own layers. Apply your own judgment."
+
+It describes two teams: applied AI engineers, and market analysts, "domain experts who frame the problem, define the solution you need, and steer the agents to make it happen." The research is "for decision-makers who act on research": investors, CEOs and strategists. The company's focus, as set out for this course, is narrower: AI for capital-allocation decisions in <Term>mid-market</Term> investment firms. The home page illustrates the idea with a chart labeled illustrative: a surprise at one supplier traced through to the companies downstream of it.
+
+## Mapping it onto the module
+
+| What the site says | Where it sits in this module | What it inherits |
+| --- | --- | --- |
+| Agents that "follow every company, market, and trend … around the clock" | Largely solved: reading, retrieving, summarizing and monitoring ([Lesson 5](/learn/data-ai/largely-solved)) | Provenance and timestamps for every claim; grounding with citations |
+| "Research every company … No more shortlists" | Largely solved tasks, run at scale | Thin and lagged data on small and private companies ([Lesson 1](/learn/data-ai/data-landscape)); evaluation across many companies ([Lesson 4](/learn/data-ai/company-landscape)) |
+| "Integrate signals once reserved for quant hedge funds" | The data landscape and its traps, feeding analysis that is partly solved | Alternative data's proxies, point-in-time correctness, and the multiple-testing bar ([Lesson 2](/learn/data-ai/data-traps)) |
+| Analysts who "frame the problem … and steer the agents" | Partly solved: people verify ([Lesson 6](/learn/data-ai/partly-solved)) | The verification checklist; errors that compound along long chains |
+| "Apply your own judgment"; "Human decisions. Better informed." | Open: forecasting and judgment stay with people ([Lesson 7](/learn/data-ai/open-problems)) | Calibration, accountability, and information barriers around confidential data |
+
+<Figure caption="The module's map from Lesson 5, again. Research agents, as the site describes them, work in the first column and feed the second; the third stays with people." alt="Diagram. Three columns. Largely solved: extraction from documents, summaries, search with citations, screening, KYC and fraud, and execution algorithms; people spot-check. Partly solved: financial models, memo drafts, due-diligence review and comps selection; people verify. Open: return forecasting, calibrated uncertainty, long-horizon reasoning, and judgment and accountability; people decide. An arrow along the bottom runs from answers that can be checked today to ground truth that arrives years later, if ever.">
+  <SolvedSpectrum />
+</Figure>
+
+Read down the table and across the map, and the division of labor is the module's key idea. The agents work in the first column, reading and retrieving at a breadth and frequency people can't match, and assemble analysis for the second, where people check it. The site makes no claim to predict returns or to make decisions for its clients; its words put decisions with the client. Lesson 7 gives the reasons this is a sensible boundary: forecasting is adversarial, non-stationary and noisy, and judgment carries accountability that a model can't hold.
+
+The first column is not free of hard problems. Following every company continuously means handling streams of documents with correct timestamps, resolving which company each one is about, keeping every version of every fact, and grounding each summary in its sources. Breadth raises the cost of a bad alert: an agent that flags too much gets ignored. And signals that "integrate" alternative data carry every trap of Lesson 2. These are engineering problems, and they are the ones this module has taught you to see.
+
+The home page's ripple illustration splits the same way. Knowing which companies supply and buy from which, from filings, earnings calls and news, and noticing when a surprise at one reaches the others, is reading and linking: largely solved for each document, demanding at scale because every entity must be resolved and every link dated. Estimating what the surprise means for each company's revenue is analysis, partly solved and in need of checks. Deciding whether to act on it is judgment.
+
+<EngineersLens title="Research agents as an observability stack">
+
+Monitoring every company is like monitoring every service in a large system. Coverage and freshness scale with compute: adding a company is like adding a service to the dashboards. What doesn't scale is the quality of the alerts and the decision about what to do when one fires, which is why on-call engineers exist.
+
+The analogy breaks at ground truth. A service is either down or it isn't, so you can measure an alert's precision within minutes. Whether a supplier's warning mattered for a downstream company may be clear only after two quarters, if ever. Measuring the agents is itself one of the open problems of Lesson 7, and the place where engineering judgment is most needed.
+
+</EngineersLens>
+
+<WorkedExample title="A mid-market firm's capital-allocation question">
+
+**The decision.** A mid-market private equity firm owns a regional industrial-services company. All numbers here are hypothetical. The fund has 60 million dollars left to invest and two uses for it: an add-on acquisition (a smaller company bought to combine with the one the fund owns), or the equity for a new platform deal, a new company to build on. For the add-on, three targets are possible.
+
+**Where research automation helps.**
+
+- **Map the market.** List every company in the niche and region, not the handful the team already knows, with what can be found about each: size estimates, ownership, hiring, customers, recent news.
+- **Follow it continuously.** Watch the targets, their customers and suppliers, and the public companies in the sector for news, filings and earnings calls, and flag what changes.
+- **Assemble evidence.** Pull the public peers' multiples and recent deal announcements, with sources and dates.
+- **Read the data room.** Once a target opens one, read every document, tabulate contracts and customer concentration, and draft diligence questions.
+
+**Where it helps, with checks.** A first-pass model of the combined company and a draft memo, verified with the checklist from Lesson 6.
+
+**Where a person decides.** Suppose the preferred target earns 6 million dollars of EBITDA. At 7 times, the price is <Calc expr="7 * 6" fmt="num" digits={0} /> million dollars; at 9 times, <Calc expr="9 * 6" fmt="num" digits={0} /> million, which would leave <Calc expr="60 - 9 * 6" fmt="num" digits={0} /> million of the fund's remaining capital for anything else. Research can show what comparable companies sold for. It can't decide whether this owner will accept 7 times, whether the synergies justify 9, whether management can integrate the business, or whether the fund should keep its capital for a new platform instead. Those are forecasts and judgments, and the <Term>investment committee</Term>, not the agents, is accountable for them.
+
+</WorkedExample>
+
+## What to take from this
+
+The most credible claim an AI research product can make is a bounded one: do the reading and retrieving that people can't do at scale, assemble analysis people can check, and leave forecasting and decisions with the people accountable for them. That is how White Sail Labs describes its work. It is also a useful test for any vendor in [Lesson 4](/learn/data-ai/company-landscape)'s landscape: ask which column of the module's map each claim sits in, and be most skeptical of claims in the last one.
+
+Three questions turn that test into practice. For each claim a tool makes, what evidence can a person check, and how quickly? For each number, where did it come from, and when was it public? And for each recommendation, who is accountable if it is wrong? A product that answers the first two with citations and timestamps, and the third with "you are", has drawn the line where this module draws it.
+
+If you are taking this course as a WhiteSail candidate, the trade-offs in this module, what to automate, what to verify and what to leave to people, are worth having your own view on. They are the everyday design questions of building research tools for investors.
+
+<KeyTakeaways>
+
+- White Sail Labs describes itself as an independent market research lab whose engineers and domain experts build research agents that follow companies, markets and trends around the clock, for investors, CEOs and strategists.
+- Its stated work sits mostly in the largely solved column (reading, retrieving, monitoring at scale) and feeds partly solved analysis that people verify.
+- It makes no claim to forecast returns or make decisions; its own words, "Apply your own judgment", leave those with people, which matches the open problems of Lesson 7.
+- Breadth and continuity bring their own engineering problems: timestamps, provenance, entity resolution, alert quality and evaluation.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "Which part of a capital-allocation decision should stay with the person, according to this module?",
+      options: [
+        { text: "Deciding what to pay and whether to invest, given forecasts that can't be verified for years", correct: true, why: "Forecasting and judgment are open problems: adversarial, noisy and without quick ground truth. Accountability for them rests with the people who decide." },
+        { text: "Listing every company in a niche", why: "Building a complete list from many sources is reading and retrieving at scale, which research agents do well." },
+        { text: "Extracting contract terms from a data room", why: "Extraction is largely solved, with checks. It informs the decision rather than making it." },
+      ],
+    },
+    {
+      prompt: "A research agent follows 5,000 companies continuously. Which problem grows hardest as coverage grows?",
+      options: [
+        { text: "Keeping alerts precise enough that people act on them, and measuring whether they mattered", correct: true, why: "Coverage scales with compute; attention doesn't. Precision is hard to measure because the value of an alert may be clear only quarters later." },
+        { text: "Reading each document", why: "Reading is the largely solved part. It is the cheapest thing to scale." },
+        { text: "Storing the documents", why: "Storage is a minor cost. Deciding what deserves a person's attention is the hard part." },
+      ],
+    },
+    {
+      prompt: "A research agent integrates a web-traffic signal into its weekly view of a company. Which lesson's traps apply most directly?",
+      options: [
+        { text: "Alternative data and point-in-time traps: what the proxy can see, when each value was known, and how many signals were tried", correct: true, why: "Integrating signals inherits Lesson 1's proxy problems and Lesson 2's timing and multiple-testing problems, however good the agent's reading is." },
+        { text: "None: a signal from the web is a direct measure of the company's sales", why: "Web traffic is a proxy for interest, not a measure of sales. Bots, measurement changes and app traffic all break the link." },
+        { text: "Only hallucination, since the agent might invent the traffic figures", why: "Hallucination is a risk, but even exact traffic figures carry the proxy and timing problems." },
+      ],
+    },
+  ]}
+/>

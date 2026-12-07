@@ -1,0 +1,141 @@
+---
+id: largely-solved
+title: What AI has largely solved
+description: Where AI already works in finance (document extraction, summarization, search over filings with retrieval-augmented generation, screening, KYC and fraud detection, execution algorithms), why these tasks are tractable, and what to trust when an AI tool reads Apple's 10-K.
+estimatedMinutes: 11
+order: 5
+---
+
+An associate has to pull five years of segment revenue for forty companies by tomorrow morning. A few years ago that meant a night of copying numbers out of PDFs. Today an AI tool does it in minutes and hands back a tidy table. Which cells can she paste straight into the model, and which must she check?
+
+This lesson and the next two sort AI's uses in finance into three groups: largely solved, partly solved and open. Here are the largely solved ones, why they are tractable, how the most important technique works, and a worked example of what an AI tool reading Apple's 10-K should and shouldn't be trusted with.
+
+<Figure caption="The module's map. Tasks on the left have answers that can be checked today; on the right, ground truth arrives years later, if ever. Responsibility shifts to people from left to right." alt="Diagram. Three columns. Largely solved: extraction from documents, summaries, search with citations, screening, KYC and fraud, and execution algorithms; people spot-check. Partly solved: financial models, memo drafts, due-diligence review and comps selection; people verify. Open: return forecasting, calibrated uncertainty, long-horizon reasoning, and judgment and accountability; people decide. An arrow along the bottom runs from answers that can be checked today to ground truth that arrives years later, if ever.">
+  <SolvedSpectrum />
+</Figure>
+
+## What makes a task largely solved
+
+The tasks in this lesson share three properties. The answer is in the input or can be checked against it: a number is in the filing or it isn't. Feedback is plentiful and fast: there are millions of labeled documents and transactions, and a wrong extraction is caught by the next person who uses it. And errors are detectable and usually cheap, because a check exists. Return forecasting, in Lesson 7, has none of these properties. "Largely" matters too: every task here still fails at the edges, and the skill is knowing where.
+
+## Document extraction
+
+Turning documents into structured data is the base of everything else. For US public companies, much of it is already done: the statements and notes are tagged in <Term id="xbrl">XBRL</Term>, so extracting net sales is a lookup by concept and period ([Lesson 1](/learn/data-ai/data-landscape)). The hard cases are everything else: private companies' accounts, a seller's management presentation, a scanned contract, an older or non-US filing. These come as PDFs, and the difficulty is the tables: headers that span columns, numbers in parentheses meaning negatives, footnote markers stuck to figures, and a units line ("in millions, except per-share amounts") printed once at the top.
+
+Current vision and language models read layout and tables well, far better than the rule-based parsers they replaced. Their errors cluster in predictable places: units, signs, which column belongs to which year, and totals that were read from the wrong row. Each has a cheap check, which is why extraction counts as largely solved: totals must equal the sum of their parts, the balance sheet must balance, this year's comparative column must match last year's filing unless a restatement explains the difference, and every figure should be within an order of magnitude of the one before it. Run the checks in code, on every extraction, and send only the failures to a person.
+
+## Summarization
+
+Language models summarize earnings calls, filings and news reliably enough that summaries have become a standard first read. The risk is not usually invention but omission and emphasis: what the summary leaves out, and which caveat it softens. Two habits keep summaries honest: ask for the summary with a citation for each claim, and for recurring documents ask for the difference from the last one (what changed in this quarter's risk factors) rather than a summary from scratch.
+
+## Search with citations: retrieval-augmented generation
+
+The most important technique in this lesson is <Term>retrieval-augmented generation</Term> (RAG): instead of asking a model what it remembers, retrieve the relevant passages from a trusted collection and have the model answer from those, citing them.
+
+It works in two stages. Ahead of time, documents are split into passages of a few paragraphs, and each passage is turned into an <Term>embedding</Term>: a vector of numbers such that passages with similar meanings have nearby vectors. The vectors, with pointers back to their source, go into an index. At question time, the question is embedded the same way and the index returns the $$k$$ passages whose vectors are most similar, usually by cosine similarity:
+
+$$
+\operatorname{sim}(q, d) = \frac{q \cdot d}{\lVert q \rVert \, \lVert d \rVert}
+$$
+
+The model then receives the question and those passages, with instructions to answer only from them and to cite the passage behind each claim. Systems usually add keyword search alongside, because exact strings such as a ticker, a note number or a figure match poorly by meaning alone.
+
+<Figure caption="Retrieval-augmented generation. Documents are split, embedded and indexed once; each question retrieves the nearest passages, and the model answers from them with citations that a person can check." alt="Diagram. Top row, indexing done ahead of time: documents such as 10-Ks, calls and news are split into passages, each passage is embedded as a vector, and the vectors and their sources go into a vector index. Bottom row, answering for each question: a question in plain English; retrieve the top k nearest passages, with a dashed arrow from the index labeled search by similarity; a language model answers from them; the result is a cited answer, where each source should be checked. A note says grounding means the answer may use only what was retrieved, and says where each claim came from.">
+  <RagPipeline />
+</Figure>
+
+Grounding matters for three reasons. A model's memory is frozen at its <Term>training cutoff</Term>, so it can't know last week's 10-Q, but a retrieval index can. Memory is unreliable for exact figures: a model can produce a revenue number that is close to right and wrong, a <Term>hallucination</Term>, while a retrieved passage holds the exact figure. And citations turn every claim into one you can check. RAG fails in recognizable ways: the retriever misses the right passage, or finds the right passage from the wrong year (this year's and last year's 10-K read almost identically); splitting a document separates a table from its header and units; or the model cites a passage that doesn't support its claim. Each is detectable by reading the citation.
+
+<EngineersLens title="A citation is a pointer you can dereference">
+
+An answer without a source is a value you can only check by recomputing it. An answer with a citation is a value plus a pointer into the source document, and checking it is a lookup: follow the pointer and compare. That changes the economics of review, which is why grounded search is solved enough to rely on.
+
+The analogy breaks because a valid pointer is not a correct value. A citation can point to the right page while the answer misreads the number on it, or to a passage that is merely about the same topic. You still have to dereference and compare, and at scale you check a random sample rather than every claim.
+
+</EngineersLens>
+
+## Screening
+
+A screen filters a universe by criteria: US software companies with revenue growth above 20% and positive free cash flow. Language models translate such requests into queries over structured data well, which makes screening fast and accessible. The remaining difficulty is definitions: growth over which period, reported or adjusted, which companies count as software. Read the query the tool generated, not only its results. A screen that silently drops companies with missing data, or uses today's sector labels for a historical screen, has the survivorship and look-ahead problems of [Lesson 2](/learn/data-ai/data-traps) built in.
+
+## KYC and fraud detection
+
+Financial firms must verify who their clients are and watch for financial crime. <Term id="know-your-customer">Know-your-customer</Term> (KYC) checks match identity documents, screen names against sanctions lists and news about financial crime, and monitor transactions for patterns associated with money laundering. Fraud detection scores each card payment or transfer in milliseconds. <Verify note="Machine-learning fraud scoring of card transactions in production at banks and card networks since the 1990s (for example neural-network fraud scoring); check a history of card fraud detection">Banks and card networks have used machine-learning models to score card transactions since the 1990s.</Verify>
+
+These are largely solved because they have what return forecasting lacks: millions of labeled examples (chargebacks confirm fraud), feedback within days, and patterns that change slowly enough to retrain against. They remain adversarial, since fraudsters adapt, and the hard trade-off is false positives: each blocked legitimate payment or wrongly flagged client has a cost.
+
+## Execution algorithms
+
+An <Term>execution algorithm</Term> splits a large order into many small ones and schedules and routes them to keep trading costs low, measured against a benchmark such as the day's volume-weighted average price. The objective is measurable, every child order produces feedback within seconds, and horizons are short, so the problem suits optimization and learning. <Verify note="Share of institutional equity orders executed by algorithms; check a market-structure survey or regulator report before citing a figure">Much of institutional order flow is now executed this way.</Verify> The remaining edge is adversarial: other algorithms try to detect a large order from its footprints, so execution algorithms randomize and hide.
+
+<WorkedExample title="An AI tool reads Apple's 10-K: what to trust">
+
+**The request.** "Give me Apple's net sales by geographic segment for the last three fiscal years." A capable tool returns this table. Check it against the course's figures, which come from Apple's XBRL data.
+
+<StatementTable
+  caption="Apple's net sales by geographic segment, with a check that the segments add up"
+  periods={["FY2026", "FY2025", "FY2024"]}
+  rows={[
+    { label: "Americas", k: "revenue.americas" },
+    { label: "Europe", k: "revenue.europe" },
+    { label: "Greater China", k: "revenue.greaterChina" },
+    { label: "Japan", k: "revenue.japan" },
+    { label: "Rest of Asia Pacific", k: "revenue.restOfAsiaPacific" },
+    { label: "Sum of segments", expr: "revenue.americas.{p} + revenue.europe.{p} + revenue.greaterChina.{p} + revenue.japan.{p} + revenue.restOfAsiaPacific.{p}", bold: true },
+    { label: "Total net sales", k: "revenue", bold: true },
+    { label: "Difference", expr: "revenue.americas.{p} + revenue.europe.{p} + revenue.greaterChina.{p} + revenue.japan.{p} + revenue.restOfAsiaPacific.{p} - revenue.{p}" },
+  ]}
+/>
+
+**Trust, with an invariant.** The five segments must add up to total net sales, and they do: the difference row is zero in every year. A tool's table that fails this check has mixed years or breakdowns; a common slip is adding the separate United States country figure, <Apple k="revenue.unitedStates.FY2026" />, which is part of the Americas segment, as if it were a segment.
+
+**Trust, with a cross-check.** Diluted earnings per share should equal net income over diluted weighted-average shares: <Apple k="netIncome.FY2026" /> divided by <Apple k="shares.weightedDiluted.FY2026" fmt="shares-b" /> shares is <Calc expr="netIncome.FY2026 / shares.weightedDiluted.FY2026" fmt="usd-ps" />, matching the reported <Apple k="eps.diluted.FY2026" />.
+
+**Check the period.** Ask for "Apple's 2026 revenue" and a tool may return fiscal 2026, which ran from <ApplePeriod p="FY2026" />. That isn't calendar 2026. Comparing it with a company whose fiscal year ends in December mixes periods that overlap by only nine months.
+
+**Check the units.** <Verify note="Apple's consolidated statements are presented in millions of dollars, with shares in thousands and per-share amounts in dollars; check the headers of the statements in the FY2026 10-K">Apple's statements are in millions of dollars, its share counts in thousands and its per-share amounts in dollars</Verify>, while XBRL stores whole dollars and shares. A tool that mixes them is off by a factor of a thousand or a million, which an order-of-magnitude glance catches.
+
+**Trust only with a citation.** "Why did Greater China sales change?" The answer should quote the 10-K's discussion of results. Any reason the filing doesn't give is the model's guess.
+
+**Don't delegate.** "Is Apple undervalued?" isn't an extraction. It needs forecasts and judgment, the subject of the next two lessons.
+
+</WorkedExample>
+
+<KeyTakeaways>
+
+- A task is largely solved when the answer is in the input or checkable against it, feedback is fast and plentiful, and errors are cheap to detect.
+- Extraction from XBRL is a lookup; from PDFs it is reliable except at units, signs, column alignment and totals, each of which has a cheap check.
+- Retrieval-augmented generation answers from retrieved passages, not memory, and cites them. Citations make answers checkable, but you still have to check them.
+- KYC, fraud detection and execution algorithms work because they have abundant labels and quick feedback, yet they stay adversarial.
+- When an AI tool reads a 10-K, check invariants (segments sum to the total), cross-checks (EPS), periods (fiscal or calendar) and units.
+
+</KeyTakeaways>
+
+<ConceptCheck
+  questions={[
+    {
+      prompt: "Why does retrieval-augmented generation reduce wrong figures compared with asking a model directly?",
+      options: [
+        { text: "The answer is taken from retrieved source text, which can be current and exact, and each claim carries a citation to check", correct: true, why: "Memory is frozen at the training cutoff and imprecise for numbers. Retrieval supplies the filing itself, and citations make errors visible." },
+        { text: "Retrieval makes the model larger, so it remembers more figures", why: "Retrieval doesn't change the model. It changes what the model reads before answering." },
+        { text: "It guarantees the answer is correct", why: "Retrievers miss passages and models misread them. RAG makes errors rarer and checkable, not impossible." },
+      ],
+    },
+    {
+      prompt: "An AI tool's table of Apple's geographic segment sales adds up to more than total net sales. What is the most likely explanation?",
+      options: [
+        { text: "The extraction is wrong: it mixed periods or added a figure from another breakdown, such as a country disclosure", correct: true, why: "Apple's five geographic segments sum exactly to total net sales. A mismatch means the tool took a number from the wrong place." },
+        { text: "Apple's segments overlap, so they always add to more than the total", why: "Segments partition sales. Apple's segment operating income, not sales, is the figure that excludes some corporate costs." },
+        { text: "Rounding in the filing", why: "Rounding can cause a difference of a few million at most, not a visible gap in a table in billions." },
+      ],
+    },
+    {
+      prompt: "Why is card fraud detection largely solved while return forecasting is not?",
+      options: [
+        { text: "Fraud has millions of labeled examples and quick feedback; returns offer one noisy observation per period and change over time", correct: true, why: "Labels and feedback make a learning problem tractable. Returns have a low signal-to-noise ratio and shift as others trade on what is predictable." },
+        { text: "Fraudsters don't adapt to the models", why: "They do, constantly. The difference is that labels arrive fast enough to retrain." },
+        { text: "Fraud detection doesn't use machine learning", why: "It has used machine learning for decades. That's part of why it counts as solved." },
+      ],
+    },
+  ]}
+/>

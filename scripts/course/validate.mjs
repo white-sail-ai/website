@@ -3,9 +3,10 @@
 //
 // Errors (exit 1): malformed course, module, lesson, quiz or lab files; glossary problems; <Term>s
 // not in the glossary; figure keys and expressions naming data that doesn't exist; broken internal
-// links; the forbidden color. Warnings: lesson structure (each lesson should have an EngineersLens,
-// a WorkedExample, KeyTakeaways and a ConceptCheck), likely single-dollar math, likely hard-coded
-// figures, and module time budgets. Ends with words and minutes per lesson and module.
+// links; the forbidden color; file names that clash when case is ignored. Warnings: lesson
+// structure (each lesson should have an EngineersLens, a WorkedExample, KeyTakeaways and a
+// ConceptCheck), likely single-dollar math, likely hard-coded figures, and module time budgets.
+// Ends with words and minutes per lesson and module.
 //
 // It also compiles every lesson as the site does (MDX syntax, KaTeX), checks that every component a
 // lesson uses exists, and checks $$math$$ in quizzes, labs and concept checks.
@@ -383,11 +384,17 @@ for (const m of modules) {
   report.push({ m, rows });
 }
 
-// ----- The forbidden color -----
+// ----- The forbidden color, and names that clash when case is ignored -----
 
+// macOS and Windows ignore case in file names, so FiveInvestors.tsx beside fiveInvestors.ts makes
+// `import "./FiveInvestors"` load the .ts file there while Linux builds pass.
 function scan(dir) {
+  const seen = new Map();
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const f = path.join(dir, entry.name);
+    const key = entry.name.toLowerCase().replace(/\.(tsx?|jsx?|mjs|cjs)$/, "");
+    if (seen.has(key)) err(f, `clashes with ${seen.get(key)} on a case-insensitive file system; rename one`);
+    else seen.set(key, entry.name);
     if (entry.isDirectory()) {
       if (!["node_modules", ".next", "out", ".git"].includes(entry.name)) scan(f);
     } else if (/\.(tsx?|css|mdx?|json|ipynb|py|mjs|svg)$/.test(entry.name)) {

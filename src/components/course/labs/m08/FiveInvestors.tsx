@@ -22,7 +22,7 @@ import {
   toMarkdown,
   type Decision,
   type InvestorId,
-} from "./fiveInvestors";
+} from "./investors";
 
 // Module 8 lab: "Same company, five investors". The learner writes how five investor types would look
 // at one company (Apple unless they name another), each to the module's template, with Apple's key

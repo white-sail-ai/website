@@ -122,7 +122,7 @@
     {
       "id": "b-useful-life-cash",
       "kind": "what-if",
-      "prompt": "A company extends the estimated useful life of its equipment, which cuts this year's depreciation expense by $40. Its tax rate is 25%, and its tax depreciation follows its book depreciation. What happens to this year's operating cash flow?",
+      "prompt": "A company extends the estimated useful life of its equipment, which cuts this year's depreciation expense by $40. Its tax rate is 25%, and the depreciation it deducts on its tax return matches the depreciation in its financial statements. What happens to this year's operating cash flow?",
       "options": [
         {
           "id": "a",

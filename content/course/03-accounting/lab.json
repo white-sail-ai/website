@@ -17,13 +17,13 @@
   "notebook": {
     "file": "m03-apple-10k.ipynb",
     "title": "Extract key figures from Apple's 10-K data",
-    "description": "Load Apple's XBRL company facts from its 10-K filings and learn how each fact is tagged: concept, unit, period, form, fiscal year, filing date and accession number. Keep the annual values, deduplicate them (and see why the same number appears in several filings, sometimes changed), then build the income statement, balance sheet and cash flow summary for every fiscal year in the data. Check that assets equal liabilities plus equity, and compute margins, free cash flow and the cash Apple returns to shareholders against the free cash flow it generates. About 15 minutes.",
+    "description": "Load Apple's XBRL company facts from its 10-K filings and learn how each fact is tagged: concept, unit, period, form, fiscal year, filing date and accession number (the filing's unique ID). Keep the annual values, deduplicate them (and see why the same number appears in several filings, sometimes changed), then build the income statement, balance sheet and cash flow summary for every fiscal year in the data. Check that assets equal liabilities plus equity, and compute margins, free cash flow and the cash Apple returns to shareholders against the free cash flow it generates. About 15 minutes.",
     "data": ["aapl_companyfacts_subset.json", "apple_annual.csv"]
   },
   "reflection": [
     "The balance sheet is state; the income statement and the cash flow statement are diffs over a period. Which transaction in the lab changed net income without changing cash, and which changed cash without changing net income?",
     "The indirect cash flow statement is built from the non-cash accounts. Why does that make it tie to the change in cash only when every entry balances?",
-    "A backtest uses each year's earnings per share as reported today. What could go wrong, and how would the notebook's `as_of()` function fix it?",
+    "A backtest, a test of a trading rule on past data, uses each year's earnings per share as reported today. What could go wrong, and how would the notebook's `as_of()` function fix it?",
     "If you ran the notebook over thousands of companies, which check would you run on every filing, and what would your pipeline do when it fails?"
   ]
 }

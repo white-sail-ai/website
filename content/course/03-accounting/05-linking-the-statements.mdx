@@ -6,7 +6,7 @@ estimatedMinutes: 16
 order: 5
 ---
 
-A bank's credit analyst is reviewing a manufacturer's request for a loan to buy new equipment. The company's projections show net income falling next year while cash from operations rises. Is the model broken, or is that exactly what the statements should do?
+A credit analyst at a bank such as JPMorgan Chase or Wells Fargo is reviewing a manufacturer's request for a loan to buy new equipment. The company's projections show net income falling next year while cash from operations rises. Is the model broken, or is that exactly what the statements should do?
 
 You can only answer if you know how the three statements are wired together. This lesson gives you the wiring: every link between the income statement, the balance sheet and the cash flow statement; a derivation showing that the cash flow statement follows from the balance sheet identity; one purchase traced step by step through all three; and Apple's fiscal 2026 cash reconciled from its annual report.
 
@@ -18,7 +18,7 @@ Two of those statements describe a period and one describes a moment. That is th
 
 <EngineersLens title="Two snapshots and two change logs">
 
-Treat the balance sheet as a database snapshot taken at year end, and the other two statements as aggregated change logs between consecutive snapshots. The income statement logs the changes to one column, equity, that come from running the business. The cash flow statement logs every change to another column, cash, grouped by cause. Linking the statements is checking referential integrity: each log's total must equal the difference between the two snapshots for its column.
+Treat the balance sheet as a database snapshot taken at year end, and the other two statements as aggregated change logs between consecutive snapshots. The income statement logs the changes to one column, equity, that come from running the business. The cash flow statement logs every change to another column, cash, grouped by cause. Linking the statements is the reconciliation you would run after a data migration: each log's total must equal the difference between the two snapshots for its column.
 
 The analogy breaks in a useful place. A database log records every write; the cash flow statement records only writes that move cash. Equipment bought on credit, an acquisition paid for in shares and a currency translation all change balances without appearing in it. So when you rebuild a balance-sheet line from published flows you will often find a gap, and the notes to the statements are where the non-cash transactions that explain it are disclosed.
 
@@ -88,7 +88,7 @@ Now trace one transaction. Northwind Tools, a hypothetical manufacturer, buys a 
 
 - The supplier delivers on 30-day credit.
 - The machine is depreciated straight-line over three years to zero.
-- The tax rate is 25%, and tax depreciation matches book depreciation, so there are no deferred taxes.
+- The tax rate is 25%, and the depreciation Northwind deducts on its tax return equals the depreciation in its financial statements, so the tax it owes each year matches the tax expense it reports.
 - Northwind has plenty of other profit, so a smaller taxable income means a smaller tax bill.
 - To isolate the machine, the tables show only its effects; the revenue it helps produce, and everything else Northwind does, is held fixed.
 
@@ -167,7 +167,7 @@ Apple's statements are far larger, but they obey the same identities. Here is th
 
 **Step 2: compare with the balance sheet.** Cash and cash equivalents went from <Apple k="cash.FY2025" /> to <Apple k="cash.FY2026" />, a change of <Calc expr="cash.FY2026 - cash.FY2025" fmt="usd-m" />. The two agree to the million. Fiscal 2025 does too: <Calc expr="cfo.FY2025 + cfi.FY2025 + cff.FY2025" fmt="usd-m" /> from the three sections, against <Calc expr="cash.FY2025 - cash.FY2024" fmt="usd-m" /> on the balance sheet.
 
-**Step 3: know why it might not.** The tie is worth checking because it isn't guaranteed. <Verify note="ASU 2016-18 (ASC 230-10-45-4): the cash flow statement explains the change in cash, cash equivalents and restricted cash; check the heading of Apple's FY2026 cash flow statement and its restricted-cash disclosure">Under US GAAP the cash flow statement explains the change in cash, cash equivalents *and restricted cash* (cash held as collateral or in escrow, for example), while the balance-sheet cash line excludes restricted amounts and reports them elsewhere. A company whose restricted cash changes during the year shows a difference between the two, and a note reconciles it.</Verify> In this course's Apple data the two agree for both years, so restricted cash doesn't disturb the comparison here.
+**Step 3: know why it might not.** The tie is worth checking because it isn't guaranteed. <Verify note="ASU 2016-18 (ASC 230-10-45-4): the cash flow statement explains the change in cash, cash equivalents and restricted cash; check the heading of Apple's FY2026 cash flow statement and its restricted-cash disclosure">Under US GAAP the cash flow statement explains the change in cash, cash equivalents *and restricted cash* (cash pledged as collateral, or held by a third party until a deal completes, for example), while the balance-sheet cash line excludes restricted amounts and reports them elsewhere. A company whose restricted cash changes during the year shows a difference between the two, and a note reconciles it.</Verify> In this course's Apple data the two agree for both years, so restricted cash doesn't disturb the comparison here.
 
 </WorkedExample>
 
@@ -175,7 +175,7 @@ The other links can be tested the same way, and they are more instructive becaus
 
 <WorkedExample title="Testing three more links on Apple">
 
-**Net income to retained earnings.** Retained earnings went from <Apple k="retainedEarnings.FY2025" /> to <Apple k="retainedEarnings.FY2026" />, up <Calc expr="retainedEarnings.FY2026 - retainedEarnings.FY2025" fmt="usd-b" />. Net income was <Apple k="netIncome.FY2026" />; subtracting dividends paid (<Apple k="dividendsPaid.FY2026" />) and buybacks (<Apple k="buybacks.FY2026" />) predicts a rise of <Calc expr="netIncome.FY2026 - dividendsPaid.FY2026 - buybacks.FY2026" fmt="usd-b" />, off by <Calc expr="abs(retainedEarnings.FY2026 - retainedEarnings.FY2025 - (netIncome.FY2026 - dividendsPaid.FY2026 - buybacks.FY2026))" fmt="usd-b" />. The statement of shareholders' equity itemizes the difference. <Verify note="Check Apple's FY2026 statement of shareholders' equity: dividends declared vs paid, how repurchases are split between paid-in capital and retained earnings, and taxes withheld on net share settlement of employee awards">Dividends are recorded when declared rather than when paid, part of the cost of buybacks can be charged to paid-in capital instead of retained earnings, and taxes withheld when employee share awards vest also reduce equity.</Verify>
+**Net income to retained earnings.** Retained earnings went from <Apple k="retainedEarnings.FY2025" /> to <Apple k="retainedEarnings.FY2026" />, up <Calc expr="retainedEarnings.FY2026 - retainedEarnings.FY2025" fmt="usd-b" />. Net income was <Apple k="netIncome.FY2026" />; subtracting dividends paid (<Apple k="dividendsPaid.FY2026" />) and buybacks (<Apple k="buybacks.FY2026" />) predicts a rise of <Calc expr="netIncome.FY2026 - dividendsPaid.FY2026 - buybacks.FY2026" fmt="usd-b" />, off by <Calc expr="abs(retainedEarnings.FY2026 - retainedEarnings.FY2025 - (netIncome.FY2026 - dividendsPaid.FY2026 - buybacks.FY2026))" fmt="usd-b" />. The statement of shareholders' equity itemizes the difference. <Verify note="Check Apple's FY2026 statement of shareholders' equity: dividends declared vs paid, how repurchases are split between paid-in capital and retained earnings, and taxes withheld on net share settlement of employee awards">Dividends are recorded when declared rather than when paid, part of the cost of buybacks can be charged to paid-in capital instead of retained earnings, and taxes withheld when employee share awards vest, or become the employees' to keep, also reduce equity.</Verify>
 
 **Capex and depreciation to PP&E.** Start from net PP&E of <Apple k="ppe.FY2025" />, add capex of <Apple k="capex.FY2026" /> and subtract depreciation and amortization of <Apple k="da.FY2026" />: <Calc expr="ppe.FY2025 + capex.FY2026 - da.FY2026" fmt="usd-b" />. The balance sheet reports <Apple k="ppe.FY2026" />, or <Calc expr="ppe.FY2026 - (ppe.FY2025 + capex.FY2026 - da.FY2026)" fmt="usd-b" /> more. Published totals rarely close this roll-forward. Step 1 of Northwind's trace is one reason: the capex line counts only cash paid, so equipment received but not yet paid for is missing from it. Two more: "depreciation and amortization" can include amortization of assets that aren't PP&E, and assets can arrive through leases or acquisitions without passing through capex. The PP&E note, with gross cost and accumulated depreciation, is where you close the gap.
 
@@ -202,7 +202,7 @@ When a forecast balance sheet doesn't balance, something is missing a link: usua
 <ConceptCheck
   questions={[
     {
-      prompt: "A company revises a machine's useful life, and annual depreciation rises by $100. Its tax rate is 25% and tax depreciation follows book depreciation. What happens to this year's cash?",
+      prompt: "A company revises a machine's useful life, and annual depreciation rises by $100. Its tax rate is 25%, and the depreciation on its tax return matches the depreciation in its accounts. What happens to this year's cash?",
       options: [
         { text: "Cash rises by $25", correct: true, why: "Pretax income falls $100, so tax falls $25 and net income falls $75. The cash flow statement starts from −$75 and adds back the $100 of depreciation: operating cash flow is $25 higher, the tax saving." },
         { text: "Cash falls by $75", why: "−$75 is the change in net income. Depreciation uses no cash, so it is added back on the cash flow statement, which leaves only the lower tax bill." },

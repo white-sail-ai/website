@@ -1,0 +1,60 @@
+{
+  "_comment": "Credits shown at the foot of each page. Keys are lesson ids, \"quiz\" or \"lab\". Apple figures are credited automatically from data/apple.json.",
+  "forwards-and-futures": [
+    {"author": "John C. Hull", "title": "Options, Futures, and Other Derivatives (11th edition)", "publisher": "Pearson", "url": "https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938", "for": "cash-and-carry pricing of forwards, futures markets and hedging with futures"},
+    {"author": "Nicholas Kaldor", "year": 1939, "title": "Speculation and Economic Stability", "publisher": "Review of Economic Studies 7(1)", "for": "the convenience yield of holding a commodity"},
+    {"author": "John C. Cox, Jonathan E. Ingersoll Jr. and Stephen A. Ross", "year": 1981, "title": "The Relation between Forward Prices and Futures Prices", "publisher": "Journal of Financial Economics 9(4)", "for": "why futures and forward prices match when interest rates are constant"},
+    {"author": "US Commodity Futures Trading Commission", "title": "Basics of Futures Trading", "publisher": "CFTC", "url": "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/FuturesMarketBasics/index.htm", "for": "clearing, margin, margin calls and daily mark-to-market"},
+    {"author": "CME Group", "title": "Light Sweet Crude Oil (WTI) futures and NY Harbor ULSD futures contract specifications", "publisher": "CME Group", "for": "the contract sizes of 1,000 barrels and 42,000 gallons, and the US futures exchanges and their clearing house"},
+    {"author": "Southwest Airlines Co.", "title": "Annual reports on Form 10-K: fuel hedging disclosures", "publisher": "SEC EDGAR", "for": "an airline hedging its fuel with derivatives"}
+  ],
+  "options-and-payoffs": [
+    {"author": "US Securities and Exchange Commission", "title": "Investor Bulletin: An Introduction to Options", "publisher": "Investor.gov", "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63", "for": "calls, puts, strikes, premiums and moneyness"},
+    {"author": "Hans R. Stoll", "year": 1969, "title": "The Relationship Between Put and Call Option Prices", "publisher": "Journal of Finance 24(5)", "for": "put-call parity"},
+    {"author": "Robert C. Merton", "year": 1973, "title": "Theory of Rational Option Pricing", "publisher": "Bell Journal of Economics and Management Science 4(1)", "url": "https://doi.org/10.2307/3003143", "for": "no-arbitrage bounds on option prices and the bounds for American options"},
+    {"author": "Fischer Black and Myron Scholes", "year": 1973, "title": "The Pricing of Options and Corporate Liabilities", "publisher": "Journal of Political Economy 81(3)", "url": "https://doi.org/10.1086/260062", "for": "the model prices behind the charts and premiums"},
+    {"author": "The Options Clearing Corporation", "title": "Characteristics and Risks of Standardized Options", "publisher": "OCC", "for": "the terms of US-listed equity options: 100 shares a contract, American exercise, delivery of shares and clearing by the OCC"},
+    {"author": "John C. Hull", "title": "Options, Futures, and Other Derivatives (11th edition)", "publisher": "Pearson", "url": "https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938", "for": "covered calls, protective puts, straddles and collars"}
+  ],
+  "option-pricing": [
+    {"author": "John C. Cox, Stephen A. Ross and Mark Rubinstein", "year": 1979, "title": "Option Pricing: A Simplified Approach", "publisher": "Journal of Financial Economics 7(3)", "url": "https://doi.org/10.1016/0304-405X(79)90015-1", "for": "the binomial tree and pricing by replication"},
+    {"author": "J. Michael Harrison and David M. Kreps", "year": 1979, "title": "Martingales and Arbitrage in Multiperiod Securities Markets", "publisher": "Journal of Economic Theory 20(3)", "for": "risk-neutral pricing as a consequence of no arbitrage"},
+    {"author": "Fischer Black and Myron Scholes", "year": 1973, "title": "The Pricing of Options and Corporate Liabilities", "publisher": "Journal of Political Economy 81(3)", "url": "https://doi.org/10.1086/260062", "for": "the Black-Scholes formula and delta hedging"},
+    {"author": "Robert C. Merton", "year": 1973, "title": "Theory of Rational Option Pricing", "publisher": "Bell Journal of Economics and Management Science 4(1)", "url": "https://doi.org/10.2307/3003143", "for": "the continuous-time replication argument behind the formula"},
+    {"author": "Royal Swedish Academy of Sciences", "year": 1997, "title": "The Prize in Economic Sciences 1997: press release", "publisher": "NobelPrize.org", "url": "https://www.nobelprize.org/prizes/economic-sciences/1997/press-release/", "for": "who developed the option-pricing formula"},
+    {"author": "Cboe Global Markets", "title": "Cboe Volatility Index (VIX) methodology", "publisher": "Cboe", "for": "the VIX index as a reading of implied volatility"},
+    {"author": "John C. Hull", "title": "Options, Futures, and Other Derivatives (11th edition)", "publisher": "Pearson", "url": "https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938", "for": "implied volatility, the volatility smile and the Greeks"}
+  ],
+  "swaps": [
+    {"author": "Federal Reserve Bank of New York", "title": "Secured Overnight Financing Rate data", "publisher": "Federal Reserve Bank of New York", "url": "https://www.newyorkfed.org/markets/reference-rates/sofr", "for": "how SOFR is defined and published"},
+    {"author": "John C. Hull", "title": "Options, Futures, and Other Derivatives (11th edition)", "publisher": "Pearson", "url": "https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938", "for": "valuing a swap as two bonds, the par swap rate and why companies swap"},
+    {"author": "International Swaps and Derivatives Association", "year": 2014, "title": "2014 ISDA Credit Derivatives Definitions", "publisher": "ISDA", "for": "credit events and how a credit default swap pays out"},
+    {"author": "Robert A. Jarrow and Stuart M. Turnbull", "year": 1995, "title": "Pricing Derivatives on Financial Securities Subject to Credit Risk", "publisher": "Journal of Finance 50(1)", "for": "modeling default with a hazard rate"},
+    {"author": "Darrell Duffie and Kenneth J. Singleton", "year": 2003, "title": "Credit Risk: Pricing, Measurement, and Management", "publisher": "Princeton University Press", "for": "the link between CDS spreads, default intensity and recovery"},
+    {"author": "US Commodity Futures Trading Commission", "year": 2012, "title": "Clearing Requirement Determination Under Section 2(h) of the Commodity Exchange Act (final rule)", "publisher": "CFTC, Federal Register, December 2012", "for": "which interest-rate swaps and index CDS must be centrally cleared"},
+    {"author": "US Congress", "year": 2010, "title": "Dodd-Frank Wall Street Reform and Consumer Protection Act (H.R. 4173)", "publisher": "congress.gov", "url": "https://www.congress.gov/bill/111th-congress/house-bill/4173", "for": "central clearing of swaps and the registration of swap dealers"}
+  ],
+  "uses-and-2008": [
+    {"author": "John C. Hull", "title": "Options, Futures, and Other Derivatives (11th edition)", "publisher": "Pearson", "url": "https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938", "for": "hedging, speculation and taking apart a principal-protected note"},
+    {"author": "Fischer Black and Myron Scholes", "year": 1973, "title": "The Pricing of Options and Corporate Liabilities", "publisher": "Journal of Political Economy 81(3)", "url": "https://doi.org/10.1086/260062", "for": "pricing the calls inside the structured note"},
+    {"author": "Joshua Coval, Jakub Jurek and Erik Stafford", "year": 2009, "title": "The Economics of Structured Finance", "publisher": "Journal of Economic Perspectives 23(1)", "url": "https://doi.org/10.1257/jep.23.1.3", "for": "how correlation moves risk between tranches, and CDOs built from mezzanine tranches"},
+    {"author": "David X. Li", "year": 2000, "title": "On Default Correlation: A Copula Function Approach", "publisher": "Journal of Fixed Income 9(4)", "for": "the correlation models used to rate and price CDO tranches"},
+    {"author": "S&P Dow Jones Indices", "title": "S&P CoreLogic Case-Shiller U.S. National Home Price Index (FRED series CSUSHPINSA)", "publisher": "Federal Reserve Bank of St. Louis", "url": "https://fred.stlouisfed.org/series/CSUSHPINSA", "for": "the nationwide fall in US house prices from 2006"},
+    {"author": "US Securities and Exchange Commission", "year": 2008, "title": "Summary Report of Issues Identified in the Commission Staff's Examinations of Select Credit Rating Agencies", "publisher": "SEC", "for": "how the rating agencies rated mortgage securities and CDOs"},
+    {"author": "Financial Crisis Inquiry Commission", "year": 2011, "title": "The Financial Crisis Inquiry Report", "publisher": "US Government Publishing Office", "url": "https://www.govinfo.gov/app/details/GPO-FCIC", "for": "securitization, CDOs, AIG's credit default swaps and the 2008 crisis"},
+    {"author": "Congressional Oversight Panel", "year": 2010, "title": "June Oversight Report: The AIG Rescue, Its Impact on Markets, and the Government's Exit Strategy", "publisher": "US Government Publishing Office", "for": "AIG's collateral calls and rescue"},
+    {"author": "US Congress", "year": 2010, "title": "Dodd-Frank Wall Street Reform and Consumer Protection Act (H.R. 4173)", "publisher": "congress.gov", "url": "https://www.congress.gov/bill/111th-congress/house-bill/4173", "for": "swap clearing, trade reporting, swap dealer rules and risk retention"},
+    {"author": "Basel Committee on Banking Supervision and IOSCO", "year": 2015, "title": "Margin requirements for non-centrally cleared derivatives", "publisher": "Bank for International Settlements", "for": "the framework behind US margin rules for uncleared swaps"},
+    {"author": "OCC, Federal Reserve, FDIC, FHFA, SEC and HUD", "year": 2014, "title": "Credit Risk Retention (final rule)", "publisher": "Federal Register, December 2014", "for": "the requirement that securitizers keep 5% of the credit risk"}
+  ],
+  "quiz": [
+    {"author": "John C. Hull", "title": "Options, Futures, and Other Derivatives (11th edition)", "publisher": "Pearson", "url": "https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938", "for": "the forward, margin, parity and swap-rate questions"},
+    {"author": "Fischer Black and Myron Scholes", "year": 1973, "title": "The Pricing of Options and Corporate Liabilities", "publisher": "Journal of Political Economy 81(3)", "url": "https://doi.org/10.1086/260062", "for": "the volatility and risk-neutral pricing questions"},
+    {"author": "Joshua Coval, Jakub Jurek and Erik Stafford", "year": 2009, "title": "The Economics of Structured Finance", "publisher": "Journal of Economic Perspectives 23(1)", "url": "https://doi.org/10.1257/jep.23.1.3", "for": "the tranche correlation question"}
+  ],
+  "lab": [
+    {"author": "Fischer Black and Myron Scholes", "year": 1973, "title": "The Pricing of Options and Corporate Liabilities", "publisher": "Journal of Political Economy 81(3)", "url": "https://doi.org/10.1086/260062", "for": "the premiums and model values in the payoff builder and the notebook"},
+    {"author": "Phelim P. Boyle", "year": 1977, "title": "Options: A Monte Carlo Approach", "publisher": "Journal of Financial Economics 4(3)", "for": "pricing options by simulation"},
+    {"author": "Paul Glasserman", "year": 2003, "title": "Monte Carlo Methods in Financial Engineering", "publisher": "Springer", "for": "antithetic variates, control variates and pricing an Asian option"}
+  ]
+}

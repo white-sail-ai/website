@@ -6,23 +6,23 @@ estimatedMinutes: 17
 order: 2
 ---
 
-An analyst valuing Apple has a spreadsheet full of forecasts and one blank cell: the discount rate. A colleague used 8%; a broker's report uses 10%. For a business whose cash is expected to grow at 3% a year for decades, that gap alone makes the 8% valuation <Calc expr="(10% - 3%) / (8% - 3%) - 1" fmt="pct" digits={0} /> higher than the 10% one, before anyone argues about revenue. Which rate is right, and where does it come from?
+An analyst valuing Apple has a spreadsheet full of forecasts and one blank cell: the discount rate. A colleague used 8%; a <Term>broker</Term>'s research report uses 10%. For a business whose cash is expected to grow at 3% a year for decades, that gap alone makes the 8% valuation <Calc expr="(10% - 3%) / (8% - 3%) - 1" fmt="pct" digits={0} /> higher than the 10% one, before anyone argues about revenue. Which rate is right, and where does it come from?
 
-This lesson builds the rate from its parts: the return investors could earn elsewhere, the cost of equity from the capital asset pricing model, the after-tax cost of debt, and their weighted average at market values. Then it shows why this single input dominates every valuation, and what to do about it.
+This lesson builds the rate from its parts: the return investors could earn elsewhere, the <Term>cost of equity</Term> from the <Term>capital asset pricing model</Term>, the after-tax <Term>cost of debt</Term>, and their weighted average at market values. Then it shows why this single input dominates every valuation, and what to do about it.
 
 ## The discount rate is the investors' opportunity cost
 
-In [Lesson 1](/learn/valuation/time-value-npv-irr) the discount rate was "the return available elsewhere on investments of similar risk." For a company, the people who could invest elsewhere are its investors, lenders and shareholders. A company's **cost of capital** is the return they require to fund it instead of the next-best investment of the same risk. The company doesn't choose it; the market for that risk sets it.
+In [Lesson 1](/learn/valuation/time-value-npv-irr) the discount rate was "the return available elsewhere on investments of similar risk." For a company, the people who could invest elsewhere are its investors, lenders and shareholders. A company's <Term>cost of capital</Term> is the return they require to fund it instead of the next-best investment of the same risk. The company doesn't choose it; the market for that risk sets it.
 
 Two consequences follow.
 
-- **The rate belongs to the risk of the cash flows, not to whoever supplies the money.** A steady, utility-like project inside a technology company should be discounted at a utility-like rate. A company that uses one average rate for every project ends up taking too many risky projects and too few safe ones.
-  Suppose a company that discounts everything at 9% weighs two projects that each promise an IRR of 9%: a safe one that deserves a 6% rate and a risky one that deserves 12%. At the company's single rate both look like zero-NPV projects. At the right rates, the safe one creates value and the risky one destroys it.
+- **The rate belongs to the risk of the cash flows, not to whoever supplies the money.** A steady project inside a technology company, one whose sales barely move with the economy, like an electric utility's, should be discounted at a utility's rate. A company that uses one average rate for every project ends up taking too many risky projects and too few safe ones.
+  Suppose a company that discounts everything at 9% weighs two projects that each promise an <Term id="internal-rate-of-return">IRR</Term> of 9%: a safe one that deserves a 6% rate and a risky one that deserves 12%. At the company's single rate both look like zero-NPV projects. At the right rates, the safe one creates value and the risky one destroys it.
 - **Different claims on the same company carry different risk.** Lenders are paid a fixed amount, first; shareholders get whatever is left. So shareholders demand a higher return than lenders from the same business, and the company's cost of capital is a blend of the two.
 
 ## The cost of equity: CAPM in brief
 
-A bond's return is written in a contract; a shareholder's isn't. The standard estimate of the <Term>cost of equity</Term> comes from the <Term>capital asset pricing model</Term> (CAPM):
+A bond's return is written in a contract; a shareholder's isn't. The standard estimate of the cost of equity comes from the capital asset pricing model (CAPM):
 
 $$
 r_E = r_f + \beta \,\big(E[R_m] - r_f\big)
@@ -31,18 +31,18 @@ $$
 It has three inputs.
 
 - The <Term>risk-free rate</Term> $$r_f$$: the yield on government bonds whose maturity roughly matches the cash flows being valued. For a long-lived company, analysts usually take the 10-year US Treasury yield (FRED series DGS10, recorded in the course data as <Macro k="DGS10" />).
-- <Term>Beta</Term>, $$\beta = \operatorname{Cov}(R_i, R_m) / \operatorname{Var}(R_m)$$: how strongly the stock's return moves with the market's. A beta of 1 moves with the market; 1.5 amplifies its moves by half again; 0.5 damps them.
-- The <Term>equity risk premium</Term> $$E[R_m] - r_f$$: the extra return investors expect from the stock market as a whole over the risk-free rate. Nobody observes it. It is estimated from long histories of returns or backed out of today's prices and forecasts, and careful estimates disagree.
+- <Term>Beta</Term>, $$\beta = \operatorname{Cov}(R_i, R_m) / \operatorname{Var}(R_m)$$: how strongly the stock's return moves with the market's. A beta of 1 moves with the market. A stock with a beta of 1.5 tends to rise 15% when the market rises 10%, and to fall 15% when it falls 10%; one with a beta of 0.5 tends to move only 5%.
+- The <Term>equity risk premium</Term> $$E[R_m] - r_f$$: the extra return investors expect from the stock market as a whole over the risk-free rate. Nobody observes it. It is estimated from long histories of returns or backed out of today's prices and forecasts, and careful estimates disagree. <Verify note="Aswath Damodaran (NYU Stern) publishes implied equity risk premium estimates and historical return data on his website, updated regularly (pages.stern.nyu.edu/~adamodar)">Many analysts start from published estimates, such as the ones the NYU finance professor Aswath Damodaran posts and updates on his website.</Verify>
 
-Why beta, and not the stock's total volatility? An investor who holds many stocks diversifies away each company's own surprises: a failed product, a lawsuit, a key hire. What's left is <Term>systematic risk</Term>, the part that hits everything at once, such as recessions and rate shocks. Because diversifiable risk can be shed at no cost, the market pays only for systematic risk, and beta measures how much of it a stock carries. That is the intuition; [Module 5](/learn/risk-return) derives CAPM from portfolio theory and tests it.
+Why beta, and not the stock's total volatility, how much its price swings overall? An investor who holds many stocks diversifies away each company's own surprises: a failed product, a lawsuit, a key hire. What's left is <Term>systematic risk</Term>, the part that hits everything at once, such as recessions and rate shocks. Because diversifiable risk can be shed at no cost, the market pays only for systematic risk, and beta measures how much of it a stock carries. That is the intuition; [Module 5](/learn/risk-return) derives CAPM from portfolio theory and tests it.
 
-In practice beta is estimated as the slope of a regression of the stock's excess returns on the market's:
+In practice beta is estimated as the slope of a regression of the stock's excess returns (its returns minus the risk-free rate) on the market's:
 
 $$
 R_i - r_f = \alpha + \beta\,(R_m - r_f) + \varepsilon
 $$
 
-Different windows, return frequencies and market indexes give different slopes, and each comes with a standard error large enough that a single stock's beta quoted to two decimals claims more precision than the data holds.
+<Verify note="Bloomberg, FactSet and S&P Capital IQ each publish stock betas, with different default estimation windows and indexes; check each vendor's methodology">Data services such as Bloomberg, FactSet and S&P Capital IQ each publish betas, and they often disagree.</Verify> Different windows, return frequencies and market indexes give different slopes, and each comes with a standard error large enough that a single stock's beta quoted to two decimals claims more precision than the data holds.
 
 Beta also depends on how a company is financed. Debt ranks ahead of equity, so the same business with more borrowing has riskier shares and a higher equity beta. When you borrow a beta from comparable companies, as you must for a private company or a division, first strip out each peer's leverage to get the beta of its business alone, then add back your company's. With debt assumed riskless, the usual adjustment is
 
@@ -54,7 +54,7 @@ where $$\beta_A$$ is the asset (unlevered) beta of the business and $$\beta_E$$ 
 
 ## The cost of debt, after tax
 
-The <Term>cost of debt</Term> is the rate the company would pay to borrow today, at its current credit quality, for maturities like its existing debt. The best estimate is the <Term>yield to maturity</Term> on its traded bonds; otherwise, the risk-free rate plus the <Term>credit spread</Term> for its credit rating. It is not the coupon on old bonds. Coupons were set when the bonds were issued, and rates may have moved a long way since.
+The cost of debt is the rate the company would pay to borrow today, at its current credit quality, for maturities like its existing debt. The best estimate is the <Term>yield to maturity</Term> on its traded bonds; otherwise, the risk-free rate plus the <Term>credit spread</Term> for its <Term>credit rating</Term>. It is not the <Term>coupon</Term> rate on old bonds. Coupons were set when the bonds were issued, and rates may have moved a long way since.
 
 Interest is deductible from taxable income, which makes debt cheaper than its quoted rate.
 
@@ -70,7 +70,7 @@ so the after-tax cost of debt is $$r_D(1-t)$$. This assumes the company has enou
 
 </Derivation>
 
-The rate a company reports, its effective tax rate (tax expense divided by pretax income), is an average across countries and one-off items, not a marginal rate, and it moves around. Apple's was <Apple k="effectiveTaxRate.FY2024" /> in fiscal 2024, <Apple k="effectiveTaxRate.FY2025" /> in fiscal 2025 and <Apple k="effectiveTaxRate.FY2026" /> in fiscal 2026. Analysts usually pick a normalized rate; this lesson uses the latest effective rate and says so.
+The rate a company reports, its <Term>effective tax rate</Term> (tax expense divided by pretax income), is an average across countries and one-off items, not a marginal rate, and it moves around. Apple's was <Apple k="effectiveTaxRate.FY2024" /> in <Term id="fiscal-year">fiscal 2024</Term> (its reporting year, which ends in late September), <Apple k="effectiveTaxRate.FY2025" /> in fiscal 2025 and <Apple k="effectiveTaxRate.FY2026" /> in fiscal 2026. Analysts usually pick a normalized rate; this lesson uses the latest effective rate and says so.
 
 ## WACC: the blend, at market value
 
@@ -86,7 +86,7 @@ $$
 
 That is the return investors require on the operating business as a whole.
 
-In a DCF, free cash flow is computed as if the company had no debt: tax is charged on operating profit with no deduction for interest. The interest deduction is real, so it has to enter somewhere, and by convention it enters through the discount rate, as the after-tax cost of debt:
+In a DCF, <Term>free cash flow</Term> is computed as if the company had no debt: tax is charged on operating profit with no deduction for interest. The interest deduction is real, so it has to enter somewhere, and by convention it enters through the discount rate, as the after-tax cost of debt:
 
 $$
 \text{WACC} = \frac{E}{V}\, r_E + \frac{D}{V}\, r_D\,(1 - t)
@@ -100,25 +100,25 @@ The assumption behind a single WACC is that the company keeps its debt-to-value 
   <WaccBlend />
 </Figure>
 
-**The weights must be market values**, because they measure what each group's claim is worth today, which is the money it could take elsewhere. Book equity is an accounting residual (capital paid in, plus profits kept, minus shares bought back) and can be far from market value. For Apple the gap is enormous: book equity at the end of fiscal 2026 was <Apple k="equity.FY2026" />, while the market value of the shares held by investors other than insiders, reported on its 10-K cover as of the end of its second fiscal quarter, was <Apple k="publicFloat" />, about <Calc expr="publicFloat / equity.FY2026" fmt="x" digits={0} /> times as much. Apple's years of buybacks shrank its book equity, not its value.
+**The weights must be market values**, because they measure what each group's claim is worth today, which is the money it could take elsewhere. <Term id="shareholders-equity">Book equity</Term> is an accounting residual (capital paid in, plus profits kept, minus shares bought back) and can be far from market value. For Apple the gap is enormous: book equity at the end of fiscal 2026 was <Apple k="equity.FY2026" />, while its <Term>public float</Term>, the market value of the shares held by investors other than insiders, reported on the cover of its <Term id="form-10-k">10-K</Term> as of the end of its second fiscal quarter, was <Apple k="publicFloat" />, about <Calc expr="publicFloat / equity.FY2026" fmt="x" digits={0} /> times as much. Apple's years of buybacks shrank its book equity, not its value.
 
-Debt should be at market value too. For high-grade bonds whose yields haven't moved much since issue, the book value on the balance sheet is a fair stand-in; when rates have moved a lot, revalue the bonds at today's yields.
+Debt should be at market value too. For highly rated bonds whose yields haven't moved much since issue, the book value on the balance sheet is a fair stand-in; when rates have moved a lot, revalue the bonds at today's yields.
 
 <WorkedExample title="Apple's WACC, with labeled assumptions">
 
 Apple's market inputs (share price, beta, the risk-free rate and an equity risk premium) are in the course data but still being verified, so this example uses stated assumptions and shows where each real figure plugs in.
 
-**Step 1: cost of equity.** Assume a risk-free rate of 4.0% (check today's 10-year Treasury, DGS10), a beta of 1.0 and an equity risk premium of 4.5%. These are assumptions for the example; the course's verified values are <Apple k="market.riskFreeRate" />, <Apple k="market.beta" /> and <Apple k="market.equityRiskPremium" />. Then
+**Step 1: cost of equity.** Assume a risk-free rate of 4.0% (check today's 10-year Treasury, DGS10), a beta of 1.0 and an equity risk premium of 4.5%. These are round assumptions for the example; the course's market data for its as-of date gives <Apple k="market.riskFreeRate" />, <Apple k="market.beta" fmt="num" digits={2} /> and <Apple k="market.equityRiskPremium" /> (Damodaran's estimate). Then
 
 $$
 r_E = 4.0\% + 1.0 \times 4.5\%
 $$
 
-which is <Calc expr="4% + 1.0 * 4.5%" fmt="pct" />. With the verified inputs it is <Calc expr="market.riskFreeRate + market.beta * market.equityRiskPremium" fmt="pct" />.
+which is <Calc expr="4% + 1.0 * 4.5%" fmt="pct" />. With those market inputs it is <Calc expr="market.riskFreeRate + market.beta * market.equityRiskPremium" fmt="pct" />.
 
 **Step 2: cost of debt.** Assume Apple could borrow at 4.5% before tax, the assumed risk-free rate plus an assumed half-point spread (check its credit rating, <Apple k="market.creditRating" />, and the yields on its bonds). After tax at the fiscal 2026 effective rate of <Apple k="effectiveTaxRate.FY2026" />, that is <Calc expr="4.5% * (1 - effectiveTaxRate.FY2026)" fmt="pct" digits={2} />.
 
-**Step 3: weights.** Debt at fiscal 2026 year end was commercial paper of <Apple k="commercialPaper.FY2026" /> plus term debt of <Apple k="termDebtCurrent.FY2026" /> due within a year and <Apple k="termDebtNoncurrent.FY2026" /> due later: <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" /> at book value. The market value of equity is the share price times the shares outstanding, <Calc expr="market.sharePrice * sharesOutstanding.cover" fmt="usd-t" />. Until the price is verified, use the public float of <Apple k="publicFloat" /> as a labeled proxy: it is a sourced market value, but it excludes shares held by insiders and is several months old. Debt is then <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + publicFloat)" fmt="pct" /> of the total.
+**Step 3: weights.** Debt at fiscal 2026 year end was <Term>commercial paper</Term> (short-term IOUs sold to investors) of <Apple k="commercialPaper.FY2026" /> plus term debt of <Apple k="termDebtCurrent.FY2026" /> due within a year and <Apple k="termDebtNoncurrent.FY2026" /> due later: <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" /> at book value. The market value of equity is the share price on the course's as-of date, <Apple k="market.sharePrice" />, times the shares outstanding: <Calc expr="market.sharePrice * sharesOutstanding.cover" fmt="usd-t" />. Debt is then <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + market.sharePrice * sharesOutstanding.cover)" fmt="pct" /> of the total. The 10-K's public float of <Apple k="publicFloat" /> is no substitute: it leaves out shares held by insiders and is several months old.
 
 **Step 4: WACC.**
 
@@ -126,7 +126,7 @@ $$
 \text{WACC} = \frac{E}{V} \times 8.5\% + \frac{D}{V} \times 4.5\% \times (1 - t)
 $$
 
-which gives <Calc expr="publicFloat / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + publicFloat) * (4% + 1.0 * 4.5%) + (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + publicFloat) * 4.5% * (1 - effectiveTaxRate.FY2026)" fmt="pct" digits={2} />. With the verified market inputs and the same assumed cost of debt it is <Calc expr="market.sharePrice * sharesOutstanding.cover / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + market.sharePrice * sharesOutstanding.cover) * (market.riskFreeRate + market.beta * market.equityRiskPremium) + (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + market.sharePrice * sharesOutstanding.cover) * 4.5% * (1 - effectiveTaxRate.FY2026)" fmt="pct" digits={2} />.
+which gives <Calc expr="market.sharePrice * sharesOutstanding.cover / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + market.sharePrice * sharesOutstanding.cover) * (4% + 1.0 * 4.5%) + (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + market.sharePrice * sharesOutstanding.cover) * 4.5% * (1 - effectiveTaxRate.FY2026)" fmt="pct" digits={2} />. With the course's market inputs and the same assumed cost of debt it is <Calc expr="market.sharePrice * sharesOutstanding.cover / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + market.sharePrice * sharesOutstanding.cover) * (market.riskFreeRate + market.beta * market.equityRiskPremium) + (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + market.sharePrice * sharesOutstanding.cover) * 4.5% * (1 - effectiveTaxRate.FY2026)" fmt="pct" digits={2} />.
 
 **What it means.** Debt is a sliver of Apple's capital, so its WACC is almost exactly its cost of equity, and the inputs that matter are beta and the equity risk premium. Raising the assumed beta from 1.0 to 1.1 adds almost half a percentage point. Weighting by book values instead would give <Calc expr="equity.FY2026 / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + equity.FY2026) * (4% + 1.0 * 4.5%) + (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + equity.FY2026) * 4.5% * (1 - effectiveTaxRate.FY2026)" fmt="pct" digits={2} />, as if debt funded <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 + equity.FY2026)" fmt="pct" digits={0} /> of the business. The next section shows how much that error would inflate the valuation.
 
@@ -134,11 +134,11 @@ which gives <Calc expr="publicFloat / (commercialPaper.FY2026 + termDebtCurrent.
 
 ## Can borrowing lower the cost of capital?
 
-Debt costs less than equity, so swapping equity for debt looks like a way to lower WACC. It works far less well than it looks, because the remaining equity gets riskier: with more debt ranked ahead of them, shareholders bear the same business risk on a smaller slice, and $$r_E$$ rises. Franco Modigliani and Merton Miller showed that with no taxes and no costs of financial distress the two effects cancel exactly, and WACC doesn't depend on the mix at all. With taxes, the interest deduction gives debt some real value. With distress costs (lost customers, forced asset sales, lawyers), too much debt destroys value. Between the extremes, the mix matters much less than intuition suggests. [Lesson 7](/learn/valuation/lbo-basics) shows the case where it matters most: a buyout financed mostly with debt.
+Debt costs less than equity, so swapping equity for debt looks like a way to lower WACC. It works far less well than it looks, because the remaining equity gets riskier: with more debt ranked ahead of them, shareholders bear the same business risk on a smaller slice, and $$r_E$$ rises. <Verify note="Modigliani and Miller, 'The Cost of Capital, Corporation Finance and the Theory of Investment', American Economic Review, 1958; the tax correction, American Economic Review, 1963">The economists Franco Modigliani and Merton Miller showed in 1958 that with no taxes and no costs of financial distress the two effects cancel exactly, and WACC doesn't depend on the mix at all. In 1963 they added taxes: the interest deduction gives debt some real value.</Verify> With distress costs (lost customers, forced asset sales, lawyers), too much debt destroys value. Between the extremes, the mix matters much less than intuition suggests. [Lesson 7](/learn/valuation/lbo-basics) shows the case where it matters most: a buyout financed mostly with debt.
 
 ## Why the discount rate dominates
 
-Value a business as a growing perpetuity of free cash flow, $$V = FCF_1/(\text{WACC} - g)$$, and differentiate with respect to WACC:
+Value a business as a <Term>growing perpetuity</Term> of free cash flow, $$V = FCF_1/(\text{WACC} - g)$$, and differentiate with respect to WACC:
 
 $$
 \frac{dV}{d\,\text{WACC}} = -\frac{FCF_1}{(\text{WACC} - g)^2} = -\frac{V}{\text{WACC} - g}
@@ -164,11 +164,11 @@ This is why the weights in the worked example matter. Applied with 2.5% growth, 
   markers={[{ x: 0.085, label: "8.5%" }]}
 />
 
-<EngineersLens title="r − g is a catastrophic cancellation">
+<EngineersLens title="r − g is a short interval timed with two skewed clocks">
 
-Numerical analysts know the danger of subtracting two nearly equal numbers: the relative error of the difference is far larger than that of either input. The growing-perpetuity denominator is exactly such a subtraction. If WACC is 9% give or take a point (beta and the equity risk premium are no more certain than that) and growth is 3% give or take a point, then $$\text{WACC} - g$$ is 6 points give or take 2, a relative error of a third, and the value inherits it. Each input is known to within about a tenth or a third of itself; the answer, only to within a third.
+You have seen this in request tracing. Measure a request's latency as the server's timestamp minus the client's, with each clock off by up to 5 milliseconds. A two-second request comes out fine. A 10-millisecond request could read anywhere from 0 to 20: each timestamp is nearly right, but the difference between two close numbers inherits all of their error. The growing-perpetuity denominator is such a difference. If WACC is 9% give or take a point (beta and the equity risk premium are no more certain than that) and growth is 3% give or take a point, then $$\text{WACC} - g$$ is 6 points give or take 2, a relative error of a third, and the value inherits it.
 
-The analogy breaks at the remedy. In floating point the error comes from rounding, and you can often rearrange the formula to avoid the subtraction. Here the error lives in the inputs themselves, so no algebra removes it. What helps is what [Lesson 3](/learn/valuation/dcf) does: report the value as a range across plausible inputs, and check it against a method that doesn't depend on the same subtraction, such as the multiples of [Lesson 4](/learn/valuation/relative-valuation).
+The analogy breaks at the remedy. In tracing you fix the measurement: synchronize the clocks, or time the interval on one machine. A valuation has no single clock. The discount rate and the growth rate are separate estimates, and no rearrangement of the formula removes their error. What helps is what [Lesson 3](/learn/valuation/dcf) does: report the value as a range across plausible inputs, and check it against a method that doesn't depend on the same subtraction, such as the multiples of [Lesson 4](/learn/valuation/relative-valuation).
 
 </EngineersLens>
 

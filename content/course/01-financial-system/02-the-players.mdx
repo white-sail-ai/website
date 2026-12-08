@@ -2,7 +2,7 @@
 id: the-players
 title: The players
 description: Households, companies, governments, banks, central banks, insurers, pension funds, endowments, sovereign wealth funds and family offices, described by what each has, needs, optimizes for, and buys and sells.
-estimatedMinutes: 12
+estimatedMinutes: 15
 order: 2
 ---
 
@@ -19,11 +19,11 @@ In [Why finance exists](/learn/financial-system/why-finance-exists) you saw the 
 3. **What does it optimize for, under which constraints?** Profit, a fully funded pension plan, stable prices; within rules, cash needs and the largest loss it can survive.
 4. **What does it buy and sell?** Every player buys some claims and sells others. A bank sells deposits and buys loans.
 
-<EngineersLens title="Every player is an optimizer with constraints">
+<EngineersLens title="Every player is a service with its own targets">
 
-Treat each institution as a solver: maximize an objective subject to constraints. A pension fund maximizes the chance of paying every pension within its sponsor's budget; a bank maximizes return on equity subject to capital rules. When two institutions reach opposite decisions about the same asset, they usually don't disagree about the asset. They have different objective functions or constraints, so the same input gives a different optimum.
+Think of each institution as a service in a large system, each run against its own targets, the way your team has its own service-level objectives. A pension fund's target is paying every pension on time. A bank's is <Term>return on equity</Term>: its yearly profit divided by the shareholders' money in the business. An index fund's is matching its index, whatever the price. When two services handle the same request differently, they usually don't disagree about the request; they are measured on different things. So before you predict what a player will do, ask what it is measured on.
 
-The analogy breaks in one place. Institutions don't optimize; the people running them do, and their pay may not match the institution's goal. A pension fund's horizon is decades, while its staff may be judged on this year's return. The [next lesson](/learn/financial-system/asset-management-chain) follows that gap between an owner's goal and a manager's pay.
+The analogy breaks in one place. A service does what its configuration says; an institution is run by people whose pay may not match the institution's goal. A pension fund's horizon is decades, while its staff may be judged on this year's return. The [next lesson](/learn/financial-system/asset-management-chain) follows that gap between an owner's goal and a manager's pay.
 
 </EngineersLens>
 
@@ -33,27 +33,39 @@ These three are where money starts and ends. Everyone else stands in between.
 
 **Households** have labor income and, over a working life, savings. They need to smooth spending across a lifetime: borrow when young, save in middle age, spend down in retirement. They optimize for lifetime security, constrained by income, risk tolerance and how soon they may need cash. They buy deposits, fund shares, insurance and pension promises; they sell their labor and, when they borrow, promises to repay. Most of the money that pension funds, insurers and funds manage is, in the end, household savings.
 
-**Companies** have projects and the cash flows of their existing businesses. They need outside capital when their good projects cost more than the cash they generate. A company optimizes for long-run value per share, subject to staying solvent and keeping access to credit. It sells products and claims on itself: shares, and <Term id="bond">bonds</Term> that promise fixed payments of interest and principal. Young, fast-growing companies are net users of capital; mature ones can be net savers, as Apple is below.
+**Companies** have projects and the cash flows of their existing businesses. They need outside capital when their good projects cost more than the cash they generate. A company optimizes for long-run value per share, subject to staying <Term id="solvent">solvent</Term> (owning more than it owes, so it can pay its debts) and keeping access to <Term>credit</Term> (lenders willing to lend to it). It sells products and claims on itself: shares, and <Term id="bond">bonds</Term> that promise fixed payments of interest and principal. Young, fast-growing companies, such as a startup building its first product, are net users of capital; mature ones can be net savers, as Apple is below.
 
-**Governments** have the power to tax. They need to fund the gap between spending and revenue and to refinance debt as it comes due, and they optimize for doing so reliably and cheaply, within political limits. They sell bills, notes and bonds at regular auctions and buy little. A government that borrows in its own currency can tax, and through its central bank create, that currency, so its debt is treated as close to free of default risk: the benchmark every other borrower is priced against.
+**Governments** have the power to tax. They need to fund the gap between spending and revenue and to refinance debt as it comes due, and they optimize for doing so reliably and cheaply, within political limits. They sell bills, notes and bonds at regular auctions and buy little; in the US, the Treasury Department does the borrowing. A government that borrows in its own currency can tax, and through its central bank create, that currency, so its debt is treated as close to free of default risk: the benchmark every other borrower is priced against.
 
 ## Banks and central banks
 
-A <Term>commercial bank</Term> has deposits, a banking license and a thin layer of shareholders' money. It sells deposits, payments and credit lines; it buys loans and government bonds; it earns the spread between the two rates. It optimizes for return on equity, which pulls it toward <Term>leverage</Term>: funding as many assets as possible with borrowed money rather than its owners' money. Regulators push back with a <Term>capital requirement</Term>, a minimum amount of equity per dollar of risky assets, and with liquidity rules.
+A <Term>commercial bank</Term>, such as JPMorgan Chase, Bank of America, Wells Fargo or a local community bank, has deposits, a banking license and a thin layer of shareholders' money. It sells deposits, payments and credit lines; it buys loans and government bonds; it earns the spread between the two rates. It optimizes for return on equity, which pulls it toward <Term>leverage</Term>: funding as many assets as possible with borrowed money rather than its owners' money. Regulators push back with a <Term>capital requirement</Term>, a minimum amount of equity per dollar of risky assets, and with liquidity rules.
 
 Leverage cuts both ways. Suppose a bank has $100 of loans funded by $92 of deposits and $8 of equity (illustrative numbers). If borrowers fail to repay 4% of the loans, the shareholders absorb the whole $4 loss: equity falls by <Calc expr="4 / 8" fmt="pct" digits={0} />. A loss of more than 8% would leave the bank owing depositors more than its loans are worth.
 
+**Who gets paid first.** Why do the shareholders take the whole loss? Because of what each side signed up for. Depositors and other lenders hold <Term id="debt">debt</Term>: a legal promise to be paid fixed amounts on fixed dates, whatever happens to the business. Shareholders hold <Term>equity</Term>: whatever is left after every promise has been kept, with nothing promised to them at all. If a company can't pay, the law ranks the claims on what it owns, and each rank must be paid in full before the next gets anything. This ranking is called <Term>seniority</Term>. Simplified, from first paid to last:
+
+| Order | Who | What they are owed |
+| --- | --- | --- |
+| 1 | Secured lenders | first call on the specific assets pledged to them, such as a building |
+| 2 | Senior unsecured lenders, such as most bondholders | the rest of the assets, up to what they are owed |
+| 3 | Subordinated lenders | what is left after senior lenders are paid in full |
+| 4 | Preferred shareholders | a fixed dividend, and their money back, before common shareholders get anything |
+| 5 | Common shareholders | everything left over, which in a failure is often nothing |
+
+<Term>Preferred stock</Term> sits between debt and ordinary shares (<Term>common stock</Term>). Like a bond it pays a fixed amount, but skipping a payment is not a default, it has no maturity date, and it usually carries no vote. <Verify note="US banks: noncumulative perpetual preferred stock counts as Additional Tier 1 capital under the US Basel III capital rule (12 CFR part 217); depositors rank ahead of general unsecured creditors when an insured bank fails (national depositor preference, 12 U.S.C. 1821(d)(11)).">Banks issue it because regulators count some preferred stock as capital that can absorb losses, and when a US bank fails, the law puts depositors ahead of its other unsecured lenders.</Verify> In exchange for being paid last, common shareholders get all the upside: if the loans do better than expected, every extra dollar is theirs. That is the bet leverage magnifies. [Module 2](/learn/markets/fixed-income) shows how this order sets the interest rate each kind of lender demands.
+
 Banks also carry the risk of the <Term>maturity transformation</Term> you met in Lesson 1: deposits can leave today, while loans repay over years. If depositors fear losses and withdraw at once, even a sound bank may have to sell loans at a loss or stop paying: a bank run. <Term>Deposit insurance</Term> removes most depositors' reason to run. <Verify note="FDIC standard deposit insurance amount: $250,000 per depositor, per insured bank, per ownership category; check fdic.gov">In the US, the FDIC insures deposits up to $250,000 per depositor, per bank, for each ownership category.</Verify>
 
-A <Term>central bank</Term> has something no one else has: the power to create money, in the form of currency and the reserves banks hold with it. It doesn't maximize profit; it pursues a mandate set by law, such as <Verify note="The Federal Reserve's statutory goals of maximum employment, stable prices and moderate long-term interest rates (Federal Reserve Act, section 2A); check federalreserve.gov">the Federal Reserve's goals of maximum employment and stable prices</Verify>. Its main tool is the short-term interest rate. It buys government bonds and lends to banks against collateral, paying with reserves. In a panic it acts as <Term>lender of last resort</Term> to sound banks that can't borrow elsewhere, the backstop that makes maturity transformation survivable. [Module 6](/learn/macro-rates) follows its decisions into every price.
+A <Term>central bank</Term>, in the US the Federal Reserve, has something no one else has: the power to create money, in the form of currency and <Term id="bank-reserves">reserves</Term>, the deposits that banks keep in their own accounts at the central bank and use to pay one another. It doesn't maximize profit; it pursues a mandate set by law, such as <Verify note="The Federal Reserve's statutory goals of maximum employment, stable prices and moderate long-term interest rates (Federal Reserve Act, section 2A); check federalreserve.gov">the Federal Reserve's goals of maximum employment and stable prices</Verify>. Its main tool is the short-term interest rate. It buys government bonds and lends to banks against collateral, paying with reserves. In a panic it acts as <Term>lender of last resort</Term> to sound banks that can't borrow elsewhere, the backstop that makes maturity transformation survivable. [Module 6](/learn/macro-rates) follows its decisions into every price.
 
 ## Long-horizon investors
 
 Five players exist mainly to hold assets for a long time. What separates them is the shape of what they owe.
 
-An <Term>insurer</Term> sells policies: it collects premiums now and pays claims later. It optimizes for underwriting profit plus the return on investing premiums until claims come due, under solvency rules that require assets to cover expected claims with a margin. A life insurer's obligations are long and predictable, so it buys long-dated bonds whose payments line up with them. A property insurer's are short and lumpy (one hurricane), so it holds shorter, more liquid assets.
+An <Term>insurer</Term> sells policies: it collects premiums now and pays claims later. It optimizes for underwriting profit plus the return on investing premiums until claims come due, under solvency rules that require assets to cover expected claims with a margin. A life insurer's obligations are long and predictable, so it buys long-dated bonds whose payments line up with them; MetLife and Prudential Financial are large US examples. A property insurer's are short and lumpy (one hurricane), so it holds shorter, more liquid assets; State Farm, Allstate and Travelers sell this kind of cover.
 
-A <Term>pension fund</Term> pays retirement income. In a <Term>defined-benefit plan</Term> the employer promises a set pension and bears the investment risk; in a <Term>defined-contribution plan</Term>, such as a US 401(k), each employee owns an account and bears it. A defined-benefit fund tracks its <Term>funded ratio</Term>: assets divided by the present value of the pensions it owes. Pensions decades away are very sensitive to the discount rate. A pension of $1,000 due in 25 years is worth <Calc expr="1000 / (1 + 5%)^25" fmt="usd" digits={2} /> today at a 5% discount rate and <Calc expr="1000 / (1 + 4%)^25" fmt="usd" digits={2} /> at 4%: a one-point fall in rates raises the liability by <Calc expr="(1.05 / 1.04)^25 - 1" fmt="pct" digits={0} /> without any promise changing. So pension funds buy long bonds, which gain when rates fall, plus equities and private funds for growth.
+A <Term>pension fund</Term> pays retirement income. In a <Term>defined-benefit plan</Term> the employer promises a set pension and bears the investment risk; in a <Term>defined-contribution plan</Term>, such as a US 401(k), each employee owns an account and bears it. <Verify note="CalPERS (California Public Employees' Retirement System) runs defined-benefit pensions for California public employees; check calpers.ca.gov">The largest US pension funds run public employees' plans, such as CalPERS in California.</Verify> A defined-benefit fund tracks its <Term>funded ratio</Term>: assets divided by the present value of the pensions it owes. Pensions decades away are very sensitive to the discount rate. A pension of $1,000 due in 25 years is worth <Calc expr="1000 / (1 + 5%)^25" fmt="usd" digits={2} /> today at a 5% discount rate and <Calc expr="1000 / (1 + 4%)^25" fmt="usd" digits={2} /> at 4%: a one-point fall in rates raises the liability by <Calc expr="(1.05 / 1.04)^25 - 1" fmt="pct" digits={0} /> without any promise changing. So pension funds buy long bonds, which gain when rates fall, plus equities and private funds for growth.
 
 An <Term>endowment</Term> is a pool of gifts that supports a university, hospital or foundation, in principle forever. It optimizes for steady spending today without shrinking the pool's real value for future generations, and its constraint is a spending rule: pay out a set share of the pool each year. If it spends 5% at the start of each year and inflation is 2.5% (both assumptions), it keeps its real value only if
 
@@ -61,11 +73,11 @@ $$
 (1 - 0.05)(1 + i) = 1.025 \quad\Rightarrow\quad i = \frac{1.025}{0.95} - 1
 $$
 
-a nominal return of <Calc expr="1.025 / 0.95 - 1" fmt="pct" digits={2} /> a year, every year. Perpetual life and no fixed payment dates let an endowment lock money up for a decade in pursuit of that return. That is why it commits to the private equity fund in the opening example, while the pension fund, with pensions due every month, may not. <Verify note="The 'endowment model' of heavy allocations to private equity, venture capital and hedge funds, associated with Yale's investment office under David Swensen">Some US universities built portfolios heavy in private equity, venture capital and hedge funds, an approach known as the endowment model.</Verify>
+a nominal return of <Calc expr="1.025 / 0.95 - 1" fmt="pct" digits={2} /> a year, every year. Perpetual life and no fixed payment dates let an endowment lock money up for a decade in pursuit of that return. That is why it commits to the private equity fund in the opening example, while the pension fund, with pensions due every month, may not. <Verify note="The 'endowment model' of heavy allocations to private equity, venture capital and hedge funds, associated with Yale's investment office under David Swensen (Pioneering Portfolio Management, 2000; revised 2009)">Some US universities, led by Yale, built portfolios heavy in private equity, venture capital and hedge funds, an approach known as the endowment model; Harvard, Stanford and Princeton run large endowments too.</Verify>
 
-A <Term>sovereign wealth fund</Term> invests a state's savings, usually from commodity exports or large foreign-currency reserves. It optimizes for long-run real return, often with a second goal: turning a resource that will run out into a diversified portfolio, or keeping a windfall from overheating the domestic economy. <Verify note="Norway's Government Pension Fund Global invests the state's petroleum revenue in equities, fixed income and real estate outside Norway; check nbim.no">Norway's fund, for example, invests the state's oil revenue in stocks, bonds and real estate outside Norway.</Verify> They buy global equities, bonds and private assets.
+A <Term>sovereign wealth fund</Term> invests a state's savings, usually from commodity exports or large foreign-currency reserves. It optimizes for long-run real return, often with a second goal: turning a resource that will run out into a diversified portfolio, or keeping a windfall from overheating the domestic economy. <Verify note="The Alaska Permanent Fund invests a share of Alaska's oil revenue and pays residents an annual dividend (apfc.org); Norway's Government Pension Fund Global invests the state's petroleum revenue outside Norway (nbim.no) and is generally described as the world's largest sovereign wealth fund.">In the US, the Alaska Permanent Fund invests part of the state's oil revenue and pays every resident a yearly dividend from it; the largest such fund in the world, Norway's, invests that country's oil revenue in stocks, bonds and real estate abroad.</Verify> These funds buy global equities, bonds and private assets.
 
-A <Term>family office</Term> manages one wealthy family's money. It optimizes for whatever the family wants: preserving wealth across generations, funding its spending, minimizing tax. With no outside clients, it has the fewest constraints of any player here and can buy almost anything, from Treasury bills to direct stakes in private companies, like the private note in [Lesson 1](/learn/financial-system/why-finance-exists).
+A <Term>family office</Term> manages one wealthy family's money; <Verify note="Cascade Investment is the private investment firm that manages Bill Gates's personal fortune; check a recent profile">Cascade Investment, which invests Bill Gates's fortune, is a well-known example.</Verify> It optimizes for whatever the family wants: preserving wealth across generations, funding its spending, minimizing tax. With no outside clients, it has the fewest constraints of any player here and can buy almost anything, from Treasury bills to direct stakes in private companies, like the private note in [Lesson 1](/learn/financial-system/why-finance-exists).
 
 ## The map
 
@@ -86,13 +98,40 @@ A <Term>family office</Term> manages one wealthy family's money. It optimizes fo
 | Sovereign wealth fund | long-run real return | politics, transparency | global assets | little |
 | Family office | the family's goals | few | almost anything | little |
 
+## Are market prices "right"?
+
+If every player is trying to make money, shouldn't prices already reflect everything anyone knows? That is the <Term>efficient-market hypothesis</Term>, set out by the economist Eugene Fama in 1970: prices fully reflect the information available, so no one can consistently earn more than a fair return for the risk they take, except by luck. It is the reasoning behind index funds: if you can't beat the market, buy all of it, cheaply.
+
+<Callout type="note" title="What an index and an index fund are">
+
+A market <Term id="market-index">index</Term> is a list of securities plus a rule for weighting them, whose combined value tracks a market. Two you will meet constantly:
+
+- <Verify note="S&P 500: about 500 large US companies selected by the S&P Dow Jones Indices U.S. Index Committee, weighted by float-adjusted market capitalization; check the index methodology on spglobal.com">The <Term id="sp-500">S&P 500</Term> follows about 500 of the largest US public companies, chosen by a committee at S&P Dow Jones Indices and weighted by market value, so Apple counts for far more than the smallest member.</Verify> It is the usual yardstick for "the US stock market".
+- <Verify note="Nasdaq-100: the 100 largest non-financial companies listed on the Nasdaq Stock Market, weighted by a modified market capitalization; check the methodology on nasdaq.com">The <Term id="nasdaq-100">Nasdaq-100</Term> follows the 100 largest companies listed on the Nasdaq stock exchange, leaving out banks and other financial companies, so it leans heavily toward technology.</Verify>
+
+An <Term>index fund</Term> simply buys what the index holds, in the same proportions, so it earns the index's return minus a small fee. <Verify note="Vanguard 500 Index Fund and SPDR S&P 500 ETF Trust (SPY) track the S&P 500; Invesco QQQ Trust tracks the Nasdaq-100; check each fund's own page">Well-known examples are Vanguard's 500 Index Fund and State Street's SPDR S&P 500 ETF, which track the S&P 500, and the Invesco QQQ Trust, which tracks the Nasdaq-100.</Verify>
+
+</Callout>
+
+Taken literally, the hypothesis is false, and this lesson shows one big reason why. It pictures a market full of investors who all want the same thing: the best return for the risk. Real markets are full of players optimizing for something else:
+
+- **Index funds** buy every stock in their index when money comes in, and sell when it goes out, whatever the price. A company added to the S&P 500 gets bought because of the rule, not because anyone judged it cheap.
+- **Central banks** buy and sell government bonds to steer interest rates and the economy, not to earn a return.
+- **Pension funds and insurers** buy long-dated bonds to match what they owe, and accept a lower return in exchange for the match.
+- **Banks** hold the assets their capital and liquidity rules favor.
+- **Forced sellers** sell regardless of value: a fund paying out investors who want their money back, or a bond fund allowed to hold only highly rated bonds when one of its bonds is downgraded ([Lesson 4](/learn/financial-system/sell-side-buy-side)).
+
+Their trades push prices away from what an investor who cares only about return would pay. In theory, such investors, hedge funds for example, buy whatever has become too cheap and sell whatever has become too dear until prices are right again. In practice, that ties up capital, costs money, and can lose for a long time before it pays, so mispricings can last; economists call this the <Term id="limits-to-arbitrage">limits to arbitrage</Term>. And if prices already reflected everything, no one would be paid to dig for information, so no one would dig: a paradox the economists Sanford Grossman and Joseph Stiglitz pointed out in 1980.
+
+What survives is a weaker and more useful claim: prices are hard to beat consistently, especially after fees. <Verify note="S&P Dow Jones Indices' SPIVA U.S. Scorecard: most actively managed US large-cap equity funds underperform the S&P 500 over 10- and 15-year periods; check the latest scorecard">Over long periods, most professionally managed US stock funds have done worse than a simple S&P 500 index fund after fees.</Verify> So treat a market price as a strong opinion, not the truth. When a price looks wrong, ask which player is buying or selling for reasons other than value, and whether you could afford to wait for the price to correct. [Module 5](/learn/risk-return/efficiency-and-behavior) looks at the evidence on both sides.
+
 ## Apple: a company that lends more than it borrows
 
 Companies are supposed to use capital. Apple shows that a mature, very profitable one can be a net saver instead.
 
 <WorkedExample title="Apple's cash, securities and debt, FY2024 to FY2026">
 
-**Step 1: what Apple holds and owes.** Its balance sheet splits financial assets into cash, marketable securities due within a year, and longer-dated securities. Its debt is commercial paper (short-term IOUs that come due within months) plus term debt, mostly bonds.
+**Step 1: what Apple holds and owes.** Its <Term>balance sheet</Term>, the list of what a company owns and owes on one date, splits its financial assets into cash, marketable securities (bonds and other investments it can sell quickly) due within a year, and longer-dated securities. Its debt is <Term>commercial paper</Term>, short-term borrowing that large companies sell directly to investors and repay within months, plus term debt, mostly bonds.
 
 <StatementTable
   caption="Apple's cash, marketable securities and debt at fiscal year end"
@@ -122,6 +161,8 @@ Companies are supposed to use capital. Apple shows that a mature, very profitabl
 - Households, companies and governments are the end points; banks, insurers, pension funds and asset managers stand between them; the central bank stands behind the banks.
 - Banks earn a spread on borrowed money, so leverage magnifies their losses; capital requirements, deposit insurance and the lender of last resort exist to contain that.
 - The shape of a player's obligations sets what it can hold: fixed, dated payments push pension funds and life insurers toward matching bonds, while perpetual endowments can lock money away for years.
+- Prices are hard to beat, but they aren't simply "right": many large players buy and sell for reasons other than return, and correcting their effect on prices is costly and slow.
+- Lenders are paid before shareholders, in a fixed order of seniority; preferred stock sits between debt and common stock.
 - Apple is a corporate net saver: its cash and marketable securities exceed its debt, so it lends to the system more than it borrows from it.
 
 </KeyTakeaways>

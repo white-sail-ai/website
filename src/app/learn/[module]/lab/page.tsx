@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Credits } from "@/components/course/Credits";
 import { JsonLd } from "@/components/course/JsonLd";
 import { LessonSidebar } from "@/components/course/LessonSidebar";
 import { InteractiveLab } from "@/components/course/labs/registry";
@@ -108,6 +109,8 @@ export default async function LabPage({ params }: PageProps<"/learn/[module]/lab
             </ul>
           </div>
         )}
+
+        <Credits credits={m.credits.lab ?? []} />
 
         <div className={styles.lessonEnd}>
           <LabComplete

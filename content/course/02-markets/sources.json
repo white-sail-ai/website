@@ -1,0 +1,82 @@
+{
+  "_comment": "Credits shown at the foot of each page. Keys are lesson ids, \"quiz\" or \"lab\". Apple figures are credited automatically from data/apple.json.",
+  "equity": [
+    {"author": "Robert C. Merton", "year": 1974, "title": "On the Pricing of Corporate Debt: The Risk Structure of Interest Rates", "publisher": "Journal of Finance 29(2)", "for": "equity as a call option on the value of the firm"},
+    {"author": "Michael C. Jensen and William H. Meckling", "year": 1976, "title": "Theory of the Firm: Managerial Behavior, Agency Costs and Ownership Structure", "publisher": "Journal of Financial Economics 3(4)", "url": "https://doi.org/10.1016/0304-405X(76)90026-X", "for": "why shareholders of a struggling company may favor risky bets"},
+    {"author": "Alphabet Inc.", "title": "Annual Report on Form 10-K", "publisher": "US Securities and Exchange Commission (EDGAR)", "for": "Alphabet's three share classes"},
+    {"author": "Kevin Rock", "year": 1986, "title": "Why New Issues Are Underpriced", "publisher": "Journal of Financial Economics 15(1-2)", "for": "IPO underpricing as payment for the information gap"},
+    {"author": "Jay R. Ritter", "title": "IPO Data", "publisher": "Warrington College of Business, University of Florida", "url": "https://site.warrington.ufl.edu/ritter/ipo-data/", "for": "average first-day returns on US IPOs"},
+    {"author": "US Securities and Exchange Commission", "year": 2023, "title": "SEC Finalizes Rules to Reduce Risks in Clearance and Settlement (press release 2023-29)", "publisher": "SEC", "url": "https://www.sec.gov/news/press-release/2023-29", "for": "T+1 settlement, which sets the ex-dividend date"},
+    {"author": "Merton H. Miller and Franco Modigliani", "year": 1961, "title": "Dividend Policy, Growth, and the Valuation of Shares", "publisher": "Journal of Business 34(4)", "for": "why dividends and buybacks at a fair price move value rather than create it"},
+    {"author": "US Code", "title": "26 U.S.C. 4501: Repurchase of corporate stock", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/26/4501", "for": "the 1% excise tax on buybacks"}
+  ],
+  "fixed-income": [
+    {"author": "Financial Industry Regulatory Authority", "title": "Trade Reporting and Compliance Engine (TRACE)", "publisher": "FINRA", "for": "how US corporate bonds trade over the counter"},
+    {"author": "US Department of the Treasury", "title": "About Treasury Marketable Securities", "publisher": "TreasuryDirect", "url": "https://www.treasurydirect.gov/marketable-securities/", "for": "how Treasury notes and bonds pay coupons"},
+    {"author": "Frederick R. Macaulay", "year": 1938, "title": "Some Theoretical Problems Suggested by the Movements of Interest Rates, Bond Yields and Stock Prices in the United States since 1856", "publisher": "National Bureau of Economic Research", "for": "duration as the present-value-weighted average time of a bond's payments"},
+    {"author": "John R. Hicks", "year": 1939, "title": "Value and Capital", "publisher": "Clarendon Press", "for": "the sensitivity of value to the interest rate, the idea behind modified duration"},
+    {"author": "S&P Global Ratings", "title": "S&P Global Ratings Definitions", "publisher": "S&P Global", "for": "the rating scale and the investment-grade line"},
+    {"author": "Moody's Investors Service", "title": "Rating Symbols and Definitions", "publisher": "Moody's", "for": "Moody's rating scale"},
+    {"author": "Edwin J. Elton, Martin J. Gruber, Deepak Agrawal and Christopher Mann", "year": 2001, "title": "Explaining the Rate Spread on Corporate Bonds", "publisher": "Journal of Finance 56(1)", "for": "why credit spreads exceed expected default losses"},
+    {"author": "US Code", "title": "11 U.S.C. 507: Priorities", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/11/507", "for": "the costs of the bankruptcy itself being paid first"},
+    {"author": "US Code", "title": "11 U.S.C. 1129: Confirmation of plan", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/11/1129", "for": "the absolute priority rule"},
+    {"author": "Lawrence A. Weiss", "year": 1990, "title": "Bankruptcy Resolution: Direct Costs and Violation of Priority of Claims", "publisher": "Journal of Financial Economics 27(2)", "for": "how often bankruptcies depart from strict priority"}
+  ],
+  "cash-fx-commodities": [
+    {"author": "US Department of the Treasury", "title": "About Treasury Marketable Securities", "publisher": "TreasuryDirect", "url": "https://www.treasurydirect.gov/marketable-securities/", "for": "Treasury bills and how they are sold"},
+    {"author": "Federal Reserve Bank of New York", "title": "Secured Overnight Financing Rate Data", "publisher": "Federal Reserve Bank of New York", "url": "https://www.newyorkfed.org/markets/reference-rates/sofr", "for": "SOFR and the repo trades behind it"},
+    {"author": "Bank for International Settlements", "title": "Triennial Central Bank Survey of Foreign Exchange and Over-the-counter (OTC) Derivatives Markets", "publisher": "Bank for International Settlements", "for": "the size and structure of the FX market"},
+    {"author": "Markus K. Brunnermeier, Stefan Nagel and Lasse H. Pedersen", "year": 2008, "title": "Carry Trades and Currency Crashes", "publisher": "NBER Macroeconomics Annual 23", "for": "steady gains and sudden losses in carry trades"},
+    {"author": "John Maynard Keynes", "year": 1923, "title": "A Tract on Monetary Reform", "publisher": "Macmillan", "for": "the link between forward exchange rates and interest rates"},
+    {"author": "Wenxin Du, Alexander Tepper and Adrien Verdelhan", "year": 2018, "title": "Deviations from Covered Interest Rate Parity", "publisher": "Journal of Finance 73(3)", "for": "persistent deviations from covered interest parity since 2008"},
+    {"author": "Holbrook Working", "year": 1949, "title": "The Theory of Price of Storage", "publisher": "American Economic Review 39(6)", "for": "the cost of carry and storage in futures prices"},
+    {"author": "Nicholas Kaldor", "year": 1939, "title": "Speculation and Economic Stability", "publisher": "Review of Economic Studies 7(1)", "for": "the convenience yield"},
+    {"author": "Gary Gorton and K. Geert Rouwenhorst", "year": 2006, "title": "Facts and Fantasies about Commodity Futures", "publisher": "Financial Analysts Journal 62(2)", "for": "how the futures curve affects the return from rolling futures"}
+  ],
+  "alternatives": [
+    {"author": "Andrew Metrick and Ayako Yasuda", "year": 2010, "title": "The Economics of Private Equity Funds", "publisher": "Review of Financial Studies 23(6)", "url": "https://doi.org/10.1093/rfs/hhq020", "for": "private fund structure, fees and carried interest"},
+    {"author": "Institutional Limited Partners Association", "title": "ILPA Principles", "publisher": "ILPA", "url": "https://ilpa.org/ilpa-principles/", "for": "typical fund terms and borrowing against commitments"},
+    {"author": "Steven N. Kaplan and Antoinette Schoar", "year": 2005, "title": "Private Equity Performance: Returns, Persistence, and Capital Flows", "publisher": "Journal of Finance 60(4)", "for": "measuring private fund returns against a public index (PME)"},
+    {"author": "Steven N. Kaplan and Per Strömberg", "year": 2009, "title": "Leveraged Buyouts and Private Equity", "publisher": "Journal of Economic Perspectives 23(1)", "for": "how buyouts work"},
+    {"author": "Cliffwater LLC", "title": "Cliffwater Direct Lending Index", "publisher": "Cliffwater", "for": "the terms of private credit loans"},
+    {"author": "William N. Goetzmann, Jonathan E. Ingersoll Jr. and Stephen A. Ross", "year": 2003, "title": "High-Water Marks and Hedge Fund Management Contracts", "publisher": "Journal of Finance 58(4)", "url": "https://doi.org/10.1111/1540-6261.00581", "for": "hedge fund performance fees and high-water marks"},
+    {"author": "William F. Sharpe", "year": 1994, "title": "The Sharpe Ratio", "publisher": "Journal of Portfolio Management", "url": "https://web.stanford.edu/~wfsharpe/art/sr/sr.htm", "for": "the Sharpe ratio"},
+    {"author": "Satoshi Nakamoto", "year": 2008, "title": "Bitcoin: A Peer-to-Peer Electronic Cash System", "url": "https://bitcoin.org/bitcoin.pdf", "for": "how bitcoin works"},
+    {"author": "US Securities and Exchange Commission", "year": 2024, "title": "Statement on the Approval of Spot Bitcoin Exchange-Traded Products", "publisher": "SEC", "for": "US spot bitcoin ETFs"}
+  ],
+  "public-vs-private": [
+    {"author": "US Securities and Exchange Commission", "title": "Investor guides to Forms 10-K, 10-Q and 8-K", "publisher": "SEC, Investor.gov", "for": "what US public companies must disclose"},
+    {"author": "Code of Federal Regulations", "title": "17 CFR 243.100: General rule regarding selective disclosure (Regulation FD)", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/17/243.100", "for": "disclosing material information to all investors at once"},
+    {"author": "Financial Accounting Standards Board", "title": "ASC 820, Fair Value Measurement", "publisher": "FASB", "for": "fair value and Level 3 assets"},
+    {"author": "David Geltner", "year": 1991, "title": "Smoothing in Appraisal-Based Returns", "publisher": "Journal of Real Estate Finance and Economics 4(3)", "for": "the appraisal smoothing model"},
+    {"author": "Mila Getmansky, Andrew W. Lo and Igor Makarov", "year": 2004, "title": "An Econometric Model of Serial Correlation and Illiquidity in Hedge Fund Returns", "publisher": "Journal of Financial Economics 74(3)", "for": "smoothed returns, autocorrelation and understated risk"},
+    {"author": "Yakov Amihud and Haim Mendelson", "year": 1986, "title": "Asset Pricing and the Bid-Ask Spread", "publisher": "Journal of Financial Economics 17(2)", "for": "the illiquidity premium"},
+    {"author": "Craig Doidge, G. Andrew Karolyi and René M. Stulz", "year": 2017, "title": "The U.S. Listing Gap", "publisher": "Journal of Financial Economics 123(3)", "for": "the fall in the number of US-listed companies"},
+    {"author": "Jay R. Ritter", "title": "IPO Data", "publisher": "Warrington College of Business, University of Florida", "url": "https://site.warrington.ufl.edu/ritter/ipo-data/", "for": "the age of companies at IPO"},
+    {"author": "US Congress", "year": 2002, "title": "Sarbanes-Oxley Act of 2002 (H.R. 3763)", "publisher": "congress.gov", "url": "https://www.congress.gov/bill/107th-congress/house-bill/3763", "for": "internal-control reporting by public companies"},
+    {"author": "US Congress", "year": 2012, "title": "Jumpstart Our Business Startups (JOBS) Act (H.R. 3606)", "publisher": "congress.gov", "url": "https://www.congress.gov/bill/112th-congress/house-bill/3606", "for": "the shareholder threshold for SEC registration"}
+  ],
+  "market-microstructure": [
+    {"author": "Larry Harris", "year": 2003, "title": "Trading and Exchanges: Market Microstructure for Practitioners", "publisher": "Oxford University Press", "for": "order types, the order book and price-time priority"},
+    {"author": "Code of Federal Regulations", "title": "17 CFR 242.610: Access to quotations", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/17/242.610", "for": "the cap on exchange access fees"},
+    {"author": "CME Group", "title": "Matching algorithms (Globex)", "publisher": "CME Group", "for": "pro-rata allocation in some futures markets"},
+    {"author": "Albert S. Kyle", "year": 1985, "title": "Continuous Auctions and Insider Trading", "publisher": "Econometrica 53(6)", "for": "how informed orders move prices"},
+    {"author": "André F. Perold", "year": 1988, "title": "The Implementation Shortfall: Paper versus Reality", "publisher": "Journal of Portfolio Management 14(3)", "for": "implementation shortfall"},
+    {"author": "Hans R. Stoll", "year": 1978, "title": "The Supply of Dealer Services in Securities Markets", "publisher": "Journal of Finance 33(4)", "for": "processing and inventory costs in the spread"},
+    {"author": "Lawrence R. Glosten and Paul R. Milgrom", "year": 1985, "title": "Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders", "publisher": "Journal of Financial Economics 14(1)", "url": "https://doi.org/10.1016/0304-405X(85)90044-3", "for": "adverse selection as a floor on the spread"},
+    {"author": "Code of Federal Regulations", "title": "17 CFR 242.612: Minimum pricing increment", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/17/242.612", "for": "the minimum price increment"},
+    {"author": "Eric Budish, Peter Cramton and John Shim", "year": 2015, "title": "The High-Frequency Trading Arms Race: Frequent Batch Auctions as a Market Design Response", "publisher": "Quarterly Journal of Economics 130(4)", "for": "the arms race in speed"},
+    {"author": "US Commodity Futures Trading Commission and US Securities and Exchange Commission", "year": 2010, "title": "Findings Regarding the Market Events of May 6, 2010", "publisher": "SEC and CFTC", "url": "https://www.sec.gov/news/studies/2010/marketevents-report.pdf", "for": "the May 2010 flash crash"},
+    {"author": "Code of Federal Regulations", "title": "17 CFR 242.611: Order protection rule", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/17/242.611", "for": "routing orders to the best displayed price"}
+  ],
+  "quiz": [
+    {"author": "Michael C. Jensen and William H. Meckling", "year": 1976, "title": "Theory of the Firm: Managerial Behavior, Agency Costs and Ownership Structure", "publisher": "Journal of Financial Economics 3(4)", "url": "https://doi.org/10.1016/0304-405X(76)90026-X", "for": "the question on shareholders' appetite for risk near default"},
+    {"author": "Frederick R. Macaulay", "year": 1938, "title": "Some Theoretical Problems Suggested by the Movements of Interest Rates, Bond Yields and Stock Prices in the United States since 1856", "publisher": "National Bureau of Economic Research", "for": "the bond price and duration questions"},
+    {"author": "John Maynard Keynes", "year": 1923, "title": "A Tract on Monetary Reform", "publisher": "Macmillan", "for": "the covered interest parity question"},
+    {"author": "David Geltner", "year": 1991, "title": "Smoothing in Appraisal-Based Returns", "publisher": "Journal of Real Estate Finance and Economics 4(3)", "for": "the smoothing question"}
+  ],
+  "lab": [
+    {"author": "Larry Harris", "year": 2003, "title": "Trading and Exchanges: Market Microstructure for Practitioners", "publisher": "Oxford University Press", "for": "how a limit order book matches orders"},
+    {"author": "Lawrence R. Glosten and Paul R. Milgrom", "year": 1985, "title": "Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders", "publisher": "Journal of Financial Economics 14(1)", "url": "https://doi.org/10.1016/0304-405X(85)90044-3", "for": "why market makers widen the spread"}
+  ]
+}

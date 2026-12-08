@@ -14,7 +14,57 @@
     "Connect FX and capital flows to rates.",
     "Walk through the 2008, 2020 and 2022 episodes as business and credit cycles."
   ],
-  "engineersLens": "Monetary policy is a control system: the central bank is the controller, inflation is the measured variable, the policy rate is the actuator, and the lags are long and variable, so the controller is always steering by a delayed signal.",
+  "engineersLens": "Monetary policy is an autoscaler with slow boots and late metrics: the Fed moves rates on inflation data that arrive late and get revised, the effect lands a year or more later, and reacting hard to every reading makes it overshoot. Macro data is telemetry with backfills, and a deleveraging spiral is a retry storm.",
   "publicPreview": false,
-  "description": "How the economy and central banks move every price at once: inflation and employment, policy rates, the yield curve, and how a rate change reprices bonds, stocks and credit."
+  "description": "How the economy and central banks move every price at once: inflation and employment, policy rates, the yield curve, and how a rate change reprices bonds, stocks and credit.",
+  "resources": [
+    {
+      "title": "Monetary Policy: What Are Its Goals? How Does It Work?",
+      "author": "Board of Governors of the Federal Reserve System",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.federalreserve.gov/monetarypolicy/monetary-policy-what-are-its-goals-how-does-it-work.htm",
+      "note": "A short official explainer of the Fed's dual mandate, the 2% inflation goal and how changing the policy rate feeds through to borrowing costs and demand, the gentle entry point for the module."
+    },
+    {
+      "title": "Measuring the Economy: A Primer on GDP and the National Income and Product Accounts",
+      "author": "U.S. Bureau of Economic Analysis",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.bea.gov/resources/methodologies/measuring-the-economy",
+      "note": "The agency that produces GDP explains what it measures, the three ways of measuring it and how the national accounts fit together, so headline GDP releases make sense."
+    },
+    {
+      "title": "Federal Reserve Economic Data (FRED)",
+      "author": "Federal Reserve Bank of St. Louis",
+      "type": "data",
+      "free": true,
+      "url": "https://fred.stlouisfed.org/",
+      "note": "Free charts, downloads and an API for hundreds of thousands of series, including GDP, CPI, payrolls, the fed funds rate and Treasury yields, so learners can rebuild every chart in this module."
+    },
+    {
+      "title": "The Yield Curve as a Leading Indicator",
+      "author": "Federal Reserve Bank of New York",
+      "type": "data",
+      "free": true,
+      "url": "https://www.newyorkfed.org/research/capital_markets/ycfaq",
+      "note": "A monthly-updated model that turns the 10-year minus 3-month Treasury spread into a 12-month recession probability, with an FAQ, which links the yield-curve and cycles lessons."
+    },
+    {
+      "title": "Chairman Bernanke's College Lecture Series: The Federal Reserve and the Financial Crisis",
+      "author": "Ben S. Bernanke, Board of Governors of the Federal Reserve System",
+      "type": "video",
+      "free": true,
+      "url": "https://www.federalreserve.gov/aboutthefed/educational-tools/chairmans-lecture-series-about.htm",
+      "note": "Four 2012 university lectures by the sitting Fed chair, with slides and transcripts, running from the Fed's origins and the Great Depression to its response to 2008, a first-hand case study of central banking in crisis."
+    },
+    {
+      "title": "21st Century Monetary Policy: The Federal Reserve from the Great Inflation to COVID-19",
+      "author": "Ben S. Bernanke (W. W. Norton)",
+      "type": "book",
+      "free": false,
+      "url": "https://wwnorton.com/books/9781324020462",
+      "note": "A former Fed chair's history of US monetary policy from the 1960s through the pandemic, the deeper read that ties rates, inflation and cycles together."
+    }
+  ]
 }

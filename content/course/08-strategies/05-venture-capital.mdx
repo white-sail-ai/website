@@ -6,17 +6,17 @@ estimatedMinutes: 12
 order: 5
 ---
 
-A seed fund of <Calc expr="50e6" fmt="usd-m" /> (a hypothetical fund) is offered <Calc expr="1e6" fmt="usd-m" /> of a two-founder startup at a post-money valuation of <Calc expr="10e6" fmt="usd-m" />. Most companies at this stage fail, so the partners don't spend long on whether this one will succeed. They ask whether, if it does, it could become large enough to return the whole fund, and whether they could keep their share as it grows.
+A seed fund of <Calc expr="50e6" fmt="usd-m" /> (a hypothetical fund) is offered <Calc expr="1e6" fmt="usd-m" /> of a two-founder startup at a <Term>post-money valuation</Term> of <Calc expr="10e6" fmt="usd-m" />, the company's value including the new money, so the stake would be 10%. Most companies at this stage fail, so the partners don't spend long on whether this one will succeed. They ask whether, if it does, it could become large enough to return the whole fund, and whether they could keep their share as it grows.
 
-This lesson applies the template to venture capital: why its returns follow a power law and what that does to every decision, how funds build portfolios and price rounds, and what a VC would have needed to believe about Apple in the 1970s.
+This lesson applies the template to <Term>venture capital</Term>: why its returns follow a <Term>power law</Term> and what that does to every decision, how funds build portfolios and price rounds, and what a VC would have needed to believe about Apple in the 1970s.
 
 ## Early stage and growth
 
-<Term>Venture capital</Term> buys minority stakes, usually as <Term>preferred stock</Term>, in young private companies. Early-stage investors, at the seed round and Series A, take product and market risk: will anyone want this, and is the market large? Later-stage and <Term>growth equity</Term> investors back companies with proven products and substantial revenue, and take execution risk: can the business scale efficiently? Moving from early to growth, checks get larger, fewer companies fail, and the multiple each investment must aim for falls. Growth investors can underwrite revenue, margins and unit economics much as a public-market analyst would, and they often protect the downside with terms such as a <Term>liquidation preference</Term>. Early-stage investors have little to underwrite except people, a product and a market.
+Venture capital buys minority stakes, usually as <Term>preferred stock</Term>, in young private companies. Sequoia Capital, Andreessen Horowitz, Accel and Benchmark are well-known US venture firms. Early-stage investors, in a startup's first <Term id="funding-round">funding rounds</Term> (called seed and then Series A), take product and market risk: will anyone want this, and is the market large? Later-stage and <Term>growth equity</Term> investors, such as General Atlantic, back companies with proven products and substantial revenue, and take execution risk: can the business scale efficiently? Moving from early to growth, checks get larger, fewer companies fail, and the multiple each investment must aim for falls. Growth investors can analyze revenue, margins and unit economics much as a public-market analyst would, and they often protect the downside with terms such as a <Term>liquidation preference</Term>. Early-stage investors have little to underwrite except people, a product and a market.
 
 ## Thesis
 
-Technology shifts create new markets, and a few companies capture most of the value in each. Owning a meaningful share of one of them, bought early and cheaply, pays for every failure in the portfolio. The whole strategy follows from the shape of the distribution of outcomes, which is often modeled as a <Term>power law</Term>.
+Technology shifts create new markets, and a few companies capture most of the value in each. Owning a meaningful share of one of them, bought early and cheaply, pays for every failure in the portfolio. The whole strategy follows from the shape of the distribution of outcomes, which is often modeled as a power law: a distribution in which a few outcomes are far larger than all the rest combined.
 
 <Derivation title="Why the top outcome drives the mean">
 
@@ -102,13 +102,13 @@ The analogy breaks in three places. You can't see a company's size before you in
 
 ## Data used
 
-Little of it is hard data. Investors look at the founders' records; for companies with a product, usage, growth and retention by monthly cohort; for companies with revenue, unit economics such as <Term>customer acquisition cost</Term> and <Term>lifetime value</Term>; estimates of the <Term>total addressable market</Term>; references from customers and former colleagues; technical diligence; and alternative signals such as web traffic, app downloads and hiring.
+Little of it is hard data. Investors look at the founders' records; for companies with a product, usage, growth and retention (how many of each month's new users are still active months later); for companies with revenue, unit economics such as <Term>customer acquisition cost</Term> and <Term>lifetime value</Term>; estimates of the <Term>total addressable market</Term>; references from customers and former colleagues; a review of the technology; and alternative signals such as web traffic, app downloads and hiring.
 
 ## Decision process
 
 ### From first meeting to term sheet
 
-Firms source thousands of companies a year and invest in a handful. A partner takes a promising company through a team meeting, diligence and an investment committee, and a term sheet sets the price, the investor's rights and the size of the round. The question the committee asks first is the one from the opening: if this works, can our stake return the fund?
+Firms source thousands of companies a year and invest in a handful. A partner takes a promising company through a team meeting, <Term>due diligence</Term> (checking the claims, the product and the people) and the firm's <Term>investment committee</Term>, and a <Term>term sheet</Term> sets the price, the investor's rights and the size of the round. The question the committee asks first is the one from the opening: if this works, can our stake return the fund?
 
 ### What investors look for
 
@@ -118,17 +118,17 @@ Partners differ in emphasis, but the questions recur:
 - **Market.** Is it large, or could it become large? A great company in a small market can't return the fund.
 - **Product and traction.** Does anyone want it? Early on that means usage and retention; later, revenue growth and efficiency.
 - **Why now.** What changed, in technology, cost or regulation, that makes this possible today and wasn't before?
-- **Terms.** At this price and with this much dilution ahead, can the stake be large enough?
+- **Terms.** At this price and with this much <Term>dilution</Term> ahead (the investor's percentage shrinks each time the company sells new shares), can the stake be large enough?
 
 ### Pricing: the VC method and dilution
 
-[Private and startup valuation](/learn/valuation/private-and-startup-valuation) derived the <Term>venture capital method</Term>: if the company would be worth $$V_T$$ at exit in the success case, the investor targets a multiple $$M$$, and it expects to keep a fraction $$\rho$$ of its stake through later rounds, then the <Term>post-money valuation</Term> it can pay is
+[Private and startup valuation](/learn/valuation/private-and-startup-valuation) derived the <Term>venture capital method</Term>: if the company would be worth $$V_T$$ at exit in the success case, the investor targets a multiple $$M$$, and it expects to keep a fraction $$\rho$$ of its stake through later rounds, then the post-money valuation it can pay is
 
 $$
 \text{POST} = \frac{\rho\, V_T}{M}
 $$
 
-The retention $$\rho$$ is the product of the <Term>dilution</Term> in each later round. If three more rounds each sell 20% of the company to new investors, an early investor keeps $$0.8^3$$, or <Calc expr="0.8^3" fmt="pct" />, of its original percentage.
+The retention $$\rho$$ is the product of the dilution in each later round. If three more rounds each sell 20% of the company to new investors, an early investor keeps $$0.8^3$$, or <Calc expr="0.8^3" fmt="pct" />, of its original percentage.
 
 ### Portfolio construction, follow-ons and pro rata
 
@@ -136,7 +136,7 @@ A fund decides how many companies to back, how large its first checks are, and h
 
 ## Typical return profile
 
-Venture returns are a power law at two levels. Within a fund, a few companies produce most of the value. Across funds, outcomes are widely dispersed, because each fund's result depends on whether it held an outlier. Cash flows trace a <Term>J-curve</Term>: capital goes out for years before exits bring it back, <Verify note="Venture funds typically have a ten-year term with optional extensions, and many run longer; check fund documents or industry sources such as the ILPA or Cambridge Associates">over a fund life of about ten years, often extended</Verify>. Returns are measured as a <Term>multiple on invested capital</Term> and an <Term>internal rate of return</Term> on those cash flows, and they depend on whether markets are open for IPOs and acquisitions when the winners are ready to sell.
+Venture returns are a power law at two levels. Within a fund, a few companies produce most of the value. Across funds, outcomes are widely dispersed, because each fund's result depends on whether it held an outlier. Cash flows trace a <Term>J-curve</Term>: capital goes out for years before exits bring it back, <Verify note="Venture funds typically have a ten-year term with optional extensions, and many run longer; check fund documents or industry sources such as the ILPA or Cambridge Associates">over a fund life of about ten years, often extended</Verify>. Returns are measured as a <Term>multiple on invested capital</Term> and an <Term>internal rate of return</Term> on those cash flows, and they depend on whether markets are open for <Term id="initial-public-offering">IPOs</Term> (first sales of a company's shares on a stock exchange) and acquisitions when the winners are ready to sell.
 
 ## Apple through this lens
 

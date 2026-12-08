@@ -14,13 +14,13 @@ The answer is written in the yield curve, if you know how to read it. This lesso
 
 The <Term>yield curve</Term> plots the yields on one issuer's bonds, usually the government's, against their time to maturity. Using the government removes default risk, so what's left is the pure price of time, maturity by maturity.
 
-To be precise, the curve that matters is the <Term>term structure</Term> of **spot rates**: $$y_n$$ is the annual yield on a zero-coupon bond that pays one dollar in $$n$$ years, so its price is
+To be precise, the curve that matters is the <Term>term structure</Term> of **spot rates**: $$y_n$$ is the annual yield on a <Term>zero-coupon bond</Term>, one that makes a single payment at maturity and nothing before, paying one dollar in $$n$$ years, so its price is
 
 $$
 P_n = \frac{1}{(1 + y_n)^n}
 $$
 
-A coupon bond is a bundle of zeros, one per payment, so its yield to maturity (from [Fixed income](/learn/markets/fixed-income)) is a blend of the spot rates for each payment date. Spot rates are the cleaner building block, and this lesson uses them throughout.
+A coupon bond is a bundle of zeros, one per payment, so its <Term>yield to maturity</Term> (its single overall yield, from [Fixed income](/learn/markets/fixed-income)) is a blend of the spot rates for each payment date. Spot rates are the cleaner building block, and this lesson uses them throughout.
 
 The curve takes a few shapes. **Normal**: upward sloping, long rates above short. **Flat**. **Inverted**: short rates above long. **Humped**: rising, then falling.
 
@@ -75,6 +75,14 @@ $$
 
 or <Calc expr="1.045^2 / 1.04 - 1" fmt="pct" digits={2} />. That is the treasurer's breakeven: rolling is cheaper only if next year's one-year rate comes in below about 5%. Roughly, the two-year rate is the average of 4% and the forward, so the forward sits as far above the two-year rate as the one-year rate sits below it.
 
+With continuous compounding the relation is exact for every maturity. If $$f(t)$$ is the forward rate for the instant $$t$$ years ahead, a zero-coupon bond's yield satisfies $$y(T)\,T = \int_0^T f(t)\,dt$$: the spot yield is the average of the forward rates over the bond's life. Differentiating,
+
+$$
+f(T) = \frac{d}{dT}\big[y(T)\,T\big] = y(T) + T\,y'(T)
+$$
+
+so forward rates sit above an upward-sloping curve ($$y' > 0$$) and below an inverted one.
+
 ## The expectations hypothesis
 
 The forward rate is fixed by arbitrage. What next year's one-year rate will actually be is not; nobody can lock that in. The <Term>expectations hypothesis</Term> connects the two with one assumption.
@@ -111,7 +119,7 @@ This turns the curve into a forecast of policy. Short rates are set by the centr
 
 ## The term premium
 
-The hypothesis has a hole: investors do care about risk. A two-year bond held for one year has an unknown sale price, which falls if rates rise, the duration risk of [Fixed income](/learn/markets/fixed-income). A long bond also loses real value if inflation surprises upward. Investors demand pay for these risks, the <Term>term premium</Term>:
+The hypothesis has a hole: investors do care about risk. A two-year bond held for one year has an unknown sale price, which falls if rates rise, the <Term id="duration">duration</Term> risk of [Fixed income](/learn/markets/fixed-income). A long bond also loses real value if inflation surprises upward. Investors demand pay for these risks, the <Term>term premium</Term>:
 
 $$
 f = E[r] + \text{term premium}
@@ -119,19 +127,13 @@ $$
 
 So a forward rate overstates the expected future rate by the premium. If the forward is 5.0% and the market's true expectation for next year's rate is 4.5%, the premium is about half a point, and a borrower who rolls short debt expects to save that half point a year, in exchange for bearing the risk that rates jump.
 
-The premium can't be observed; it is estimated with models, and it moves. QE aims to compress it by taking duration out of private hands. <Verify note="Model-based estimates such as the New York Fed's Adrian-Crump-Moench (ACM) 10-year term premium (FRED series THREEFYTP10) were negative for long stretches of the late 2010s and 2020-2021. Check newyorkfed.org.">Some model estimates of the 10-year term premium were negative for long stretches of the late 2010s (FRED series THREEFYTP10 is one such estimate)</Verify>, which would happen if investors valued long bonds as a hedge, since they tend to rise in value when the economy and stocks fall. The practical consequence: the slope of the curve is expected rate changes *plus* a premium, and you can't read one without a view on the other.
+The premium can't be observed; it is estimated with models, and it moves. <Term id="quantitative-easing">QE</Term>, the central bank's large-scale bond buying, aims to compress it by taking duration out of private hands. <Verify note="Model-based estimates of the 10-year term premium, such as the Federal Reserve Board's Kim-Wright estimate (FRED series THREEFYTP10) and the New York Fed's Adrian-Crump-Moench (ACM) estimate, were negative for long stretches of the late 2010s and 2020-2021. Check FRED and newyorkfed.org.">Some model estimates of the 10-year term premium were negative for long stretches of the late 2010s (FRED series THREEFYTP10 is one such estimate)</Verify>, which would happen if investors valued long bonds as a hedge, since they tend to rise in value when the economy and stocks fall. The practical consequence: the slope of the curve is expected rate changes *plus* a premium, and you can't read one without a view on the other.
 
-<EngineersLens title="The yield is your average speed; the forward rate is the speedometer">
+<EngineersLens title="Spot rates are snapshots; forward rates are the diffs">
 
-With continuous compounding the analogy is exact. A zero-coupon bond's price is $$P(T) = e^{-y(T)\,T}$$, and the instantaneous forward rate $$f(t)$$ is the rate that applies at each future instant, so $$y(T)\,T = \int_0^T f(t)\,dt$$. The spot yield is the average of the forward curve over the trip; the forward is its derivative:
+Version control can store a file's history as full snapshots or as a chain of diffs, and either one rebuilds the other. The yield curve works the same way. Each spot rate is a snapshot: the total growth to year $$n$$, $$(1+y_n)^n$$. Each forward rate is the diff between consecutive snapshots: what year $$n$$ adds on top of year $$n-1$$. The rebuild rule is the identity derived above, $$(1+y_n)^n = (1+y_{n-1})^{n-1}(1+f_{n-1,n})$$, which is why the two curves carry the same information. And as with diffs, the forwards show you where the change happens: when the curve slopes up, each extra year adds more than the average so far, so the forwards sit above the spot curve.
 
-$$
-f(T) = \frac{d}{dT}\big[y(T)\,T\big] = y(T) + T\,y'(T)
-$$
-
-When the curve slopes up ($$y' > 0$$) the forwards sit above it, like a car accelerating, whose current speed exceeds its average so far. When it inverts, the forwards drop below.
-
-Where it breaks: a speedometer reports what is happening. The forward curve reports what the market will pay to lock in, which is its forecast plus a risk premium. Reading forwards as forecasts is like trusting a speedometer that adds a varying, unobservable offset.
+Where it breaks: a diff records a change that has already happened. A forward rate is a price agreed today for a year that hasn't happened yet: the market's forecast of that year's rate plus a term premium for the risk of being wrong. Reading forwards as pure forecasts ignores that premium, which can't be observed and moves over time.
 
 </EngineersLens>
 
@@ -147,7 +149,7 @@ Treat the signal with an engineer's skepticism. Its track record rests on a hand
 
 <WorkedExample title="Roll commercial paper or issue term debt?">
 
-**The decision.** Apple borrows in two ways. <Term>Commercial paper</Term>, short-term IOUs that mature within months, must be rolled over continually at whatever short rates prevail. Term debt, mostly bonds, locks in a rate for years. At the end of fiscal 2026 it had <Apple k="commercialPaper.FY2026" /> of commercial paper and <Calc expr="termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" /> of term debt, so <Calc expr="(termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026)" fmt="pct" digits={0} /> of its borrowing was long term.
+**The decision.** Apple borrows in two ways. <Term>Commercial paper</Term>, short-term borrowing that large companies sell directly to investors and repay within months, must be rolled over continually at whatever short rates prevail. Term debt, mostly bonds, locks in a rate for years. At the end of fiscal 2026 it had <Apple k="commercialPaper.FY2026" /> of commercial paper and <Calc expr="termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" /> of term debt, so <Calc expr="(termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026)" fmt="pct" digits={0} /> of its borrowing was long term.
 
 **Step 1: the breakeven.** Take the curve from the opening (4% for one year, 4.5% for two). Issuing two-year debt locks in the forward rate for year 2, <Calc expr="1.045^2 / 1.04 - 1" fmt="pct" digits={2} />. Rolling costs 4% now and an unknown rate later.
 

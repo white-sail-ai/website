@@ -6,7 +6,7 @@ estimatedMinutes: 16
 order: 7
 ---
 
-Two companies in the same industry each report earnings per share up 20%. One turned almost all of its profit into cash. The other's receivables grew three times as fast as its sales, and it excludes a "one-time" restructuring charge for the fourth year running. A portfolio manager deciding which to own needs to know which profit will still be there next year.
+Two companies in the same industry each report earnings per share up 20%. One turned almost all of its profit into cash. The other's receivables grew three times as fast as its sales, and it excludes a "one-time" restructuring charge, the cost of layoffs, closed sites and other reorganizing, for the fourth year running. A portfolio manager deciding which to own needs to know which profit will still be there next year.
 
 This lesson gives you the tests: how to measure how much of a company's profit is backed by cash, how to read adjusted earnings, what to do about stock-based compensation, and the patterns that show revenue pulled forward or costs pushed into the future. Every example of bad behavior here is hypothetical; the point is to recognize the pattern, not to accuse anyone.
 
@@ -14,7 +14,7 @@ This lesson gives you the tests: how to measure how much of a company's profit i
 
 Under <Term>accrual accounting</Term>, the [income statement](/learn/accounting/income-statement) records revenue when it is earned and expenses when they are incurred, not when cash moves. That is the right way to measure a period's performance, and it requires judgment at every step: how many customers will return the goods, how many receivables will never be collected, how long a machine will last, how much inventory is obsolete, what a lawsuit will cost. Each judgment is an estimate, and every estimate can be tilted.
 
-Cash is different. The cash balance is counted, and the bank confirms it. So the gap between profit and cash is where the judgment lives. That gap is what the accounting literature calls accruals:
+Cash is different. The cash balance is counted, and the bank confirms it. So the gap between profit and cash is where the judgment lives. That gap is what accountants call <Term id="accruals-ratio">accruals</Term>:
 
 $$
 \text{Accruals} = \text{Net income} - \text{Operating cash flow}
@@ -30,7 +30,7 @@ $$
 \text{Accruals ratio} = \frac{\text{Net income} - \text{Operating cash flow}}{\text{Average total assets}}
 $$
 
-There are variants. Some subtract investing cash flow as well; the original balance-sheet version measures the change in non-cash working capital minus depreciation. They all ask the same question: how much of this year's profit hasn't turned into cash? <Verify note="Sloan (1996), 'Do Stock Prices Fully Reflect Information in Accruals and Cash Flows about Future Earnings?', The Accounting Review: high-accrual firms had lower subsequent earnings persistence and returns">Research going back to the 1990s found that companies with high accruals tended to have less persistent earnings and lower subsequent stock returns, a pattern known as the accrual anomaly.</Verify>
+There are variants. Some subtract investing cash flow as well; the original balance-sheet version measures the change in non-cash working capital minus depreciation. They all ask the same question: how much of this year's profit hasn't turned into cash? <Verify note="Sloan (1996), 'Do Stock Prices Fully Reflect Information in Accruals and Cash Flows about Future Earnings?', The Accounting Review: high-accrual firms had lower subsequent earnings persistence and returns">Research going back to the 1990s found that companies with high accruals tended to have less persistent earnings and lower subsequent stock returns, a pattern known as the accrual <Term>anomaly</Term>, finance's word for a pattern in returns that standard risk models don't explain.</Verify>
 
 Why accruals rise is clear from the [previous lesson's](/learn/accounting/linking-the-statements) bridge from net income to operating cash flow:
 
@@ -64,13 +64,13 @@ Accruals are positive when the build-up in working capital exceeds the non-cash 
 
 ## Non-GAAP measures and adjusted earnings
 
-A <Term id="non-gaap-measure">non-GAAP measure</Term> is any measure of performance that departs from generally accepted accounting principles: adjusted earnings per share, adjusted <Term>EBITDA</Term>, "organic" growth, and even free cash flow, which no accounting standard defines. Companies use them to show what they consider the underlying business, and sometimes they succeed. <Verify note="SEC Regulation G and Regulation S-K Item 10(e): non-GAAP measures must be reconciled to the most directly comparable GAAP measure, which in filings must be presented with equal or greater prominence">SEC rules require a company that presents one to show the most directly comparable GAAP measure and reconcile the two.</Verify> That reconciliation is the most useful table in an earnings release. Read every line of it.
+A <Term id="non-gaap-measure">non-GAAP measure</Term> is any measure of performance that departs from <Term>GAAP</Term>, the generally accepted accounting principles US companies report under: adjusted earnings per share, adjusted <Term>EBITDA</Term>, "organic" growth, and even free cash flow, which no accounting standard defines. Companies use them to show what they consider the underlying business, and sometimes they succeed. <Verify note="SEC Regulation G and Regulation S-K Item 10(e): non-GAAP measures must be reconciled to the most directly comparable GAAP measure, which in filings must be presented with equal or greater prominence"><Term>SEC</Term> rules require a company that presents one to show the most directly comparable GAAP measure and reconcile the two.</Verify> That reconciliation is the most useful table in an earnings release. Read every line of it.
 
 The common add-backs, and the question to ask of each:
 
 - **Stock-based compensation.** Employees are paid with it. The next section argues it is a real cost.
 - **Amortization of acquired intangibles.** A non-cash charge from past acquisitions. Excluding it can make an acquirer comparable with a company that grew without buying; the acquisitions themselves still cost cash, in investing.
-- **Restructuring, impairment, litigation.** Real costs, sometimes rare. The question is whether they recur.
+- **Restructuring, <Term>impairment</Term> (writing down an asset's recorded value), litigation.** Real costs, sometimes rare. The question is whether they recur.
 - **Gains and losses on investments, acquisition costs.** Often legitimately outside operations. Check that losses and gains are excluded symmetrically.
 
 ### Recurring non-recurring items
@@ -88,7 +88,7 @@ A charge labeled one-time that appears every year isn't one-time. Consider a hyp
 
 Over five years the excluded charges add up to <Calc expr="62 / 483" fmt="pct" /> of the adjusted total, and adjusted operating income overstates GAAP by <Calc expr="483 / 421 - 1" fmt="pct" />. An analyst should treat the average charge, about 12 a year, as a cost of running this business and value the company on the GAAP line, or on the adjusted line minus that average.
 
-Real one-offs exist, and adjusting for them is legitimate. Apple's effective tax rate was <Apple k="effectiveTaxRate.FY2024" /> in fiscal 2024, against <Apple k="effectiveTaxRate.FY2025" /> in fiscal 2025 and <Apple k="effectiveTaxRate.FY2026" /> in fiscal 2026. <Verify note="Apple FY2024 10-K, MD&A and income taxes note: one-time income tax charge related to the European Commission's State Aid decision raised the FY2024 effective tax rate">Apple's fiscal 2024 report attributes the high fiscal 2024 rate mainly to a one-time tax charge related to a European Commission State Aid decision.</Verify> To estimate normal earnings, an analyst might tax fiscal 2024's pretax income at the following year's rate: net income would have been <Calc expr="pretaxIncome.FY2024 * (1 - effectiveTaxRate.FY2025)" fmt="usd-b" /> instead of the reported <Apple k="netIncome.FY2024" />. What makes the adjustment defensible is that the item didn't recur. (The cash side of the same charge, paid the following year, appears in [the cash flow statement lesson](/learn/accounting/cash-flow-statement).)
+Real one-offs exist, and adjusting for them is legitimate. Apple's effective tax rate was <Apple k="effectiveTaxRate.FY2024" /> in fiscal 2024, against <Apple k="effectiveTaxRate.FY2025" /> in fiscal 2025 and <Apple k="effectiveTaxRate.FY2026" /> in fiscal 2026. <Verify note="Apple FY2024 10-K, MD&A and income taxes note: one-time income tax charge related to the European Commission's State Aid decision raised the FY2024 effective tax rate">Apple's fiscal 2024 report attributes the high fiscal 2024 rate mainly to a one-time charge for back taxes owed in Ireland, which it had disputed in court for years.</Verify> To estimate normal earnings, an analyst might tax fiscal 2024's pretax income at the following year's rate: net income would have been <Calc expr="pretaxIncome.FY2024 * (1 - effectiveTaxRate.FY2025)" fmt="usd-b" /> instead of the reported <Apple k="netIncome.FY2024" />. What makes the adjustment defensible is that the item didn't recur. (The cash side of the same charge, paid the following year, appears in [the cash flow statement lesson](/learn/accounting/cash-flow-statement).)
 
 <EngineersLens title="Excluded tests in a CI pipeline">
 
@@ -100,7 +100,7 @@ The analogy breaks in one direction. A flaky test carries no information, so exc
 
 ## Stock-based compensation
 
-<Term id="stock-based-compensation">Stock-based compensation</Term> (SBC) is pay in the form of shares or options. <Verify note="ASC 718: share-based payment awards to employees are measured at grant-date fair value and expensed over the requisite service (vesting) period">The expense is the awards' fair value when granted, spread over the period in which employees earn them.</Verify> It reduces net income like any other wage, but no cash leaves the company, so the cash flow statement adds it back, which raises operating cash flow and free cash flow.
+<Term id="stock-based-compensation">Stock-based compensation</Term> (SBC) is pay in the form of shares or <Term id="option">options</Term> (rights to buy shares at a fixed price). <Verify note="ASC 718: share-based payment awards to employees are measured at grant-date fair value and expensed over the requisite service (vesting) period">The expense is the awards' <Term>fair value</Term> when granted, spread over the period in which employees earn them.</Verify> It reduces net income like any other wage, but no cash leaves the company, so the cash flow statement adds it back, which raises operating cash flow and free cash flow.
 
 At Apple, SBC was <Apple k="sbc.FY2026" /> in fiscal 2026 (the [cash flow statement lesson](/learn/accounting/cash-flow-statement) subtracted it from free cash flow): <Calc expr="sbc.FY2026 / netIncome.FY2026" fmt="pct" /> of net income and <Calc expr="sbc.FY2026 / revenue.FY2026" fmt="pct" /> of revenue. <Term>Free cash flow</Term>, operating cash flow minus capex, was <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" />, of which SBC's add-back was <Calc expr="sbc.FY2026 / (cfo.FY2026 - capex.FY2026)" fmt="pct" />.
 
@@ -118,7 +118,7 @@ At Apple, SBC was <Apple k="sbc.FY2026" /> in fiscal 2026 (the [cash flow statem
 
 Is SBC a real cost? Both sides have an argument.
 
-**The case that it isn't.** No cash leaves the business. The cost falls on existing shareholders through dilution, and per-share figures already capture dilution, because the share count rises. Deduct SBC as an expense *and* divide by a larger share count, and you count it twice.
+**The case that it isn't.** No cash leaves the business. The cost falls on existing shareholders through <Term>dilution</Term>, the shrinking of their slice as new shares are issued, and per-share figures already capture dilution, because the share count rises. Deduct SBC as an expense *and* divide by a larger share count, and you count it twice.
 
 **The case that it is.** Employees supply labor, and the company pays for it with an asset, its own shares, that it could have sold for cash. Compare two ways to pay an engineer $100. In the first, the company grants $100 of stock. In the second, it sells $100 of stock to investors and pays the engineer $100 in cash. The economics are identical: same work, same dilution, same cash at the end. But in the second case operating cash flow is $100 lower and financing cash flow $100 higher. Adding SBC back makes operating cash flow depend on the form of payment, not its substance. And many companies buy back shares to offset the dilution, so the cash leaves after all, through financing.
 
@@ -138,12 +138,12 @@ A company whose net income is flat but whose share count falls 5% a year reports
 
 ## Pulling revenue forward, pushing costs back
 
-Much earnings management is a matter of timing: recognize revenue sooner or expenses later. Since cash can't be moved in time the same way, each trick leaves a mark on the balance sheet and in the gap between profit and cash. The patterns, with hypothetical examples:
+Much earnings management, steering reported profit toward a target, is a matter of timing: recognize revenue sooner or expenses later. Since cash can't be moved in time the same way, each trick leaves a mark on the balance sheet and in the gap between profit and cash. The patterns, with hypothetical examples:
 
 - **Revenue pulled forward.** A company books a sale before it has delivered, ships early, or offers unusually long payment terms at quarter end so customers buy now rather than next quarter. The mark: receivables grow faster than revenue, and days sales outstanding rise. In a subscription business, deferred revenue grows slower than sales or shrinks.
 - **Channel stuffing.** A manufacturer ships its distributors more than end customers are buying, often with generous rights to return unsold goods, and records the shipments as sales. The mark: receivables and distributors' inventory rise, returns rise later, and the next quarter's revenue disappoints.
 - **Capitalizing costs.** Spending that should be an expense is recorded as an asset and expensed slowly through amortization. <Verify note="ASC 350-40 (internal-use software) and ASC 985-20 (software to be sold): qualifying development costs must be capitalized">Some capitalization is required, such as for software development costs that meet the accounting criteria</Verify>, which is why the judgment calls at the edges matter. The mark: capitalized costs grow faster than revenue, or amortization periods get longer.
-- **Reserves and estimates.** A company over-reserves for warranties or bad debts in a good year and releases the reserves in a bad one, smoothing profit. Extending a machine's estimated useful life cuts depreciation at a stroke. The mark: reserves falling relative to sales, and changes in estimates disclosed in the notes.
+- **Reserves and estimates.** A reserve here is an estimated future cost booked in advance, such as warranty repairs or customers who won't pay, not cash set aside. A company over-reserves in a good year and releases the reserves in a bad one, smoothing profit. Extending a machine's estimated useful life cuts depreciation at a stroke. The mark: reserves falling relative to sales, and changes in estimates disclosed in the notes.
 
 The most useful single number for the first two is <Term>days sales outstanding</Term> (DSO), the average number of days customers take to pay:
 

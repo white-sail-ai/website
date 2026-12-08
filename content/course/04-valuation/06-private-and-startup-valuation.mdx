@@ -6,13 +6,13 @@ estimatedMinutes: 17
 order: 6
 ---
 
-A founder holds a term sheet for her company's Series A: <Calc expr="8e6" fmt="usd-m" /> of new money at a <Calc expr="24e6" fmt="usd-m" /> pre-money valuation, with the condition that the employee option pool be enlarged to 15% of the company first. A second investor offers a higher headline valuation with a smaller pool. Which offer leaves her owning more, and is either price sensible for a company with no profits?
+A founder holds a <Term>term sheet</Term>, an investor's written offer of the main terms, for her company's <Term id="funding-round">Series A</Term>, its first large round of venture funding: <Calc expr="8e6" fmt="usd-m" /> of new money at a <Calc expr="24e6" fmt="usd-m" /> <Term>pre-money valuation</Term> (the company's value before the new money arrives), with the condition that the employee <Term>option pool</Term>, the shares set aside for future staff stock options, be enlarged to 15% of the company first. A second investor offers a higher headline valuation with a smaller pool. Which offer leaves her owning more, and is either price sensible for a company with no profits?
 
-Startups break the tools of the last four lessons: there is no stable cash flow to discount and no listed twin to compare with. This lesson gives you what investors use instead. You'll derive the venture capital method, define pre-money and post-money valuation precisely, follow a hypothetical company's ownership from founding to Series B, see what the "option pool shuffle" costs the founders, and see why a headline valuation overstates what common shares are worth.
+Startups break the tools of the last four lessons: there is no stable cash flow to discount and no listed twin to compare with. This lesson gives you what investors use instead. You'll derive the <Term>venture capital method</Term>, define pre-money and <Term>post-money valuation</Term> precisely, follow a hypothetical company's ownership from founding to Series B, see what the "option pool shuffle" costs the founders, and see why a headline valuation overstates what common shares are worth.
 
 ## Why DCF struggles for startups
 
-A [DCF](/learn/valuation/dcf) works when you can forecast free cash flow with some confidence and discount it at a rate grounded in comparable risk. A young company fails on every count.
+A [DCF](/learn/valuation/dcf) works when you can forecast <Term>free cash flow</Term> with some confidence and discount it at a rate grounded in comparable risk. A young company fails on every count.
 
 - **Cash flow is negative for years.** Everything that makes the company valuable lies beyond the forecast, so the <Term>terminal value</Term> is more than 100% of the answer, with years of losses subtracting from it.
 - **There is no history to extrapolate.** Next year's revenue might be double this year's, or zero.
@@ -23,11 +23,11 @@ Investors respond by collapsing the forecast to one number, the company's value 
 
 ## The venture capital method
 
-<Term>Venture capital</Term> investors buy minority stakes in young companies, usually as <Term>preferred stock</Term> that can convert into common shares, and get paid when the company is sold or goes public. The <Term>venture capital method</Term> starts at that exit and works backward.
+<Term>Venture capital</Term> firms, such as Sequoia Capital, Andreessen Horowitz and Accel, buy minority stakes in young companies, usually as <Term>preferred stock</Term> that can convert into common shares. They get paid at <Term>exit</Term>: when the company is sold or <Term id="initial-public-offering">goes public</Term>, selling its shares on a stock exchange for the first time. The venture capital method starts at that exit and works backward.
 
 <Derivation title="Post-money valuation from a target multiple">
 
-Let $$V_T$$ be the company's value at exit in year $$T$$ if it succeeds, typically a forecast revenue or earnings figure times a multiple from comparable companies. The investor puts in $$I$$ today and targets a multiple $$M$$ of its money in the success case.
+Let $$V_T$$ be the company's value at exit in year $$T$$ if it succeeds, typically a forecast revenue or earnings figure times a <Term id="valuation-multiple">multiple</Term> from <Term>comparable companies</Term>. The investor puts in $$I$$ today and targets a multiple $$M$$ of its money in the success case.
 
 **Step 1: ownership needed at exit.** To turn $$I$$ into $$M \cdot I$$, the investor must own a fraction $$f_T$$ of the company at exit such that
 
@@ -35,15 +35,15 @@ $$
 f_T \, V_T = M \, I \quad\Rightarrow\quad f_T = \frac{M\,I}{V_T}
 $$
 
-**Step 2: allow for later dilution.** Future rounds will issue new shares. If the investor expects to keep a fraction $$\rho$$ of its stake through them (its retention), it needs $$f = f_T/\rho$$ today.
+**Step 2: allow for later dilution.** Future rounds will issue new shares, shrinking each existing holder's percentage (<Term>dilution</Term>). If the investor expects to keep a fraction $$\rho$$ of its stake through them (its retention), it needs $$f = f_T/\rho$$ today.
 
-**Step 3: convert to a valuation.** Buying a fraction $$f$$ for $$I$$ values the whole company, after the money arrives, at $$I/f$$. That is the <Term>post-money valuation</Term>:
+**Step 3: convert to a valuation.** Buying a fraction $$f$$ for $$I$$ values the whole company, after the money arrives, at $$I/f$$. That is the post-money valuation:
 
 $$
 \text{POST} = \frac{I}{f} = \frac{\rho\, V_T}{M}
 $$
 
-The investment cancels: the post-money valuation depends only on the exit value, the target multiple and the expected dilution. The <Term>pre-money valuation</Term>, the value before the new money, is $$\text{PRE} = \text{POST} - I$$.
+The investment cancels: the post-money valuation depends only on the exit value, the target multiple and the expected dilution. The pre-money valuation, the value before the new money, is $$\text{PRE} = \text{POST} - I$$.
 
 </Derivation>
 
@@ -53,7 +53,7 @@ $$
 p \cdot M I = (1+r)^T I \quad\Rightarrow\quad M = \frac{(1+r)^T}{p}
 $$
 
-A 10x target over five years is an IRR of <Calc expr="10^(1/5) - 1" fmt="pct" /> in the success case. With a 25% chance of success, the expected multiple is 2.5x, equivalent to an <Term>internal rate of return</Term> of <Calc expr="2.5^(1/5) - 1" fmt="pct" />: demanding, but not absurd for an illiquid, risky asset. The VC method is a DCF compressed to a single cash flow, with the probability of failure moved from the cash flow into the discount rate. Real outcomes are not binary, and <Verify note="Check that venture fund returns are dominated by a small share of investments (power-law distribution), e.g., Cambridge Associates or academic studies of VC returns.">a small number of large winners drive most venture returns</Verify>, but the logic holds.
+A 10x target over five years is an <Term id="internal-rate-of-return">IRR</Term> of <Calc expr="10^(1/5) - 1" fmt="pct" /> in the success case. With a 25% chance of success, the expected multiple is 2.5x, equivalent to an IRR of <Calc expr="2.5^(1/5) - 1" fmt="pct" />: demanding, but not absurd for an illiquid, risky asset. The VC method is a DCF compressed to a single cash flow, with the probability of failure moved from the cash flow into the discount rate. Real outcomes are not binary, and <Verify note="Check that venture fund returns are dominated by a small share of investments (power-law distribution), e.g., Cambridge Associates or academic studies of VC returns.">a small number of large winners drive most venture returns</Verify>, but the logic holds.
 
 <WorkedExample title="Pricing the Series A with the VC method">
 
@@ -85,7 +85,7 @@ A round's terms are usually quoted as an investment and a pre-money valuation. E
 
 <Derivation title="Price, new shares and ownership">
 
-Let $$N$$ be the fully diluted shares before the round (every share, option and reserved pool share), $$\text{PRE}$$ the pre-money valuation and $$I$$ the investment.
+Let $$N$$ be the <Term id="fully-diluted-shares">fully diluted shares</Term> before the round (every share, option and reserved pool share), $$\text{PRE}$$ the pre-money valuation and $$I$$ the investment.
 
 The price per share is the pre-money valuation spread over the existing shares, and the new shares are what the investment buys at that price:
 
@@ -107,21 +107,21 @@ $$
 
 </Derivation>
 
-That loss of percentage is <Term>dilution</Term>. It is not a loss of value when the price per share rises: a smaller slice of a much larger company can be worth far more. A round priced below the last one, a down round, is different: existing holders lose both percentage and value.
+That loss of percentage is dilution. It is not a loss of value when the price per share rises: a smaller slice of a much larger company can be worth far more. A round priced below the last one, a <Term>down round</Term>, is different: existing holders lose both percentage and value.
 
 ## Option pools and the option pool shuffle
 
-Startups pay employees partly in stock options, drawn from an <Term>option pool</Term> of shares reserved for that purpose. <Verify note="Check that venture term sheets typically require the option pool to be created or enlarged in the pre-money capitalization (e.g., NVCA model term sheet).">Investors usually require the pool to be created or enlarged *before* their round and counted in the pre-money share count.</Verify> The investor then owns its full I/POST of the company, and the cost of the new options falls entirely on the existing holders.
+Startups pay employees partly in stock options, drawn from an option pool of shares reserved for that purpose. <Verify note="Check that venture term sheets typically require the option pool to be created or enlarged in the pre-money capitalization (e.g., NVCA model term sheet).">Investors usually require the pool to be created or enlarged *before* their round and counted in the pre-money share count.</Verify> The investor then owns its full I/POST of the company, and the cost of the new options falls entirely on the existing holders.
 
 This is the **option pool shuffle**. The pool is real compensation the company needs, so the question is not whether to have one but who pays for it. If the pool top-up is counted in the pre-money, the founders and earlier investors pay. The fair way to compare offers is the **effective pre-money valuation**: the headline pre-money minus the value of the new pool shares at the round's price. A higher headline valuation that demands a bigger pool can be worth less to the founders than a lower one with a smaller pool.
 
-When a round requires the pool to reach a fraction $$q$$ of the post-money shares, and the new investor buys a fraction $$f = I/\text{POST}$$, the other holders (everyone except the new investor and the pool) end with $$1 - f - q$$ together. If they hold $$S$$ shares, the post-money share count is $$S/(1 - f - q)$$. That one line is enough to build a cap table.
+When a round requires the pool to reach a fraction $$q$$ of the post-money shares, and the new investor buys a fraction $$f = I/\text{POST}$$, the other holders (everyone except the new investor and the pool) end with $$1 - f - q$$ together. If they hold $$S$$ shares, the post-money share count is $$S/(1 - f - q)$$. That one line is enough to build a <Term>cap table</Term>.
 
 ## A cap table from seed to Series B
 
-A <Term>cap table</Term> lists every holder's shares and percentage on a fully diluted basis. Follow one hypothetical company through three priced rounds. The founders start with 7,000,000 shares and no pool.
+A cap table lists every holder's shares and percentage on a fully diluted basis. Follow one hypothetical company through three priced rounds. The founders start with 7,000,000 shares and no pool.
 
-- **Seed:** <Calc expr="2e6" fmt="usd-m" /> at an <Calc expr="8e6" fmt="usd-m" /> pre-money valuation, with a new option pool of 10% of the post-money shares, created in the pre-money. (<Verify note="Check that SAFEs and convertible notes are commonly used for seed rounds and convert into priced shares at the next round (e.g., Y Combinator SAFE documentation, Carta or PitchBook data).">Many seed rounds are raised with SAFEs or convertible notes, which turn into shares at the next priced round;</Verify> treating the seed as a priced round keeps the arithmetic visible.)
+- **Seed:** <Calc expr="2e6" fmt="usd-m" /> at an <Calc expr="8e6" fmt="usd-m" /> pre-money valuation, with a new option pool of 10% of the post-money shares, created in the pre-money. (<Verify note="Check that SAFEs and convertible notes are commonly used for seed rounds and convert into priced shares at the next round (e.g., Y Combinator SAFE documentation, Carta or PitchBook data).">Many seed rounds are raised with <Term id="simple-agreement-for-future-equity">SAFEs</Term> (simple agreements for future equity) or convertible notes, which turn into shares at the next priced round;</Verify> treating the seed as a priced round keeps the arithmetic visible.)
 - **Series A:** <Calc expr="8e6" fmt="usd-m" /> at <Calc expr="24e6" fmt="usd-m" /> pre-money, with the pool enlarged to 15% of the post-money shares, in the pre-money. These are the terms from the worked example above.
 - **Series B:** <Calc expr="20e6" fmt="usd-m" /> at <Calc expr="80e6" fmt="usd-m" /> pre-money, with no pool change.
 
@@ -152,27 +152,27 @@ Three things to read off the tables. First, the Series B diluted every holder by
 
 **The founder's question, answered.** The Series A pool top-up is <Calc expr="15% * 15e6 - 1e6" fmt="num" /> new options worth <Calc expr="(15% * 15e6 - 1e6) * 32 / 15" fmt="usd-m" digits={2} /> at the round's price. Counted in the pre-money, it makes the effective pre-money valuation <Calc expr="24e6 - (15% * 15e6 - 1e6) * 32 / 15" fmt="usd-m" digits={2} />, not <Calc expr="24e6" fmt="usd-m" />. A rival offer with a higher headline pre-money is better only if its effective pre-money, after its own pool requirement, is higher.
 
-<EngineersLens title="A cap table is a normalized vector">
+<EngineersLens title="A cap table is append-only; percentages are a view">
 
-Think of ownership as a vector of share counts with a derived view: each holder's percentage is its count divided by the sum. A financing round never changes anyone's count; it appends new entries (the investor's shares, new pool shares) and the normalization does the rest. That is why every existing holder is diluted by the same factor in a round with no pool change, and why the order of operations matters: whatever is appended before the investor's price is set (the pool, in the shuffle) is paid for by the holders already in the vector.
+Think of the cap table as a database table with one row per holder and a share count, and of each holder's percentage as a view on it: its count divided by the total. A financing round never updates an existing row; it inserts new ones (the investor's shares, new pool shares), and the view recomputes. That is why every existing holder is diluted by the same factor in a round with no pool change, and why the order of the inserts matters: rows added before the investor's price is set (the pool, in the shuffle) are paid for by the holders already in the table.
 
-The analogy breaks at exit. Percentages describe ownership but not payout, because preferred shares carry rights that common shares don't. When the sale price is low, the vector of percentages stops being the vector of dollars.
+The analogy breaks at exit. The view shows ownership, not payout, because preferred shares carry rights that the share count doesn't record. When the sale price is low, the percentages stop being the dollars, as the next section shows.
 
 </EngineersLens>
 
 ## Liquidation preferences in brief
 
-Venture investors buy preferred stock, and its most important right is the <Term>liquidation preference</Term>: in a sale, the investor is paid back a set amount, usually its investment, before common shareholders receive anything. With a **1x non-participating** preference, the investor takes either its money back or its as-converted percentage of the proceeds, whichever is larger. A **participating** preference takes the money back *and* a percentage of what is left, which is much more expensive for the common holders.
+Venture investors buy preferred stock, and its most important right is the <Term>liquidation preference</Term>: in a sale, the investor is paid back a set amount, usually its investment, before common shareholders receive anything. With a **1x non-participating** preference, the investor takes either its money back or its as-converted percentage of the proceeds (what it would get by swapping its preferred shares for common ones), whichever is larger. A **participating** preference takes the money back *and* a percentage of what is left, which is much more expensive for the common holders.
 
-Suppose the company above is sold for <Calc expr="50e6" fmt="usd-m" />, half its Series B post-money valuation, and every preference is 1x non-participating and ranks equally (assumptions, and we ignore the options' exercise prices). As converted, the Series B would get 20% of <Calc expr="50e6" fmt="usd-m" />, or <Calc expr="20% * 50e6" fmt="usd-m" />, so it takes its <Calc expr="20e6" fmt="usd-m" /> preference instead. The Series A, with its <Calc expr="8e6" fmt="usd-m" /> preference, would get less than that by converting, so it also takes the preference. The seed's <Calc expr="2e6" fmt="usd-m" /> preference is smaller than its share of what remains, so it converts. The remaining <Calc expr="50e6 - 20e6 - 8e6" fmt="usd-m" /> is split across the common, pool and seed shares, and the founders receive <Calc expr="7e6 * (50e6 - 28e6) / (7e6 + 2.25e6 + 2e6)" fmt="usd-m" digits={1} />: <Calc expr="7e6 * (50e6 - 28e6) / (7e6 + 2.25e6 + 2e6) / 50e6" fmt="pct" /> of the proceeds for <Calc expr="7e6 / 18.75e6" fmt="pct" /> of the shares.
+Suppose the company above is sold for <Calc expr="50e6" fmt="usd-m" />, half its Series B post-money valuation, and every preference is 1x non-participating and ranks equally (assumptions, and we ignore the options' <Term id="strike-price">exercise prices</Term>). As converted, the Series B would get 20% of <Calc expr="50e6" fmt="usd-m" />, or <Calc expr="20% * 50e6" fmt="usd-m" />, so it takes its <Calc expr="20e6" fmt="usd-m" /> preference instead. The Series A, with its <Calc expr="8e6" fmt="usd-m" /> preference, would get less than that by converting, so it also takes the preference. The seed's <Calc expr="2e6" fmt="usd-m" /> preference is smaller than its share of what remains, so it converts. The remaining <Calc expr="50e6 - 20e6 - 8e6" fmt="usd-m" /> is split across the common, pool and seed shares, and the founders receive <Calc expr="7e6 * (50e6 - 28e6) / (7e6 + 2.25e6 + 2e6)" fmt="usd-m" digits={1} />: <Calc expr="7e6 * (50e6 - 28e6) / (7e6 + 2.25e6 + 2e6) / 50e6" fmt="pct" /> of the proceeds for <Calc expr="7e6 / 18.75e6" fmt="pct" /> of the shares.
 
 Two consequences follow. A headline post-money valuation is the price of the newest preferred share times every share, including common shares that lack its protection, so it overstates what common stock is worth. And two term sheets with the same valuation can be very different deals once preferences are read.
 
-Preferred stock usually carries other protections too. <Verify note="Check that venture preferred stock commonly includes broad-based weighted-average anti-dilution protection (e.g., NVCA model certificate of incorporation).">The most common is anti-dilution protection: if a later round is priced below the investor's, its conversion price is adjusted downward, so it receives more common shares on conversion.</Verify> In a down round, that shifts more of the dilution onto the founders and other common holders.
+Preferred stock usually carries other protections too. <Verify note="Check that venture preferred stock commonly includes broad-based weighted-average anti-dilution protection (e.g., NVCA model certificate of incorporation).">The most common is <Term id="anti-dilution-protection">anti-dilution protection</Term>: if a later round is priced below the investor's, its conversion price is adjusted downward, so it receives more common shares on conversion.</Verify> In a down round, that shifts more of the dilution onto the founders and other common holders.
 
 ## Private companies that aren't startups
 
-Most private companies are not startups: they are profitable family businesses, subsidiaries being sold, or companies owned by buyout funds. For them the tools of the earlier lessons work, with adjustments. A DCF and comparable companies still apply, but the shares can't be sold on an exchange, so buyers usually apply a discount for that lack of marketability. The company may be smaller and less diversified than its listed peers, which argues for a higher discount rate. Its accounts may be unaudited or flattered by the owner's personal expenses, so buyers commission a quality-of-earnings review before trusting the EBITDA. And a buyer of the whole company gets control (of the dividends, the strategy, the sale), which is worth a premium over the price of a minority stake. Each adjustment is a judgment, and together they can move the answer by more than most refinements to the forecast.
+Most private companies are not startups: they are profitable family businesses, subsidiaries being sold, or companies owned by <Term id="private-equity">buyout funds</Term>. For them the tools of the earlier lessons work, with adjustments. A DCF and comparable companies still apply, but the shares can't be sold on an exchange, so buyers usually apply a <Term id="discount-for-lack-of-marketability">discount for lack of marketability</Term>. The company may be smaller and less diversified than its listed peers, which argues for a higher discount rate. Its accounts may be unaudited or flattered by the owner's personal expenses, so buyers commission a <Term id="quality-of-earnings-report">quality-of-earnings review</Term>, usually from an accounting firm, before trusting the <Term>EBITDA</Term> (operating profit before depreciation and amortization). And a buyer of the whole company gets control (of the dividends, the strategy, the sale), which is worth a <Term id="control-premium">control premium</Term> over the price of a minority stake. Each adjustment is a judgment, and together they can move the answer by more than most refinements to the forecast.
 
 <KeyTakeaways>
 

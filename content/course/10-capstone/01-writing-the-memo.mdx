@@ -6,7 +6,7 @@ estimatedMinutes: 12
 order: 1
 ---
 
-An investment committee has an hour and four proposals. It won't rebuild your model or reread the 10-K; it will read what you wrote, ask where the numbers came from, and decide. A year later someone will reopen the same document to ask whether the decision was sound. The memo is the only part of your analysis that survives both meetings.
+An <Term>investment committee</Term>, the senior people at a fund who approve or reject each investment, has an hour and four proposals. It won't rebuild your model or reread the <Term id="form-10-k">10-K</Term>, the company's annual report; it will read what you wrote, ask where the numbers came from, and decide. A year later someone will reopen the same document to ask whether the decision was sound. The memo is the only part of your analysis that survives both meetings.
 
 This lesson gives you the six parts of a memo and what good looks like in each, how to use AI tools and check their work, and the three ways memos most often fail. [The next lesson](/learn/capstone/worked-memo-apple) is a complete memo on Apple, and the [lab](/learn/capstone/lab) is where you write your own.
 
@@ -14,15 +14,15 @@ This lesson gives you the six parts of a memo and what good looks like in each, 
 
 An <Term>investment memo</Term> is a decision record. It states a decision (invest, pass or watch), the evidence and reasoning behind it, and the conditions under which it would be wrong, in a form someone else can check. A research report informs; a memo commits.
 
-It has two readers. The first is an <Term>investment committee</Term>, the group that approves or rejects the proposal, usually from the memo alone; [Module 8](/learn/strategies/investment-process) follows a memo through the whole process. The second is you, or whoever inherits the position, a year from now.
+It has two readers. The first is the investment committee, which usually decides from the memo alone; [Module 8](/learn/strategies/investment-process) follows a memo through the whole process. The second is you, or whoever inherits the position, a year from now.
 
-That second reader matters because outcomes are noisy. A stock you were right to buy can fall in a recession your memo named and accepted; a stock you were wrong to buy can rise on luck. So you judge a decision by its record: were the facts right, and did the reasoning follow from them? Without a memo, all that's left is the result and your memory of what you thought, and memory is generous to its owner.
+That second reader matters because outcomes are noisy. A stock you were right to buy can fall in a <Term>recession</Term>, a broad fall in economic activity, that your memo named and accepted; a stock you were wrong to buy can rise on luck. So you judge a decision by its record: were the facts right, and did the reasoning follow from them? Without a memo, all that's left is the result and your memory of what you thought, and memory is generous to its owner.
 
 Keep it short. The template's six sections add up to roughly 640 to 1,200 words, about five minutes for a reader. Anything that wouldn't change the decision belongs in an appendix or nowhere.
 
 <EngineersLens title="A memo is a design doc with rollback criteria">
 
-You've written this document before. A design doc states a problem, the options, a recommendation and its risks, and a good one says what would make you roll back: the error rate or cost at which the design has failed. An investment memo has the same shape. The thesis is the proposal, the valuation compares the options (including doing nothing), and the triggers are the rollback criteria. Or think of a pull request with tests: each trigger is a test written before merge that fails loudly if a claim turns out false.
+You've written this document before. A design doc states a problem, the options, a recommendation and its risks, and a good one says what would make you roll back: the error rate or cost at which the design has failed. An investment memo has the same shape. The thesis, the claim the investment rests on, is the proposal, the valuation compares the options (including doing nothing), and the triggers are the rollback criteria. Or think of a pull request with tests: each trigger is a test written before merge that fails loudly if a claim turns out false.
 
 The analogy breaks in two places. Tests are deterministic and cheap to re-run; a market gives you one noisy run, long after you've merged, so a single pass or fail says little about the decision. And a design doc's reviewers can inspect the system itself, while a memo's reviewers can inspect only your evidence, which is why its sources and dates matter so much.
 
@@ -38,19 +38,19 @@ The lab's template has six sections. Each answers one question and draws on skil
 
 ### 1. Company and strategy lens
 
-Pick the company, then pick which kind of investor you are writing as, from [Module 8](/learn/strategies). The lens decides what matters: a quality-focused long-only fund cares about returns on capital over a decade, a buyout fund about how much debt the cash flow can carry. Then state the <Term>investment thesis</Term>: what you believe that the price doesn't yet reflect, in one or two sentences. "A great company" isn't a thesis: nearly everyone already believes it, so it's in the price. **Good looks like** a thesis a skeptical reader could disagree with.
+Pick the company, then pick which kind of investor you are writing as, from [Module 8](/learn/strategies). The lens decides what matters. A quality-focused <Term>long-only</Term> fund, one that buys shares and never bets on falls, cares about returns on capital over a decade; Fidelity, T. Rowe Price and Capital Group are well-known long-only managers. A buyout fund, the <Term>private equity</Term> kind run by firms such as KKR and Blackstone, cares about how much debt the cash flow can carry. Then state the <Term>investment thesis</Term>: what you believe that the price doesn't yet reflect, in one or two sentences. "A great company" isn't a thesis: nearly everyone already believes it, so it's in the price. **Good looks like** a thesis a skeptical reader could disagree with.
 
 ### 2. Business and financials
 
-How the company makes money, in numbers: revenue by segment or product and how fast each part grows, gross and operating margins and what drives them, <Term>free cash flow</Term> and where it goes, and the balance sheet in one line. [Module 3](/learn/accounting) taught you to read all of it from the <Term id="form-10-k">10-K</Term>. **Good looks like** every number with its filing and period beside it, and an explanation of why the margins are what they are, not only how big the company is.
+How the company makes money, in numbers: revenue by <Term>segment</Term> (the product lines or regions the company reports separately) and how fast each part grows, <Term id="gross-margin">gross</Term> and operating margins (profit as a share of revenue, before and after operating expenses) and what drives them, <Term>free cash flow</Term> and where it goes, and the <Term>balance sheet</Term> in one line. [Module 3](/learn/accounting) taught you to read all of it from the 10-K. **Good looks like** every number with its filing and period beside it, and an explanation of why the margins are what they are, not only how big the company is.
 
 ### 3. Valuation, two ways
 
-Two independent estimates, usually a <Term>discounted cash flow</Term> model ([Module 4, Lesson 3](/learn/valuation/dcf)) and a multiple against named peers ([Lesson 4](/learn/valuation/relative-valuation)). When they disagree, the gap points at the assumption to examine. Name the two or three inputs that move the answer most and show how far, ideally in a small <Term>sensitivity analysis</Term> table. Then compare the range with the share price, dated, and say what the price implies: the growth or discount rate at which your model equals it. **Good looks like** a base case inside a range, and the assumptions the price is making.
+Two independent estimates, usually a <Term>discounted cash flow</Term> (DCF) model ([Module 4, Lesson 3](/learn/valuation/dcf)) and a <Term>valuation multiple</Term>, such as the ratio of price to earnings, against named peers ([Lesson 4](/learn/valuation/relative-valuation)). When they disagree, the gap points at the assumption to examine. Name the two or three inputs that move the answer most and show how far, ideally in a small <Term>sensitivity analysis</Term> table. Then compare the range with the share price, dated, and say what the price implies: the growth or <Term>discount rate</Term> at which your model equals it. **Good looks like** a base case inside a range, and the assumptions the price is making.
 
 ### 4. Macro and risk exposures, and one hedge
 
-Name the forces outside the company that move your inputs, and which way each cuts: which interest rate ([Module 6](/learn/macro-rates/rates-and-valuations) traced how rates flow into discount rates and multiples), which currency, which country, which customer. Then one hedge: the instrument, what it protects against, and roughly what it costs. For a long position the simplest is a <Term>protective put</Term> ([Module 7](/learn/derivatives/options-and-payoffs)); price it as a percentage of the position per year, because protection that costs more than the return you expect isn't a hedge but a different decision. **Good looks like** exposures specific enough to monitor.
+Name the forces outside the company that move your inputs, and which way each cuts: which interest rate ([Module 6](/learn/macro-rates/rates-and-valuations) traced how rates flow into discount rates and multiples), which currency, which country, which customer. Then one <Term id="hedging">hedge</Term>, a position that gains when your holding loses: the instrument, what it protects against, and roughly what it costs. For a long position the simplest is a <Term>protective put</Term> ([Module 7](/learn/derivatives/options-and-payoffs)); price it as a percentage of the position per year, because protection that costs more than the return you expect isn't a hedge but a different decision. **Good looks like** exposures specific enough to monitor.
 
 ### 5. Recommendation
 
@@ -86,7 +86,7 @@ Services net sales grew <Calc expr="revenue.services.FY2025 / revenue.services.F
 
 **Step 2: set a threshold and a date.** "Services net sales grow at least 10% in fiscal 2027, at a services gross margin of at least 70%, as reported in Apple's fiscal 2027 10-K." The thresholds are the author's assumptions, set below the recent record: the test is whether the trend continues, not whether it repeats its best year.
 
-**Step 3: say what it's worth.** Take two paths over the five years a DCF typically forecasts, both at the fiscal 2026 services margin. At 10% growth a year, services gross profit reaches <Calc expr="(revenue.services.FY2026 - costOfSales.services.FY2026) * 1.10^5" fmt="usd-b" /> in fiscal 2031; at 5%, <Calc expr="(revenue.services.FY2026 - costOfSales.services.FY2026) * 1.05^5" fmt="usd-b" />. The gap, <Calc expr="(revenue.services.FY2026 - costOfSales.services.FY2026) * (1.10^5 - 1.05^5)" fmt="usd-b" /> a year by then, equals <Calc expr="(revenue.services.FY2026 - costOfSales.services.FY2026) * (1.10^5 - 1.05^5) / operatingIncome.FY2026" fmt="pct" digits={0} /> of Apple's entire fiscal 2026 operating income: easily enough to move a valuation, which is why the claim deserves a test.
+**Step 3: say what it's worth.** Take two paths over the five years a DCF typically forecasts, both at the fiscal 2026 services margin. At 10% growth a year, services gross profit reaches <Calc expr="(revenue.services.FY2026 - costOfSales.services.FY2026) * 1.10^5" fmt="usd-b" /> in fiscal 2031; at 5%, <Calc expr="(revenue.services.FY2026 - costOfSales.services.FY2026) * 1.05^5" fmt="usd-b" />. The gap, <Calc expr="(revenue.services.FY2026 - costOfSales.services.FY2026) * (1.10^5 - 1.05^5)" fmt="usd-b" /> a year by then, equals <Calc expr="(revenue.services.FY2026 - costOfSales.services.FY2026) * (1.10^5 - 1.05^5) / operatingIncome.FY2026" fmt="pct" digits={0} /> of Apple's entire fiscal 2026 <Term>operating income</Term>, its profit from running the business before interest and tax: easily enough to move a valuation, which is why the claim deserves a test.
 
 **Step 4: write the kill criterion.** "If services growth in fiscal 2027 is below 5%, or its gross margin below 70%, the claim has failed: lower the growth assumption in the DCF and re-run the decision."
 
@@ -96,7 +96,7 @@ Services net sales grew <Calc expr="revenue.services.FY2025 / revenue.services.F
 
 ## Using AI tools, and checking them
 
-AI tools are good at first drafts: summarizing a 10-K's business section, pulling a segment table into a spreadsheet, scaffolding a DCF. They are least reliable at the thing a memo is made of: specific numbers for specific dates. A language model writes fluent text whether or not it has the number, so its errors look exactly like its right answers. A confident output with nothing behind it is a <Term>hallucination</Term>, and it's the reason section 6 exists.
+AI tools are good at first drafts: summarizing a 10-K's business section, pulling a segment table into a spreadsheet, scaffolding a DCF. They are least reliable at the thing a memo is made of: specific numbers for specific dates. A <Term id="large-language-model">language model</Term>, the kind of AI behind chat assistants, writes fluent text whether or not it has the number, so its errors look exactly like its right answers. A confident output with nothing behind it is a <Term>hallucination</Term>, and it's the reason section 6 exists.
 
 Treat every number a tool gives you as a claim, and check five things before it goes in.
 
@@ -104,9 +104,9 @@ Treat every number a tool gives you as a claim, and check five things before it 
 2. **Date.** As of when? A share count, a price or a yield is a snapshot, and a tool's may be months stale.
 3. **Units.** Thousands, millions or billions; per share or total? A factor of 1,000 survives a surprising amount of reading.
 4. **Period.** Which <Term>fiscal year</Term>, or the last twelve months? Apple's fiscal 2026 ran from <ApplePeriod p="FY2026" />. Ask a tool for "Apple's 2026 revenue" and it may answer with calendar 2026, or with the last four quarters it happens to know.
-5. **Definition.** GAAP, or a <Term>non-GAAP measure</Term> the company defines itself? "Earnings" in a news summary may exclude <Term>stock-based compensation</Term>. Use the filing's GAAP figure, or say which adjustment you made and why.
+5. **Definition.** <Term id="gaap">GAAP</Term>, the US accounting rules, or a <Term>non-GAAP measure</Term> the company defines itself? "Earnings" in a news summary may exclude <Term>stock-based compensation</Term>. Use the filing's GAAP figure, or say which adjustment you made and why.
 
-Then re-derive what you can: a filing's numbers are tied together by arithmetic. Apple's diluted <Term>earnings per share</Term> for fiscal 2026 was <Apple k="eps.diluted.FY2026" />. Net income of <Apple k="netIncome.FY2026" /> divided by the weighted-average diluted share count of <Apple k="shares.weightedDiluted.FY2026" /> gives <Calc expr="netIncome.FY2026 / shares.weightedDiluted.FY2026" fmt="usd-ps" />, a match. If a tool's EPS, net income and share count don't reproduce each other, at least one is wrong. For anything historical, such as a backtest, add the checks from [Module 9's data traps](/learn/data-ai/data-traps).
+Then re-derive what you can: a filing's numbers are tied together by arithmetic. Apple's diluted <Term>earnings per share</Term> for fiscal 2026 was <Apple k="eps.diluted.FY2026" />. <Term>Net income</Term> of <Apple k="netIncome.FY2026" /> divided by the weighted-average diluted share count of <Apple k="shares.weightedDiluted.FY2026" /> gives <Calc expr="netIncome.FY2026 / shares.weightedDiluted.FY2026" fmt="usd-ps" />, a match. If a tool's EPS, net income and share count don't reproduce each other, at least one is wrong. For anything historical, such as a <Term>backtest</Term> that replays a strategy on past data, add the checks from [Module 9's data traps](/learn/data-ai/data-traps).
 
 <Callout type="note" title="Keep the log as you go">
 

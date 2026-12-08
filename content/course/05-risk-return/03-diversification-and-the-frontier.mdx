@@ -6,7 +6,7 @@ estimatedMinutes: 15
 order: 3
 ---
 
-You hold a broad index fund and are thinking of adding a position in Apple, or more bonds, or an asset that behaves like neither. Will the new holding make the portfolio riskier or safer? Looking at the new asset's volatility alone can't tell you. What matters is how it moves with what you already own.
+You hold a broad <Term>index fund</Term>, one that owns every stock in a market index, and are thinking of adding a position in Apple, or more bonds, or an asset that behaves like neither. Will the new holding make the portfolio riskier or safer? Looking at the new asset's volatility alone can't tell you. What matters is how it moves with what you already own.
 
 This lesson gives you the machinery to answer in numbers: covariance and correlation, the variance of a portfolio, the limit of diversification, and the mean-variance derivation that turns a list of assets into the best achievable trade-off between risk and return. It is the core of <Term>modern portfolio theory</Term>, <Verify note="Harry Markowitz, 'Portfolio Selection', Journal of Finance, March 1952; Nobel Memorial Prize in Economic Sciences 1990 (shared with Miller and Sharpe). Check the Nobel Prize website.">introduced by Harry Markowitz in 1952</Verify>, and it rests on one idea: risk is a property of the whole portfolio, not of its parts.
 
@@ -105,6 +105,14 @@ Each asset's own variance washes out, but the covariance it shares with everythi
 
 The part of risk that diversifies away and the part that doesn't will get names in the next lesson, and the distinction decides which risks the market pays you to bear.
 
+<EngineersLens title="Spread replicas across failure domains">
+
+If you run replicated services, you have met this floor before. Put ten replicas of a service on ten machines in the same rack and you are protected against a disk dying, not against the rack losing power. Failures that are independent wash out as you add replicas; a dependency they all share stays, however many you add. That is $$\sigma_p^2 \to \overline{\text{cov}}$$. Each company's own trouble, a failed product or a lawsuit, is a machine-level failure that a large portfolio absorbs. The economy is the rack every stock sits in.
+
+Where it breaks: a replicated service survives if any one replica does, while a portfolio earns the weighted average of all its holdings, so diversification narrows the range of outcomes rather than guaranteeing a good one. And your rack layout doesn't change under load, but correlations do: in a crisis they tend to rise together, as if the failure domains you counted on had quietly merged into one.
+
+</EngineersLens>
+
 ## The efficient frontier
 
 Now choose the weights. You have $$n$$ risky assets with expected returns $$\mu$$ (a vector) and covariance matrix $$\Sigma$$. For each target expected return $$m$$, find the portfolio with the least variance. Weights must sum to one and may be negative, which means <Term>short selling</Term>: borrowing an asset and selling it.
@@ -165,11 +173,11 @@ a parabola in $$(m, \sigma^2)$$ and a hyperbola in $$(\sigma, m)$$. Its vertex i
 
 The vertex is the <Term>minimum-variance portfolio</Term>: the least risky mix available, chosen without any reference to expected returns. Above it, the upper half of the hyperbola is the <Term>efficient frontier</Term>: for each level of risk, the highest expected return. Every portfolio below it is dominated, since another has the same risk and a higher expected return.
 
-The weights $$w_{\text{mv}} \propto \Sigma^{-1}\mathbf 1$$ have a familiar special case. If the assets are uncorrelated, $$\Sigma$$ is diagonal and each weight is proportional to $$1/\sigma_i^2$$. That is inverse-variance weighting, the same rule that fuses independent noisy sensor readings into the estimate with the least error. Correlations add off-diagonal terms that make the general case less intuitive, and a weight turns negative when one asset is mostly a noisier copy of another, as Apple is of the index in the worked example below.
+The weights $$w_{\text{mv}} \propto \Sigma^{-1}\mathbf 1$$ have a familiar special case. If the assets are uncorrelated, $$\Sigma$$ is diagonal and each weight is proportional to $$1/\sigma_i^2$$. That is inverse-variance weighting, the same rule statisticians use to combine independent noisy estimates of one quantity into the estimate with the least error. Correlations add off-diagonal terms that make the general case less intuitive, and a weight turns negative when one asset is mostly a noisier copy of another, as Apple is of the index in the worked example below.
 
 ## Adding a risk-free asset
 
-Now let investors also lend or borrow at a risk-free rate $$r_f$$, such as a Treasury bill rate.
+Now let investors also lend or borrow at a <Term>risk-free rate</Term> $$r_f$$, such as the rate on a <Term>Treasury bill</Term>, a US government debt due within a year.
 
 <Derivation title="The capital market line and the tangency portfolio">
 
@@ -240,15 +248,9 @@ $$
 
 where $$\sigma_{SB} = \rho\sigma_S\sigma_B$$. With the table's inputs, the tangency portfolio puts <Calc expr="((4% - 3.5%) * 0.16^2 - (7.5% - 3.5%) * 0.1 * 0.16 * 0.07) / ((7.5% - 3.5%) * 0.07^2 - (4% - 3.5%) * 0.1 * 0.16 * 0.07 + (4% - 3.5%) * 0.16^2 - (7.5% - 3.5%) * 0.1 * 0.16 * 0.07)" fmt="pct" digits={0} /> in bonds. Lower the bonds' expected return by a quarter of a percentage point, far less than anyone can estimate it to, and the bond weight falls to <Calc expr="((3.75% - 3.5%) * 0.16^2 - (7.5% - 3.5%) * 0.1 * 0.16 * 0.07) / ((7.5% - 3.5%) * 0.07^2 - (3.75% - 3.5%) * 0.1 * 0.16 * 0.07 + (3.75% - 3.5%) * 0.16^2 - (7.5% - 3.5%) * 0.1 * 0.16 * 0.07)" fmt="pct" digits={0} />. Bonds here earn a thin premium over the risk-free rate, and the optimizer's whole allocation to them hinges on it.
 
+That fragility has a name among practitioners. <Verify note="Richard Michaud, 'The Markowitz Optimization Enigma: Is Optimized Optimal?', Financial Analysts Journal 45(1), 1989, described mean-variance optimizers as 'estimation-error maximizers'. Check the paper.">An unconstrained optimizer is an "estimation-error maximizer", in the words of a 1989 critique by Richard Michaud</Verify>: it piles into whichever assets have the most overestimated returns and the most underestimated correlations, and it has no way to know which those are. When assets are highly correlated, $$\Sigma^{-1}$$ magnifies small input errors into large swings in the weights. The usual fixes are to shrink the estimated covariance matrix toward a simpler structure, cap each weight, or forbid short sales.
+
 The [lab](/learn/risk-return/lab) lets you move the inputs and watch the frontier respond, and its notebook builds the frontier from five assets.
-
-<EngineersLens title="A portfolio is a weight vector; risk is a quadratic form">
-
-Strip away the vocabulary and portfolio construction is linear algebra you know. A portfolio is a vector $$w$$. Its expected return is a dot product, $$w^\top\mu$$. Its variance is a quadratic form in the covariance matrix, $$w^\top\Sigma w$$, and the frontier is the solution of a convex quadratic program with linear constraints, the same family as a least-squares fit or a support vector machine. Add realistic constraints (no shorting, position limits) and you lose the closed form but keep convexity, so a standard QP solver finds the global optimum.
-
-Where it breaks: the solver is exact, but its inputs are not. $$\mu$$ and $$\Sigma$$ are estimates from noisy, shifting data, and the optimizer has no idea. It loads up on whichever assets have the most overestimated returns and the most underestimated correlations, so practitioners call it an error maximizer. $$\Sigma^{-1}$$ is badly conditioned when assets are highly correlated, which amplifies small estimation errors into large, unstable weights. The fixes will look familiar: shrink the covariance estimate toward a simpler structure, cap the weights, or regularize, in the same spirit as ridge regression.
-
-</EngineersLens>
 
 <WorkedExample title="Apple in an index portfolio">
 

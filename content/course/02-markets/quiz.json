@@ -23,7 +23,7 @@
         { "id": "b", "text": "Riskier projects always have higher expected returns" },
         { "id": "c", "text": "Shareholders are paid before lenders if the company defaults" }
       ],
-      "explanation": "Near default, equity is a claim on value above the debt, with losses capped at zero by limited liability. A gamble adds upside that goes entirely to shareholders, while most of the extra downside falls on lenders. That's why lenders write covenants restricting such behavior. The project's expected value is negative by assumption, so it isn't a higher expected return; and shareholders are paid last, not first."
+      "explanation": "Near default, equity is a claim on value above the debt, with losses capped at zero by limited liability. A gamble adds upside that goes entirely to shareholders, while most of the extra downside falls on lenders. That's why loan contracts include covenants, conditions the borrower must meet, that restrict such behavior. The project's expected value is negative by assumption, so it isn't a higher expected return; and shareholders are paid last, not first."
     },
     {
       "id": "bond-price",
@@ -56,7 +56,7 @@
         { "id": "b", "text": "66.7%", "correct": true },
         { "id": "c", "text": "50.0%" }
       ],
-      "explanation": "Secured lenders are paid in full first, leaving $400 million. Senior unsecured claims are $600 million, so they recover $$400/600 = 66.7\\%$$ and subordinated holders get nothing. 69.2% splits the $900 million pro rata across all $1,300 million of debt, ignoring priority; 50.0% wrongly lumps subordinated notes in with senior bonds."
+      "explanation": "Secured lenders are paid in full first, leaving $400 million. Senior unsecured claims are $600 million, so they recover $$400/600 = 66.7\\%$$ and subordinated holders get nothing. 69.2% splits the $900 million in proportion across all $1,300 million of debt, ignoring priority; 50.0% wrongly lumps subordinated notes in with senior bonds."
     },
     {
       "id": "cip-forward",

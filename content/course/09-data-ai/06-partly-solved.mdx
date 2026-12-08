@@ -6,7 +6,7 @@ estimatedMinutes: 11
 order: 6
 ---
 
-A vice president at a mid-market private equity firm asks an AI tool to build a first-pass buyout model and draft the investment memo for a target company, working from the seller's data room. Ten minutes later both arrive, formatted and confident, and they look finished. What must she check before they go to the investment committee?
+A vice president at a <Term>mid-market</Term> private equity firm asks an AI tool to build a first-pass buyout model and draft the investment memo for a target company, working from the seller's <Term id="data-room">data room</Term>. Ten minutes later both arrive, formatted and confident, and they look finished. What must she check before they go to the <Term>investment committee</Term>?
 
 The tasks in this lesson are partly solved: AI tools do much of the work, fast and broadly, and get enough of it wrong, in ways that are hard to see, that a person has to verify the result. This lesson shows where the tools help and where they fail in four common workflows, why errors are hard to spot in analysis, and ends with a checklist for verifying AI-generated work.
 
@@ -60,17 +60,17 @@ Second, the output looks right when it is wrong. A wrong extraction usually brea
 
 **Where tools help.** Structure, first drafts, consistent formatting, summarizing a stack of diligence reports, and turning bullet notes into prose. A drafted memo that a deal team then rewrites is faster than a blank page.
 
-**Where they fail.** Confident tone without evidence; facts that were never in the sources; generic risks ("competition may intensify") in place of the specific ones that matter; and a tilt toward whatever the prompt implies. Ask for the case for an investment and you will get one, well written. A memo is an argument, and a tool that agrees with its user is the opposite of what an <Term>investment committee</Term> needs.
+**Where they fail.** Confident tone without evidence; facts that were never in the sources; generic risks ("competition may intensify") in place of the specific ones that matter; and a tilt toward whatever the prompt implies. Ask for the case for an investment and you will get one, well written. A memo is an argument, and a tool that agrees with its user is the opposite of what an investment committee needs.
 
 ## Due-diligence workflows
 
-**Where tools help.** <Term>Due diligence</Term> is mostly reading: hundreds of contracts, financial statements, customer lists and reports in a data room. Tools read all of it rather than a sample, find clauses such as change-of-control terms and exclusivity, tabulate customer concentration, draft question lists for management and track open items. Coverage, not speed, is the biggest gain: a person sampling a data room misses what a tool reading every page can flag.
+**Where tools help.** <Term>Due diligence</Term> is mostly reading: hundreds of contracts, financial statements, customer lists and reports in a data room. Tools read all of it rather than a sample, find clauses such as change-of-control terms (what happens to a contract if the company is sold) and exclusivity, tabulate customer concentration (how much revenue comes from the largest customers), draft question lists for management and track open items. Coverage, not speed, is the biggest gain: a person sampling a data room misses what a tool reading every page can flag.
 
-**Where they fail.** Absence: a tool reports on what is in the data room and can't tell you what the seller left out. Cross-document reasoning: noticing that revenue in the seller's presentation doesn't match the audited accounts, or that a key customer's contract expires next year. And confidentiality: data room documents are confidential and may be material nonpublic information, so where the tool sends them and what it retains matter as much as what it finds.
+**Where they fail.** Absence: a tool reports on what is in the data room and can't tell you what the seller left out. Cross-document reasoning: noticing that revenue in the seller's presentation doesn't match the audited accounts, or that a key customer's contract expires next year. And confidentiality: data room documents are confidential and may be <Term>material nonpublic information</Term>, so where the tool sends them and what it retains matter as much as what it finds.
 
 ## Comps selection
 
-A comparable-company valuation prices a business from the multiples of similar public companies. Tools speed it up: they propose candidates from business descriptions and compute the multiples in seconds. The failure is in "similar". A tool may pick peers by name, by industry label or by text similarity, when the right peers share economics: business model, growth, margins, capital intensity and risk.
+A <Term id="comparable-companies">comparable-company</Term> valuation prices a business from the <Term id="valuation-multiple">multiples</Term> of similar public companies, such as price to earnings. Tools speed it up: they propose candidates from business descriptions and compute the multiples in seconds. The failure is in "similar". A tool may pick peers by name, by industry label or by text similarity, when the right peers share economics: business model, growth, margins, capital intensity and risk.
 
 <WorkedExample title="Who are Apple's peers?">
 
@@ -95,7 +95,7 @@ A comparable-company valuation prices a business from the multiples of similar p
 
 Apple's operating margin of <Calc expr="operatingIncome.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> is several times Dell's <Calc expr="peers.DELL.operatingIncome / peers.DELL.revenue" fmt="pct" digits={0} /> and HP's <Calc expr="peers.HPQ.operatingIncome / peers.HPQ.revenue" fmt="pct" digits={0} />, and closer to the software and platform companies.
 
-**Step 3: what the choice does.** Suppose, as an assumption for illustration, that hardware peers trade at 10 times operating income and platform peers at 25 times. Applied to Apple's FY2026 operating income of <Apple k="operatingIncome.FY2026" />, the first implies an enterprise value of <Calc expr="10 * operatingIncome.FY2026" fmt="usd-bn" digits={0} /> and the second <Calc expr="25 * operatingIncome.FY2026" fmt="usd-bn" digits={0} />. The peer list moved the answer by a factor of 2.5 before any other assumption.
+**Step 3: what the choice does.** Suppose, as an assumption for illustration, that hardware peers trade at 10 times operating income and platform peers at 25 times. Applied to Apple's FY2026 operating income of <Apple k="operatingIncome.FY2026" />, the first implies an <Term>enterprise value</Term> of <Calc expr="10 * operatingIncome.FY2026" fmt="usd-bn" digits={0} /> and the second <Calc expr="25 * operatingIncome.FY2026" fmt="usd-bn" digits={0} />. The peer list moved the answer by a factor of 2.5 before any other assumption.
 
 **Step 4: the periods.** <Verify note="Fiscal year ends from content/course/data/peers.json: Microsoft 2026-06-30, Alphabet and Meta 2025-12-31, Dell 2026-01-30, HP 2026-10-31">The peers' latest fiscal years end in different months, from December 2025 for Alphabet and Meta to October 2026 for HP</Verify>, while Apple's ended in September 2026. A tool that lines them up without adjusting compares different twelve-month periods.
 

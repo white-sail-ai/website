@@ -6,7 +6,7 @@ estimatedMinutes: 13
 order: 4
 ---
 
-A pension fund's equity manager beat the market by three percentage points last year and is asking for a bigger mandate. Before agreeing, the fund wants to know how much of that came from taking more market risk, which it could buy cheaply through an index fund, and how much came from anything the manager actually did. The same question, run in reverse, gives an analyst the return a stock should be expected to earn, which is the discount rate in a valuation.
+A pension fund's equity manager beat the market by three percentage points last year and is asking for a bigger mandate. Before agreeing, the fund wants to know how much of that came from taking more market risk, which it could buy cheaply through an <Term>index fund</Term> that holds the whole market, and how much came from anything the manager actually did. The same question, run in reverse, gives an analyst the return a stock should be expected to earn, which is the discount rate in a valuation.
 
 Answering both needs a model of what return each unit of risk should earn. This lesson derives the classic one, the capital asset pricing model, from the portfolio theory of the last lesson, then uses it to split risk into the part that is paid and the part that isn't, to define alpha, and to extend the model to several factors.
 
@@ -17,7 +17,7 @@ The <Term>capital asset pricing model</Term> (CAPM) <Verify note="CAPM developed
 1. Investors care only about the mean and variance of their return over one period.
 2. They all agree on expected returns $$\mu$$ and the covariance matrix $$\Sigma$$.
 3. They can lend and borrow without limit at the <Term>risk-free rate</Term> $$r_f$$.
-4. There are no taxes or trading costs, and everyone is a price taker.
+4. There are no taxes or trading costs, and everyone is a price taker: no one trades enough to move prices.
 
 Under these assumptions every investor holds the same tangency portfolio (two-fund separation), mixed with lending or borrowing. In equilibrium, supply must equal demand: the risky assets everyone holds, added up, are all the risky assets there are. So the tangency portfolio must be the <Term>market portfolio</Term>, every risky asset held in proportion to its market value.
 
@@ -93,7 +93,7 @@ Lesson 3 showed that in a large portfolio each stock's own variance washes out w
 
 ### Estimating beta in practice
 
-A beta is a regression estimate, and its value depends on choices: which index stands in for "the market", the return frequency (daily, weekly or monthly) and the window (commonly two to five years). It also has a standard error, about $$\sigma_\varepsilon/(\sigma_M\sqrt{T})$$ for $$T$$ observations. For a stock with 28% volatility, a true beta of 1.2 against a market with 16% volatility, and 60 monthly returns (all assumptions), that is <Calc expr="0.28 / 0.16 * sqrt((1 - (1.2 * 0.16 / 0.28)^2) / 60)" fmt="num" digits={2} />, so a measured 1.2 is consistent with a true beta anywhere from about 0.9 to 1.5. Betas also drift as businesses change, and extreme estimates are partly noise, so estimated betas tend to move toward 1 over time. <Verify note="Blume (1971, 1975) found estimated betas regress toward 1; the common 'adjusted beta' (e.g., Bloomberg's) is 0.67 times raw beta plus 0.33. Check Bloomberg's documentation and Blume (1975), Journal of Finance.">Some data services report an adjusted beta that shrinks the raw estimate toward 1, commonly two-thirds of the raw beta plus one-third.</Verify>
+A beta is a regression estimate, and its value depends on choices: which index stands in for "the market" (usually the S&P 500, from S&P Dow Jones Indices, or a broader one from an index provider such as MSCI), the return frequency (daily, weekly or monthly) and the window (commonly two to five years). It also has a standard error, about $$\sigma_\varepsilon/(\sigma_M\sqrt{T})$$ for $$T$$ observations. For a stock with 28% volatility, a true beta of 1.2 against a market with 16% volatility, and 60 monthly returns (all assumptions), that is <Calc expr="0.28 / 0.16 * sqrt((1 - (1.2 * 0.16 / 0.28)^2) / 60)" fmt="num" digits={2} />, so a measured 1.2 is consistent with a true beta anywhere from about 0.9 to 1.5. Betas also drift as businesses change, and extreme estimates are partly noise, so estimated betas tend to move toward 1 over time. <Verify note="Blume (1971, 1975) found estimated betas regress toward 1; the common 'adjusted beta' (e.g., Bloomberg's) is 0.67 times raw beta plus 0.33. Check Bloomberg's documentation and Blume (1975), Journal of Finance.">Some data services report an adjusted beta that shrinks the raw estimate toward 1, commonly two-thirds of the raw beta plus one-third.</Verify>
 
 ### Alpha
 
@@ -103,7 +103,7 @@ Back to the pension fund. Suppose (all hypothetical) the market returned 10%, th
 
 <WorkedExample title="Apple's expected return and the anatomy of its risk">
 
-**Apple's beta.** Data providers publish betas estimated by the regression above. The one in our data file, measured against the S&P 500 from five years of monthly returns, is <Apple k="market.beta" fmt="num" digits={2} />. Published figures differ with the index, the period and the return frequency, so treat any single number as an estimate. For the arithmetic below, **assume** a beta of 1.2.
+**Apple's beta.** Financial data providers such as Bloomberg, FactSet and S&P Capital IQ publish betas estimated by the regression above. The one in our data file, which we calculated the same way from five years of monthly returns against the S&P 500, is <Apple k="market.beta" fmt="num" digits={2} />. Published figures differ with the index, the period and the return frequency, so treat any single number as an estimate. For the arithmetic below, **assume** a beta of 1.2.
 
 **Step 1: expected return.** Assume a risk-free rate of 4% and an equity risk premium of 5% (check today's Treasury yield on FRED, series DGS10; the premium is a judgment). CAPM gives
 
@@ -123,7 +123,7 @@ which is <Calc expr="4% + 1.2 * 5%" fmt="pct" />. This is the <Term>cost of equi
 
 ## Beyond one factor
 
-CAPM is elegant, and its assumptions are plainly false: investors disagree, can't borrow at the risk-free rate, care about more than one period, and the true market portfolio (every asset, including private businesses, property and human capital) can't be observed. The empirical record reflects this. <Verify note="Early tests (e.g., Black, Jensen and Scholes 1972; Fama and MacBeth 1973) found the empirical security market line flatter than CAPM predicts; later work such as Frazzini and Pedersen (2014), 'Betting against beta', Journal of Financial Economics, documents the same. Check the papers.">Tests going back to the early 1970s found that low-beta stocks earned more, and high-beta stocks less, than CAPM predicts: the empirical security market line is flatter than the theoretical one.</Verify> And other characteristics turned out to explain average returns that beta does not.
+CAPM is elegant, and its assumptions are plainly false: investors disagree, can't borrow at the risk-free rate, care about more than one period, and the true market portfolio (every asset, including private businesses, property and human capital, the value of everyone's future earnings) can't be observed. The empirical record reflects this. <Verify note="Early tests (e.g., Black, Jensen and Scholes 1972; Fama and MacBeth 1973) found the empirical security market line flatter than CAPM predicts; later work such as Frazzini and Pedersen (2014), 'Betting against beta', Journal of Financial Economics, documents the same. Check the papers.">Tests going back to the early 1970s found that low-beta stocks earned more, and high-beta stocks less, than CAPM predicts: the empirical security market line is flatter than the theoretical one.</Verify> And other characteristics turned out to explain average returns that beta does not.
 
 A <Term>factor model</Term> generalizes the CAPM regression to several sources of systematic risk:
 
@@ -131,29 +131,31 @@ $$
 R_{i,t} - r_f = \alpha_i + \sum_{k=1}^{K}\beta_{i,k}\,f_{k,t} + \varepsilon_{i,t}
 $$
 
-Each <Term>factor</Term> $$f_k$$ is usually the return on a long-short portfolio, and each $$\beta_{i,k}$$ is the asset's loading on it. The standard equity factors:
+Each <Term>factor</Term> $$f_k$$ is usually the return on a long-short portfolio, one that buys one group of stocks and <Term id="short-selling">sells short</Term> another (borrows shares and sells them, betting they fall), and each $$\beta_{i,k}$$ is the asset's loading on it. The standard equity factors:
 
 - **Market**: the market's excess return, as in CAPM.
 - **Size**: small companies minus large ones, by market capitalization.
-- **Value**: cheap stocks minus expensive ones, by book-to-market or a similar valuation ratio.
+- **Value**: cheap stocks minus expensive ones, by book-to-market (accounting equity divided by market value) or a similar valuation ratio.
 - **<Term>Momentum</Term>**: recent winners minus recent losers, typically ranked on the past year's return excluding the latest month.
 - **Quality**: profitable, stable, conservatively financed companies minus the opposite.
 
 <Verify note="Factor-model milestones: Banz (1981) on size; Fama and French (1993) three-factor model (market, SMB, HML); Jegadeesh and Titman (1993) momentum and Carhart (1997) four-factor model; Fama and French (2015) five-factor model adding profitability (RMW) and investment (CMA); Asness, Frazzini and Pedersen 'Quality minus junk' (2019). Check the papers and the Kenneth French data library.">The size and value factors entered the standard model with Eugene Fama and Kenneth French's three-factor model in 1993; momentum was added by Mark Carhart in 1997; and Fama and French's 2015 five-factor model added profitability and investment, close cousins of quality.</Verify> How large and how reliable each premium is remains disputed: <Verify note="Evidence that the size premium has been weak since its publication in the early 1980s and that value had a long, deep drawdown in the 2010s; check the Kenneth French data library and surveys such as Asness et al. 'Size matters, if you control your junk' (2018).">the size premium has been weak since it was published, and value went through a long drawdown in the 2010s</Verify>. So does the interpretation. A factor premium may be pay for bearing a risk that hurts in bad times, or it may be a persistent mispricing caused by investor behavior. The data alone can't settle which, a problem Lesson 6 takes up.
 
-In practice factor models do two jobs. They estimate risk, by describing how a portfolio will move with broad forces. And they attribute performance: a manager who buys cheap stocks will show alpha against CAPM that disappears once value is in the regression. That alpha was a factor exposure, available far more cheaply through a factor fund.
+In practice factor models do two jobs. They estimate risk, by describing how a portfolio will move with broad forces; commercial risk models that asset managers license, such as MSCI's Barra models, are factor models. And they attribute performance: a manager who buys cheap stocks will show alpha against CAPM that disappears once value is in the regression. That alpha was a factor exposure, available far more cheaply through a factor fund, of the kind that firms such as Dimensional Fund Advisors and AQR Capital Management run.
 
-<EngineersLens title="A factor model is a low-rank approximation of the covariance matrix">
-
-Stack the factor model for $$n$$ assets as $$R = \alpha + B f + \varepsilon$$, with $$B$$ the $$n \times K$$ matrix of loadings. If the residuals are uncorrelated with the factors and with each other, the covariance matrix becomes
+The factor structure is also what makes risk estimable at all. Stack the model for $$n$$ assets as $$R = \alpha + B f + \varepsilon$$, with $$B$$ the $$n \times K$$ matrix of loadings. If the residuals are uncorrelated with the factors and with each other, the covariance matrix becomes
 
 $$
 \Sigma = B\,\Omega\,B^\top + D
 $$
 
-where $$\Omega$$ is the $$K \times K$$ factor covariance and $$D$$ is diagonal. That is a rank-$$K$$ matrix plus a diagonal: the same structure as probabilistic PCA, or the user and item factors of a recommender system. For 3,000 stocks, a full covariance matrix has <Calc expr="3000 * 3001 / 2" fmt="num" /> free parameters, estimated from perhaps a few thousand days of returns; a five-factor model needs <Calc expr="3000 * 5 + 5 * 6 / 2 + 3000" fmt="num" />. The structure is what makes $$\Sigma$$ estimable and invertible.
+where $$\Omega$$ is the $$K \times K$$ covariance of the factors and $$D$$ is diagonal, holding each stock's idiosyncratic variance. For 3,000 stocks, a full covariance matrix has <Calc expr="3000 * 3001 / 2" fmt="num" /> free parameters, estimated from perhaps a few thousand days of returns; a five-factor model needs <Calc expr="3000 * 5 + 5 * 6 / 2 + 3000" fmt="num" />.
 
-Where the analogy breaks: PCA finds the directions of greatest variance from the data, while finance factors are chosen by economic hypothesis and may not be the directions that matter most. Residuals are not truly independent (stocks in one industry move together), and in a crisis correlations jump and the low-rank structure shifts precisely when you rely on it.
+<EngineersLens title="Factors are shared dependencies">
+
+When two of your services fail at the same moment, you look first for something they share: the same database, the same auth provider, the same cloud region. A factor model reads stock returns the same way. Each stock's return is its exposure to a few shared drivers (the market, size, value, momentum) plus trouble of its own, and two stocks move together only through the drivers they share. Beta is how heavily a stock leans on the market, the way one service can lean hard on a database that another barely touches. Diversifying removes each stock's own trouble but not the shared drivers, which is why only exposure to those drivers earns a premium.
+
+Where it breaks: you can read your dependencies from config files and call graphs. Factor exposures can only be estimated from noisy returns, they drift as businesses change, and the list of factors is itself a research choice: researchers have proposed hundreds, and which ones are real is disputed. And stocks in one industry move together even when the model says they share nothing beyond the factors; in a crisis, so does almost everything, as if a dependency nobody had drawn suddenly appeared.
 
 </EngineersLens>
 

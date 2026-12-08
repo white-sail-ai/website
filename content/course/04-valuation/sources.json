@@ -1,0 +1,91 @@
+{
+  "_comment": "Credits shown at the foot of each page. Keys are lesson ids, \"quiz\" or \"lab\". Apple, peer and FRED figures are credited automatically from the data files.",
+  "time-value-npv-irr": [
+    {"author": "Irving Fisher", "year": 1930, "title": "The Theory of Interest", "publisher": "Macmillan", "for": "discounting future cash and comparing investments by present value"},
+    {"author": "John Burr Williams", "year": 1938, "title": "The Theory of Investment Value", "publisher": "Harvard University Press", "for": "valuing a stock as the present value of its future dividends"},
+    {"author": "Myron J. Gordon", "year": 1959, "title": "Dividends, Earnings, and Stock Prices", "publisher": "Review of Economics and Statistics 41(2)", "for": "the growing-perpetuity (Gordon growth) model"},
+    {"author": "Jack Hirshleifer", "year": 1958, "title": "On the Theory of Optimal Investment Decision", "publisher": "Journal of Political Economy 66(4)", "for": "why NPV is the reference rule and where IRR conflicts with it"},
+    {"author": "John R. Graham and Campbell R. Harvey", "year": 2001, "title": "The Theory and Practice of Corporate Finance: Evidence from the Field", "publisher": "Journal of Financial Economics 60(2-3)", "for": "how widely executives use IRR alongside NPV"},
+    {"author": "James H. Lorie and Leonard J. Savage", "year": 1955, "title": "Three Problems in Rationing Capital", "publisher": "Journal of Business 28(4)", "for": "projects whose cash flows give more than one IRR"},
+    {"author": "Richard A. Brealey, Stewart C. Myers and Franklin Allen", "title": "Principles of Corporate Finance", "publisher": "McGraw-Hill", "for": "the NPV rule, IRR's pitfalls, modified IRR and payback"},
+    {"author": "Institutional Limited Partners Association", "year": 2017, "title": "Subscription Lines of Credit and Alignment of Interests", "publisher": "ILPA", "for": "how subscription credit lines raise a fund's reported IRR"}
+  ],
+  "cost-of-capital": [
+    {"author": "William F. Sharpe", "year": 1964, "title": "Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk", "publisher": "Journal of Finance 19(3)", "url": "https://doi.org/10.1111/j.1540-6261.1964.tb02865.x", "for": "the capital asset pricing model"},
+    {"author": "John Lintner", "year": 1965, "title": "The Valuation of Risk Assets and the Selection of Risky Investments in Stock Portfolios and Capital Budgets", "publisher": "Review of Economics and Statistics 47(1)", "for": "the capital asset pricing model"},
+    {"author": "John R. Graham and Campbell R. Harvey", "year": 2001, "title": "The Theory and Practice of Corporate Finance: Evidence from the Field", "publisher": "Journal of Financial Economics 60(2-3)", "for": "CAPM as the way most companies estimate the cost of equity"},
+    {"author": "Aswath Damodaran", "title": "Equity Risk Premiums (ERP): Determinants, Estimation and Implications", "publisher": "SSRN working paper, updated annually", "for": "how the equity risk premium is estimated, and why estimates differ"},
+    {"author": "Aswath Damodaran", "title": "Data for current year (Damodaran Online datasets)", "publisher": "NYU Stern School of Business", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html", "for": "published estimates of the equity risk premium and industry betas"},
+    {"author": "Robert S. Hamada", "year": 1972, "title": "The Effect of the Firm's Capital Structure on the Systematic Risk of Common Stocks", "publisher": "Journal of Finance 27(2)", "for": "unlevering and relevering beta"},
+    {"author": "Tim Koller, Marc Goedhart and David Wessels", "title": "Valuation: Measuring and Managing the Value of Companies, 8th edition", "publisher": "McKinsey & Company; Wiley", "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/valuation-measuring-and-managing-the-value-of-companies", "for": "the after-tax cost of debt and WACC at market weights"},
+    {"author": "Franco Modigliani and Merton H. Miller", "year": 1958, "title": "The Cost of Capital, Corporation Finance and the Theory of Investment", "publisher": "American Economic Review 48(3)", "for": "why the debt-equity mix doesn't change the cost of capital without taxes"},
+    {"author": "Franco Modigliani and Merton H. Miller", "year": 1963, "title": "Corporate Income Taxes and the Cost of Capital: A Correction", "publisher": "American Economic Review 53(3)", "for": "the value of the interest tax deduction"}
+  ],
+  "dcf": [
+    {"author": "Merton H. Miller and Franco Modigliani", "year": 1961, "title": "Dividend Policy, Growth, and the Valuation of Shares", "publisher": "Journal of Business 34(4)", "for": "valuing a firm by the cash its operations generate after investment"},
+    {"author": "Tim Koller, Marc Goedhart and David Wessels", "title": "Valuation: Measuring and Managing the Value of Companies, 8th edition", "publisher": "McKinsey & Company; Wiley", "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/valuation-measuring-and-managing-the-value-of-companies", "for": "free cash flow, growth paid for by reinvestment (g = RR × ROIC), terminal value and the mid-year convention"},
+    {"author": "Myron J. Gordon", "year": 1959, "title": "Dividends, Earnings, and Stock Prices", "publisher": "Review of Economics and Statistics 41(2)", "for": "the Gordon growth terminal value"},
+    {"author": "Aswath Damodaran", "year": 2012, "title": "Investment Valuation: Tools and Techniques for Determining the Value of Any Asset, 3rd edition", "publisher": "Wiley", "for": "forecasting drivers, exit multiples and sensitivity tables"},
+    {"author": "Alfred Rappaport and Michael J. Mauboussin", "year": 2001, "title": "Expectations Investing: Reading Stock Prices for Better Returns", "publisher": "Harvard Business School Press", "for": "running a DCF backward to find what the price assumes"}
+  ],
+  "relative-valuation": [
+    {"author": "Aswath Damodaran", "year": 2012, "title": "Investment Valuation: Tools and Techniques for Determining the Value of Any Asset, 3rd edition", "publisher": "Wiley", "for": "comparable companies, precedent transactions and what drives each multiple"},
+    {"author": "Tim Koller, Marc Goedhart and David Wessels", "title": "Valuation: Measuring and Managing the Value of Companies, 8th edition", "publisher": "McKinsey & Company; Wiley", "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/valuation-measuring-and-managing-the-value-of-companies", "for": "matching each multiple's numerator and denominator"},
+    {"author": "Myron J. Gordon", "year": 1959, "title": "Dividends, Earnings, and Stock Prices", "publisher": "Review of Economics and Statistics 41(2)", "for": "the P/E ratio derived from the Gordon growth model"},
+    {"author": "Andrew W. Alford", "year": 1992, "title": "The Effect of the Set of Comparable Firms on the Accuracy of the Price-Earnings Valuation Method", "publisher": "Journal of Accounting Research 30(1)", "for": "how the choice of peers changes a comps valuation"},
+    {"author": "Jing Liu, Doron Nissim and Jacob Thomas", "year": 2002, "title": "Equity Valuation Using Multiples", "publisher": "Journal of Accounting Research 40(1)", "for": "evidence on how well trailing and forward multiples value companies"},
+    {"author": "Aswath Damodaran", "title": "Data for current year (Damodaran Online datasets)", "publisher": "NYU Stern School of Business", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html", "for": "industry multiples for checking a peer group"},
+    {"author": "Steven N. Kaplan and Richard S. Ruback", "year": 1995, "title": "The Valuation of Cash Flow Forecasts: An Empirical Analysis", "publisher": "Journal of Finance 50(4)", "for": "evidence that DCF and multiples valuations each come close to deal prices, and work best together"}
+  ],
+  "enterprise-to-equity-value": [
+    {"author": "Tim Koller, Marc Goedhart and David Wessels", "title": "Valuation: Measuring and Managing the Value of Companies, 8th edition", "publisher": "McKinsey & Company; Wiley", "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/valuation-measuring-and-managing-the-value-of-companies", "for": "the bridge from enterprise value to equity value and debt-like items"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 810, Consolidation", "publisher": "FASB", "for": "consolidated subsidiaries and noncontrolling (minority) interest"},
+    {"author": "Financial Accounting Standards Board", "year": 2016, "title": "Accounting Standards Codification Topic 842, Leases (ASU 2016-02)", "publisher": "FASB", "for": "operating and finance leases on the balance sheet"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 260, Earnings per Share", "publisher": "FASB", "for": "the treasury stock method for options in diluted share counts"},
+    {"author": "Fischer Black and Myron Scholes", "year": 1973, "title": "The Pricing of Options and Corporate Liabilities", "publisher": "Journal of Political Economy 81(3)", "url": "https://doi.org/10.1086/260062", "for": "valuing options with an option-pricing model"}
+  ],
+  "private-and-startup-valuation": [
+    {"author": "National Venture Capital Association", "title": "NVCA Model Legal Documents", "publisher": "NVCA", "for": "term sheets, option pools in the pre-money and anti-dilution provisions"},
+    {"author": "Aswath Damodaran", "year": 2009, "title": "Valuing Young, Start-up and Growth Companies: Estimation Issues and Valuation Challenges", "publisher": "SSRN", "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1418687", "for": "why a DCF struggles with young companies"},
+    {"author": "William A. Sahlman and Daniel R. Scherlis", "year": 1987, "title": "A Method for Valuing High-Risk, Long-Term Investments: The \"Venture Capital Method\"", "publisher": "Harvard Business School", "for": "the venture capital method"},
+    {"author": "Andrew Metrick and Ayako Yasuda", "year": 2011, "title": "Venture Capital and the Finance of Innovation, 2nd edition", "publisher": "Wiley", "for": "the VC method with retention, cap tables and preferred stock terms"},
+    {"author": "Paul Gompers, Will Gornall, Steven N. Kaplan and Ilya A. Strebulaev", "year": 2020, "title": "How Do Venture Capitalists Make Decisions?", "publisher": "Journal of Financial Economics 135(1)", "for": "how venture investors value deals and the target multiples they use"},
+    {"author": "William R. Kerr, Ramana Nanda and Matthew Rhodes-Kropf", "year": 2014, "title": "Entrepreneurship as Experimentation", "publisher": "Journal of Economic Perspectives 28(3)", "for": "the skewed distribution of venture returns"},
+    {"author": "Brad Feld and Jason Mendelson", "title": "Venture Deals: Be Smarter Than Your Lawyer and Venture Capitalist", "publisher": "Wiley", "for": "term sheet mechanics and who pays for the option pool"},
+    {"author": "Y Combinator", "title": "Safe financing documents", "publisher": "Y Combinator", "for": "the SAFE"},
+    {"author": "Steven N. Kaplan and Per Strömberg", "year": 2003, "title": "Financial Contracting Theory Meets the Real World: An Empirical Analysis of Venture Capital Contracts", "publisher": "Review of Economic Studies 70(2)", "for": "liquidation preferences, conversion and anti-dilution terms in practice"},
+    {"author": "Will Gornall and Ilya A. Strebulaev", "year": 2020, "title": "Squaring Venture Capital Valuations with Reality", "publisher": "Journal of Financial Economics 135(1)", "for": "why a headline post-money valuation overstates what common shares are worth"}
+  ],
+  "lbo-basics": [
+    {"author": "Steven N. Kaplan and Per Strömberg", "year": 2009, "title": "Leveraged Buyouts and Private Equity", "publisher": "Journal of Economic Perspectives 23(1)", "url": "https://doi.org/10.1257/jep.23.1.121", "for": "how buyouts are financed and where their returns come from"},
+    {"author": "Franco Modigliani and Merton H. Miller", "year": 1958, "title": "The Cost of Capital, Corporation Finance and the Theory of Investment", "publisher": "American Economic Review 48(3)", "for": "how leverage raises the return and risk of equity"},
+    {"author": "US Code", "title": "26 U.S.C. 163: Interest (including the 163(j) limit on business interest)", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/26/163", "for": "the limit on deducting interest"},
+    {"author": "Ulf Axelson, Tim Jenkinson, Per Strömberg and Michael S. Weisbach", "year": 2013, "title": "Borrow Cheap, Buy High? The Determinants of Leverage and Pricing in Buyouts", "publisher": "Journal of Finance 68(6)", "for": "how credit conditions set buyout debt and prices"},
+    {"author": "Andrew Metrick and Ayako Yasuda", "year": 2010, "title": "The Economics of Private Equity Funds", "publisher": "Review of Financial Studies 23(6)", "url": "https://doi.org/10.1093/rfs/hhq020", "for": "the fees and carried interest that separate deal returns from investors' returns"},
+    {"author": "Michael C. Jensen", "year": 1989, "title": "Eclipse of the Public Corporation", "publisher": "Harvard Business Review 67(5)", "for": "debt as the discipline that makes buyouts run on cash flow"},
+    {"author": "Sudheer Chava and Michael R. Roberts", "year": 2008, "title": "How Does Financing Impact Investment? The Role of Debt Covenants", "publisher": "Journal of Finance 63(5)", "for": "what happens when a borrower breaches a covenant"}
+  ],
+  "where-valuations-go-wrong": [
+    {"author": "Tim Koller, Marc Goedhart and David Wessels", "title": "Valuation: Measuring and Managing the Value of Companies, 8th edition", "publisher": "McKinsey & Company; Wiley", "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/valuation-measuring-and-managing-the-value-of-companies", "for": "growth, return on invested capital and value, and the terminal value's share"},
+    {"author": "Merton H. Miller and Franco Modigliani", "year": 1961, "title": "Dividend Policy, Growth, and the Valuation of Shares", "publisher": "Journal of Business 34(4)", "for": "why growth adds value only when new investment beats the cost of capital"},
+    {"author": "Aswath Damodaran", "title": "The Dark Side of Valuation: Valuing Young, Distressed, and Complex Businesses", "publisher": "FT Press", "for": "common valuation errors and how to spot them"},
+    {"author": "Irving Fisher", "year": 1930, "title": "The Theory of Interest", "publisher": "Macmillan", "for": "the link between nominal rates, real rates and inflation"},
+    {"author": "Amos Tversky and Daniel Kahneman", "year": 1974, "title": "Judgment under Uncertainty: Heuristics and Biases", "publisher": "Science 185(4157)", "url": "https://doi.org/10.1126/science.185.4157.1124", "for": "anchoring"},
+    {"author": "Alfred Rappaport and Michael J. Mauboussin", "year": 2001, "title": "Expectations Investing: Reading Stock Prices for Better Returns", "publisher": "Harvard Business School Press", "for": "the reverse DCF"}
+  ],
+  "quiz": [
+    {"author": "Myron J. Gordon", "year": 1959, "title": "Dividends, Earnings, and Stock Prices", "publisher": "Review of Economics and Statistics 41(2)", "for": "the growing-perpetuity and P/E questions"},
+    {"author": "Jack Hirshleifer", "year": 1958, "title": "On the Theory of Optimal Investment Decision", "publisher": "Journal of Political Economy 66(4)", "for": "the NPV-versus-IRR question"},
+    {"author": "Tim Koller, Marc Goedhart and David Wessels", "title": "Valuation: Measuring and Managing the Value of Companies, 8th edition", "publisher": "McKinsey & Company; Wiley", "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/valuation-measuring-and-managing-the-value-of-companies", "for": "the WACC, bridge and growth questions"},
+    {"author": "Andrew Metrick and Ayako Yasuda", "year": 2011, "title": "Venture Capital and the Finance of Innovation, 2nd edition", "publisher": "Wiley", "for": "the seed-round ownership question"},
+    {"author": "Steven N. Kaplan and Per Strömberg", "year": 2009, "title": "Leveraged Buyouts and Private Equity", "publisher": "Journal of Economic Perspectives 23(1)", "url": "https://doi.org/10.1257/jep.23.1.121", "for": "the buyout question"},
+    {"author": "Alfred Rappaport and Michael J. Mauboussin", "year": 2001, "title": "Expectations Investing: Reading Stock Prices for Better Returns", "publisher": "Harvard Business School Press", "for": "the reverse DCF question"}
+  ],
+  "lab": [
+    {"author": "Myron J. Gordon", "year": 1959, "title": "Dividends, Earnings, and Stock Prices", "publisher": "Review of Economics and Statistics 41(2)", "for": "the Gordon growth terminal value"},
+    {"author": "Tim Koller, Marc Goedhart and David Wessels", "title": "Valuation: Measuring and Managing the Value of Companies, 8th edition", "publisher": "McKinsey & Company; Wiley", "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/valuation-measuring-and-managing-the-value-of-companies", "for": "the DCF and the bridge to value per share"},
+    {"author": "Steven N. Kaplan and Richard S. Ruback", "year": 1995, "title": "The Valuation of Cash Flow Forecasts: An Empirical Analysis", "publisher": "Journal of Finance 50(4)", "for": "comparing a DCF with comps"},
+    {"author": "Alfred Rappaport and Michael J. Mauboussin", "year": 2001, "title": "Expectations Investing: Reading Stock Prices for Better Returns", "publisher": "Harvard Business School Press", "for": "the reverse DCF in the notebook"},
+    {"author": "Aswath Damodaran", "title": "Data for current year (Damodaran Online datasets)", "publisher": "NYU Stern School of Business", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html", "for": "reference ranges for WACC, growth and multiples"}
+  ]
+}

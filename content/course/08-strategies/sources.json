@@ -1,0 +1,113 @@
+{
+  "_comment": "Credits shown at the foot of each page. Keys are lesson ids, \"quiz\" or \"lab\". Apple and peer figures are credited automatically from the data files.",
+  "fundamental-long-only": [
+    {"author": "S&P Dow Jones Indices", "title": "S&P 500", "publisher": "S&P Global", "url": "https://www.spglobal.com/spdji/en/indices/equity/sp-500/", "for": "the benchmark and Apple's weight in it"},
+    {"author": "Richard C. Grinold and Ronald N. Kahn", "year": 2000, "title": "Active Portfolio Management (second edition)", "publisher": "McGraw-Hill", "for": "active weights, active return and the information ratio"},
+    {"author": "Clifford S. Asness, Andrea Frazzini and Lasse Heje Pedersen", "year": 2019, "title": "Quality Minus Junk", "publisher": "Review of Accounting Studies 24(1)", "for": "quality investing"},
+    {"author": "Benjamin Graham and David L. Dodd", "year": 1934, "title": "Security Analysis", "publisher": "Whittlesey House (McGraw-Hill)", "for": "value investing"},
+    {"author": "Benjamin Graham", "year": 1949, "title": "The Intelligent Investor", "publisher": "Harper & Brothers", "for": "the \"margin of safety\""},
+    {"author": "Josef Lakonishok, Andrei Shleifer and Robert W. Vishny", "year": 1994, "title": "Contrarian Investment, Extrapolation, and Risk", "publisher": "Journal of Finance 49(5)", "for": "the behavioral case for value: investors extrapolate bad news"},
+    {"author": "Peter Lynch with John Rothchild", "year": 1989, "title": "One Up on Wall Street", "publisher": "Simon & Schuster", "for": "the PEG ratio rule of thumb"},
+    {"author": "S&P Dow Jones Indices", "title": "SPIVA (S&P Indices Versus Active) scorecards", "publisher": "S&P Global", "url": "https://www.spglobal.com/spdji/en/research-insights/spiva/", "for": "how often active funds trail their benchmarks"}
+  ],
+  "long-short-equity": [
+    {"author": "William F. Sharpe", "year": 1964, "title": "Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk", "publisher": "Journal of Finance 19(3)", "url": "https://doi.org/10.1111/j.1540-6261.1964.tb02865.x", "for": "the single-factor model behind beta-adjusted exposure"},
+    {"author": "Michael C. Jensen", "year": 1968, "title": "The Performance of Mutual Funds in the Period 1945-1964", "publisher": "Journal of Finance 23(2)", "for": "alpha as return beyond what beta explains"},
+    {"author": "Lasse Heje Pedersen", "year": 2015, "title": "Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined", "publisher": "Princeton University Press", "url": "https://press.princeton.edu/books/paperback/9780691196091/efficiently-inefficient", "for": "how long/short equity funds work, and crowding"},
+    {"author": "US Securities and Exchange Commission", "title": "Frequently Asked Questions About Form 13F", "publisher": "SEC", "for": "what managers' quarterly holdings reports show"},
+    {"author": "Evan Gatev, William N. Goetzmann and K. Geert Rouwenhorst", "year": 2006, "title": "Pairs Trading: Performance of a Relative-Value Arbitrage Rule", "publisher": "Review of Financial Studies 19(3)", "for": "pairs trades"},
+    {"author": "Gene D'Avolio", "year": 2002, "title": "The Market for Borrowing Stock", "publisher": "Journal of Financial Economics 66(2-3)", "for": "borrow fees, recalls and how short sellers borrow"},
+    {"author": "Code of Federal Regulations", "title": "17 CFR 242.203: Borrowing and delivery requirements (Regulation SHO)", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/17/242.203", "for": "the locate requirement before a short sale"},
+    {"author": "US Securities and Exchange Commission, Staff", "year": 2021, "title": "Staff Report on Equity and Options Market Structure Conditions in Early 2021", "publisher": "SEC", "for": "the GameStop short squeeze"}
+  ],
+  "thematic-and-macro": [
+    {"author": "Board of Governors of the Federal Reserve System", "title": "Meeting calendars, statements and minutes (FOMC)", "publisher": "Federal Reserve", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", "for": "the policy path and forward guidance that macro investors read"},
+    {"author": "Lasse Heje Pedersen", "year": 2015, "title": "Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined", "publisher": "Princeton University Press", "url": "https://press.princeton.edu/books/paperback/9780691196091/efficiently-inefficient", "for": "how global macro funds trade"},
+    {"author": "Swiss National Bank", "year": 2011, "title": "Swiss National Bank sets minimum exchange rate at CHF 1.20 per euro (press release, 6 September 2011)", "publisher": "Swiss National Bank", "for": "the franc's cap"},
+    {"author": "Swiss National Bank", "year": 2015, "title": "Swiss National Bank discontinues minimum exchange rate and lowers interest rate to –0.75% (press release, 15 January 2015)", "publisher": "Swiss National Bank", "for": "the end of the cap"},
+    {"author": "Commodity Futures Trading Commission", "title": "Commitments of Traders", "publisher": "CFTC", "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm", "for": "weekly futures positioning data"},
+    {"author": "Federal Reserve Bank of St. Louis", "title": "NASDAQ Composite Index (NASDAQCOM)", "publisher": "FRED", "url": "https://fred.stlouisfed.org/series/NASDAQCOM", "for": "the internet bubble's peak and fall"},
+    {"author": "Hedge Fund Research", "title": "HFRI Macro (Total) Index", "publisher": "HFR", "for": "macro fund returns in years when stocks fell"}
+  ],
+  "quant-and-algorithmic": [
+    {"author": "Richard C. Grinold", "year": 1989, "title": "The Fundamental Law of Active Management", "publisher": "Journal of Portfolio Management 15(3)", "for": "IR ≈ IC × √breadth"},
+    {"author": "Eugene F. Fama and Kenneth R. French", "year": 1993, "title": "Common Risk Factors in the Returns on Stocks and Bonds", "publisher": "Journal of Financial Economics 33(1)", "url": "https://doi.org/10.1016/0304-405X(93)90023-5", "for": "the size and value factors"},
+    {"author": "Narasimhan Jegadeesh and Sheridan Titman", "year": 1993, "title": "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency", "publisher": "Journal of Finance 48(1)", "url": "https://doi.org/10.1111/j.1540-6261.1993.tb04702.x", "for": "the momentum factor"},
+    {"author": "Andrei Shleifer and Robert W. Vishny", "year": 1997, "title": "The Limits of Arbitrage", "publisher": "Journal of Finance 52(1)", "url": "https://doi.org/10.1111/j.1540-6261.1997.tb03807.x", "for": "why factor premia can persist"},
+    {"author": "André F. Perold", "year": 1988, "title": "The Implementation Shortfall: Paper Versus Reality", "publisher": "Journal of Portfolio Management 14(3)", "for": "implementation shortfall"},
+    {"author": "David H. Bailey, Jonathan M. Borwein, Marcos López de Prado and Qiji Jim Zhu", "year": 2014, "title": "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance", "publisher": "Notices of the American Mathematical Society 61(5)", "for": "backtest overfitting and reusing the holdout"},
+    {"author": "Robert Almgren, Chee Thum, Emmanuel Hauptmann and Hong Li", "year": 2005, "title": "Direct Estimation of Equity Market Impact", "publisher": "Risk 18(7)", "for": "the square-root law of market impact"},
+    {"author": "R. David McLean and Jeffrey Pontiff", "year": 2016, "title": "Does Academic Research Destroy Stock Return Predictability?", "publisher": "Journal of Finance 71(1)", "for": "alpha decay after signals become known"},
+    {"author": "Amir E. Khandani and Andrew W. Lo", "year": 2011, "title": "What Happened to the Quants in August 2007? Evidence from Factors and Transactions Data", "publisher": "Journal of Financial Markets 14(1)", "for": "the August 2007 quant unwind"},
+    {"author": "Kenneth R. French", "title": "Data Library", "publisher": "Tuck School of Business, Dartmouth", "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html", "for": "the value factor's long drawdown"},
+    {"author": "Robert Novy-Marx", "year": 2013, "title": "The Other Side of Value: The Gross Profitability Premium", "publisher": "Journal of Financial Economics 108(1)", "for": "gross profit to assets as a quality score"},
+    {"author": "Eugene F. Fama and Kenneth R. French", "year": 2015, "title": "A Five-Factor Asset Pricing Model", "publisher": "Journal of Financial Economics 116(1)", "url": "https://doi.org/10.1016/j.jfineco.2014.10.010", "for": "the profitability and investment factors"}
+  ],
+  "venture-capital": [
+    {"author": "Paul Gompers and Josh Lerner", "year": 2001, "title": "The Venture Capital Revolution", "publisher": "Journal of Economic Perspectives 15(2)", "url": "https://doi.org/10.1257/jep.15.2.145", "for": "how venture capital screens, stages and exits investments"},
+    {"author": "Vilfredo Pareto", "year": 1896, "title": "Cours d'économie politique", "publisher": "F. Rouge, Lausanne", "for": "the Pareto distribution"},
+    {"author": "Steven N. Kaplan and Antoinette Schoar", "year": 2005, "title": "Private Equity Performance: Returns, Persistence, and Capital Flows", "publisher": "Journal of Finance 60(4)", "for": "persistence of venture fund returns"},
+    {"author": "Paul A. Gompers, Will Gornall, Steven N. Kaplan and Ilya A. Strebulaev", "year": 2020, "title": "How Do Venture Capitalists Make Decisions?", "publisher": "Journal of Financial Economics 135(1)", "for": "what venture investors look for and how they decide"},
+    {"author": "William A. Sahlman and Daniel R. Scherlis", "year": 1987, "title": "A Method for Valuing High-Risk, Long-Term Investments: The \"Venture Capital Method\"", "publisher": "Harvard Business School note 288-006", "for": "the venture capital method"},
+    {"author": "Andrew Metrick and Ayako Yasuda", "year": 2010, "title": "Venture Capital and the Finance of Innovation (second edition)", "publisher": "Wiley", "for": "dilution, follow-ons and pro rata rights"},
+    {"author": "William A. Sahlman", "year": 1990, "title": "The Structure and Governance of Venture-Capital Organizations", "publisher": "Journal of Financial Economics 27(2)", "for": "fund life and staged investment"}
+  ],
+  "private-equity-buyouts": [
+    {"author": "Steven N. Kaplan and Per Strömberg", "year": 2009, "title": "Leveraged Buyouts and Private Equity", "publisher": "Journal of Economic Perspectives 23(1)", "url": "https://doi.org/10.1257/jep.23.1.121", "for": "how buyout funds create value and how they are paid"},
+    {"author": "Michael C. Jensen", "year": 1989, "title": "Eclipse of the Public Corporation", "publisher": "Harvard Business Review 67(5)", "for": "control, debt and management incentives"},
+    {"author": "Viral V. Acharya, Oliver F. Gottschalg, Moritz Hahn and Conor Kehoe", "year": 2013, "title": "Corporate Governance and Value Creation: Evidence from Private Equity", "publisher": "Review of Financial Studies 26(2)", "for": "splitting deal returns into operations, multiples and leverage"},
+    {"author": "Paul Gompers, Steven N. Kaplan and Vladimir Mukharlyamov", "year": 2016, "title": "What Do Private Equity Firms Say They Do?", "publisher": "Journal of Financial Economics 121(3)", "for": "return targets and how buyout firms decide"},
+    {"author": "Andrew Metrick and Ayako Yasuda", "year": 2010, "title": "The Economics of Private Equity Funds", "publisher": "Review of Financial Studies 23(6)", "url": "https://doi.org/10.1093/rfs/hhq020", "for": "management fees and carried interest"},
+    {"author": "Robert S. Harris, Tim Jenkinson and Steven N. Kaplan", "year": 2014, "title": "Private Equity Performance: What Do We Know?", "publisher": "Journal of Finance 69(5)", "for": "buyout fund returns"},
+    {"author": "Steven N. Kaplan and Antoinette Schoar", "year": 2005, "title": "Private Equity Performance: Returns, Persistence, and Capital Flows", "publisher": "Journal of Finance 60(4)", "for": "the spread between the best and worst funds"}
+  ],
+  "mergers-and-acquisitions": [
+    {"author": "Joshua Rosenbaum and Joshua Pearl", "year": 2020, "title": "Investment Banking: Valuation, LBOs, M&A, and IPOs (third edition)", "publisher": "Wiley", "for": "the sale process and accretion/dilution analysis"},
+    {"author": "Gregor Andrade, Mark Mitchell and Erik Stafford", "year": 2001, "title": "New Evidence and Perspectives on Mergers", "publisher": "Journal of Economic Perspectives 15(2)", "for": "takeover premiums and who gains from mergers"},
+    {"author": "Federal Trade Commission", "title": "Premerger Notification Program (Hart-Scott-Rodino Act)", "publisher": "FTC", "url": "https://www.ftc.gov/enforcement/premerger-notification-program", "for": "antitrust filings and waiting periods"},
+    {"author": "Sara B. Moeller, Frederik P. Schlingemann and René M. Stulz", "year": 2005, "title": "Wealth Destruction on a Massive Scale? A Study of Acquiring-Firm Returns in the Recent Merger Wave", "publisher": "Journal of Finance 60(2)", "for": "acquirers' announcement returns"},
+    {"author": "Richard Roll", "year": 1986, "title": "The Hubris Hypothesis of Corporate Takeovers", "publisher": "Journal of Business 59(2)", "for": "why acquirers overpay"},
+    {"author": "E. C. Capen, R. V. Clapp and W. M. Campbell", "year": 1971, "title": "Competitive Bidding in High-Risk Situations", "publisher": "Journal of Petroleum Technology 23(6)", "for": "the winner's curse"},
+    {"author": "Max H. Bazerman and William F. Samuelson", "year": 1983, "title": "I Won the Auction But Don't Want the Prize", "publisher": "Journal of Conflict Resolution 27(4)", "for": "the winner's curse in experiments"}
+  ],
+  "distressed-and-special-situations": [
+    {"author": "Stuart C. Gilson", "year": 2010, "title": "Creating Value Through Corporate Restructuring: Case Studies in Bankruptcies, Buyouts, and Breakups (second edition)", "publisher": "Wiley", "for": "distressed investing, restructurings and spin-offs"},
+    {"author": "US Code", "title": "15 U.S.C. 77ppp: Directions and waivers by bondholders (Trust Indenture Act, section 316)", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/15/77ppp", "for": "why changing a bond's payment terms needs each holder's consent"},
+    {"author": "US Code", "title": "11 U.S.C. Chapter 11: Reorganization", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/11/chapter-11", "for": "Chapter 11, plans, classes and voting"},
+    {"author": "US Code", "title": "11 U.S.C. 362: Automatic stay", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/11/362", "for": "the automatic stay"},
+    {"author": "US Code", "title": "11 U.S.C. 1129: Confirmation of plan", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/11/1129", "for": "confirming a plan over a dissenting class"},
+    {"author": "Patrick J. Cusatis, James A. Miles and J. Randall Woolridge", "year": 1993, "title": "Restructuring Through Spinoffs: The Stock Market Evidence", "publisher": "Journal of Financial Economics 33(3)", "for": "spin-off returns"},
+    {"author": "Alon Brav, Wei Jiang, Frank Partnoy and Randall Thomas", "year": 2008, "title": "Hedge Fund Activism, Corporate Governance, and Firm Performance", "publisher": "Journal of Finance 63(4)", "for": "share-price reactions to activist campaigns"},
+    {"author": "Code of Federal Regulations", "title": "17 CFR 240.13d-1: Filing of Schedules 13D and 13G", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/17/240.13d-1", "for": "disclosing a 5% stake"},
+    {"author": "Mark Mitchell and Todd Pulvino", "year": 2001, "title": "Characteristics of Risk and Return in Risk Arbitrage", "publisher": "Journal of Finance 56(6)", "for": "merger arbitrage's insurance-like payoff"},
+    {"author": "Moody's Investors Service", "title": "Annual default studies: corporate default and recovery rates", "publisher": "Moody's", "for": "default rates in recessions and recoveries by seniority"}
+  ],
+  "private-credit": [
+    {"author": "Fang Cai and Sharjil Haque", "year": 2024, "title": "Private Credit: Characteristics and Risks (FEDS Notes)", "publisher": "Board of Governors of the Federal Reserve System", "url": "https://www.federalreserve.gov/econres/notes/feds-notes/private-credit-characteristics-and-risks-20240223.html", "for": "what private credit funds lend and their risks"},
+    {"author": "Federal Reserve Bank of New York", "title": "Secured Overnight Financing Rate data", "publisher": "Federal Reserve Bank of New York", "url": "https://www.newyorkfed.org/markets/reference-rates/sofr", "for": "SOFR as the base rate"},
+    {"author": "Board of Governors of the Federal Reserve System", "year": 2013, "title": "SR 13-3: Interagency Guidance on Leveraged Lending", "publisher": "Federal Reserve", "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1303.htm", "for": "why banks stepped back from highly levered loans"},
+    {"author": "Basel Committee on Banking Supervision", "title": "Basel III: international regulatory framework for banks", "publisher": "Bank for International Settlements", "url": "https://www.bis.org/bcbs/basel3.htm", "for": "bank capital rules after 2008"},
+    {"author": "International Monetary Fund", "year": 2024, "title": "Global Financial Stability Report, April 2024, Chapter 2: The Rise and Risks of Private Credit", "publisher": "IMF", "for": "why private credit grew and where its risks lie"},
+    {"author": "Federal Reserve Bank of St. Louis", "title": "Secured Overnight Financing Rate (SOFR)", "publisher": "FRED", "url": "https://fred.stlouisfed.org/series/SOFR", "for": "checking today's base rate"},
+    {"author": "Basel Committee on Banking Supervision", "year": 2006, "title": "International Convergence of Capital Measurement and Capital Standards: A Revised Framework (Basel II)", "publisher": "Bank for International Settlements", "url": "https://www.bis.org/publ/bcbs128.htm", "for": "expected loss as probability of default times loss given default"}
+  ],
+  "investment-process": [
+    {"author": "Paul A. Gompers, Will Gornall, Steven N. Kaplan and Ilya A. Strebulaev", "year": 2020, "title": "How Do Venture Capitalists Make Decisions?", "publisher": "Journal of Financial Economics 135(1)", "for": "the deal funnel and how private investors decide"},
+    {"author": "Paul Gompers, Steven N. Kaplan and Vladimir Mukharlyamov", "year": 2016, "title": "What Do Private Equity Firms Say They Do?", "publisher": "Journal of Financial Economics 121(3)", "for": "sourcing, diligence and return targets at buyout firms"},
+    {"author": "Max H. Bazerman and William F. Samuelson", "year": 1983, "title": "I Won the Auction But Don't Want the Prize", "publisher": "Journal of Conflict Resolution 27(4)", "for": "the winner's curse"},
+    {"author": "Amos Tversky and Daniel Kahneman", "year": 1974, "title": "Judgment under Uncertainty: Heuristics and Biases", "publisher": "Science 185(4157)", "url": "https://doi.org/10.1126/science.185.4157.1124", "for": "anchoring"},
+    {"author": "Hal R. Arkes and Catherine Blumer", "year": 1985, "title": "The Psychology of Sunk Cost", "publisher": "Organizational Behavior and Human Decision Processes 35(1)", "for": "the sunk-cost fallacy"},
+    {"author": "Gary Klein", "year": 2007, "title": "Performing a Project Premortem", "publisher": "Harvard Business Review 85(9)", "for": "the pre-mortem"}
+  ],
+  "quiz": [
+    {"author": "Richard C. Grinold and Ronald N. Kahn", "year": 2000, "title": "Active Portfolio Management (second edition)", "publisher": "McGraw-Hill", "for": "the long-only underweight question"},
+    {"author": "David H. Bailey, Jonathan M. Borwein, Marcos López de Prado and Qiji Jim Zhu", "year": 2014, "title": "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance", "publisher": "Notices of the American Mathematical Society 61(5)", "for": "the backtest question"},
+    {"author": "Steven N. Kaplan and Per Strömberg", "year": 2009, "title": "Leveraged Buyouts and Private Equity", "publisher": "Journal of Economic Perspectives 23(1)", "url": "https://doi.org/10.1257/jep.23.1.121", "for": "the buyout exit-multiple question"},
+    {"author": "Basel Committee on Banking Supervision", "year": 2006, "title": "International Convergence of Capital Measurement and Capital Standards: A Revised Framework (Basel II)", "publisher": "Bank for International Settlements", "url": "https://www.bis.org/publ/bcbs128.htm", "for": "the expected-loss question"},
+    {"author": "Max H. Bazerman and William F. Samuelson", "year": 1983, "title": "I Won the Auction But Don't Want the Prize", "publisher": "Journal of Conflict Resolution 27(4)", "for": "the deal-fever question"}
+  ],
+  "lab": [
+    {"author": "Lasse Heje Pedersen", "year": 2015, "title": "Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined", "publisher": "Princeton University Press", "url": "https://press.princeton.edu/books/paperback/9780691196091/efficiently-inefficient", "for": "how each kind of investor decides"},
+    {"author": "Steven N. Kaplan and Per Strömberg", "year": 2009, "title": "Leveraged Buyouts and Private Equity", "publisher": "Journal of Economic Perspectives 23(1)", "url": "https://doi.org/10.1257/jep.23.1.121", "for": "the buyout investor's view"}
+  ]
+}

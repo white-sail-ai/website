@@ -28,7 +28,8 @@
   width: 100%;
   display: flex;
   gap: 12px;
-  margin-bottom: 4px;
+  /* The gap to the options lives here: the options clear this float, which swallows their own top margin. */
+  margin-bottom: 22px;
   padding: 0;
   font-weight: 700;
   line-height: 1.45;
@@ -53,8 +54,7 @@
 
 .options {
   display: grid;
-  gap: 8px;
-  margin-top: 14px;
+  gap: 10px;
 }
 
 .option {

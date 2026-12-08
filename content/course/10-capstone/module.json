@@ -15,5 +15,55 @@
   ],
   "engineersLens": "A memo is a design doc for a capital decision: context, options, a recommendation, the risks, and the conditions under which you would roll it back.",
   "publicPreview": false,
-  "description": "The ungraded capstone: write a short investment memo on a company of your choice, with a template, a self-review checklist and a fully worked example on Apple."
+  "description": "The ungraded capstone: write a short investment memo on a company of your choice, with a template, a self-review checklist and a fully worked example on Apple.",
+  "resources": [
+    {
+      "title": "Investor Relations - Apple",
+      "author": "Apple Inc.",
+      "type": "data",
+      "free": true,
+      "url": "https://investor.apple.com/investor-relations/default.aspx",
+      "note": "Apple's official investor site with quarterly earnings releases, call webcasts, SEC filings and governance documents, the starting point for gathering facts for the memo."
+    },
+    {
+      "title": "EDGAR filings for Apple Inc. (CIK 0000320193)",
+      "author": "U.S. Securities and Exchange Commission",
+      "type": "data",
+      "free": true,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?CIK=0000320193",
+      "note": "The primary-source list of every Apple 10-K, 10-Q, 8-K and proxy, where learners should pull the numbers and risk factors the memo relies on."
+    },
+    {
+      "title": "An Ode to Restraint: Lessons from the Tim Cook Legacy",
+      "author": "Aswath Damodaran (Musings on Markets)",
+      "type": "article",
+      "free": true,
+      "url": "https://aswathdamodaran.blogspot.com/2026/05/an-ode-to-restraint-lessons-from-tim.html",
+      "note": "A May 2026 look by a leading valuation professor at Apple under Tim Cook, weighing the tech trends it skipped against the costly acquisitions it avoided, which shows how to connect a company's story to its value."
+    },
+    {
+      "title": "Spreadsheet programs (valuation models)",
+      "author": "Aswath Damodaran, NYU Stern",
+      "type": "data",
+      "free": true,
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/spreadsh.htm",
+      "note": "Free Excel DCF, multiples and cost-of-capital templates that learners can adapt to build and check the valuation section of their Apple memo."
+    },
+    {
+      "title": "Memos from Howard Marks (Oaktree Insights)",
+      "author": "Howard Marks (Oaktree Capital Management)",
+      "type": "article",
+      "free": true,
+      "url": "https://www.oaktreecapital.com/insights",
+      "note": "Three decades of free investment memos widely regarded as models of clear investment writing on risk, cycles and price versus value, useful as style examples for the capstone."
+    },
+    {
+      "title": "Narrative and Numbers: The Value of Stories in Business",
+      "author": "Aswath Damodaran (Columbia Business School Publishing)",
+      "type": "book",
+      "free": false,
+      "url": "https://cup.columbia.edu/book/narrative-and-numbers/9780231180481/",
+      "note": "Teaches how to turn a company story into testable valuation inputs, with Apple among its case studies, which is the core skill of an investment memo."
+    }
+  ]
 }

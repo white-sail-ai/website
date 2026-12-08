@@ -1,6 +1,6 @@
 # Intro to Financial Markets for Engineers
 
-A free, self-paced course of about 20 hours at [`/learn`](https://white-sail.ai/learn). It has two jobs:
+A free, self-paced course of about 21 hours at [`/learn`](https://white-sail.ai/learn). It has two jobs:
 onboarding for engineering candidates, and a public page that search engines index. It is part of the
 marketing site and is built with it as static files, with no server, database or sign-in.
 
@@ -15,19 +15,19 @@ marketing site and is built with it as static files, with no server, database or
 
 | Module | Lessons | Words | Reading, lab and quiz (min) | Lab |
 | --- | --- | --- | --- | --- |
-| 1 The financial system | 5 | 9,758 | 98 | Follow the money (interactive) |
-| 2 Markets and asset classes | 6 | 12,416 | 114 | Trade in an order book (interactive) |
-| 3 Accounting for engineers | 8 | 19,026 | 173 | Break the ledger (interactive) and a notebook on Apple's 10-K data |
-| 4 Valuation | 8 | 18,862 | 181 | Stress-test a DCF of Apple (interactive) and a DCF and comps notebook |
-| 5 Risk, return and portfolios | 6 | 10,533 | 120 | Move the efficient frontier (interactive) and a five-asset notebook |
-| 6 Macro and rates | 6 | 10,027 | 100 | Move the policy rate (interactive) |
-| 7 Derivatives | 5 | 8,544 | 100 | Build an option position on AAPL (interactive) and a Black-Scholes vs Monte Carlo notebook |
-| 8 Investment strategies | 10 | 19,324 | 161 | Same company, five investors (writing) |
-| 9 Financial data and AI | 8 | 13,280 | 123 | Spot the leak (notebook) |
-| 10 Capstone | 2 | 4,407 | 69 | Write your investment memo (template) |
-| **Total** | **64** | **126,177** | **1,239 (20.6 hours)** | |
+| 1 The financial system | 5 | 12,158 | 101 | Follow the money (interactive) |
+| 2 Markets and asset classes | 6 | 13,734 | 120 | Trade in an order book (interactive) |
+| 3 Accounting for engineers | 8 | 19,820 | 173 | Break the ledger (interactive) and a notebook on Apple's 10-K data |
+| 4 Valuation | 8 | 19,612 | 181 | Stress-test a DCF of Apple (interactive) and a DCF and comps notebook |
+| 5 Risk, return and portfolios | 6 | 11,177 | 120 | Move the efficient frontier (interactive) and a five-asset notebook |
+| 6 Macro and rates | 6 | 10,549 | 100 | Move the policy rate (interactive) |
+| 7 Derivatives | 5 | 9,147 | 100 | Build an option position on AAPL (interactive) and a Black-Scholes vs Monte Carlo notebook |
+| 8 Investment strategies | 10 | 20,859 | 164 | Same company, five investors (writing) |
+| 9 Financial data and AI | 8 | 13,735 | 123 | Spot the leak (notebook) |
+| 10 Capstone | 2 | 4,639 | 69 | Write your investment memo (template) |
+| **Total** | **64** | **135,430** | **1,251 (20.9 hours)** | |
 
-Plus 470 glossary terms, ten quizzes of ten questions (Module 10's is an optional review) and the
+Plus 521 glossary terms, ten quizzes of ten questions (Module 10's is an optional review) and the
 certificate. `npm run course:check` prints this table from the content, so it stays current there.
 
 ## Routes
@@ -40,6 +40,7 @@ certificate. `npm run course:check` prints this table from the content, so it st
 | `/learn/<module>/lab` | The module's lab: an interactive tool, a notebook, or both |
 | `/learn/<module>/quiz` | Ten questions; pass at 70% |
 | `/learn/glossary` | Every term, A to Z |
+| `/learn/credits` | Data sources, trademarks, software and fonts; how the course credits its sources |
 | `/learn/certificate` | The certificate, once earned |
 
 Every page is generated at build time from `content/course/`. A URL comes from the ids in the content
@@ -80,6 +81,17 @@ Three rules cause most build errors:
   [VERIFY] in development.
 - **A `<Term>` must exist in the glossary**, under its id or one of its aliases.
 
+Every page credits its sources and every module ends with further reading:
+
+- **`sources.json`** in each module folder lists, per lesson and for the quiz and lab, the papers,
+  books, laws and official pages the page relies on. They render as "Sources and credits" at the
+  foot of the page, above the data sources, which are added automatically from the figures used.
+- **`resources`** in `module.json` is the module's "More resources" list (three to eight courses,
+  books, papers and guides, marked free or paid), shown on the module page and after its last lesson.
+- `course:check` fails a module that lacks either. [AUTHORING.md](AUTHORING.md#credits-and-more-resources)
+  has the format, and the rules on writing in your own words, US-first examples, real firm names
+  and software-only engineer's lenses.
+
 To add a lesson, copy a neighbor in the module's folder and give it a new `id` and `order`: the
 module picks up every lesson file in its folder and sorts them by `order`. Keep `estimatedMinutes`
 honest: about 200 words a minute, plus time for each derivation and concept check.
@@ -90,7 +102,8 @@ over or under the `hours` budget in its `module.json` is a warning.
 
 `quiz.json` in each module folder has ten questions. Each has four options, the index of the right one,
 and an explanation shown after the attempt. Options are shuffled on every attempt, so never write "all
-of the above". At least three questions per quiz must be numeric or what-if (`"kind": "numeric"` or
+of the above". Lesson concept checks are reordered too, in a fixed order per question, so the right
+answer can be written first without always showing first. At least three questions per quiz must be numeric or what-if (`"kind": "numeric"` or
 `"kind": "what-if"`); the check counts them. The pass mark is `passMark` (0.7). Module 10's review quiz
 has `countsTowardCertificate: false`.
 
@@ -190,17 +203,25 @@ the certificate (canvas and a hand-written one-page PDF) and the labs use no oth
 
 ## Known gaps
 
-- **Market data is missing, so 112 numbers show "[figure pending]".** The SEC filings don't
-  contain market data. Nineteen values in `content/course/data/` need a dated value and a source:
-  Apple's share price, beta, at-the-money implied volatility, credit rating, the equity risk premium
-  and the 10-year Treasury yield (`apple.json`, under `market`); five FRED series (`macro.json`); and
-  six peers' market values plus two missing investment lines (`peers.json`). Each lesson that prints
-  one shows "[VERIFY]" in development. Filling the 19 values fixes all 112 places at once. Until
-  then, lessons in Modules 2, 6, 8 and 10 use public float from each company's 10-K as a dated,
-  labeled stand-in for market value.
-- **The risk-free rate is the 10-year yield.** Module 7's option-pricing lesson uses
-  `market.riskFreeRate` as a short rate. When filling the market data, consider adding a 3-month
-  bill rate (FRED `DGS3MO`) for that lesson.
+- **Market data is dated November 30, 2026.** `scripts/course/fetch-market.py` fills Apple's share
+  price, beta, implied volatility, 10-year Treasury yield and equity risk premium (`apple.json`), the
+  five FRED series (`macro.json`) and the peers' market values (`peers.json`), from FRED, Financial
+  Modeling Prep, Cboe's VXAPL index and Aswath Damodaran's monthly implied equity risk premium. It
+  needs the `FRED_API_KEY` and `FMP_API_KEY` environment variables, and `fetch-sec.py` keeps its values
+  when rerun. To move the date, run it with another month-end trading day
+  (`python3 scripts/course/fetch-market.py 2027-03-31`), rebuild, and reread the passages that interpret
+  the numbers, which hold on this date's prices: Module 4's relative valuation ("Apple was the most
+  expensive company in the table"), cost of capital and enterprise-value lessons, Module 8's long/short
+  pair, and the capstone memo ("on this date the memo's answer is pass"), whose chart alt text quotes
+  rounded values. Three details: FRED has no year-over-year CPI change for October 2026 (the October
+  2025 index is missing), so CPI inflation is September 2026's, and the tooltip says so; peers' market
+  values multiply the price by the diluted share count in each 10-K, so they differ from vendors' figures
+  built on the latest share count (Meta's by the most); and Dell and HP have no short-term investments
+  line on their balance sheets, recorded as zero. Module 8's quant, buyout and venture lessons still use
+  the 10-K public float as a dated, labeled measure of market value.
+- **The risk-free rate is the 10-year yield.** Module 7's option-pricing lesson notes that
+  `market.riskFreeRate` is a 10-year yield while a three-month option needs a short rate. Adding a
+  3-month bill rate (FRED `DGS3MO`) to `fetch-market.py` would give that lesson its own.
 - **The notebooks and Colab links point at the repository's `main` branch.** They work once this
   branch is merged; before that, "Open in Colab" and the notebooks' data fallback return 404.
   Downloading a notebook from the lab page works now.
@@ -223,26 +244,31 @@ the certificate (canvas and a hand-written one-page PDF) and the labs use no oth
   production. First, the host must compress text: an uncompressed math-heavy lesson scores about 80.
   Second, the body font's fallback is metric-matched Arial. Without Arial (some Linux machines),
   text shifts when the web font arrives and lessons score 90-98.
-- **Lesson lengths:** most lessons run 1,600 to 2,400 words and some modules run up to 13% over their
-  time budget, inside the check's 25% tolerance.
+- **Lesson lengths:** most lessons run 1,600 to 2,600 words. Module 1's first two lessons run 2,800
+  and 3,100 words after the owner's review added material (the check warns), and some modules run up
+  to 15% over their time budget, inside the check's 25% tolerance.
+- **Links: checked on December 8, 2026.** All 203 credit and "More resources" links were requested
+  from the build machine. 120 open normally; the sec.gov links open with the declared user agent the
+  SEC asks for; FRED series were confirmed through the FRED API; and every DOI was resolved through
+  Crossref, which also confirmed its title, authors and year (three wrong DOIs were corrected). The
+  rest are canonical addresses on sites that block automated requests (BLS, congress.gov, FINRA, S&P
+  Dow Jones Indices, SSRN, Princeton University Press, Wiley) or were down at the time (NBER); open
+  those once from a normal browser before launch. Credits without a link name a publisher instead.
 
 ## Fact-checking
 
-[VERIFY.md](VERIFY.md) lists 484 items with file and line, generated by `npm run course:verify`:
+[VERIFY.md](VERIFY.md) lists 406 items with file and line, generated by `npm run course:verify`:
 
 | What | Items | What to do |
 | --- | --- | --- |
-| Apple market data without a value | 6 | Fill in `apple.json` with a dated value and source |
-| FRED macro series | 5 | Fill in `macro.json` from the series pages |
-| Peer figures without a value | 8 | Fill in `peers.json` |
 | AI landscape companies | 27 | Check name, description and URL |
-| Claims in lessons, in `<Verify>` | 311 | Check against the cited source; dates, events, rules, research findings |
-| Lesson spots printing a missing value | 112 | Fixed by the 19 values above |
+| Claims in lessons, in `<Verify>` | 364 | Check against the cited source; dates, events, rules, research findings |
 | Claims in quizzes and labs | 1 | Check against the cited source |
 | `VERIFY:` comments in code, lessons and notebooks | 14 | Check, then remove the comment |
 
-Apple's 240 financial-statement figures and the peers' 70 come straight from SEC EDGAR's XBRL data
-(`scripts/course/fetch-sec.py`); spot-check a few against the filings VERIFY.md links. Lessons
+No figure is missing a value. Apple's 240 financial-statement figures and the peers' 72 come straight from SEC EDGAR's XBRL data
+(`scripts/course/fetch-sec.py`); spot-check a few against the filings VERIFY.md links. The 16 market
+figures come from `scripts/course/fetch-market.py`, with their sources listed in VERIFY.md. Lessons
 compute everything else from those figures with `<Calc>`, and label every hypothetical number as an
 assumption. In development, every unchecked claim is highlighted and every missing figure shows
 [VERIFY], so a reviewer can read a lesson and see what's left.

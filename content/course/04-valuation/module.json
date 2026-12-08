@@ -14,7 +14,49 @@
     "Bridge enterprise value to equity value.",
     "Value a startup with the VC method and read a cap table; explain how leverage drives LBO returns."
   ],
-  "engineersLens": "A DCF is a function of a few parameters. Run sensitivity analysis the way you would sweep hyperparameters, and find out which inputs the output is actually sensitive to before you argue about the decimals.",
+  "engineersLens": "A DCF is a function of a few settings. Run a sensitivity analysis the way you'd benchmark a service across configurations: change one setting at a time to find the inputs the output actually depends on, before you argue about the decimals.",
   "publicPreview": false,
-  "description": "What a business is worth: time value of money, cost of capital, DCF, comps, the EV-to-equity bridge, startup and LBO valuation, and where valuations go wrong. Worked on Apple."
+  "description": "What a business is worth: time value of money, cost of capital, DCF, comps, the EV-to-equity bridge, startup and LBO valuation, and where valuations go wrong. Worked on Apple.",
+  "resources": [
+    {
+      "title": "Valuation Online Class",
+      "author": "Aswath Damodaran, NYU Stern",
+      "type": "course",
+      "free": true,
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/webcastvalonline.htm",
+      "note": "About 25 short free webcasts with slides and quizzes on intrinsic (DCF) and relative valuation and on hard-to-value companies, the best free next step after this module."
+    },
+    {
+      "title": "15.401 Finance Theory I (Fall 2008)",
+      "author": "Andrew Lo, MIT Sloan (MIT OpenCourseWare)",
+      "type": "course",
+      "free": true,
+      "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/",
+      "note": "A full MBA-level video course on present value, bond and stock valuation, capital budgeting (NPV and IRR) and the cost of capital, for learners who want the theory under a DCF."
+    },
+    {
+      "title": "Data for current year (Damodaran Online datasets)",
+      "author": "Aswath Damodaran, NYU Stern",
+      "type": "data",
+      "free": true,
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+      "note": "Free industry datasets updated every January (betas, cost of capital, equity and country risk premiums, margins, trading multiples) that learners can plug straight into their own DCFs and comps."
+    },
+    {
+      "title": "Valuing Young, Start-Up and Growth Companies: Estimation Issues and Valuation Challenges",
+      "author": "Aswath Damodaran (SSRN)",
+      "type": "paper",
+      "free": true,
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1418687",
+      "note": "Shows how to value firms with little history or revenue, including how to account for the chance of failure, and critiques the common 'VC method', which matches the private and startup valuation lesson."
+    },
+    {
+      "title": "Valuation: Measuring and Managing the Value of Companies, 8th edition",
+      "author": "Tim Koller, Marc Goedhart, David Wessels (McKinsey & Company; Wiley)",
+      "type": "book",
+      "free": false,
+      "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/valuation-measuring-and-managing-the-value-of-companies",
+      "note": "The standard practitioner reference on DCF, return on capital, enterprise versus equity value and acquisitions, for readers who want one thorough classic."
+    }
+  ]
 }

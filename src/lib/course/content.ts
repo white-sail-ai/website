@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { LAB_KEYS } from "@/components/course/labs/keys";
 import type {
+  Credit,
   CourseConfig,
   CourseIndex,
   GlossaryTerm,
@@ -12,6 +13,7 @@ import type {
   ModuleSummary,
   Quiz,
   QuizQuestion,
+  Resource,
 } from "./types";
 
 // Reads the course from content/course/ at build time and checks it as it goes: a malformed quiz,
@@ -148,6 +150,42 @@ function readLab(folder: string): Lab | null {
 
 type LoadedModule = ModuleSummary & { bodies: Map<string, string> };
 
+const https = (url: unknown) => typeof url === "string" && /^https:\/\/[^\s]+$/.test(url);
+
+/**
+ * sources.json: the works each page of a module draws on, keyed by lesson id, plus "quiz" and "lab".
+ * `npm run course:check` requires an entry for every lesson; the build checks the shape.
+ */
+function readCredits(folder: string, pages: Set<string>): Record<string, Credit[]> {
+  const file = path.join(DIR, folder, "sources.json");
+  if (!fs.existsSync(file)) return {};
+  const credits = readJson<Record<string, Credit[]>>(file);
+  for (const [page, list] of Object.entries(credits)) {
+    if (page.startsWith("_")) continue;
+    if (!pages.has(page)) throw new ContentError(file, `"${page}" is not a lesson id in this module, "quiz" or "lab"`);
+    if (!Array.isArray(list)) throw new ContentError(file, `"${page}" must be a list`);
+    list.forEach((c, i) => {
+      if (!c.title?.trim()) throw new ContentError(file, `${page}, entry ${i + 1}: needs a title`);
+      if (c.url !== undefined && !https(c.url)) throw new ContentError(file, `${page}, entry ${i + 1}: url must start with https://`);
+    });
+  }
+  return Object.fromEntries(Object.entries(credits).filter(([page]) => !page.startsWith("_")));
+}
+
+const RESOURCE_TYPES = ["course", "book", "article", "paper", "guide", "data", "video"];
+
+function checkResources(file: string, resources: Resource[] | undefined) {
+  if (resources === undefined) return;
+  if (!Array.isArray(resources)) throw new ContentError(file, `"resources" must be a list`);
+  resources.forEach((r, i) => {
+    const where = `resources, entry ${i + 1}`;
+    if (!r.title?.trim() || !r.author?.trim() || !r.note?.trim()) throw new ContentError(file, `${where}: needs title, author and note`);
+    if (!https(r.url)) throw new ContentError(file, `${where}: url must start with https://`);
+    if (!RESOURCE_TYPES.includes(r.type)) throw new ContentError(file, `${where}: type must be one of ${RESOURCE_TYPES.join(", ")}`);
+    if (typeof r.free !== "boolean") throw new ContentError(file, `${where}: "free" must be true or false`);
+  });
+}
+
 let modulesCache: LoadedModule[] | undefined;
 
 function loadModules(): LoadedModule[] {
@@ -160,6 +198,7 @@ function loadModules(): LoadedModule[] {
     need(file, meta as unknown as Record<string, unknown>, ["id", "title", "part", "hours", "coreQuestion", "keyIdea", "objectives", "engineersLens", "description"]);
     if (typeof meta.publicPreview !== "boolean") throw new ContentError(file, `"publicPreview" must be true or false`);
     if (seen.has(meta.id)) throw new ContentError(file, `duplicate module id "${meta.id}"`);
+    checkResources(file, meta.resources);
     seen.add(meta.id);
     const lessonFiles = fs
       .readdirSync(path.join(DIR, folder))
@@ -182,6 +221,7 @@ function loadModules(): LoadedModule[] {
       }),
       lab: readLab(folder),
       quiz: readQuiz(folder, lessons.length > 0),
+      credits: readCredits(folder, new Set([...lessonIds, "quiz", "lab"])),
       bodies,
     };
   });

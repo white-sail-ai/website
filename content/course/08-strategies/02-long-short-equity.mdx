@@ -8,11 +8,11 @@ order: 2
 
 An analyst at a hedge fund expects Apple to do better than Microsoft over the next year, but has no view on whether large technology stocks as a group will rise or fall. If she only buys Apple, most of her result will come from the market, not from the view she holds. How should she size a trade so that its outcome depends on her view, and what can still go wrong?
 
-This lesson applies the template to long/short equity: how a book of longs and shorts makes money, how to measure what it is exposed to, what shorting a stock involves, and how to build the Apple and Microsoft pair.
+This lesson applies the template to <Term>long/short equity</Term>: how a book of longs and shorts makes money, how to measure what it is exposed to, what <Term id="short-selling">shorting</Term> a stock involves, and how to build the Apple and Microsoft pair.
 
 ## Two books in one
 
-A <Term>long/short equity</Term> fund runs two portfolios at once: longs it expects to beat the market and shorts it expects to lag. <Term>Short selling</Term> means borrowing shares, selling them, and buying them back later to return to the lender; the short seller gains if the price falls. Two numbers summarize the book. With capital $$E$$, longs worth $$L$$ and shorts worth $$S$$ (a positive number):
+A long/short equity fund runs two portfolios at once: longs it expects to beat the market and shorts it expects to lag. Short selling means borrowing shares, selling them, and buying them back later to return to the lender; the short seller gains if the price falls. <Verify note="Viking Global Investors and Lone Pine Capital as long/short equity hedge funds; Citadel and Millennium Management as multi-strategy firms running many long/short equity teams; check each firm's website or recent press coverage">Viking Global Investors and Lone Pine Capital are well-known long/short equity hedge funds, and <Term id="multi-strategy-fund">multi-strategy firms</Term> such as Citadel and Millennium Management run many long/short teams side by side, each with its own risk limits.</Verify> Two numbers summarize the book. With capital $$E$$, longs worth $$L$$ and shorts worth $$S$$ (a positive number):
 
 $$
 \text{Gross} = \frac{L + S}{E}, \qquad \text{Net} = \frac{L - S}{E}
@@ -30,7 +30,7 @@ The thesis: stock selection works on both sides of the book, and pairing longs w
 
 <Derivation title="The return of a long/short book">
 
-**Assumptions.** One period. The fund's cash balance, positive or negative, earns or pays the risk-free rate $$r_f$$, including the proceeds of the short sales, which the broker holds as collateral. The lender charges a borrow fee $$f$$ on the value of the shorts. Returns $$r_L$$ and $$r_S$$ include dividends (a short seller pays them to the lender).
+**Assumptions.** One period. The fund's cash balance, positive or negative, earns or pays the <Term>risk-free rate</Term> $$r_f$$, including the proceeds of the short sales, which the broker holds as collateral. The lender charges a borrow fee $$f$$ on the value of the shorts. Returns $$r_L$$ and $$r_S$$ include dividends (a short seller pays them to the lender).
 
 **Step 1: profit in dollars.** After the trades the fund holds cash of $$E - L + S$$. Over the period it earns interest on that cash, gains $$L r_L$$ on the longs, loses $$S r_S$$ on the shorts and pays the fee:
 
@@ -56,17 +56,17 @@ The four terms are the market bet, the alpha spread, stock-specific noise and th
 
 Two conclusions follow. The market term depends on the <Term>beta-adjusted net exposure</Term> $$N_\beta$$, not on dollar net: a book with equal dollars long and short still bets on the market if its longs have higher <Term>betas</Term> than its shorts. And the <Term>alpha</Term> and noise terms scale with the size of each side, so more gross means more of both. The short side earns when its stocks have negative alpha, $$-S\alpha_S > 0$$, but with zero alpha a short loses the market's excess return times its beta, which on average is positive: shorts pay the <Term>equity risk premium</Term>.
 
-<EngineersLens title="A long/short book is a differential amplifier">
+<EngineersLens title="A hedged book is an A/B test with a control arm">
 
-A differential amplifier takes two inputs that share a large common-mode signal, rejects what they share and amplifies the difference. A long/short book does the same with two portfolios: the market is the common mode, alpha is the differential signal, and beta-neutral sizing is trimming the gains so the common mode cancels exactly.
+An A/B test shows each version of a page to its own group of users. A holiday, an outage or a marketing push hits both groups alike, so when you compare them those shared swings cancel and what's left is the effect of the change. A long/short book uses the same trick: the market is the shared swing, and the gap between the longs and the shorts is the measurement. Beta-neutral sizing is comparing rates instead of raw counts: if the longs move 1.2 times as much as the market and the shorts 0.9 times, you scale the shorts up until both sides react equally.
 
-The analogy breaks in the components. A circuit's rejection depends on matched parts that stay matched. Betas are estimates that drift, and in a crowded unwind or a squeeze the common mode splits: longs fall and shorts rise together, and the hedge adds to the loss instead of cancelling it.
+The analogy breaks in the assignment. An A/B test's groups are matched by random assignment and stay matched. Betas are estimates that drift, and in a crowded unwind or a squeeze the shared shock hits the two sides in opposite directions: longs fall and shorts rise together, and the hedge adds to the loss instead of cancelling it.
 
 </EngineersLens>
 
 ## Edge
 
-- **Both sides of every view.** A long-only manager's negative views are clipped at the benchmark weight ([Lesson 1](/learn/strategies/fundamental-long-only)). Here they become shorts.
+- **Both sides of every view.** A <Term>long-only</Term> manager's negative views are clipped at the benchmark weight ([Lesson 1](/learn/strategies/fundamental-long-only)). Here they become shorts.
 - **A thinner field on the short side.** Many institutions can't or won't short, and shorting is costly and uncomfortable, so fewer analysts compete to find overpriced stocks. Short sellers specialize in weak accounting, aggressive revenue recognition and outright fraud, the [red flags](/learn/accounting/red-flags-and-adjustments) of Module 3.
 - **Relative views.** A hedged structure lets the fund bet that one company beats another without a view on the sector or the market.
 
@@ -77,7 +77,7 @@ The same fundamental research as a long-only fund, plus data specific to shortin
 - **Borrow data**: whether shares can be borrowed, the fee, and how much of the lendable supply is already on loan.
 - **<Term>Short interest</Term>**: shares sold short and not yet bought back, often expressed as days of average trading volume needed to buy them all back.
 - **A risk model**: betas, sector and <Term>factor</Term> exposures, to see what the book is really betting on.
-- **Positioning**: <Verify note="SEC Form 13F: institutional investment managers above the SEC's size threshold in 13(f) securities report long equity holdings quarterly, within 45 days of quarter end; short positions are not reported on 13F. Check the SEC's Form 13F FAQ">quarterly 13F filings of other managers' long holdings</Verify> and prime brokers' reports of what hedge funds own and short.
+- **Positioning**: <Verify note="SEC Form 13F: institutional investment managers above the SEC's size threshold in 13(f) securities report long equity holdings quarterly, within 45 days of quarter end; short positions are not reported on 13F. Check the SEC's Form 13F FAQ">the quarterly reports, on the SEC's Form 13F, in which large US money managers list the stocks they own (but not their shorts)</Verify>, and <Term id="prime-broker">prime brokers'</Term> reports of what hedge funds own and short.
 
 ## Decision process
 
@@ -108,7 +108,7 @@ A <Term>pairs trade</Term> buys one stock and shorts a close competitor, betting
 
 ### Shorting in practice
 
-To short, the fund's prime broker borrows shares through <Term>securities lending</Term>, often from index funds and pension funds, and the fund sells them. <Verify note="SEC Regulation SHO (Rule 203(b)) requires a broker-dealer to have borrowed, arranged to borrow, or have reasonable grounds to believe it can borrow the security before accepting a short sale (the 'locate' requirement); check sec.gov">In the US, a broker must locate shares that can be borrowed before accepting a short sale.</Verify> Then four things can hurt:
+A hedge fund trades through a prime broker, a bank division that lends it money and shares, holds its assets and settles its trades; Goldman Sachs, Morgan Stanley and JPMorgan are well-known examples. To short, the prime broker borrows shares through <Term>securities lending</Term>, often from index funds and pension funds, and the fund sells them. <Verify note="SEC Regulation SHO (Rule 203(b)) requires a broker-dealer to have borrowed, arranged to borrow, or have reasonable grounds to believe it can borrow the security before accepting a short sale (the 'locate' requirement); check sec.gov">In the US, a broker must locate shares that can be borrowed before accepting a short sale.</Verify> Then four things can hurt:
 
 - **Borrow cost.** For liquid large companies the fee is small. For scarce shares it can be high enough to wipe out the expected gain.
 - **Recall.** The lender can ask for its shares back. If the broker can't find more, the fund must buy back at whatever the price is.
@@ -121,7 +121,7 @@ From the derivation, the fund earns cash plus its beta-adjusted net times the ma
 
 ### Crowding
 
-Those losses usually come from crowding. A <Term>crowded trade</Term> is one many funds hold. If one fund must cut risk, after losses or redemptions, it sells its longs and buys back its shorts, which pushes the shared longs down and the shared shorts up and forces the next fund to do the same. A heavily shorted stock can turn into a <Term>short squeeze</Term>: <Verify note="GameStop's share price rose more than tenfold in January 2021 as retail buying and short covering forced losses on hedge funds with large short positions; check the SEC Staff Report on Equity and Options Market Structure Conditions in Early 2021 (October 2021)">in January 2021, retail buyers and short sellers racing to cover drove GameStop's shares up many times over in a few weeks.</Verify> Neither beta-neutrality nor zero net exposure protects against crowding, because it is a common factor the market model doesn't include.
+Those losses usually come from crowding. A <Term>crowded trade</Term> is one many funds hold. If one fund must cut risk, after losses or after its investors ask for their money back (redemptions), it sells its longs and buys back its shorts, which pushes the shared longs down and the shared shorts up and forces the next fund to do the same. A heavily shorted stock can turn into a <Term>short squeeze</Term>: <Verify note="GameStop's share price rose more than tenfold in January 2021 as retail buying and short covering forced losses on hedge funds with large short positions; check the SEC Staff Report on Equity and Options Market Structure Conditions in Early 2021 (October 2021)">in January 2021, retail buyers and short sellers racing to cover drove GameStop's shares up many times over in a few weeks.</Verify> Neither beta-neutrality nor zero net exposure protects against crowding, because it is a common factor the market model doesn't include.
 
 ## Apple through this lens
 
@@ -129,7 +129,7 @@ Back to the analyst. Apple and Microsoft are similar in size, owned by the same 
 
 <WorkedExample title="Apple against Microsoft as a pair">
 
-**Step 1: compare the operating facts.** Each company's latest fiscal year (Apple's to September 2026, Microsoft's to June 2026), from their 10-Ks:
+**Step 1: compare the operating facts.** Each company's latest <Term>fiscal year</Term> (Apple's to September 2026, Microsoft's to June 2026), from their 10-Ks:
 
 | | Apple | Microsoft |
 | --- | --- | --- |
@@ -142,7 +142,7 @@ Back to the analyst. Apple and Microsoft are similar in size, owned by the same 
 | Public float ÷ net income | <Calc expr="publicFloat / netIncome.FY2026" fmt="x" /> | <Calc expr="peers.MSFT.publicFloat / peers.MSFT.netIncome" fmt="x" /> |
 | Free cash flow ÷ public float | <Calc expr="(cfo.FY2026 - capex.FY2026) / publicFloat" fmt="pct" /> | <Calc expr="(peers.MSFT.cfo - peers.MSFT.capex) / peers.MSFT.publicFloat" fmt="pct" /> |
 
-**Step 2: find the difference the pair isolates.** On the float proxy (dated differently for each company, and excluding insiders' shares), the market values the two at similar multiples of earnings. But Microsoft spends a far larger share of its revenue on capital projects, so on the same proxy Apple's free-cash-flow yield is <Calc expr="((cfo.FY2026 - capex.FY2026) / publicFloat) / ((peers.MSFT.cfo - peers.MSFT.capex) / peers.MSFT.publicFloat)" fmt="x" /> Microsoft's. Long Apple and short Microsoft bets that Microsoft's heavy investment will earn less than its price assumes; the reverse pair bets that it will earn more. Either way, the pair is a bet on returns on capital, not on technology stocks.
+**Step 2: find the difference the pair isolates.** On the <Term>public float</Term> proxy (the market value of shares held by outside investors, dated differently for each company), the market values the two at similar multiples of earnings. At closing prices on the course data's as-of date the gap is wider, <Calc expr="market.sharePrice / eps.diluted.FY2026" fmt="x" /> earnings for Apple against <Calc expr="peers.MSFT.marketCap / peers.MSFT.netIncome" fmt="x" /> for Microsoft, a reminder that a proxy measured months earlier can hide a move. On either measure, Microsoft spends a far larger share of its revenue on capital projects, so on the same proxy Apple's free-cash-flow yield is <Calc expr="((cfo.FY2026 - capex.FY2026) / publicFloat) / ((peers.MSFT.cfo - peers.MSFT.capex) / peers.MSFT.publicFloat)" fmt="x" /> Microsoft's. Long Apple and short Microsoft bets that Microsoft's heavy investment will earn less than its price assumes; the reverse pair bets that it will earn more. Either way, the pair is a bet on returns on capital, not on technology stocks.
 
 **Step 3: size it.** Equal dollars long and short make the pair dollar-neutral, and because the companies are similar in size, the same dollar position is a similar fraction of each one's trading. To be beta-neutral it needs both betas: Apple's in the course data is <Apple k="market.beta" fmt="num" digits={2} />, and Microsoft's would come from the same kind of regression. <Verify note="Apple and Microsoft shares are among the most heavily traded and widely lent US stocks, so borrowing either is normally cheap; check a securities-lending data provider or prime broker">Both are among the most liquid and widely lent stocks, so borrowing either is normally cheap.</Verify>
 

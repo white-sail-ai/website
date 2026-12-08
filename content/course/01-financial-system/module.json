@@ -3,7 +3,7 @@
   "number": 1,
   "title": "The financial system: players and incentives",
   "part": "I",
-  "hours": 1.5,
+  "hours": 1.75,
   "coreQuestion": "Who moves money, and why?",
   "keyIdea": "The system moves capital from those who have it to those who can use it, and each player takes a cut for solving a specific problem.",
   "objectives": [
@@ -16,5 +16,47 @@
   ],
   "engineersLens": "Treat the system as a network of nodes with incentives. Follow one dollar from a pension contribution, through a pension fund, a venture fund and a startup, to an engineer's payroll, and note who takes a cut at each hop and why.",
   "publicPreview": true,
-  "description": "Who moves money and why: the players of the financial system, what each optimizes for, and how one dollar travels from a pension contribution to a startup's payroll."
+  "description": "Who moves money and why: the players of the financial system, what each optimizes for, and how one dollar travels from a pension contribution to a startup's payroll.",
+  "resources": [
+    {
+      "title": "The Fed Explained: What the Central Bank Does",
+      "author": "Board of Governors of the Federal Reserve System",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.federalreserve.gov/aboutthefed/the-fed-explained.htm",
+      "note": "The Fed's own plain-language book on what a central bank does (monetary policy, financial stability, bank supervision, payment and settlement systems), so it covers both the central-bank player and much of the plumbing in this module."
+    },
+    {
+      "title": "The Laws That Govern the Securities Industry",
+      "author": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/role-sec/laws-govern-securities-industry",
+      "note": "A short tour of the statutes behind US markets, from the 1933 and 1934 Acts and the 1940 fund and adviser Acts to Sarbanes-Oxley, Dodd-Frank and the JOBS Act, giving learners the legal map behind the regulators and the post-2008 reforms."
+    },
+    {
+      "title": "Mutual Funds and ETFs: A Guide for Investors",
+      "author": "U.S. Securities and Exchange Commission",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.sec.gov/investor/pubs/sec-guide-to-mutual-funds.pdf",
+      "note": "Explains how pooled funds are structured, priced and charged for, which makes the fee layers in the asset-management chain concrete before learners compare them with hedge-fund and private-equity fees."
+    },
+    {
+      "title": "Financial Markets (2011), ECON 252",
+      "author": "Robert J. Shiller, Yale University (Open Yale Courses)",
+      "type": "course",
+      "free": true,
+      "url": "https://oyc.yale.edu/economics/econ-252",
+      "note": "A full Nobel laureate's course (23 lectures with video, transcripts and exams) on how banks, insurers, investment banks, exchanges and regulators fit together, the deeper companion to this whole module."
+    },
+    {
+      "title": "Finance and the Good Society",
+      "author": "Robert J. Shiller (Princeton University Press)",
+      "type": "book",
+      "free": false,
+      "url": "https://press.princeton.edu/books/paperback/9780691158099/finance-and-the-good-society",
+      "note": "Goes role by role through finance (executives, bankers, traders, regulators and more) and asks what each one is paid to do and why society needs them, which fits the players-and-incentives framing."
+    }
+  ]
 }

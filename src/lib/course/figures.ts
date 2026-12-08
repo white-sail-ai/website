@@ -10,6 +10,8 @@ export type Figure = {
   key: string;
   label: string;
   value: number | null;
+  /** A figure that is words, not a number, such as a credit rating ("unit": "text" in the data). */
+  text?: string;
   unit: string;
   period: string;
   asOf?: string | null;
@@ -21,7 +23,7 @@ export type Figure = {
 
 type AppleFigure = {
   label: string;
-  value: number | null;
+  value: number | string | null;
   unit: string;
   period: string;
   asOf?: string;
@@ -35,16 +37,32 @@ type MacroSeries = {
   label: string;
   fredId?: string;
   units: string;
+  frequency?: string;
   value: number | null;
   asOf: string | null;
   status: string;
   url: string;
+  note?: string;
 };
 
-type PeerFigure = { value: number | null; unit?: string; concept?: string; asOf?: string; note?: string; status?: string };
+/** A peer figure from the 10-K, or a market value with its own period and source. */
+type PeerFigure = {
+  value: number | null;
+  unit?: string;
+  concept?: string;
+  asOf?: string;
+  period?: string;
+  note?: string;
+  status?: string;
+  source?: { title: string; url: string };
+};
+
+/** "2026-09-01" as "September 2026", for monthly series. */
+const monthOf = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
 const appleFigures = apple.figures as Record<string, AppleFigure>;
-const appleSources = apple.sources as Record<string, { title: string; url: string; filed: string }>;
+const appleSources = apple.sources as Record<string, { title: string; url: string; filed?: string | null }>;
 const fiscalPeriods = apple.periods as Record<string, { label: string; start: string; end: string; months: string }>;
 const macroSeries = macro.series as Record<string, MacroSeries>;
 const peerCompanies = peers.companies as unknown as Record<
@@ -70,11 +88,12 @@ export function getFigure(key: string): Figure | undefined {
       label: s.label,
       value: s.value === null ? null : isPercent ? s.value / 100 : s.value,
       unit: isPercent ? "ratio" : s.units,
-      period: s.asOf ? `as of ${s.asOf}` : "as-of date to be set",
+      period: !s.asOf ? "as-of date to be set" : s.frequency === "monthly" ? `for ${monthOf(s.asOf)}` : `on ${s.asOf}`,
       asOf: s.asOf,
       concept: s.fredId ? `FRED ${s.fredId}` : undefined,
       status: s.status,
       source: { title: `FRED series ${s.fredId ?? key}`, url: s.url },
+      note: s.note,
     };
   }
   if (key.startsWith("peers.")) {
@@ -87,11 +106,11 @@ export function getFigure(key: string): Figure | undefined {
       label: `${company.name}: ${rest.join(".")}`,
       value: f.value,
       unit: f.unit ?? "USD",
-      period: `fiscal year ended ${company.fiscalYearEnd}`,
+      period: f.period ?? `fiscal year ended ${company.fiscalYearEnd}`,
       asOf: f.asOf,
       concept: f.concept,
       status: f.status ?? "SEC",
-      source: company.source,
+      source: f.source ?? company.source,
       note: f.note,
     };
   }
@@ -102,7 +121,8 @@ export function getFigure(key: string): Figure | undefined {
   return {
     key,
     label: f.label,
-    value: f.value,
+    value: typeof f.value === "number" ? f.value : null,
+    text: typeof f.value === "string" ? f.value : undefined,
     unit: f.unit,
     period: period ? `${period.label} (${period.months})` : f.period,
     asOf: f.asOf,

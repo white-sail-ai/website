@@ -2,21 +2,21 @@
 id: equity
 title: Equity
 description: What a share is, how common and preferred stock differ, how shares come to market, and what dividends and buybacks do to a company's share count and earnings per share.
-estimatedMinutes: 14
+estimatedMinutes: 16
 order: 1
 ---
 
-In fiscal 2026 Apple handed <Calc expr="dividendsPaid.FY2026 + buybacks.FY2026" fmt="usd-b" /> back to its shareholders, <Calc expr="buybacks.FY2026 / (dividendsPaid.FY2026 + buybacks.FY2026)" fmt="pct" digits={0} /> of it by buying back its own stock rather than paying dividends. Over the last two fiscal years its earnings per share grew faster than its profit. An investor reading those numbers has to decide what they mean: is the business growing faster than it looks, or is a shrinking share count flattering the per-share figures?
+In fiscal 2026 Apple handed <Calc expr="dividendsPaid.FY2026 + buybacks.FY2026" fmt="usd-b" /> back to its shareholders, <Calc expr="buybacks.FY2026 / (dividendsPaid.FY2026 + buybacks.FY2026)" fmt="pct" digits={0} /> of it by <Term id="share-buyback">buying back its own shares</Term> rather than paying <Term id="dividend">dividends</Term>, cash paid out on every share. Over its last two <Term>fiscal years</Term> (Apple's ends in late September), its <Term>earnings per share</Term> (EPS), its profit divided by the number of shares, grew faster than the profit itself. An investor reading those numbers has to decide what they mean: is the business growing faster than it looks, or is a shrinking share count flattering the per-share figures?
 
-This lesson gives you the tools to answer that. You'll see what a share actually entitles you to, how common and preferred stock differ, how shares are created in an IPO, and exactly what dividends and buybacks do to share count, earnings per share and value per share.
+This lesson gives you the tools to answer that. You'll see what a share actually entitles you to, how the main kinds of stock differ, how a company first sells shares to the public, and exactly what dividends and buybacks do to share count, earnings per share and value per share.
 
 ## What a share is
 
 <Term>Equity</Term> is the ownership claim on a company: what is left for the owners after everyone else has been paid. A share of <Term>common stock</Term> is one equal slice of that claim, and it comes with three rights:
 
-1. **A residual claim on cash.** Shareholders get what remains after employees, suppliers, lenders and the tax authority are paid: as <Term>dividends</Term> or buybacks while the company operates, both at the board's discretion, and whatever is left after every creditor if it is wound up.
+1. **A residual claim on cash.** Shareholders get what remains after employees, suppliers, lenders and the tax authority are paid: as dividends or buybacks while the company operates, both at the board's discretion, and whatever is left after every creditor if it is wound up.
 2. **A vote.** Common shareholders elect the board of directors, which hires management and decides how much cash to return.
-3. **Limited liability.** The most a shareholder can lose is what they paid. Creditors can't come after the owners' other assets.
+3. **<Term>Limited liability</Term>.** The most a shareholder can lose is what they paid. Creditors can't come after the owners' other assets: if you pay $1,000 for shares and the company fails owing millions, you lose your $1,000 and nothing more.
 
 Being last in line is what makes equity risky, and having no cap on the upside is what makes it valuable. Lenders are owed a fixed amount; shareholders own everything above it. That asymmetry is easiest to see at the moment a company is sold or liquidated.
 
@@ -32,31 +32,31 @@ Being last in line is what makes equity risky, and having no cap on the upside i
   xLines={[{ at: 60, label: "Debt owed" }]}
 />
 
-<EngineersLens title="Equity is a ReLU on the value of the firm">
+<EngineersLens title="Shareholders are the best-effort tier">
 
-If a company with assets worth $$V$$ owes lenders $$D$$ and is wound up today, the shareholders receive
+Think of a cluster with a fixed amount of capacity, where some workloads hold reservations and the rest run best-effort. Reserved workloads get their full reservation first; best-effort jobs get whatever is left over: nothing when the cluster is short, every spare core when it isn't. Lenders hold the reservation, and shareholders run the best-effort jobs. If a company with assets worth $$V$$ owes lenders $$D$$ and is wound up today, the shareholders receive
 
 $$
 \text{equity payoff} = \max(V - D,\ 0)
 $$
 
-That is a rectified linear unit shifted by $$D$$: zero below the threshold, slope one above it. Lenders get the complement, $$\min(V, D)$$, and the two always add up to $$V$$. Limited liability is the flat part of the ReLU: losses stop at zero.
+and the lenders get the rest, $$\min(V, D)$$; the two always add up to $$V$$. A best-effort job can get zero capacity but never negative capacity, and limited liability works the same way: the shareholders' payoff stops at zero.
 
-Where the analogy breaks: a healthy company isn't being wound up today, and its future $$V$$ is uncertain. A claim paying $$\max(V - D, 0)$$ on an uncertain future $$V$$ is worth more than today's $$\max(V - D, 0)$$, because shareholders keep all the upside while their downside stops at zero. That is a call option, which Module 7 prices. It also explains why shareholders of a struggling company may favor risky bets their lenders would hate.
+Where the analogy breaks: a healthy company isn't being wound up today, and its future $$V$$ is uncertain. A claim paying $$\max(V - D, 0)$$ on an uncertain future $$V$$ is worth more than today's $$\max(V - D, 0)$$, because shareholders keep all the upside while their downside stops at zero. That is a <Term>call option</Term>, the right but not the duty to buy something at a fixed price, which Module 7 prices. That shape also explains why shareholders of a struggling company may favor risky bets their lenders would hate, and unlike a best-effort job, they can act on it: they elect the board that decides how the company is run.
 
 </EngineersLens>
 
 ### Book value and market value
 
-Two different numbers are both called "equity". **Book equity** is the balance-sheet figure, assets minus liabilities, which mostly records what shareholders paid in plus retained profits. **Market value** is the share price times the number of shares, called <Term>market capitalization</Term>. Book value looks backward at recorded costs; market value looks forward at expected cash.
+Two different numbers are both called "equity". **Book equity**, or <Term>shareholders' equity</Term>, is the figure on the <Term>balance sheet</Term> (the list of what a company owns and owes on one date): assets minus liabilities, which mostly records what shareholders paid in plus retained profits. **Market value** is the share price times the number of shares, called <Term>market capitalization</Term>. Book value looks backward at recorded costs; market value looks forward at expected cash.
 
-For Apple the gap is enormous. Its balance sheet at the end of fiscal 2026 showed shareholders' equity of <Apple k="equity.FY2026" />. Its 10-K cover reports that the shares held by outside investors (excluding directors, officers and other insiders) were worth <Apple k="publicFloat" /> at the end of its second fiscal quarter, in March 2026. Comparing a March market value with a September balance sheet is rough, but the scale is clear: around <Calc expr="publicFloat / equity.FY2026" fmt="x" digits={0} /> book value, because the market prices the cash Apple will generate, not the cost of what it has built.
+For Apple the gap is enormous. Its balance sheet at the end of fiscal 2026 showed shareholders' equity of <Apple k="equity.FY2026" />. The cover of its <Term id="form-10-k">10-K</Term>, the annual report it files with the <Term id="sec">SEC</Term>, the US securities regulator, reports that the shares held by outside investors (excluding directors, officers and other insiders) were worth <Apple k="publicFloat" /> at the end of its second fiscal quarter, in March 2026. Comparing a March market value with a September balance sheet is rough, but the scale is clear: around <Calc expr="publicFloat / equity.FY2026" fmt="x" digits={0} /> book value, because the market prices the cash Apple will generate, not the cost of what it has built.
 
 ## Common and preferred stock
 
 <Term>Preferred stock</Term> sits between debt and common stock. It usually pays a fixed dividend, which must be paid before common shareholders receive anything, and in a liquidation it is paid back before common stock but after every lender. In exchange, preferred holders usually give up the vote and the upside: a fixed dividend doesn't grow when profits do.
 
-Many preferred dividends are **cumulative**: a skipped dividend accrues, and the company must pay every missed preferred dividend before it pays common shareholders a cent. Unlike interest on debt, though, skipping a preferred dividend isn't a <Term>default</Term>. The holders can't force the company into bankruptcy over it.
+Many preferred dividends are **cumulative**: a skipped dividend accrues, and the company must pay every missed preferred dividend before it pays common shareholders a cent. Suppose a preferred share pays $5 a year (a hypothetical number) and the company skips two years. Before common shareholders can receive any dividend in year three, each preferred share must get <Calc expr="3 * 5" fmt="usd" />: the two missed payments and the current one. Unlike interest on debt, though, skipping a preferred dividend isn't a <Term>default</Term>. The holders can't force the company into bankruptcy over it.
 
 | | Debt | Preferred stock | Common stock |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ Many preferred dividends are **cumulative**: a skipped dividend accrues, and the
 | Vote | No | Usually no | Yes |
 | Upside | None beyond the promised payments | Usually none | Unlimited |
 
-A variant you'll meet in startups is **convertible preferred**: the shares venture investors buy can be converted into common stock, so they get priority if the company is sold cheaply and the upside if it does well. Module 4 shows how those terms change what a startup's headline valuation means.
+A variant you'll meet in startups is <Term id="convertible-preferred-stock">convertible preferred</Term> stock: the shares that <Term>venture capital</Term> funds, such as Sequoia Capital or Andreessen Horowitz, buy in young companies can be converted into common stock, so they get priority if the company is sold cheaply and the upside if it does well. Module 4 shows how those terms change what a startup's headline valuation means.
 
 ## Share classes
 
@@ -76,21 +76,21 @@ A company can issue more than one <Term>share class</Term> of common stock, with
 
 Shares are created in the <Term>primary market</Term>, where a company sells new stock and receives the cash, and then trade in the <Term>secondary market</Term>, where investors trade with each other and the company receives nothing.
 
-The best-known primary-market event is the <Term>initial public offering</Term> (IPO), when a private company first sells shares to the public and lists them on an exchange. <Term>Investment banks</Term> act as underwriters: they market the offering to institutional investors, collect orders at different prices (book-building), set the offer price the evening before trading starts, then buy the shares from the company and resell them, keeping a fee called the underwriting spread.
+The best-known primary-market event is the <Term>initial public offering</Term> (IPO), when a private company first sells shares to the public and lists them on an <Term>exchange</Term> such as the New York Stock Exchange or Nasdaq. <Term>Investment banks</Term>, such as Goldman Sachs, Morgan Stanley and JPMorgan Chase, act as underwriters: they market the offering to institutional investors, collect orders at different prices (book-building), set the offer price the evening before trading starts, then buy the shares from the company and resell them, keeping a fee called the <Term id="gross-spread">underwriting spread</Term>.
 
 Three features of IPOs matter for investors:
 
-- **Underpricing.** <Verify note="IPO underpricing: average first-day returns on US IPOs have historically been positive. Check Jay Ritter's IPO statistics (University of Florida).">On average, IPO shares have closed their first day of trading above the offer price</Verify>. The company leaves that money on the table, partly to compensate investors for the information gap between insiders and buyers, the <Term>asymmetric information</Term> problem from [Why finance exists](/learn/financial-system/why-finance-exists).
+- **Underpricing.** <Verify note="IPO underpricing: average first-day returns on US IPOs have historically been positive. Check Jay Ritter's IPO statistics (University of Florida).">On average, IPO shares have closed their first day of trading above the offer price</Verify>. If a company sells 10 million shares at $20 and they close the first day at $24 (hypothetical numbers), it raised <Calc expr="10e6 * 4" fmt="usd-m" /> less than buyers turned out to be willing to pay. The company leaves that money on the table, partly to compensate investors for the information gap between insiders and buyers, the <Term>asymmetric information</Term> problem from [Why finance exists](/learn/financial-system/why-finance-exists).
 - **Lock-ups.** Insiders usually agree not to sell for a period after the IPO, <Verify note="Typical IPO lock-up length of 180 days; check a recent S-1 or SEC investor bulletin on lock-up agreements.">commonly 180 days</Verify>, so the shares available to trade are fewer at first.
-- **Dilution.** New shares sold by the company raise cash but cut every existing holder's percentage. Shares sold by existing holders (a secondary sale inside the IPO) raise nothing for the company.
+- **<Term>Dilution</Term>.** New shares sold by the company raise cash but cut every existing holder's percentage: a founder with 30 million of 100 million shares owns 30%, and after the company sells 25 million new shares she owns <Calc expr="30 / 125" fmt="pct" digits={0} />. Shares sold by existing holders (a secondary sale inside the IPO) raise nothing for the company.
 
-Other routes exist: a **direct listing** lists existing shares without an underwritten sale, and a **SPAC** is a listed shell company that merges with a private one. After listing, a company can sell more shares in a follow-on offering. <Verify note="Apple's IPO date: December 1980. Check Apple's investor relations FAQ.">Apple went public in December 1980</Verify> and has been reducing its share count for years since, which brings us to the two ways a company hands cash back.
+Other routes exist: a **direct listing** lists existing shares without an underwritten sale, and a **SPAC** (special purpose acquisition company) is a listed shell company, with cash but no business, that merges with a private one. After listing, a company can sell more shares in a follow-on offering. <Verify note="Apple's IPO date: December 1980. Check Apple's investor relations FAQ.">Apple went public in December 1980</Verify> and has been reducing its share count for years since, which brings us to the two ways a company hands cash back.
 
 ## Getting cash back: dividends and buybacks
 
 ### Dividends
 
-A dividend is a cash payment per share, declared by the board. The date that matters for prices is the **ex-dividend date**, the first day a buyer of the stock no longer gets the payment. <Verify note="Under T+1 settlement (US, since May 28, 2024), the ex-dividend date is normally the same as the record date. Check SEC or FINRA guidance on ex-dividend dates.">With US trades settling one business day after the trade, it is normally the same day as the record date, when the company checks who owns the shares.</Verify>
+A dividend is a cash payment per share, declared by the board. The date that matters for prices is the <Term>ex-dividend date</Term>, the first day a buyer of the stock no longer gets the payment. <Verify note="Under T+1 settlement (US, since May 28, 2024), the ex-dividend date is normally the same as the record date. Check SEC or FINRA guidance on ex-dividend dates.">With US trades settling one business day after the trade, it is normally the same day as the record date, when the company checks who owns the shares.</Verify>
 
 On the ex-dividend date the share price falls by about the dividend, because the cash has left the company. A shareholder who owned one $100 share before a $2 dividend owns a share worth about $98 plus $2 of cash afterward. A dividend doesn't make shareholders richer; it converts part of their claim into cash. Its information content is real, though: boards treat regular dividends as a commitment, cut them only in trouble, and markets read a cut as bad news.
 
@@ -98,11 +98,11 @@ Apple declared dividends of <Apple k="dps.FY2024" /> per share in fiscal 2024, <
 
 ### Buybacks
 
-In a <Term>share buyback</Term>, the company uses cash to buy its own shares, usually on the open market, and retires them or holds them as treasury stock. The cash goes to whoever sells, and every remaining share owns a larger slice of the company.
+In a share buyback (or repurchase), the company uses cash to buy its own shares, usually on the open market, and cancels them or holds them as treasury stock, shares it can reissue later. The cash goes to whoever sells, and every remaining share owns a larger slice of the company.
 
 A buyback is economically close to a dividend: cash leaves the company and goes to shareholders. The differences are practical. Only shareholders who sell receive cash, which can be more tax-efficient for those who don't, and buybacks carry no expectation that this year's amount will be repeated. <Verify note="US 1% excise tax on net stock repurchases by public companies, effective for repurchases after December 31, 2022 (Inflation Reduction Act of 2022). Check IRS guidance on the stock repurchase excise tax.">Since 2023, US companies have paid a 1% excise tax on net repurchases.</Verify>
 
-Because a buyback shrinks the denominator, it changes <Term>earnings per share</Term> (EPS), net income divided by the number of shares. Whether EPS goes up depends on what the cash would otherwise have earned.
+Because a buyback shrinks the denominator, it changes earnings per share: <Term>net income</Term>, the profit left after every expense, interest payment and tax, divided by the number of shares. Whether EPS goes up depends on what the cash would otherwise have earned.
 
 <Derivation title="When a buyback raises earnings per share">
 
@@ -126,7 +126,7 @@ $$
 -NrQP > -EQ \quad\Longleftrightarrow\quad \frac{E}{NP} > r \quad\Longleftrightarrow\quad \frac{\text{EPS}_0}{P} > r
 $$
 
-$$\text{EPS}/P$$ is the **earnings yield**, the inverse of the price-to-earnings ratio. A buyback raises EPS exactly when the earnings yield on the shares bought exceeds the after-tax return on the cash spent. A company with a P/E of 20 has an earnings yield of 5%; if its cash earns 3% after tax, buying back stock lifts EPS. At a P/E of 40 (a 2.5% yield), it cuts EPS.
+$$\text{EPS}/P$$ is the <Term>earnings yield</Term>, the inverse of the <Term>price-to-earnings ratio</Term> (P/E, the share price divided by EPS). A buyback raises EPS exactly when the earnings yield on the shares bought exceeds the after-tax return on the cash spent. A company with a P/E of 20 has an earnings yield of 5%; if its cash earns 3% after tax, buying back stock lifts EPS. At a P/E of 40 (a 2.5% yield), it cuts EPS.
 
 </Derivation>
 
@@ -190,7 +190,7 @@ so the smaller share count multiplied EPS by an extra <Calc expr="shares.weighte
 
 <KeyTakeaways>
 
-- Equity is the residual claim: shareholders are paid last and own everything above what is owed. At liquidation their payoff is $$\max(V - D, 0)$$.
+- Equity is the residual claim: shareholders are paid last and own everything above what is owed. If the company is wound up, their payoff is $$\max(V - D, 0)$$.
 - Preferred stock sits between debt and common: a fixed dividend and priority over common, usually no vote and no upside. Share classes can split votes from economics.
 - An IPO creates shares in the primary market; afterward they trade in the secondary market, and the company receives nothing from those trades.
 - Dividends and buybacks both move cash from the company to shareholders. A buyback raises EPS when the earnings yield exceeds the after-tax return on the cash spent, but at a fair price it leaves value per share unchanged.
@@ -221,7 +221,7 @@ so the smaller share count multiplied EPS by an extra <Calc expr="shares.weighte
       options: [
         { text: "Nothing", correct: true, why: "Lenders take $400 first, leaving $100. Preferred holders are owed $150 and take the whole $100. Common, last in line, gets nothing." },
         { text: "$100", why: "$100 is what's left after debt, but preferred stock ranks ahead of common and takes it." },
-        { text: "$100 split with the preferred holders", why: "Priority isn't pro rata between classes: each class is paid in full before the next one receives anything." },
+        { text: "$100 split with the preferred holders", why: "Classes don't share in proportion to their claims: each class is paid in full before the next one receives anything." },
       ],
     },
   ]}

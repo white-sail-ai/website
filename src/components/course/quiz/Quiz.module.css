@@ -82,8 +82,8 @@
 
 .options {
   display: grid;
-  gap: 8px;
-  margin-top: 14px;
+  gap: 10px;
+  margin-top: 22px;
 }
 
 .option {

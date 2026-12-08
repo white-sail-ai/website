@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/learn"), priority: 0.9 },
     ...course.map((u) => ({ url: u, priority: 0.7 })),
     { url: url("/learn/glossary"), priority: 0.6 },
+    { url: url("/learn/credits"), priority: 0.3 },
     { url: url("/learn/certificate"), priority: 0.3 },
     { url: url("/blog"), priority: 0.6 },
     ...posts.filter((p) => !p.link).map((p) => ({ url: url(`/blog/${p.slug}`), lastModified: p.published, priority: 0.5 })),

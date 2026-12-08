@@ -6,13 +6,13 @@ estimatedMinutes: 12
 order: 7
 ---
 
-A vendor shows you a stock-picking strategy driven by a large language model. Each quarter from 2016 to 2023, the model read every company's earnings call transcript and picked the stocks it liked; the picks beat the market by a wide margin with few losing quarters. Should you believe the backtest?
+A vendor shows you a stock-picking strategy driven by a <Term>large language model</Term>. Each quarter from 2016 to 2023, the model read every company's earnings call transcript and picked the stocks it liked; the picks beat the market by a wide margin with few losing quarters. Should you believe the <Term>backtest</Term>?
 
 Almost certainly not as it stands, and the reason is the first of the open problems in this lesson. Here are the problems AI has not solved in investing, why each is hard, what the current mitigations are, and how to tell a real result from an artifact. The module's key idea comes to a point here: reading is largely solved, analysis partly, and forecasting and judgment not at all.
 
 ## Return forecasting
 
-Three properties from [Lesson 2](/learn/data-ai/data-traps) make returns the hardest target in finance. The market is adversarial: a predictable return is an opportunity, and traders act on it until it shrinks, which is the logic of the [efficient market hypothesis](/learn/risk-return/efficiency-and-behavior). It is non-stationary: relationships change as regimes, rules and participants change. And the signal-to-noise ratio is tiny, so even a real edge takes decades to confirm.
+Three properties from [Lesson 2](/learn/data-ai/data-traps) make returns the hardest target in finance. The market is adversarial: a predictable return is an opportunity, and traders act on it until it shrinks, which is the logic of the [efficient market hypothesis](/learn/risk-return/efficiency-and-behavior). It is <Term id="non-stationarity">non-stationary</Term>: relationships change as regimes, rules and participants change. And the <Term>signal-to-noise ratio</Term> is tiny, so even a real edge takes decades to confirm.
 
 A useful way to feel how small the signal is: suppose a forecast and next month's return are jointly normal with mean zero and correlation $$\rho$$. The probability that they have the same sign is a known result for the bivariate normal:
 
@@ -41,7 +41,7 @@ The mitigations, roughly from strongest to weakest:
 
 <WorkedExample title="Is the language-model backtest real?">
 
-**The claim.** The vendor's strategy, backtested on 2016 to 2023, shows a Sharpe ratio of 2.0.
+**The claim.** The vendor's strategy, backtested on 2016 to 2023, shows a <Term>Sharpe ratio</Term> of 2.0.
 
 **Step 1: compare dates.** Suppose, as an assumption for this example, that the model's training data runs to mid-2024. Every decision in the backtest is before the cutoff, so every outcome may be in the weights. The backtest is not evidence about the model's skill.
 
@@ -59,7 +59,7 @@ A <Term>hallucination</Term> is fluent output that its inputs don't support. Num
 
 ## Calibrated uncertainty
 
-A forecaster is well calibrated if its stated probabilities match outcomes: of all the calls it makes with 70% confidence, about 70% come true. <Term>Calibration</Term> is measured with a reliability diagram, which bins predictions by stated confidence and plots the share that came true; a calibrated forecaster lies on the diagonal. A common summary is the Brier score, the mean squared error of probability forecasts, $$\frac{1}{N}\sum_i (p_i - o_i)^2$$ with outcome $$o_i$$ equal to 1 or 0.
+A forecaster is well <Term id="calibration">calibrated</Term> if its stated probabilities match outcomes: of all the calls it makes with 70% confidence, about 70% come true. Calibration is measured with a reliability diagram, which bins predictions by stated confidence and plots the share that came true; a calibrated forecaster lies on the diagonal. A common summary is the Brier score, the mean squared error of probability forecasts, $$\frac{1}{N}\sum_i (p_i - o_i)^2$$ with outcome $$o_i$$ equal to 1 or 0.
 
 <LineChart
   alt="Reliability diagram with stated confidence from 50% to 100% across and the share of predictions that came true up. A dashed diagonal shows perfect calibration. An illustrative overconfident model lies below it: at 55% stated confidence 53% came true, at 75% 61%, and at 95% only 68%."
@@ -84,17 +84,17 @@ Measuring progress is itself unsolved. Finance benchmarks built from public fili
 
 ## Explainability
 
-Investment committees, clients and regulators ask why. <Verify note="US banking supervisors' model risk management guidance, SR 11-7 (Federal Reserve and OCC, 2011), expects models to be validated, documented and understood by users">In US banking, supervisory guidance on model risk expects models to be validated, documented and understood by the people who use them.</Verify> A language model can always produce a reason, but a fluent explanation written after the fact need not describe what drove the output. For now, the reasons that count are the ones a person can check: cited sources, explicit assumptions and calculations in code.
+<Term id="investment-committee">Investment committees</Term>, clients and regulators ask why. <Verify note="US banking supervisors' model risk management guidance, SR 11-7 (Federal Reserve and OCC, 2011), expects models to be validated, documented and understood by users">In US banking, supervisory guidance on model risk expects models to be validated, documented and understood by the people who use them.</Verify> A language model can always produce a reason, but a fluent explanation written after the fact need not describe what drove the output. For now, the reasons that count are the ones a person can check: cited sources, explicit assumptions and calculations in code.
 
 ## Compliance and MNPI
 
-<Term>Material nonpublic information</Term> (MNPI) is information about a company that isn't public and would matter to a reasonable investor; trading on it is generally illegal. Investment firms that both buy companies privately and trade public securities keep information barriers between the teams. AI systems strain those walls: a deal team's data room, an expert-network call and a portfolio company's monthly accounts may all be MNPI, and once they enter a shared search index, prompt history, cache or a model fine-tuned on them, they can surface in answers to someone on the wrong side of the wall. Information is hard to remove from a model's weights once trained in. Walls have to extend to every store an AI system keeps. <Verify note="SEC and FINRA recordkeeping requirements for business communications (e.g., Exchange Act Rule 17a-4, Advisers Act Rule 204-2); whether AI prompts and outputs are covered depends on use; check current guidance">Regulated firms must also keep records of business communications, which may include what their AI tools were asked and answered</Verify>, and alternative data bought from vendors must not itself carry confidential or personal information.
+<Term>Material nonpublic information</Term> (MNPI) is information about a company that isn't public and would matter to a reasonable investor; trading on it is generally illegal. Investment firms that both buy companies privately and trade public securities, <Verify note="Blackstone, KKR and Apollo run private equity alongside credit and other businesses that trade public securities; check each firm's 10-K">such as Blackstone, KKR and Apollo</Verify>, keep information barriers between the teams. AI systems strain those walls: a deal team's <Term id="data-room">data room</Term>, an <Term id="expert-network">expert-network</Term> call and the monthly accounts of a company the fund owns may all be MNPI, and once they enter a shared search index, prompt history, cache or a model fine-tuned on them, they can surface in answers to someone on the wrong side of the wall. Information is hard to remove from a model's weights once trained in. Walls have to extend to every store an AI system keeps. <Verify note="SEC and FINRA recordkeeping requirements for business communications (e.g., Exchange Act Rule 17a-4, Advisers Act Rule 204-2); whether AI prompts and outputs are covered depends on use; check current guidance">Regulated firms must also keep records of business communications, which may include what their AI tools were asked and answered</Verify>, and alternative data bought from vendors must not itself carry confidential or personal information.
 
-<EngineersLens title="Finance is the opposite of ImageNet">
+<EngineersLens title="Return forecasting is an A/B test that never reaches significance">
 
-Image classification became the model of machine-learning success because it had every favorable property: the task is stationary (a cat stays a cat), labels are plentiful and cheap, an error costs little, and no adversary changes the images because you classified them. Return forecasting inverts each one. The process is non-stationary; the labels are future returns, one per asset per period, and you can't buy more history; errors cost money; and the market is adversarial, since a profitable prediction is traded away by the act of using it.
+Picture an A/B test with four handicaps. The true lift is a fraction of a percent, buried in noise. You get one observation per user per month and can't buy more traffic: history arrives at one month per month. The user base keeps changing, so last year's result may not hold this year. And every competitor sees your variant the moment it wins and ships it too, which erases the lift. No product team would ever call that test, and forecasting returns is that test. Extraction and fraud scoring, the largely solved problems of Lesson 5, sit at the other end: they are unit tests with known expected values and fast, plentiful feedback.
 
-The analogy breaks usefully. Parts of finance do look like ImageNet, such as extraction and fraud scoring, and they are exactly the largely solved problems of Lesson 5. Use the lens as a map: the more a task resembles ImageNet, the more you can expect machine learning to solve it.
+The analogy breaks at the adversary. Competitors copy a winning feature over months, and users don't change their behavior to defeat it. In a market, other traders act on a profitable signal within days or seconds, and your own trading moves the price you are trying to predict. Use the lens as a map all the same: the more a task looks like a unit test, the more you can expect machine learning to solve it; the more it looks like this A/B test, the less.
 
 </EngineersLens>
 

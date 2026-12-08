@@ -6,7 +6,7 @@ estimatedMinutes: 15
 order: 1
 ---
 
-An angel investor is deciding whether to put more money into a small hardware company after its first month of trading. The founder reports a profit of $9,500 and a bank balance of $75,000, and mentions an $18,000 supplier bill coming due. Are those three numbers consistent? How much of the cash did the business earn, and how much is borrowed or owed?
+An angel investor, a wealthy individual who backs young companies with their own money, is deciding whether to put more money into a small hardware company after its first month in business. The founder reports a profit of $9,500 and a bank balance of $75,000, and mentions an $18,000 supplier bill coming due. Are those three numbers consistent? How much of the cash did the business earn, and how much is borrowed or owed?
 
 You can't answer from the three figures alone. You need to know the machine that produced them. This lesson builds that machine from first principles: one equation, one sign convention, and a log of entries that must keep the equation true. By the end you'll have posted the company's whole month yourself and be able to answer the investor's question line by line.
 
@@ -20,8 +20,8 @@ Every business transaction changes at least two things. Buy parts on credit, and
 
 Three definitions carry the whole subject:
 
-- An <Term>asset</Term> is a resource the company controls that is expected to bring it future economic benefit: cash, money customers owe it, inventory, machines, patents.
-- A <Term>liability</Term> is an obligation to hand over cash, goods or services later: a bank loan, an unpaid supplier bill, wages owed, goods a customer has paid for but not yet received.
+- An <Term>asset</Term> is something the company owns or controls that should bring it cash or other benefits later: cash, money customers owe it for goods already delivered (<Term>accounts receivable</Term>), goods and parts not yet sold (<Term>inventory</Term>), machines, patents.
+- A <Term>liability</Term> is an obligation to hand over cash, goods or services later: a bank loan, an unpaid supplier bill, wages owed, goods a customer has paid for but not yet received (<Term>deferred revenue</Term>).
 - <Term id="shareholders-equity">Equity</Term> is what's left for the owners: assets minus liabilities.
 
 Because equity is defined as the residual, the <Term>accounting equation</Term> holds by construction:
@@ -59,7 +59,7 @@ The convention follows from where an account sits in this equation:
 - Accounts on the **left** (assets, expenses, dividends) increase with a debit and decrease with a credit.
 - Accounts on the **right** (liabilities, contributed capital, retained earnings, revenue) increase with a credit and decrease with a debit.
 
-The one hard rule is that **in every entry, total debits equal total credits.** Debit and credit are a sign convention, like choosing which direction counts as positive current in a circuit; the balancing rule is the constraint that does the work.
+The one hard rule is that **in every entry, total debits equal total credits.** Debit and credit are a sign convention, as arbitrary as whether array indexes start at 0 or 1; the balancing rule is the constraint that does the work.
 
 <Derivation title="Why balanced entries keep the books balanced">
 
@@ -83,7 +83,7 @@ $$
 \sum_{a \,\in\, \text{left}} B_a = \sum_{a \,\in\, \text{right}} \left(-B_a\right)
 $$
 
-That is the expanded accounting equation. It holds for an empty ledger, where every balance is zero, and each valid entry adds zero to the total, so by induction it holds after every entry. No entry needs to know about the equation; requiring each one to balance is enough.
+That is the expanded accounting equation. It holds before anything is posted, when every balance is zero, and each valid entry adds zero to the total, so by induction it holds after every entry. No entry needs to know about the equation; requiring each one to balance is enough.
 
 </Derivation>
 
@@ -91,7 +91,7 @@ A list of every account's balance at a date is a <Term>trial balance</Term>. Tot
 
 ## Journal entries and the ledger
 
-Each transaction is recorded first as a <Term>journal entry</Term>: a date, the accounts debited and credited, the amounts, and a short description. Suppose a company buys $18,000 of parts from a supplier on 30-day credit. The parts are an asset, inventory, which goes up: a debit. The promise to pay is a liability, accounts payable, which also goes up: a credit.
+Each transaction is recorded first as a <Term>journal entry</Term>: a date, the accounts debited and credited, the amounts, and a short description. Suppose a company buys $18,000 of parts from a supplier on 30-day credit. The parts are an asset, inventory, which goes up: a debit. The promise to pay is a liability, <Term>accounts payable</Term> (bills owed to suppliers), which also goes up: a credit.
 
 | Date | Account | Debit | Credit |
 | --- | --- | --- | --- |
@@ -105,7 +105,7 @@ Each transaction is recorded first as a <Term>journal entry</Term>: a date, the 
 
 The journal is chronological: one entry after another, as things happen. The <Term>ledger</Term> regroups the same lines by account, with one page per account and its running balance. Accountants draw each page as a "T-account": debits on the left of the T, credits on the right. Financial statements are read off the ledger's balances at the end of a period.
 
-Entries are never erased. A wrong entry is fixed by posting a new one that reverses it, line for line with debits and credits swapped, and then posting the right one. The journal is append-only, so every balance can be traced back to the entries that produced it, which is what auditors do when they test a company's books.
+Entries are never erased. A wrong entry is fixed by posting a new one that reverses it, line for line with debits and credits swapped, and then posting the right one. The journal is append-only, so every balance can be traced back to the entries that produced it. <Term id="auditor">Auditors</Term>, the independent accounting firms that check a public company's books every year, follow that trail when they test them. <Verify note="Market share of US public-company audits: the Big Four (Deloitte, PwC, EY, KPMG) audit the large majority of S&P 500 companies; check an Audit Analytics study or the PCAOB's firm inspection reports">The four largest, Deloitte, PwC, EY and KPMG, known as the Big Four, audit most large US public companies.</Verify>
 
 ## A month of entries for a tiny company
 
@@ -117,10 +117,10 @@ Bitwise is a hypothetical company that assembles mechanical keyboards; every num
 2. Bitwise borrows $20,000 from a bank, repayable in three years.
 3. It buys assembly equipment for $12,000 in cash.
 4. It buys $18,000 of parts from a supplier, to be paid in 30 days.
-5. It ships keyboards to a retailer for $30,000, payable in 30 days. The parts in them cost $12,000.
+5. It ships keyboards to a retailer for $30,000, payable in 30 days. The parts in them cost $12,000, an expense called <Term>cost of goods sold</Term>.
 6. The retailer pays $25,000 of what it owes.
 7. Bitwise pays $8,000 in wages.
-8. At month end, it records a month's wear on the equipment: $500, which is $12,000 spread evenly over an expected life of 24 months.
+8. At month end, it records a month's wear on the equipment, called <Term>depreciation</Term>: $500, which is $12,000 spread evenly over an expected life of 24 months.
 
 Here is every entry, with the totals of each side of the equation after it. "Equity" includes the month's profit so far: revenue minus expenses.
 
@@ -142,9 +142,9 @@ Check any row: assets equal liabilities plus equity every time. Four patterns ar
 
 **One asset becomes another (entries 3 and 6).** Cash becomes equipment; a receivable becomes cash. The totals don't move, and neither does profit. Collecting money from a customer is not income: the income was recorded when the goods shipped.
 
-**The sale (entry 5).** Revenue is recorded when the keyboards ship, not when the retailer pays. That is <Term>accrual accounting</Term>: revenue is recorded when it is earned and expenses when they are incurred, whatever the timing of the cash. The retailer's promise to pay is an asset, an <Term>accounts receivable</Term>. In the same month, the parts leave <Term>inventory</Term> and become an expense, <Term>cost of goods sold</Term>, so the cost of the sale lands in the same period as its revenue.
+**The sale (entry 5).** Revenue is recorded when the keyboards ship, not when the retailer pays. That is <Term>accrual accounting</Term>: revenue is recorded when it is earned and expenses when they are incurred, whatever the timing of the cash. The retailer's promise to pay is an asset, a receivable. In the same month, the parts leave inventory and become an expense, cost of goods sold, so the cost of the sale lands in the same period as its revenue.
 
-**No cash at all (entry 8).** <Term>Depreciation</Term> spreads the equipment's cost over the months it's used. The credit goes to accumulated depreciation, a "contra-asset" account that is subtracted from equipment, so the original $12,000 cost stays visible on the books. Equipment is now carried at $11,500.
+**No cash at all (entry 8).** Depreciation spreads the equipment's cost over the months it's used. The credit goes to accumulated depreciation, a "contra-asset" account that is subtracted from equipment, so the original $12,000 cost stays visible on the books. Equipment is now carried at $11,500.
 
 Now regroup the lines by account. The trial balance at month end:
 
@@ -164,7 +164,7 @@ Now regroup the lines by account. The trial balance at month end:
 | Depreciation expense | 500 | |
 | **Total** | **118,500** | **118,500** |
 
-**The investor's answer.** Profit is revenue minus the three expenses: <Calc expr="30000 - 12000 - 8000 - 500" fmt="usd" />, as the founder said. Cash is $75,000, as the founder said. But <Calc expr="50000 + 20000" fmt="usd" /> of that cash came from the founders and the bank, and $12,000 went into equipment. The business itself brought in $25,000 from the retailer and paid out $8,000 in wages: <Calc expr="25000 - 8000" fmt="usd" /> of cash from operations. That is more than its profit only because the $18,000 supplier bill hasn't been paid yet; had Bitwise paid it this month, operating cash would have been <Calc expr="25000 - 8000 - 18000" fmt="usd" />. The three numbers are consistent; they measure different things.
+**The investor's answer.** Profit is revenue minus the three expenses: <Calc expr="30000 - 12000 - 8000 - 500" fmt="usd" />, as the founder said. Cash is $75,000, as the founder said. But <Calc expr="50000 + 20000" fmt="usd" /> of that cash came from the founders and the bank, and $12,000 went into equipment. The business itself brought in $25,000 from the retailer and paid out $8,000 in wages: <Calc expr="25000 - 8000" fmt="usd" /> of <Term id="operating-cash-flow">cash from operations</Term>. That is more than its profit only because the $18,000 supplier bill hasn't been paid yet; had Bitwise paid it this month, operating cash would have been <Calc expr="25000 - 8000 - 18000" fmt="usd" />. The three numbers are consistent; they measure different things.
 
 </WorkedExample>
 
@@ -182,13 +182,13 @@ At the end of each period, the bookkeeper "closes" the revenue and expense accou
   <StateAndDiffs />
 </Figure>
 
-<EngineersLens title="State, diffs and a conservation law">
+<EngineersLens title="State, diffs and an invariant">
 
 The balance sheet is state: a snapshot of every permanent account at one instant. The income statement and the cash flow statement are diffs over a period. Each explains the change in one part of that state: the income statement explains the change in retained earnings (before dividends), and the cash flow statement explains the change in cash. Replay the period's journal entries over the opening balance sheet and you reproduce the closing one, the way replaying a write-ahead log over a snapshot reproduces a database.
 
-Double entry is the integrity constraint on that log. Every write must touch at least two accounts with signed amounts that sum to zero, so the signed total across all accounts is conserved, like current at a node in Kirchhoff's law: whatever flows into one account flows out of another. A trial balance that doesn't balance is a checksum failure, and it proves some entry is corrupt.
+Double entry is an invariant on that log, enforced the way a database enforces a constraint: every transaction must pass one assertion before it commits, that its signed amounts sum to zero. A transaction that fails is rejected, so the books can never drift out of balance one write at a time. A trial balance that doesn't balance is a failed assertion, and it proves some entry got in without being checked.
 
-Here the analogy breaks. A checksum catches only one class of error. An entry posted to the wrong account, an amount mistyped identically on both sides, a transaction never recorded, or a fictitious sale booked with a matching fictitious receivable all balance perfectly. Double entry guarantees the books are consistent, not that they are true. And unlike a database row, many balances are not observed but estimated: depreciation depends on a guess about the machine's life, and receivables on a guess about who will pay. Much of the analyst's craft, and [Lesson 7](/learn/accounting/red-flags-and-adjustments), is about what the checksum can't see.
+Here the analogy breaks. An invariant checks only what it states. An entry posted to the wrong account, an amount mistyped identically on both sides, a transaction never recorded, or a fictitious sale booked with a matching fictitious receivable all pass the assertion. Double entry guarantees the books are consistent, not that they are true. And unlike a database row, many balances are not observed but estimated: depreciation depends on a guess about the machine's life, and receivables on a guess about who will pay. Much of the analyst's craft, and [Lesson 7](/learn/accounting/red-flags-and-adjustments), is about what the invariant can't see.
 
 </EngineersLens>
 
@@ -215,7 +215,7 @@ Here the analogy breaks. A checksum catches only one class of error. An entry po
     {
       prompt: "Which of these errors would make a trial balance fail to balance?",
       options: [
-        { text: "A $900 debit to supplies posted with a $90 credit to cash", correct: true, why: "The entry's two sides differ by $810, so total debits no longer equal total credits. This is exactly the kind of error the checksum catches." },
+        { text: "A $900 debit to supplies posted with a $90 credit to cash", correct: true, why: "The entry's two sides differ by $810, so total debits no longer equal total credits. This is exactly the kind of error the balancing rule catches." },
         { text: "A $900 sale recorded as a receivable from the wrong customer", why: "The debit and credit are still equal; only the account detail is wrong. The trial balance balances, and the error has to be found another way." },
         { text: "A $900 supplier invoice never recorded at all", why: "A missing entry leaves both sides equally short. The books balance, but expenses and liabilities are both understated." },
       ],

@@ -6,13 +6,13 @@ estimatedMinutes: 13
 order: 9
 ---
 
-A direct-lending fund is offered a five-year loan of <Calc expr="150e6" fmt="usd-m" /> to a testing and inspection company that a buyout fund is acquiring. The company earns <Calc expr="30e6" fmt="usd-m" /> of EBITDA, so the loan is 5.0x EBITDA. It is priced at the benchmark short-term rate plus 5.75%, issued at 98 cents on the dollar, with a covenant capping leverage at 6.5x. The fund's credit committee wants three numbers before it says yes: what the loan yields, how much it should expect to lose to defaults, and how far EBITDA can fall before the covenant trips.
+A <Term id="direct-lending">direct-lending</Term> fund is offered a five-year loan of <Calc expr="150e6" fmt="usd-m" /> to a testing and inspection company that a buyout fund is acquiring. The company earns <Calc expr="30e6" fmt="usd-m" /> of <Term>EBITDA</Term>, so the loan is 5.0x EBITDA. It is priced at the benchmark short-term rate plus 5.75%, issued at 98 cents on the dollar, with a <Term>covenant</Term>, a condition in the loan, capping debt at 6.5x EBITDA. The fund's credit committee, the senior people who approve its loans, wants three numbers before it says yes: what the loan yields, how much it should expect to lose to defaults, and how far EBITDA can fall before the covenant trips.
 
 This lesson gives you all three, through the module's template: the lender's thesis and edge, the data it reads, how it decides, and what its returns look like. It ends by contrasting the testing company's loan with the way Apple borrows.
 
 ## What private credit lends
 
-<Term>Private credit</Term> is lending by non-bank investors, mostly funds, that negotiate loans directly with borrowers and hold them rather than selling them on. Its largest part is <Term>direct lending</Term>: senior loans, secured on the borrower's assets, to mid-market companies, most of them owned by buyout funds. The loans pay a floating rate, a benchmark plus a fixed spread. In the US the benchmark is now usually <Verify note="SOFR (the Secured Overnight Financing Rate, published by the New York Fed) replaced USD LIBOR as the standard benchmark for US floating-rate loans, with LIBOR's USD panel ending in June 2023; check newyorkfed.org and the ARRC">SOFR, the Secured Overnight Financing Rate, which replaced LIBOR</Verify>.
+<Term>Private credit</Term> is lending by non-bank investors, mostly funds, that negotiate loans directly with borrowers and hold them rather than selling them on. Its largest part is direct lending: senior loans, secured on the borrower's assets, to <Term>mid-market</Term> companies, most of them owned by buyout funds. <Verify note="Ares Management, Blue Owl Capital, Apollo Global Management and Golub Capital as large US direct lenders; check industry rankings (for example Private Debt Investor) or the firms' websites">Ares Management, Blue Owl Capital, Apollo and Golub Capital are among the largest US direct lenders.</Verify> The loans pay a <Term>floating rate</Term>, a benchmark plus a fixed spread. In the US the benchmark is now usually <Verify note="SOFR (the Secured Overnight Financing Rate, published by the Federal Reserve Bank of New York) is the standard benchmark for new US floating-rate loans; check newyorkfed.org"><Term id="secured-overnight-financing-rate">SOFR</Term>, the Secured Overnight Financing Rate, an overnight interest rate published by the Federal Reserve Bank of New York</Verify>.
 
 ## Thesis
 
@@ -20,29 +20,29 @@ Lend to companies that banks no longer serve well, at a higher spread than compa
 
 ### Why the market grew
 
-<Verify note="Drivers of private credit's growth after 2008: higher bank capital and liquidity requirements under Basel III; the 2013 US Interagency Guidance on Leveraged Lending, which discouraged banks from loans above roughly 6x leverage; bank consolidation and retreat from mid-market lending; demand from buyout sponsors for speed and certainty; investor demand for floating-rate yield in a low-rate decade. Check Federal Reserve, IMF Global Financial Stability Report (April 2024) and BIS analyses of private credit">After 2008, rules on bank capital and liquidity made holding risky corporate loans more expensive for banks, and US regulators' 2013 guidance discouraged them from lending at high multiples of EBITDA. Banks moved away from lending to and holding mid-market loans. Buyout funds, growing fast, wanted lenders who could commit quickly and certainly, without a syndication that might fail, and pension funds and insurers wanted floating-rate income when bond yields were low. Funds stepped into the gap.</Verify>
+<Verify note="Drivers of private credit's growth after 2008: higher bank capital and liquidity requirements under Basel III; the 2013 US Interagency Guidance on Leveraged Lending, which discouraged banks from loans above roughly 6x leverage; bank consolidation and retreat from mid-market lending; demand from buyout sponsors for speed and certainty; investor demand for floating-rate yield in a low-rate decade. Check Federal Reserve, IMF Global Financial Stability Report (April 2024) and BIS analyses of private credit">After 2008, rules on bank capital and liquidity made holding risky corporate loans more expensive for banks, and US regulators' 2013 guidance discouraged them from lending at high multiples of EBITDA. Banks moved away from lending to and holding mid-market loans. Buyout funds, growing fast, wanted lenders who could commit quickly and certainly, without depending on a bank's ability to sell the loan on to many investors (a <Term id="syndicated-loan">syndication</Term>), and pension funds and insurers wanted floating-rate income when bond yields were low. Funds stepped into the gap.</Verify>
 
 ### The unitranche
 
-A buyout used to be financed with layers: a cheaper senior loan and a more expensive junior one, each with its own lenders and documents. A <Term>unitranche</Term> loan replaces the layers with one loan, one set of documents and one blended rate, often from a single lender or a small club. <Verify note="Unitranche lenders often divide the loan among themselves into 'first-out' and 'last-out' pieces through an agreement among lenders, invisible to the borrower; check a law-firm or rating-agency primer on unitranche structures">The lenders may still split it privately into a first-out and a last-out piece, with different rates and priority, through an agreement the borrower never sees.</Verify> The borrower pays a little more than the senior rate and gets speed and a single counterparty.
+A buyout used to be financed with layers: a cheaper senior loan and a more expensive junior one, each with its own lenders and documents. A <Term>unitranche</Term> loan replaces the layers with one loan, one set of documents and one blended rate, often from a single lender or a small club of lenders. <Verify note="Unitranche lenders often divide the loan among themselves into 'first-out' and 'last-out' pieces through an agreement among lenders, invisible to the borrower; check a law-firm or rating-agency primer on unitranche structures">The lenders may still split it privately into a first-out and a last-out piece, with different rates and priority, through an agreement the borrower never sees.</Verify> The borrower pays a little more than the senior rate and gets speed and a single counterparty.
 
 ## Edge
 
-- **Origination.** Buyout funds do many deals and return to lenders who closed quickly and were reasonable in a bad quarter. Relationships with sponsors are the deal flow.
+- **Origination,** finding loans to make. Buyout funds do many deals and return to lenders who closed quickly and were reasonable in a bad quarter. Relationships with these sponsors are where the loans come from.
 - **Underwriting and documents.** The loan is negotiated, so the lender writes its own protections: security, covenants, limits on what the borrower may do.
 - **Information.** A direct lender receives monthly accounts and talks to management. A bondholder in a public company reads quarterly filings.
 - **Control in stress.** With one lender or a small club at the table, a problem is fixed by amendment in weeks; a bond held by thousands can't be renegotiated that way.
-- **Matched capital.** Closed-end funds, insurers and other long-term holders can carry loans they can't sell.
+- **Matched capital.** Closed-end funds, whose investors can't withdraw on demand, insurers and other long-term holders can carry loans they can't sell.
 
 ## Data used
 
-The borrower's quality-of-earnings report and monthly accounts; the sponsor's model and value creation plan, read skeptically; the collateral; quarterly compliance certificates once the loan is made; the forward curve for the base rate; pricing on comparable loans; default and recovery histories by sector and seniority; and the sponsor's own record of supporting its companies in bad times.
+The borrower's <Term id="quality-of-earnings-report">quality-of-earnings report</Term> and monthly accounts; the sponsor's model and <Term>value creation plan</Term>, read skeptically; the collateral; the borrower's quarterly statements that it meets its covenants (compliance certificates) once the loan is made; the path of the base rate that <Term id="futures-contract">futures</Term> prices imply; pricing on comparable loans; default and recovery histories by sector and seniority; and the sponsor's own record of supporting its companies in bad times.
 
 ## Decision process
 
 ### Covenants: the lender's early warning
 
-[LBO basics](/learn/valuation/lbo-basics) introduced <Term>covenants</Term>, conditions written into a loan. A maintenance covenant is tested every quarter whether or not the borrower does anything, typically a maximum ratio of debt to EBITDA. An incurrence covenant is tested only when the borrower acts, for example to borrow more or pay a dividend. Maintenance covenants give a direct lender its seat at the table: a breach lets it reprice the loan, demand fresh equity from the sponsor or, in the end, take control, before the company runs out of cash.
+[LBO basics](/learn/valuation/lbo-basics) introduced covenants, conditions written into a loan. A maintenance covenant is tested every quarter whether or not the borrower does anything, typically a maximum ratio of debt to EBITDA. An incurrence covenant is tested only when the borrower acts, for example to borrow more or pay a dividend. Maintenance covenants give a direct lender its seat at the table: a breach lets it reprice the loan, demand fresh equity from the sponsor or, in the end, take control, before the company runs out of cash.
 
 The lender sets a maintenance covenant with a cushion. If debt $$D$$ is fixed and the cap is $$L_{\max}$$ times EBITDA, a breach happens when EBITDA falls to $$D/L_{\max}$$. With leverage today of $$L = D/\text{EBITDA}$$, the fall it can absorb is
 
@@ -54,7 +54,7 @@ For the testing company, $$1 - 5.0/6.5$$, or <Calc expr="1 - 5 / 6.5" fmt="pct" 
 
 ### The yield build-up
 
-A floating-rate loan's yield has three layers: the base rate, the spread, and fees. The most common fee is an <Term>original issue discount</Term> (OID): the lender pays less than face value at the start (here 98) and is repaid 100, so the 2-point discount is extra return.
+A floating-rate loan's yield has three layers: the base rate, the spread, and fees. The most common fee is an <Term>original issue discount</Term> (OID): the lender pays less than <Term>face value</Term> at the start (here 98) and is repaid 100, so the 2-point discount is extra return.
 
 <WorkedExample title="What the testing company's loan yields">
 
@@ -74,7 +74,7 @@ Solving numerically gives $$y \approx 10.56\%$$. Check: at that rate the right-h
 
 </WorkedExample>
 
-<Term>Floating rates</Term> move interest-rate risk from the lender to the borrower. If SOFR rises, the lender's income rises with it, and the borrower's interest bill rises too. That shows up in the borrower's interest coverage, which is the lender's next problem:
+Floating rates move interest-rate risk from the lender to the borrower. If SOFR rises, the lender's income rises with it, and the borrower's interest bill rises too. That shows up in the borrower's <Term id="interest-coverage-ratio">interest coverage</Term>, EBITDA divided by the interest bill, which is the lender's next problem:
 
 <FunctionChart
   alt="Line chart of the testing company's EBITDA divided by its interest bill, as the base rate rises from 0% to 6%, with 150 of debt at the base rate plus 5.75% and EBITDA of 30. Coverage falls from about 3.5x at a 0% base rate to about 2.6x at 2%, 2.1x at 4%, 1.9x at 5% and 1.7x at 6%."
@@ -87,11 +87,11 @@ Solving numerically gives $$y \approx 10.56\%$$. Check: at that rate the right-h
 
 ### Expected loss and the spread a lender needs
 
-[Fixed income](/learn/markets/fixed-income) gave the expected yearly loss on a loan as the <Term>probability of default</Term> times the share lost when default happens, the <Term>loss given default</Term>, which is one minus the recovery rate: $$EL = p \times (1 - R)$$. It is worth seeing why that is also, almost exactly, the spread that just breaks even.
+[Fixed income](/learn/markets/fixed-income) gave the expected yearly loss on a loan as the <Term>probability of default</Term> times the share lost when default happens, the <Term>loss given default</Term>, which is one minus the <Term>recovery rate</Term>: $$EL = p \times (1 - R)$$. It is worth seeing why that is also, almost exactly, the spread that just breaks even.
 
 <Derivation title="The break-even spread">
 
-A lender can earn the risk-free rate $$r_f$$ for one year, or lend at rate $$y$$ to a borrower who defaults with probability $$p$$. If it defaults, the lender recovers a fraction $$R$$ of what it is owed. Assume the lender cares only about expected value. The two are equally good when
+A lender can earn the <Term>risk-free rate</Term> $$r_f$$ for one year, or lend at rate $$y$$ to a borrower who defaults with probability $$p$$. If it defaults, the lender recovers a fraction $$R$$ of what it is owed. Assume the lender cares only about expected value. The two are equally good when
 
 $$
 (1 - p)(1 + y) + p\,R\,(1 + y) = 1 + r_f
@@ -123,7 +123,7 @@ Now the what-if. In a recession, suppose the default probability doubles to 5% a
 
 ## Typical return profile
 
-Direct lending returns are mostly income: steady quarterly interest that rises and falls with the base rate, with losses that arrive in clusters when the economy turns. The payoff is concave. The best case is being repaid with interest; the worst is losing the loss-given-default share of principal. Reported returns look smoother still, because the loans don't trade and are valued by <Term>mark-to-model</Term>; [Public vs. private markets](/learn/markets/public-vs-private) shows how much volatility that hides.
+Direct lending returns are mostly income: steady quarterly interest that rises and falls with the base rate, with losses that arrive in clusters when the economy turns. The payoff is lopsided: the upside is capped at the interest, the downside is not. The best case is being repaid with interest; the worst is losing the loss-given-default share of principal. Reported returns look smoother still, because the loans don't trade and are valued by <Term>mark-to-model</Term>; [Public vs. private markets](/learn/markets/public-vs-private) shows how much volatility that hides.
 
 The risks follow from the structure:
 
@@ -132,26 +132,26 @@ The risks follow from the structure:
 - **Rate shocks.** The chart above: higher base rates raise the lender's income and erode the borrower's coverage, turning interest-rate risk into credit risk.
 - **Loosening terms.** <Verify note="As competition among direct lenders and with the syndicated loan market has grown, some larger direct-lending deals have been made with fewer or looser maintenance covenants (covenant-lite) and more payment-in-kind (PIK) interest; check Moody's, Fitch or IMF analyses of private credit">As competition among lenders grows, some loans are made with looser covenants and with interest that may be paid in kind.</Verify> <Term>Payment-in-kind</Term> interest is added to the loan instead of paid in cash, and a borrower switching to it is an early sign of stress.
 
-<EngineersLens title="A loan is a small premium against a rare large loss">
+<EngineersLens title="A loan book's record is an uptime record">
 
-A lender's payoff is the payoff of an insurer: collect a premium (the spread) every quarter, and occasionally pay a large claim (the loss given default). Expected loss is the mean of a highly skewed distribution, most of whose mass sits at zero. That makes the track record treacherous. A portfolio with a 2.5% default rate per loan per year can go several good years with almost no defaults, and the sample mean of a skewed variable is a poor estimator of its tail. A few calm years of data say little about a recession, the way a service that hasn't failed in staging tells you little about its behavior at peak load.
+Running a loan book is like being on call for a mature service. Most weeks nothing happens and the spread arrives on schedule; once in a while there is a large incident, a default, and it costs far more than a quiet week earns. Expected loss is the average cost of incidents, but in almost every quarter the actual cost is zero. That makes the track record treacherous. A portfolio with a 2.5% default rate per loan per year can go several years with almost no defaults, the way three quiet years of uptime tell you little about how a service behaves at peak load. And the incidents cluster: a recession is the traffic spike that hits every borrower at once.
 
-Where the analogy breaks: an insurer can't stop the hurricane, but a lender with maintenance covenants can act before the loss, taking a seat at the table while the business still has value. Covenants make the payoff less like a pure short put and more like one with an early-warning trigger.
+The analogy breaks at the fix. An on-call engineer can repair the service herself; a lender can't run the business. What maintenance covenants give it is an alert that fires while the business still has value, and a seat at the table: the right to reprice the loan, ask the sponsor for more equity or, in the end, take control. The alert is checked only quarterly, from the accounts, so it can fire late.
 
 </EngineersLens>
 
 ## Apple through this lens
 
-Apple doesn't borrow from private credit funds. It borrows in the public bond market and through commercial paper, and the contrast shows what private credit is for.
+Apple doesn't borrow from private credit funds. It borrows in the public bond market and through <Term>commercial paper</Term>, short-term borrowing it sells directly to investors and repays within months, and the contrast shows what private credit is for.
 
 | | Apple | The testing company |
 | --- | --- | --- |
-| Lender | thousands of bond and commercial-paper investors | one direct lender or a small club |
+| Lender | thousands of investors in its bonds and commercial paper | one direct lender or a small club |
 | Security | unsecured | secured on all assets |
 | Rate | <Verify note="Apple's term debt consists mostly of fixed-rate notes, with some floating-rate notes historically; check the debt footnote of Apple's FY2026 10-K">mostly fixed coupons</Verify> | floating, base rate + 5.75% |
 | Covenants | no financial maintenance covenants | maximum leverage, tested quarterly |
 | Debt / EBITDA | <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (operatingIncome.FY2026 + da.FY2026)" fmt="x" digits={2} /> | 5.00x |
-| Credit rating | <Apple k="market.creditRating" /> | unrated |
+| <Term>Credit rating</Term> | <Apple k="market.creditRating" /> | unrated |
 | In a bad quarter | nothing is tested | the lender gets a call |
 
 At the end of fiscal 2026 Apple owed <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" />, including <Apple k="commercialPaper.FY2026" /> of commercial paper, against <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026" fmt="usd-b" /> of cash and marketable securities. It is a lender too: much of that portfolio is other issuers' debt. Everything private credit sells to the testing company (speed, certainty, confidentiality, a lender who will negotiate) is worth little to a borrower that can raise money from the whole public market at a spread a mid-market company never sees. Private credit exists for borrowers that the public market can't price cheaply: too small, too levered, too private.

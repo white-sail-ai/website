@@ -6,13 +6,13 @@ estimatedMinutes: 12
 order: 1
 ---
 
-The monthly US jobs report comes out far stronger than forecasters expected. Within minutes, two-year Treasury yields jump, the dollar rises and growth stocks fall. A bond portfolio manager has to decide whether the move is a buying opportunity or the start of a trend, and the answer depends on what the number actually measured, how noisy it is, and how much it is likely to be revised next month.
+The monthly US jobs report comes out far stronger than forecasters expected. Within minutes, two-year Treasury yields jump, the dollar rises and growth stocks (companies valued mostly for profits expected far in the future) fall. A portfolio manager at a large bond investor, such as PIMCO or BlackRock, has to decide whether the move is a buying opportunity or the start of a trend, and the answer depends on what the number actually measured, how noisy it is, and how much it is likely to be revised next month.
 
 Three statistics move markets more than any others: output, inflation and employment. Central banks steer by them, and when they surprise, the expected path of interest rates shifts and every asset is repriced. This lesson gives you what each one measures, how it is built, how often it arrives and how far the first print can be trusted.
 
 ## Output: gross domestic product
 
-<Term>Gross domestic product</Term> (GDP) is the market value of all *final* goods and services produced in a country over a period. "Final" matters: the steel in a car is counted once, inside the car's price, not again when the steelmaker sells it. Equivalently, GDP is the sum of the value each producer adds to what it buys.
+<Term>Gross domestic product</Term> (GDP) adds up, at market prices, everything a country produces in a period for *final* use: bought by the people, companies and governments that use it, not by producers who turn it into something else. "Final" matters: the steel in a car is counted once, inside the car's price, not again when the steelmaker sells it. Equivalently, GDP is the sum of the value each producer adds to what it buys.
 
 The most useful way to split it is by who buys the output:
 
@@ -116,7 +116,7 @@ The two ratios must be read together, because the unemployment rate can fall for
 
 ## The first print is a draft
 
-Every number above is an estimate from incomplete data, and most are revised. GDP's advance estimate is built before many source data arrive and is revised for years. <Verify note="BLS revises each month's payroll estimate in the following two monthly reports and benchmarks the level annually to unemployment-insurance tax records (QCEW); CPI not seasonally adjusted is not revised, but seasonal factors are revised each year. Check bls.gov.">Payroll estimates are revised in each of the next two monthly reports and benchmarked once a year against tax records; CPI itself is not revised, but its seasonal adjustment is.</Verify> A quarter first reported as modest growth can later turn out to have been a contraction, and the reverse.
+Every number above is an estimate from incomplete data, and most are revised. GDP's advance estimate is built before many source data arrive and is revised for years. <Verify note="BLS revises each month's payroll estimate in the following two monthly reports and benchmarks the level annually to unemployment-insurance tax records (QCEW); CPI not seasonally adjusted is not revised, but seasonal factors are revised each year. Check bls.gov.">Payroll estimates are revised in each of the next two monthly reports and benchmarked once a year against tax records; CPI itself is not revised, but its seasonal adjustment (the correction for regular calendar swings, such as holiday shopping) is.</Verify> A quarter first reported as modest growth can later turn out to have been a contraction, and the reverse.
 
 <LineChart
   alt="Illustrative line chart of quarterly GDP growth at an annualized rate over eight quarters, as first published and after revisions. The first estimates are 2.1%, 1.4%, 3.0%, 2.6%, 0.8%, 1.9%, 2.4% and 3.1%. The revised figures are 2.6%, 1.0%, 3.4%, 2.0%, −0.3%, 1.5%, 2.8% and 2.9%. In quarter 5 the first print showed growth of 0.8% but the revised figure is a contraction of 0.3%."
@@ -133,7 +133,7 @@ Revisions matter to anyone who tests a strategy on history. A model that "predic
 
 <EngineersLens title="Macro data is telemetry with late events and backfills">
 
-Think of the statistical agencies as a monitoring pipeline over a very large distributed system. GDP is a quarterly aggregate computed before all the logs have arrived: the advance estimate fills gaps with models, and later releases backfill as surveys and tax records land. Payrolls are a sampled metric with known sampling error. Core inflation is a filtered signal: drop the two noisiest channels so the trend shows through.
+Think of the statistical agencies as a monitoring pipeline over a very large distributed system. GDP is a quarterly aggregate computed before all the logs have arrived: the advance estimate fills gaps with models, and later releases backfill as surveys and tax records land. Payrolls are a sampled metric with known sampling error. Core inflation is a dashboard view that hides the two noisiest series so the trend shows through.
 
 The same habits apply: never alert on one data point, and store every vintage, or your history will silently rewrite itself. Where the analogy breaks: in a monitoring system the definitions are fixed and only the data arrive late. Here the definitions change too. Baskets are reweighted, seasonal factors re-estimated and whole GDP histories rebased, so a long series is several measurement systems stitched together.
 
@@ -192,7 +192,7 @@ or <Calc expr="(revenue.FY2026 / revenue.FY2025) / (1 + 3%) - 1" fmt="pct" digit
       options: [
         { text: "Some job seekers stopped looking and left the labor force, so participation fell", correct: true, why: "With employment flat, unemployment can fall only if the unemployed leave the labor force. The participation rate shows it." },
         { text: "Payrolls grew strongly, pulling people out of unemployment", why: "If people had found jobs, employment would have risen. It didn't, so they left the count of job seekers instead." },
-        { text: "The economy's output gap closed", why: "Nothing in the numbers says output changed. A falling unemployment rate with flat employment is a change in who is counted as looking." },
+        { text: "Many new job seekers joined the labor force", why: "New job seekers without jobs add to the unemployed. With employment flat, that would raise the unemployment rate, not lower it." },
       ],
     },
   ]}

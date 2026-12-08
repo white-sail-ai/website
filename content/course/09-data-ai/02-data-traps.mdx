@@ -6,7 +6,7 @@ estimatedMinutes: 12
 order: 2
 ---
 
-A junior quant shows you a backtest: a rule that buys the companies whose earnings beat expectations, rebalanced monthly over twenty years, with a Sharpe ratio of 2.5 and barely a losing year. Before you put money behind it, what would you check?
+A junior quant shows you a backtest: a rule that buys the companies whose earnings beat analysts' forecasts, rebalanced monthly over twenty years, with a <Term>Sharpe ratio</Term> (average return above cash, divided by its volatility) of 2.5 and barely a losing year. Before you put money behind it, what would you check?
 
 Almost every too-good backtest fails for one of a handful of reasons, and they are specific to finance: the data knows things the strategy couldn't have known, the dead companies are missing, the figures were revised after the fact, or the "edge" is the best of many lucky tries. This lesson gives you each trap, how to detect it, and the arithmetic of how much evidence a real edge needs.
 
@@ -29,7 +29,7 @@ Suppose, as an illustration, that ten years ago a universe held 100 stocks. Eigh
 
 ## Point-in-time data and restatements
 
-Companies revise what they reported. A <Term>restatement</Term> corrects an error, applies a new accounting rule to earlier years, or recasts history for a stock split or a change in segments. Even without one, every annual report repeats earlier years as comparatives, so the same fiscal year appears in several filings. <Term>Point-in-time data</Term> keeps every version with the date it became public, so you can ask what was known on any past date.
+Companies revise what they reported. A <Term>restatement</Term> corrects an error, applies a new accounting rule to earlier years, or recasts history for a <Term>stock split</Term> or a change in segments. Even without one, every annual report repeats earlier years as comparatives, so the same fiscal year appears in several filings. <Term>Point-in-time data</Term> keeps every version with the date it became public, so you can ask what was known on any past date.
 
 <Figure caption="Apple's fiscal 2024 is reported three times: as the current year, then twice as a comparative. A backtest may use only the latest version filed before its own date." alt="Diagram. A box for fiscal 2024, the period, ends at the year end on a time axis. Three later filings sit on the axis: the FY2024 10-K, with fiscal 2024 as first reported; the FY2025 10-K, with fiscal 2024 again as a comparative; and the FY2026 10-K, which reports fiscal 2024 a third time and is the source this course uses. Four backtest dates are marked: A, after the year end but before the first filing, may use nothing for fiscal 2024 yet; B, between the first and second filings, may use the value as first reported; C, between the second and third, the value in the FY2025 10-K; D, after the third, the value in the FY2026 10-K.">
   <SameYearThreeFilings />
@@ -74,7 +74,7 @@ The analogy breaks in two places. Survivorship bias is a repository whose delete
 
 ## Low signal-to-noise
 
-Suppose a strategy has a real edge. How long before the data shows it? The <Term>Sharpe ratio</Term> is a <Term>signal-to-noise ratio</Term>: mean excess return over its volatility. For returns it is small, and that sets the sample size.
+Suppose a strategy has a real edge. How long before the data shows it? The Sharpe ratio is a <Term>signal-to-noise ratio</Term>: mean excess return over its volatility. For returns it is small, and that sets the sample size.
 
 <Derivation title="The t-statistic of a Sharpe ratio grows with the square root of time">
 
@@ -152,7 +152,7 @@ Test 1,000 ideas on ten years of data and the best will show a Sharpe ratio of a
   ]}
 />
 
-The defenses are bookkeeping and humility. Record every test you run, not only the winner. Judge the winner against the best you'd expect from that many tries; <Verify note="Bailey and López de Prado (2014), 'The Deflated Sharpe Ratio', Journal of Portfolio Management; Harvey, Liu and Zhu (2016), '... and the Cross-Section of Expected Returns', Review of Financial Studies, which argued for a t-statistic hurdle of about 3">researchers have proposed a "deflated" Sharpe ratio for this, and a t-statistic hurdle of about 3 rather than 2 for new factors</Verify>. Keep a final test period untouched until the end, and use it once: a holdout you check after every change has become training data.
+The defenses are bookkeeping and humility. Record every test you run, not only the winner. Judge the winner against the best you'd expect from that many tries; <Verify note="Bailey and López de Prado (2014), 'The Deflated Sharpe Ratio', Journal of Portfolio Management; Harvey, Liu and Zhu (2016), '... and the Cross-Section of Expected Returns', Review of Financial Studies, which argued for a t-statistic hurdle of about 3">researchers have proposed a "deflated" Sharpe ratio for this, and a t-statistic hurdle of about 3 rather than 2 for new <Term id="factor">factors</Term></Verify>. Keep a final test period untouched until the end, and use it once: a holdout you check after every change has become training data.
 
 The module's lab, [Spot the leak](/learn/data-ai/lab), puts these traps in your hands. A notebook builds a synthetic market in which no honest strategy can beat cash, then hides three bugs in an analyst's backtest: look-ahead, restated figures used as if known at the time, and survivorship. Find them, fix them one at a time, and watch the Sharpe ratio fall.
 

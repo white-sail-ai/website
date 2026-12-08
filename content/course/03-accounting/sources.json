@@ -1,0 +1,76 @@
+{
+  "_comment": "Credits shown at the foot of each page. Keys are lesson ids, \"quiz\" or \"lab\". Apple figures are credited automatically from data/apple.json.",
+  "double-entry": [
+    {"author": "Luca Pacioli", "year": 1494, "title": "Summa de arithmetica, geometria, proportioni et proportionalita", "publisher": "Paganino Paganini, Venice", "for": "the first printed description of double-entry bookkeeping"},
+    {"author": "Financial Accounting Standards Board", "year": 1985, "title": "Statement of Financial Accounting Concepts No. 6: Elements of Financial Statements", "publisher": "FASB", "for": "what assets, liabilities and equity are"},
+    {"author": "David P. Ellerman", "year": 1985, "title": "The Mathematics of Double Entry Bookkeeping", "publisher": "Mathematics Magazine 58(4)", "for": "entries as signed amounts that sum to zero, and why balanced entries keep the books balanced"},
+    {"author": "Public Company Accounting Oversight Board", "title": "Auditing standards", "publisher": "PCAOB", "url": "https://pcaobus.org", "for": "what auditors of US public companies do"}
+  ],
+  "income-statement": [
+    {"author": "US Securities and Exchange Commission", "year": 2003, "title": "Policy Statement: Reaffirming the Status of the FASB as a Designated Private-Sector Standard Setter (Release No. 33-8221)", "publisher": "SEC", "url": "https://www.sec.gov/rules/policy/33-8221.htm", "for": "why US companies follow the FASB's standards"},
+    {"author": "Financial Accounting Standards Board", "year": 2014, "title": "Accounting Standards Update 2014-09, Revenue from Contracts with Customers (Topic 606)", "publisher": "FASB", "for": "the five-step revenue recognition model"},
+    {"author": "International Accounting Standards Board", "year": 2014, "title": "IFRS 15 Revenue from Contracts with Customers", "publisher": "IFRS Foundation", "for": "the international counterpart of ASC 606"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 730: Research and Development", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "expensing R&D as it is incurred"},
+    {"author": "Code of Federal Regulations", "title": "17 CFR Part 244: Regulation G (non-GAAP financial measures)", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/17/244.100", "for": "the reconciliation rule for non-GAAP measures such as EBITDA"},
+    {"author": "US Congress", "year": 2017, "title": "Tax Cuts and Jobs Act (Public Law 115-97, H.R. 1)", "publisher": "congress.gov", "url": "https://www.congress.gov/bill/115th-congress/house-bill/1", "for": "the 21% federal corporate tax rate"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 260: Earnings per Share", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "basic and diluted EPS and the treasury stock method"}
+  ],
+  "balance-sheet": [
+    {"author": "Verlyn D. Richards and Eugene J. Laughlin", "year": 1980, "title": "A Cash Conversion Cycle Approach to Liquidity Analysis", "publisher": "Financial Management 9(1)", "url": "https://www.jstor.org/stable/3665310", "for": "the cash conversion cycle as a complement to the current ratio"},
+    {"author": "US Code", "title": "15 U.S.C. 77c: Classes of securities (Securities Act of 1933, section 3(a)(3))", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/15/77c", "for": "the short maturities of commercial paper"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 360: Property, Plant, and Equipment", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "carrying PP&E at cost less depreciation, and impairment"},
+    {"author": "Robert E. Tarjan", "year": 1985, "title": "Amortized Computational Complexity", "publisher": "SIAM Journal on Algebraic and Discrete Methods 6(2)", "url": "https://doi.org/10.1137/0606031", "for": "amortized analysis, the engineer's lens on depreciation"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 805: Business Combinations", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "measuring goodwill in an acquisition"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 350: Intangibles, Goodwill and Other", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "recognizing intangibles and testing goodwill for impairment"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 820: Fair Value Measurement", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "what fair value means"},
+    {"author": "Financial Accounting Standards Board", "year": 2016, "title": "Accounting Standards Update 2016-02, Leases (Topic 842)", "publisher": "FASB", "for": "putting most leases on the balance sheet"}
+  ],
+  "cash-flow-statement": [
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 230: Statement of Cash Flows", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "the three sections, the classification of interest and dividends, and the indirect method"},
+    {"author": "International Accounting Standards Board", "title": "IAS 7 Statement of Cash Flows", "publisher": "IFRS Foundation", "for": "the international classification choices"},
+    {"author": "Victoria Dickinson", "year": 2011, "title": "Cash Flow Patterns as a Proxy for Firm Life Cycle", "publisher": "The Accounting Review 86(6)", "for": "the signs of the three sections at each stage of a company's life"},
+    {"author": "Michael C. Jensen", "year": 1986, "title": "Agency Costs of Free Cash Flow, Corporate Finance, and Takeovers", "publisher": "American Economic Review 76(2)", "for": "free cash flow as the cash left after funding the business"},
+    {"author": "Warren E. Buffett", "year": 1986, "title": "Chairman's letter, Berkshire Hathaway 1986 Annual Report", "publisher": "Berkshire Hathaway", "for": "owner earnings"}
+  ],
+  "linking-the-statements": [
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 230: Statement of Cash Flows", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "disclosure of non-cash investing activities and when equipment payments are investing or financing"},
+    {"author": "Financial Accounting Standards Board", "year": 2016, "title": "Accounting Standards Update 2016-18, Statement of Cash Flows (Topic 230): Restricted Cash", "publisher": "FASB", "for": "including restricted cash in the cash flow statement"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 740: Income Taxes", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "how depreciation lowers the tax bill, and when tax expense and tax paid differ"}
+  ],
+  "reading-a-10k": [
+    {"author": "US Securities and Exchange Commission", "title": "Form 10-K: General Instructions", "publisher": "SEC", "url": "https://www.sec.gov/files/form10-k.pdf", "for": "the parts and items of a 10-K and its filing deadlines"},
+    {"author": "US Securities and Exchange Commission (Investor.gov)", "title": "How to Read a 10-K/10-Q", "publisher": "SEC", "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read", "for": "a guide to each section of the 10-K"},
+    {"author": "US Congress", "year": 2002, "title": "Sarbanes-Oxley Act of 2002 (Public Law 107-204, H.R. 3763)", "publisher": "congress.gov", "url": "https://www.congress.gov/bill/107th-congress/house-bill/3763", "for": "executive certifications, internal-control reports and the PCAOB"},
+    {"author": "Code of Federal Regulations", "title": "17 CFR 229.303: Management's discussion and analysis (Regulation S-K Item 303)", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/17/229.303", "for": "what MD&A must cover"},
+    {"author": "Public Company Accounting Oversight Board", "title": "AS 3101: The Auditor's Report on an Audit of Financial Statements When the Auditor Expresses an Unqualified Opinion", "publisher": "PCAOB", "for": "the auditor's opinion and critical audit matters"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 280: Segment Reporting", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "how operating segments are defined"},
+    {"author": "US Securities and Exchange Commission", "year": 2018, "title": "Inline XBRL Filing of Tagged Data (Release No. 33-10514)", "publisher": "Federal Register", "url": "https://www.federalregister.gov/documents/2018/08/16/2018-14365/inline-xbrl-filing-of-tagged-data", "for": "tags embedded in the filing itself"},
+    {"author": "US Securities and Exchange Commission", "title": "EDGAR Application Programming Interfaces", "publisher": "SEC", "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces", "for": "the company facts data behind this course's Apple figures"}
+  ],
+  "red-flags-and-adjustments": [
+    {"author": "Patricia M. Dechow and Catherine M. Schrand", "year": 2004, "title": "Earnings Quality", "publisher": "Research Foundation of CFA Institute", "for": "what earnings quality means"},
+    {"author": "Richard G. Sloan", "year": 1996, "title": "Do Stock Prices Fully Reflect Information in Accruals and Cash Flows about Future Earnings?", "publisher": "The Accounting Review 71(3)", "for": "the accruals ratio and the accrual anomaly"},
+    {"author": "Code of Federal Regulations", "title": "17 CFR 229.10(e): Use of non-GAAP financial measures in Commission filings", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/17/229.10", "for": "reconciling non-GAAP measures to GAAP"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 718: Compensation, Stock Compensation", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "how stock-based compensation is measured and expensed"},
+    {"author": "Paul M. Healy and James M. Wahlen", "year": 1999, "title": "A Review of the Earnings Management Literature and Its Implications for Standard Setting", "publisher": "Accounting Horizons 13(4)", "for": "earnings management"},
+    {"author": "Messod D. Beneish", "year": 1999, "title": "The Detection of Earnings Manipulation", "publisher": "Financial Analysts Journal 55(5)", "for": "receivables outgrowing sales as a warning sign"},
+    {"author": "Howard M. Schilit, Jeremy Perler and Yoni Engelhart", "year": 2018, "title": "Financial Shenanigans, Fourth Edition", "publisher": "McGraw Hill", "for": "pulling revenue forward, channel stuffing, capitalizing costs and reserve releases"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Subtopic 350-40: Internal-Use Software", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "when software development costs are capitalized"}
+  ],
+  "key-ratios": [
+    {"author": "Mark T. Soliman", "year": 2008, "title": "The Use of DuPont Analysis by Market Participants", "publisher": "The Accounting Review 83(3)", "for": "the DuPont decomposition of return on equity"},
+    {"author": "Tim Koller, Marc Goedhart and David Wessels (McKinsey & Company)", "year": 2020, "title": "Valuation: Measuring and Managing the Value of Companies, Seventh Edition", "publisher": "Wiley", "for": "invested capital, NOPAT and ROIC against the cost of capital"},
+    {"author": "Sunil Gupta, Donald R. Lehmann and Jennifer Ames Stuart", "year": 2004, "title": "Valuing Customers", "publisher": "Journal of Marketing Research 41(1)", "url": "https://doi.org/10.1509/jmkr.41.1.7.25084", "for": "customer lifetime value with constant retention as a geometric series"},
+    {"author": "Peter S. Fader and Bruce G. S. Hardie", "year": 2007, "title": "How to Project Customer Retention", "publisher": "Journal of Interactive Marketing 21(1)", "url": "https://doi.org/10.1002/dir.20074", "for": "why churn falls as a cohort ages"}
+  ],
+  "quiz": [
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 230: Statement of Cash Flows", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "the operating cash flow and change-in-cash questions"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 718: Compensation, Stock Compensation", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "the stock-based compensation question"},
+    {"author": "Sunil Gupta, Donald R. Lehmann and Jennifer Ames Stuart", "year": 2004, "title": "Valuing Customers", "publisher": "Journal of Marketing Research 41(1)", "url": "https://doi.org/10.1509/jmkr.41.1.7.25084", "for": "the LTV/CAC question"}
+  ],
+  "lab": [
+    {"author": "US Securities and Exchange Commission", "title": "EDGAR Application Programming Interfaces", "publisher": "SEC", "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces", "for": "the XBRL company facts the notebook loads"},
+    {"author": "Financial Accounting Standards Board", "title": "US GAAP Financial Reporting Taxonomy", "publisher": "FASB", "for": "the us-gaap concepts that tag each fact"},
+    {"author": "David P. Ellerman", "year": 1985, "title": "The Mathematics of Double Entry Bookkeeping", "publisher": "Mathematics Magazine 58(4)", "for": "why balanced entries keep the ledger balanced"}
+  ]
+}

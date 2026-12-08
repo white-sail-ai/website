@@ -44,7 +44,7 @@ A stock with 1% daily volatility therefore has an annual volatility of about <Ca
 
 ### Estimating it
 
-An equal-weighted sample over a long window treats a return from three years ago as just as informative as yesterday's, yet volatility changes over time. There are two common fixes. An exponentially weighted moving average updates the estimate each day, $$\sigma_t^2 = \lambda\,\sigma_{t-1}^2 + (1 - \lambda)\,r_{t-1}^2$$, so old returns fade geometrically; <Verify note="J.P. Morgan RiskMetrics Technical Document (1996) used a decay factor of 0.94 for daily data. Check the document.">J.P. Morgan's RiskMetrics used $$\lambda = 0.94$$ for daily data</Verify>, a half-life of about <Calc expr="ln(0.5) / ln(0.94)" fmt="num" digits={0} /> trading days. Or read the market's forecast from option prices: **implied volatility**, which Module 7 derives. Realized volatility measures the past and implied volatility prices the future; they often differ, most of all around earnings announcements and crises.
+An equal-weighted sample over a long window treats a return from three years ago as just as informative as yesterday's, yet volatility changes over time. There are two common fixes. An exponentially weighted moving average updates the estimate each day, $$\sigma_t^2 = \lambda\,\sigma_{t-1}^2 + (1 - \lambda)\,r_{t-1}^2$$, so old returns fade geometrically; <Verify note="J.P. Morgan RiskMetrics Technical Document (1996) used a decay factor of 0.94 for daily data; RiskMetrics Group was later acquired by MSCI (2010). Check the document and MSCI's history.">J.P. Morgan's RiskMetrics, a risk system now owned by the index and risk-model provider MSCI, used $$\lambda = 0.94$$ for daily data</Verify>, a half-life of about <Calc expr="ln(0.5) / ln(0.94)" fmt="num" digits={0} /> trading days. Or read the market's forecast from the prices of options, contracts that pay off if a price moves past a set level: their <Term>implied volatility</Term>, which Module 7 derives. Realized volatility measures the past and implied volatility prices the future; they often differ, most of all around earnings announcements and crises.
 
 Volatility's weaknesses are the reasons the other measures exist. It treats a 10% gain as just as "risky" as a 10% loss. It says nothing about the shape of the distribution beyond its width. And it is a property of individual returns, not of the path an investor lives through.
 
@@ -65,7 +65,7 @@ A <Term>drawdown</Term> is the fall from the highest value reached so far. If $$
 
 Here the maximum drawdown is <Calc expr="88 / 115 - 1" fmt="pct" />. Drawdowns hurt more than their size suggests because recovering takes a larger percentage gain than the loss: after a drawdown $$d$$ you need a gain of $$d/(1-d)$$ to get back to the peak. A 23.5% fall needs <Calc expr="115 / 88 - 1" fmt="pct" /> to recover, and a 50% fall needs 100%.
 
-Investors watch drawdowns because they drive behavior: clients redeem, lenders call margin, managers get fired. Two cautions. Maximum drawdown depends on how long you look, since a longer history has more chances to contain a bad stretch, so compare drawdowns only over equal periods. And it is one observation, the single worst path segment, which makes it a noisy statistic.
+Investors watch drawdowns because they drive behavior: clients pull their money, lenders demand more collateral, managers get fired. Two cautions. Maximum drawdown depends on how long you look, since a longer history has more chances to contain a bad stretch, so compare drawdowns only over equal periods. And it is one observation, the single worst path segment, which makes it a noisy statistic.
 
 ## Value at risk
 
@@ -101,11 +101,11 @@ Both versions share VaR's blind spot: it marks the edge of the tail and is silen
 
 ### Checking a VaR model
 
-A VaR model makes a testable prediction: losses beyond a 99% VaR should occur on about 1% of days, independently of each other, or about 2.5 days in a year of 250 trading days. So count the exceptions. Far more than that means the model understates risk; exceptions that arrive in clusters mean it misses the way volatility bunches up. <Verify note="Basel Committee 'traffic light' backtesting framework for internal VaR models: 250 days of 99% one-day VaR; green zone 0 to 4 exceptions, yellow 5 to 9, red 10 or more, with higher capital multipliers. Check the BCBS 1996 supervisory framework for backtesting.">Bank supervisors use exactly this count: under the Basel backtesting rules, a bank whose model shows five or more exceptions in 250 days faces a higher capital charge.</Verify>
+A VaR model makes a testable prediction: losses beyond a 99% VaR should occur on about 1% of days, independently of each other, or about 2.5 days in a year of 250 trading days. So count the exceptions. Far more than that means the model understates risk; exceptions that arrive in clusters mean it misses the way volatility bunches up. <Verify note="Basel Committee 'traffic light' backtesting framework for internal VaR models: 250 days of 99% one-day VaR; green zone 0 to 4 exceptions, yellow 5 to 9, red 10 or more, with higher capital multipliers. Check the BCBS 1996 supervisory framework for backtesting, and the backtesting section of the US market risk capital rule (12 CFR part 217, subpart F).">Bank supervisors use exactly this count: under the international Basel backtesting rules, which US regulators apply to large banks' trading desks, a bank whose model shows five or more exceptions in 250 days faces a higher capital charge.</Verify>
 
 ## Expected shortfall
 
-<Term>Expected shortfall</Term> (ES) answers the follow-up question: when the loss exceeds VaR, how large is it on average? Formally, $$\text{ES}_\alpha = \mathbb{E}[L \mid L > \text{VaR}_\alpha]$$. Because it averages over the whole tail, it sees what VaR misses, and it never penalizes diversification. <Verify note="Basel Committee's Fundamental Review of the Trading Book (FRTB): replaced 99% VaR with 97.5% expected shortfall for market-risk capital. Check the BCBS minimum capital requirements for market risk (January 2019, MAR33).">Bank regulators adopted it for that reason: the Basel Committee's revised market-risk rules replaced 99% VaR with 97.5% expected shortfall as the basis for trading-book capital.</Verify>
+<Term>Expected shortfall</Term> (ES) answers the follow-up question: when the loss exceeds VaR, how large is it on average? Formally, $$\text{ES}_\alpha = \mathbb{E}[L \mid L > \text{VaR}_\alpha]$$. Because it averages over the whole tail, it sees what VaR misses, and it never penalizes diversification. <Verify note="Basel Committee's Fundamental Review of the Trading Book (FRTB): replaced 99% VaR with 97.5% expected shortfall for market-risk capital. Check the BCBS minimum capital requirements for market risk (January 2019, MAR33), and whether US regulators have adopted it (the 2023 US capital proposal known as the Basel III endgame).">International bank regulators adopted it for that reason: the Basel Committee's revised market-risk rules replaced 99% VaR with 97.5% expected shortfall as the basis for trading-book capital.</Verify>
 
 <Derivation title="Expected shortfall under the normal">
 
@@ -178,9 +178,9 @@ The difference is invisible at this scale exactly where it matters. Zoom into th
 
 Where do fat tails come from? One clean mechanism: volatility isn't constant. Markets alternate between calm and turbulent regimes, and volatility clusters, with big moves followed by big moves. A mixture of a calm normal and a turbulent normal is fat-tailed even though each piece is thin-tailed. That breaks the "identically distributed" half of i.i.d., which is why a VaR estimated in a calm year understates the risk of the next crisis.
 
-<EngineersLens title="Volatility is RMS, VaR is p99 latency, expected shortfall is the mean beyond p99">
+<EngineersLens title="VaR is your p99 latency; expected shortfall is what the slowest 1% feel">
 
-You already run these measures on services. Volatility is the root-mean-square deviation: a good summary when the distribution is well-behaved. VaR is a percentile: the p99 latency of your losses, the line that 99% of days stay under. Expected shortfall is the mean of everything beyond p99, which is what your users on the worst requests actually feel. Every SRE learns that averages hide tails, and that a service can meet its p99 target while its p99.9 is a disaster. Portfolios are the same.
+You already run these measures on services. Volatility is like the standard deviation of response times: a fair summary of the typical spread, and silent about the worst requests. VaR is a percentile: the p99 latency of your losses, the line that 99% of days stay under. Expected shortfall is the mean of everything beyond p99, which is what users on the slowest requests actually feel. Anyone who has been on call learns that averages hide tails, and that a service can meet its p99 target while its p99.9 is a disaster. Portfolios are the same.
 
 Where the analogy breaks: you collect millions of latency samples a day; a portfolio gives you about 252 daily returns a year. Estimating a 99.9% tail from data takes decades, by which time the market has changed. And your latency tail is capped by a timeout. A portfolio's loss tail has no timeout short of losing everything, or more, with leverage.
 
@@ -206,9 +206,9 @@ Where the analogy breaks: you collect millions of latency samples a day; a portf
       ],
     },
     {
-      prompt: "Two strategies have the same volatility and the same 99% VaR. One sells options that pay out in market crashes. Which measure is most likely to tell them apart?",
+      prompt: "Two strategies have the same volatility and the same 99% VaR. One sells insurance against market crashes: it collects a small fee every month and pays out heavily when markets crash. Which measure is most likely to tell them apart?",
       options: [
-        { text: "Expected shortfall", correct: true, why: "The option seller's risk lies beyond the VaR threshold: rare, very large losses. Expected shortfall averages the tail beyond VaR, so it sees them." },
+        { text: "Expected shortfall", correct: true, why: "The insurance seller's risk lies beyond the VaR threshold: rare, very large losses. Expected shortfall averages the tail beyond VaR, so it sees them." },
         { text: "A VaR at a longer horizon", why: "Scaling VaR by the square root of time multiplies both strategies' numbers by the same factor. It still says nothing about the size of losses beyond the threshold." },
         { text: "Annualized volatility", why: "The question says their volatilities are equal. Volatility summarizes the width of the distribution, not the shape of its tail." },
       ],

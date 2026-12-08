@@ -1,0 +1,455 @@
+{
+  "_comment": "Credits shown at the foot of each page. Keys are lesson ids, \"quiz\" or \"lab\". Apple and peer figures are credited automatically from data/apple.json and data/peers.json.",
+  "data-landscape": [
+    {
+      "author": "US Securities and Exchange Commission",
+      "title": "EDGAR Application Programming Interfaces (APIs)",
+      "publisher": "SEC",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "for": "EDGAR, the SEC's filing system, and its machine-readable company data"
+    },
+    {
+      "author": "Code of Federal Regulations",
+      "title": "17 CFR 249.308: Form 8-K, current report",
+      "publisher": "Legal Information Institute, Cornell Law School",
+      "url": "https://www.law.cornell.edu/cfr/text/17/249.308",
+      "for": "current reports on Form 8-K"
+    },
+    {
+      "author": "Code of Federal Regulations",
+      "title": "17 CFR 240.16a-3: Reporting transactions and holdings (Form 4)",
+      "publisher": "Legal Information Institute, Cornell Law School",
+      "url": "https://www.law.cornell.edu/cfr/text/17/240.16a-3",
+      "for": "insiders' trade reports on Form 4"
+    },
+    {
+      "author": "Code of Federal Regulations",
+      "title": "17 CFR 240.13f-1: Reporting by institutional investment managers (Form 13F)",
+      "publisher": "Legal Information Institute, Cornell Law School",
+      "url": "https://www.law.cornell.edu/cfr/text/17/240.13f-1",
+      "for": "quarterly holdings reports on Form 13F"
+    },
+    {
+      "author": "US Securities and Exchange Commission",
+      "year": 2009,
+      "title": "Interactive Data to Improve Financial Reporting (final rule, Release No. 33-9002)",
+      "publisher": "SEC",
+      "for": "the requirement to tag financial statements in XBRL"
+    },
+    {
+      "author": "Center for Research in Security Prices",
+      "title": "CRSP US Stock Databases",
+      "publisher": "CRSP, University of Chicago Booth School of Business",
+      "for": "permanent security identifiers and prices adjusted for corporate actions"
+    },
+    {
+      "author": "Mila Getmansky, Andrew W. Lo and Igor Makarov",
+      "year": 2004,
+      "title": "An Econometric Model of Serial Correlation and Illiquidity in Hedge Fund Returns",
+      "publisher": "Journal of Financial Economics 74(3)",
+      "for": "why smoothed, appraisal-based returns understate volatility"
+    }
+  ],
+  "data-traps": [
+    {
+      "author": "Stephen J. Brown, William Goetzmann, Roger G. Ibbotson and Stephen A. Ross",
+      "year": 1992,
+      "title": "Survivorship Bias in Performance Studies",
+      "publisher": "Review of Financial Studies 5(4)",
+      "url": "https://doi.org/10.1093/rfs/5.4.553",
+      "for": "survivorship bias"
+    },
+    {
+      "author": "Federal Reserve Bank of St. Louis",
+      "title": "ALFRED: Archival Federal Reserve Economic Data",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "url": "https://alfred.stlouisfed.org/",
+      "for": "economic data as first published and later revised"
+    },
+    {
+      "author": "US Securities and Exchange Commission",
+      "title": "EDGAR Application Programming Interfaces (APIs)",
+      "publisher": "SEC",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "for": "filing dates and the fiscal-year fields in EDGAR company facts"
+    },
+    {
+      "author": "Richard T. Snodgrass",
+      "title": "Developing Time-Oriented Database Applications in SQL",
+      "publisher": "Morgan Kaufmann",
+      "for": "bitemporal tables with valid time and transaction time"
+    },
+    {
+      "author": "Andrew W. Lo",
+      "year": 2002,
+      "title": "The Statistics of Sharpe Ratios",
+      "publisher": "Financial Analysts Journal 58(4)",
+      "for": "the standard error of an estimated Sharpe ratio"
+    },
+    {
+      "author": "R. David McLean and Jeffrey Pontiff",
+      "year": 2016,
+      "title": "Does Academic Research Destroy Stock Return Predictability?",
+      "publisher": "Journal of Finance 71(1)",
+      "url": "https://doi.org/10.1111/jofi.12365",
+      "for": "published return patterns weakening after publication"
+    },
+    {
+      "author": "David H. Bailey, Jonathan M. Borwein, Marcos López de Prado and Qiji Jim Zhu",
+      "year": 2014,
+      "title": "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance",
+      "publisher": "Notices of the American Mathematical Society 61(5)",
+      "url": "https://www.ams.org/notices/201405/rnoti-p458.pdf",
+      "for": "how trying many strategy variants produces impressive but spurious backtests"
+    },
+    {
+      "author": "David H. Bailey and Marcos López de Prado",
+      "year": 2014,
+      "title": "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality",
+      "publisher": "Journal of Portfolio Management 40(5)",
+      "url": "https://doi.org/10.3905/jpm.2014.40.5.094",
+      "for": "judging the best backtest against the number of trials"
+    },
+    {
+      "author": "Campbell R. Harvey, Yan Liu and Heqing Zhu",
+      "year": 2016,
+      "title": "... and the Cross-Section of Expected Returns",
+      "publisher": "Review of Financial Studies 29(1)",
+      "url": "https://doi.org/10.1093/rfs/hhv059",
+      "for": "a t-statistic hurdle of about 3 for new factors"
+    }
+  ],
+  "history-of-ai-in-markets": [
+    {
+      "author": "Presidential Task Force on Market Mechanisms",
+      "year": 1988,
+      "title": "Report of the Presidential Task Force on Market Mechanisms (the Brady Report)",
+      "publisher": "US Government Printing Office",
+      "for": "portfolio insurance and the October 1987 crash"
+    },
+    {
+      "author": "Evan Gatev, William N. Goetzmann and K. Geert Rouwenhorst",
+      "year": 2006,
+      "title": "Pairs Trading: Performance of a Relative-Value Arbitrage Rule",
+      "publisher": "Review of Financial Studies 19(3)",
+      "for": "pairs trading and its origins"
+    },
+    {
+      "author": "Shihao Gu, Bryan Kelly and Dacheng Xiu",
+      "year": 2020,
+      "title": "Empirical Asset Pricing via Machine Learning",
+      "publisher": "Review of Financial Studies 33(5)",
+      "url": "https://doi.org/10.1093/rfs/hhaa009",
+      "for": "machine-learning models predicting stock returns"
+    },
+    {
+      "author": "US Securities and Exchange Commission",
+      "year": 2013,
+      "title": "In the Matter of Knight Capital Americas LLC (administrative proceeding)",
+      "publisher": "SEC",
+      "for": "the Knight Capital trading error of August 2012"
+    },
+    {
+      "author": "Amir E. Khandani and Andrew W. Lo",
+      "year": 2007,
+      "title": "What Happened to the Quants in August 2007?",
+      "publisher": "Journal of Investment Management 5(4)",
+      "for": "the August 2007 losses at quantitative funds"
+    },
+    {
+      "author": "Paul C. Tetlock",
+      "year": 2007,
+      "title": "Giving Content to Investor Sentiment: The Role of Media in the Stock Market",
+      "publisher": "Journal of Finance 62(3)",
+      "url": "https://doi.org/10.1111/j.1540-6261.2007.01232.x",
+      "for": "news sentiment and market moves"
+    },
+    {
+      "author": "Tim Loughran and Bill McDonald",
+      "year": 2011,
+      "title": "When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks",
+      "publisher": "Journal of Finance 66(1)",
+      "url": "https://doi.org/10.1111/j.1540-6261.2010.01625.x",
+      "for": "finance-specific word lists for sentiment"
+    },
+    {
+      "author": "Ashish Vaswani and others",
+      "year": 2017,
+      "title": "Attention Is All You Need",
+      "publisher": "Advances in Neural Information Processing Systems 30",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "for": "the transformer architecture"
+    },
+    {
+      "author": "Shijie Wu and others",
+      "year": 2023,
+      "title": "BloombergGPT: A Large Language Model for Finance",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2303.17564",
+      "for": "a language model trained for finance"
+    },
+    {
+      "author": "Xianzhi Li and others",
+      "year": 2023,
+      "title": "Are ChatGPT and GPT-4 General-Purpose Solvers for Financial Text Analytics? A Study on Several Typical Tasks",
+      "publisher": "arXiv",
+      "for": "general-purpose models matching finance-specific ones"
+    }
+  ],
+  "company-landscape": [
+    {
+      "author": "National Institute of Standards and Technology",
+      "year": 2023,
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "publisher": "NIST AI 100-1",
+      "url": "https://doi.org/10.6028/NIST.AI.100-1",
+      "for": "testing and monitoring an AI tool before and after you adopt it"
+    },
+    {
+      "author": "Board of Governors of the Federal Reserve System, FDIC and OCC",
+      "year": 2023,
+      "title": "Interagency Guidance on Third-Party Relationships: Risk Management",
+      "publisher": "Federal Register, June 2023",
+      "for": "vendor due diligence on security, data handling and the ability to exit"
+    },
+    {
+      "author": "Code of Federal Regulations",
+      "title": "17 CFR 240.10b-5: Employment of manipulative and deceptive devices",
+      "publisher": "Legal Information Institute, Cornell Law School",
+      "url": "https://www.law.cornell.edu/cfr/text/17/240.10b-5",
+      "for": "the rule behind insider-trading liability for material nonpublic information"
+    }
+  ],
+  "largely-solved": [
+    {
+      "author": "US Securities and Exchange Commission",
+      "year": 2009,
+      "title": "Interactive Data to Improve Financial Reporting (final rule, Release No. 33-9002)",
+      "publisher": "SEC",
+      "for": "XBRL tagging of financial statements"
+    },
+    {
+      "author": "Patrick Lewis and others",
+      "year": 2020,
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "publisher": "Advances in Neural Information Processing Systems 33",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "for": "retrieval-augmented generation"
+    },
+    {
+      "author": "Vladimir Karpukhin and others",
+      "year": 2020,
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "publisher": "Proceedings of EMNLP 2020",
+      "url": "https://arxiv.org/abs/2004.04906",
+      "for": "retrieving passages by embedding similarity"
+    },
+    {
+      "author": "Stephen Robertson and Hugo Zaragoza",
+      "year": 2009,
+      "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+      "publisher": "Foundations and Trends in Information Retrieval 3(4)",
+      "for": "keyword search alongside embeddings"
+    },
+    {
+      "author": "Code of Federal Regulations",
+      "title": "31 CFR 1020.220: Customer identification programs for banks",
+      "publisher": "Legal Information Institute, Cornell Law School",
+      "url": "https://www.law.cornell.edu/cfr/text/31/1020.220",
+      "for": "know-your-customer identity checks"
+    },
+    {
+      "author": "US Department of the Treasury, Office of Foreign Assets Control",
+      "title": "Sanctions lists",
+      "publisher": "OFAC",
+      "url": "https://ofac.treasury.gov",
+      "for": "screening names against sanctions lists"
+    },
+    {
+      "author": "Sushmito Ghosh and Douglas L. Reilly",
+      "year": 1994,
+      "title": "Credit Card Fraud Detection with a Neural-Network",
+      "publisher": "Proceedings of the 27th Hawaii International Conference on System Sciences",
+      "for": "early machine-learning fraud scoring of card transactions"
+    },
+    {
+      "author": "Robert Almgren and Neil Chriss",
+      "year": 2001,
+      "title": "Optimal Execution of Portfolio Transactions",
+      "publisher": "Journal of Risk 3(2)",
+      "for": "execution algorithms that trade off market impact against risk"
+    }
+  ],
+  "partly-solved": [
+    {
+      "author": "Tim Koller, Marc Goedhart and David Wessels",
+      "year": 2020,
+      "title": "Valuation: Measuring and Managing the Value of Companies (7th edition)",
+      "publisher": "Wiley",
+      "for": "the assumptions that drive a valuation model"
+    },
+    {
+      "author": "Aswath Damodaran",
+      "year": 2012,
+      "title": "Investment Valuation (3rd edition)",
+      "publisher": "Wiley",
+      "for": "choosing comparable companies by economics rather than industry label"
+    },
+    {
+      "author": "Apple Hospitality REIT, Inc.",
+      "title": "Annual report on Form 10-K",
+      "publisher": "SEC EDGAR",
+      "for": "a listed hotel owner that shares Apple's name"
+    }
+  ],
+  "open-problems": [
+    {
+      "author": "Eugene F. Fama",
+      "year": 1970,
+      "title": "Efficient Capital Markets: A Review of Theory and Empirical Work",
+      "publisher": "Journal of Finance 25(2)",
+      "url": "https://doi.org/10.2307/2325486",
+      "for": "why predictable returns get traded away"
+    },
+    {
+      "author": "W. F. Sheppard",
+      "year": 1899,
+      "title": "On the Application of the Theory of Error to Cases of Normal Distribution and Normal Correlation",
+      "publisher": "Philosophical Transactions of the Royal Society A 192",
+      "for": "the probability that two correlated normal variables share a sign"
+    },
+    {
+      "author": "Paul Glasserman and Caden Lin",
+      "year": 2023,
+      "title": "Assessing Look-Ahead Bias in Stock Return Predictions Generated by GPT Sentiment Analysis",
+      "publisher": "arXiv",
+      "for": "look-ahead bias in language models and identifying anonymized companies"
+    },
+    {
+      "author": "Glenn W. Brier",
+      "year": 1950,
+      "title": "Verification of Forecasts Expressed in Terms of Probability",
+      "publisher": "Monthly Weather Review 78(1)",
+      "for": "the Brier score"
+    },
+    {
+      "author": "Chuan Guo, Geoff Pleiss, Yu Sun and Kilian Q. Weinberger",
+      "year": 2017,
+      "title": "On Calibration of Modern Neural Networks",
+      "publisher": "Proceedings of ICML 2017",
+      "url": "https://arxiv.org/abs/1706.04599",
+      "for": "reliability diagrams and overconfident models"
+    },
+    {
+      "author": "Miao Xiong and others",
+      "year": 2024,
+      "title": "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs",
+      "publisher": "ICLR 2024",
+      "for": "the calibration of confidence that language models state in words"
+    },
+    {
+      "author": "Board of Governors of the Federal Reserve System and Office of the Comptroller of the Currency",
+      "year": 2011,
+      "title": "Supervisory Guidance on Model Risk Management (SR 11-7)",
+      "publisher": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/boarddocs/srletters/2011/sr1107.htm",
+      "for": "model validation and documentation in US banking"
+    },
+    {
+      "author": "US Code",
+      "title": "15 U.S.C. 78o(g): Prevention of misuse of material, nonpublic information",
+      "publisher": "Legal Information Institute, Cornell Law School",
+      "url": "https://www.law.cornell.edu/uscode/text/15/78o",
+      "for": "information barriers at broker-dealers"
+    },
+    {
+      "author": "Code of Federal Regulations",
+      "title": "17 CFR 240.17a-4: Records to be preserved by certain exchange members, brokers and dealers",
+      "publisher": "Legal Information Institute, Cornell Law School",
+      "url": "https://www.law.cornell.edu/cfr/text/17/240.17a-4",
+      "for": "keeping records of business communications"
+    },
+    {
+      "author": "Code of Federal Regulations",
+      "title": "17 CFR 275.204-2: Books and records to be maintained by investment advisers",
+      "publisher": "Legal Information Institute, Cornell Law School",
+      "url": "https://www.law.cornell.edu/cfr/text/17/275.204-2",
+      "for": "advisers' recordkeeping"
+    }
+  ],
+  "where-whitesail-fits": [
+    {
+      "author": "White Sail Labs",
+      "title": "White Sail Labs website",
+      "publisher": "White Sail Labs",
+      "url": "https://white-sail.ai",
+      "for": "the company's description of its work, quoted in this lesson"
+    },
+    {
+      "author": "Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.)",
+      "year": 2016,
+      "title": "Site Reliability Engineering: Monitoring Distributed Systems",
+      "publisher": "O'Reilly Media",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "for": "alert precision and on-call, in the engineer's lens"
+    },
+    {
+      "author": "Steven N. Kaplan and Per Strömberg",
+      "year": 2009,
+      "title": "Leveraged Buyouts and Private Equity",
+      "publisher": "Journal of Economic Perspectives 23(1)",
+      "url": "https://doi.org/10.1257/jep.23.1.121",
+      "for": "how private equity firms create value, including add-on acquisitions"
+    }
+  ],
+  "quiz": [
+    {
+      "author": "Stephen J. Brown, William Goetzmann, Roger G. Ibbotson and Stephen A. Ross",
+      "year": 1992,
+      "title": "Survivorship Bias in Performance Studies",
+      "publisher": "Review of Financial Studies 5(4)",
+      "url": "https://doi.org/10.1093/rfs/5.4.553",
+      "for": "the survivorship question"
+    },
+    {
+      "author": "David H. Bailey, Jonathan M. Borwein, Marcos López de Prado and Qiji Jim Zhu",
+      "year": 2014,
+      "title": "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance",
+      "publisher": "Notices of the American Mathematical Society 61(5)",
+      "url": "https://www.ams.org/notices/201405/rnoti-p458.pdf",
+      "for": "the best-of-many-strategies question"
+    },
+    {
+      "author": "Amir E. Khandani and Andrew W. Lo",
+      "year": 2007,
+      "title": "What Happened to the Quants in August 2007?",
+      "publisher": "Journal of Investment Management 5(4)",
+      "for": "the crowded-signal question"
+    }
+  ],
+  "lab": [
+    {
+      "author": "Marcos López de Prado",
+      "year": 2018,
+      "title": "Advances in Financial Machine Learning",
+      "publisher": "Wiley",
+      "for": "honest backtesting and avoiding leakage"
+    },
+    {
+      "author": "David H. Bailey, Jonathan M. Borwein, Marcos López de Prado and Qiji Jim Zhu",
+      "year": 2014,
+      "title": "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance",
+      "publisher": "Notices of the American Mathematical Society 61(5)",
+      "url": "https://www.ams.org/notices/201405/rnoti-p458.pdf",
+      "for": "why held-out periods and counted trials matter"
+    },
+    {
+      "author": "Stephen J. Brown, William Goetzmann, Roger G. Ibbotson and Stephen A. Ross",
+      "year": 1992,
+      "title": "Survivorship Bias in Performance Studies",
+      "publisher": "Review of Financial Studies 5(4)",
+      "url": "https://doi.org/10.1093/rfs/5.4.553",
+      "for": "the survivorship bug"
+    }
+  ]
+}

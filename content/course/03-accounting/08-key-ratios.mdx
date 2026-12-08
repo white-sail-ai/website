@@ -8,7 +8,7 @@ order: 8
 
 An investment committee is comparing two companies. One earns a 30% return on equity, the other 12%, and the first looks like the better business, until someone asks how much of that 30% comes from margins, how much from working its assets hard and how much from borrowing. A return earned with borrowed money is riskier than the same return earned without it, and the committee can't tell them apart from one number.
 
-This lesson gives you the ratios analysts use to compare businesses of different sizes, derives the decomposition that answers the committee's question, computes Apple's ratios from its 10-K, and adds the unit economics that a growth or venture investor uses to judge a subscription business.
+This lesson gives you the ratios analysts use to compare businesses of different sizes, derives the decomposition that answers the committee's question, computes Apple's ratios from its 10-K, and adds the unit economics that a <Term>venture capital</Term> or growth investor, such as Sequoia Capital, Andreessen Horowitz or General Atlantic, uses to judge a subscription business.
 
 ## How to build a ratio
 
@@ -101,7 +101,7 @@ $$
 
 where $$t$$ is the tax rate. <Term>Invested capital</Term> can be measured from either side of the balance sheet. From the financing side, it is debt plus equity minus cash and investments not needed to run the business; from the operating side, it is operating assets minus operating liabilities. Done carefully, the two agree. Because ROIC uses operating profit and counts debt and equity together, a buyback paid for with borrowing leaves it roughly unchanged while it raises ROE.
 
-ROIC matters when you set it against what investors require, the cost of capital, which [Module 4](/learn/valuation) derives. If new investment earns more than the cost of capital, growth creates value; if it earns less, growing destroys value. ROIC on the capital already invested is the usual first estimate of what new investment will earn.
+ROIC matters when you set it against what investors require, the <Term id="weighted-average-cost-of-capital">cost of capital</Term>, which [Module 4](/learn/valuation) derives. If new investment earns more than the cost of capital, growth creates value; if it earns less, growing destroys value. ROIC on the capital already invested is the usual first estimate of what new investment will earn.
 
 <WorkedExample title="Apple's ROIC, fiscal 2026">
 
@@ -121,9 +121,9 @@ Step 4's claim can be checked with the working-capital days from [the balance sh
 
 ## Leverage and coverage
 
-A <Term id="leverage-ratio">leverage ratio</Term> measures how much a company relies on borrowing. The common ones are debt to equity, debt to EBITDA (roughly, how many years of operating earnings before depreciation it would take to repay the debt) and net debt (debt minus cash and liquid investments). At the end of fiscal 2026 Apple's debt to equity was <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / equity.FY2026" fmt="x" digits={2} /> and its debt to EBITDA <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (operatingIncome.FY2026 + da.FY2026)" fmt="x" digits={2} />. Its net debt was <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 - cash.FY2026 - securitiesCurrent.FY2026 - securitiesNoncurrent.FY2026" fmt="usd-b" />: negative, a net cash position.
+A <Term id="leverage-ratio">leverage ratio</Term> measures how much a company relies on borrowing. The common ones are debt to equity, debt to EBITDA (roughly, how many years of operating earnings before depreciation it would take to repay the debt) and <Term>net debt</Term> (debt minus cash and liquid investments). At the end of fiscal 2026 Apple's debt to equity was <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / equity.FY2026" fmt="x" digits={2} /> and its debt to EBITDA <Calc expr="(commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026) / (operatingIncome.FY2026 + da.FY2026)" fmt="x" digits={2} />. Its net debt was <Calc expr="commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 - cash.FY2026 - securitiesCurrent.FY2026 - securitiesNoncurrent.FY2026" fmt="usd-b" />: negative, a net cash position.
 
-The <Term id="interest-coverage-ratio">interest coverage ratio</Term>, EBIT divided by interest expense, measures how many times operating profit covers the interest bill. This course's data doesn't break out Apple's interest expense, so take a hypothetical borrower: EBIT of $120, interest of $30, coverage of <Calc expr="120 / 30" fmt="x" />. If a recession cuts EBIT by 40%, coverage falls to <Calc expr="120 * (1 - 40%) / 30" fmt="x" />. Below 1x, operating profit no longer covers interest and the company must pay it from cash or new borrowing. Lenders write minimum coverage and maximum debt-to-EBITDA levels into loan covenants for that reason.
+The <Term id="interest-coverage-ratio">interest coverage ratio</Term>, EBIT divided by interest expense, measures how many times operating profit covers the interest bill. This course's data doesn't break out Apple's interest expense, so take a hypothetical borrower: EBIT of $120, interest of $30, coverage of <Calc expr="120 / 30" fmt="x" />. If a recession cuts EBIT by 40%, coverage falls to <Calc expr="120 * (1 - 40%) / 30" fmt="x" />. Below 1x, operating profit no longer covers interest and the company must pay it from cash or new borrowing. Lenders write minimum coverage and maximum debt-to-EBITDA levels into <Term id="covenant">loan covenants</Term>, the conditions a borrower must keep to, for that reason.
 
 ## Liquidity
 
@@ -213,11 +213,13 @@ or <Calc expr="24000 * 80% / (10% + 12%)" fmt="usd" />. Without discounting it w
   yLines={[{ at: 3, label: "3x" }]}
 />
 
-<EngineersLens title="Churn as a constant failure rate">
+<EngineersLens title="Churn is a retention curve flattened to one number">
 
-The LTV formula models a customer like a component with a constant failure rate: each period it fails (cancels) with the same probability whatever its age, so lifetimes are geometric and the mean lifetime is $$1/c$$, the subscription version of mean time between failures. That makes the math clean and the sensitivity obvious: halve churn and you double the undiscounted LTV.
+If you have built a product, you have seen a retention dashboard: of the users who signed up in a given month, the share still active one, two, three months later. The LTV formula reads that curve as if a fixed share of the remaining customers, $$c$$, left every period. Then the survivors shrink geometrically, the average customer stays $$1/c$$ periods, and halving churn doubles the undiscounted LTV. It is the same shortcut as forecasting next quarter's active users from one monthly drop-off rate.
 
-Real cohorts don't fail at a constant rate. As with hardware, failures cluster early: new customers who never adopt the product cancel in the first months, and survivors churn far less. Churn measured on a mature customer base, applied to new ones, overstates their LTV; churn measured in the first year understates the survivors'. And CAC behaves like the cost of scaling a system: the next customer, from a saturated channel, costs more than the average one did. Plot churn by cohort age before trusting a single number.
+Real retention curves are not that shape. They fall steeply at first, as users who never adopt the product leave, and then flatten. A churn rate measured on a mature customer base, applied to new customers, overstates their LTV; one measured in their first year understates the survivors'. Plot churn by cohort age before trusting a single number.
+
+Where the analogy breaks: a retention dashboard counts users, and every user counts the same. LTV counts dollars. In a business that sells to other businesses, a few large customers who expand can outweigh many small ones who leave, which is how net revenue retention can top 100% while the customer count falls. And each new customer cost CAC to win, and the next one, from a channel that is already saturated, usually costs more than the average did.
 
 </EngineersLens>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MoreResources } from "@/components/course/Credits";
 import { JsonLd } from "@/components/course/JsonLd";
 import { EngineersLens } from "@/components/course/mdx/Boxes";
 import { ProgressBar, QuizStatus, Tick } from "@/components/course/progress/ProgressUI";
@@ -150,6 +151,8 @@ export default async function ModulePage({ params }: PageProps<"/learn/[module]"
         </div>
       </section>
       )}
+
+      <MoreResources number={m.number} resources={m.resources} />
 
       <nav className={styles.pager} aria-label="Modules">
         {prev ? (

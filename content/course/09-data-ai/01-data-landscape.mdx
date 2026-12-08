@@ -23,7 +23,7 @@ She can't answer from the sales pitch. She needs to know what the data measures 
 
 ## Filings
 
-Public companies must disclose, and in the US the disclosures land on the SEC's EDGAR system, free to anyone. The annual <Term id="form-10-k">10-K</Term> carries audited statements; the quarterly <Term id="form-10-q">10-Q</Term> carries reviewed ones. Around them sit faster, narrower filings: <Verify note="SEC forms and deadlines: Form 8-K generally within four business days of the event; Form 4 within two business days of the insider's trade; Form 13F within 45 days after each calendar quarter, for institutional managers above the 13F reporting threshold; check sec.gov">current reports on Form 8-K, due within days of a material event such as an acquisition or an executive's departure; Form 4, which reports an insider's trade within two business days; and Form 13F, a quarterly list of the stock holdings of large institutional managers, filed up to 45 days after the quarter ends</Verify>.
+Public companies must disclose, and in the US the disclosures land on EDGAR, the SEC's online filing system, free to anyone. The annual <Term id="form-10-k">10-K</Term> carries audited statements; the quarterly <Term id="form-10-q">10-Q</Term> carries reviewed ones. Around them sit faster, narrower filings: <Verify note="SEC forms and deadlines: Form 8-K generally within four business days of the event; Form 4 within two business days of the insider's trade; Form 13F within 45 days after each calendar quarter, for institutional managers above the 13F reporting threshold; check sec.gov">current reports on Form 8-K, due within days of a material event such as an acquisition or an executive's departure; Form 4, which reports an insider's trade within two business days; and Form 13F, a quarterly list of the stock holdings of large institutional managers, filed up to 45 days after the quarter ends</Verify>.
 
 Filings are the most trusted data in finance: standardized, legally binding and, for the 10-K, audited. They are also slow. Apple's fiscal 2026 ran from <ApplePeriod p="FY2026" />, and <Verify note="Filing date of Apple's FY2026 10-K, 2026-11-03, from the sources list in content/course/data/apple.json and EDGAR">its 10-K was filed on November 3, 2026</Verify>, more than five weeks after the year closed. <Verify note="Common practice: quarterly results are announced in a press release furnished on Form 8-K before the 10-Q or 10-K is filed; check a recent Apple earnings release on EDGAR">Most large companies announce results earlier, in a press release furnished on Form 8-K</Verify>, so the first public moment for a number is often not the filing a database cites.
 
@@ -34,22 +34,22 @@ Since the SEC began requiring machine-readable tags, the numbers inside filings 
 Market data is what trading produces. From coarsest to finest:
 
 - **Daily bars:** each day's open, high, low and close prices and volume. Enough for most long-horizon research.
-- **Trades and quotes:** every trade, and every change in the best bid and ask, each with a timestamp. Finer timestamps matter for anyone trading within the day.
+- **Trades and quotes:** every trade, and every change in the best <Term id="bid-ask-spread">bid and ask</Term>, each with a timestamp. Finer timestamps matter for anyone trading within the day.
 - **Depth of book:** every resting order at every price, the full <Term>limit order book</Term> you met in [Module 2](/learn/markets). Its volume is enormous, and it is the raw material of market makers and <Term id="high-frequency-trading">high-frequency traders</Term>.
 
-Exchanges sell their own feeds; consolidated feeds combine venues; data vendors and terminals clean, store and redistribute all of it, along with history. Coverage is broad (every listed security trades) and frequency is as high as you can afford.
+Exchanges such as the New York Stock Exchange, Nasdaq and Cboe sell their own feeds; consolidated feeds combine venues; data vendors such as Bloomberg, FactSet and S&P Global clean, store and redistribute all of it, along with history, through desktop terminals and data feeds. Coverage is broad (every listed security trades) and frequency is as high as you can afford.
 
-Two details catch everyone. First, raw prices jump at stock splits and dividends: a four-for-one split looks like a 75% one-day crash in an unadjusted series. Research uses prices adjusted for corporate actions, but trading uses raw ones, so you need both. Second, a ticker is not a primary key. Companies change tickers, tickers get reused by unrelated companies, and share classes trade under different symbols. Serious datasets key on permanent identifiers and keep a history of which ticker meant which company on which date.
+Two details catch everyone. First, raw prices jump at dividends and at a <Term>stock split</Term>, when a company divides each share into several and the price per share falls in proportion: a four-for-one split looks like a 75% one-day crash in an unadjusted series. Research uses prices adjusted for corporate actions, but trading uses raw ones, so you need both. Second, a ticker is not a primary key. Companies change tickers, tickers get reused by unrelated companies, and share classes trade under different symbols. Serious datasets key on permanent identifiers, <Verify note="CRSP (Center for Research in Security Prices, University of Chicago Booth School of Business) assigns each security a permanent number, PERMNO, that doesn't change with ticker or name; check crsp.org">such as the PERMNO that the CRSP research database gives each security for good</Verify>, and keep a history of which ticker meant which company on which date.
 
 ## Transcripts and news
 
 Text is the third pillar. On an <Term>earnings call</Term>, management walks through the quarter and then takes analysts' questions; transcripts are available within hours. The prepared remarks are scripted, so researchers often look harder at the question-and-answer session: which questions management deflects, how its language shifts from one quarter to the next, how hedged its guidance sounds.
 
-News arrives continuously: wire services, company press releases, regulators' announcements, and social media. Machine-readable news feeds tag each story with the companies it mentions and a timestamp. For research, the timestamp you need is when the story became available to you, not when the event happened or when a vendor later archived it. Coverage is broad but skewed: large companies get many stories a day, small ones a few a year.
+News arrives continuously: wire services such as Dow Jones Newswires, Bloomberg News and the Associated Press, company press releases, regulators' announcements, and social media. Machine-readable news feeds tag each story with the companies it mentions and a timestamp. For research, the timestamp you need is when the story became available to you, not when the event happened or when a vendor later archived it. Coverage is broad but skewed: large companies get many stories a day, small ones a few a year.
 
 ## Alternative data
 
-<Term>Alternative data</Term> is anything outside filings, prices and company announcements that helps estimate how a business is doing before it reports. Almost all of it is a proxy, and each proxy has its own way of going wrong.
+<Term>Alternative data</Term> is anything outside filings, prices and company announcements that helps estimate how a business is doing before it reports. Almost all of it is a proxy, and each proxy has its own way of going wrong. <Verify note="YipitData sells alternative-data research built from sources such as transaction and web data; Sensor Tower sells app download and usage estimates; both are US companies; check each company's site">Specialist vendors sell it, such as YipitData, which builds company estimates from transaction and web data, and Sensor Tower, which estimates app downloads and usage.</Verify>
 
 | Dataset | What it stands in for | Where it misleads |
 | --- | --- | --- |
@@ -61,11 +61,11 @@ News arrives continuously: wire services, company press releases, regulators' an
 
 Three properties make alternative data harder than it looks. Coverage is narrow: a card panel says a lot about restaurants and little about a chipmaker. History is short, often a few years, which is too few business cycles to test anything properly (Lesson 2 shows why). And value decays: once many funds buy the same dataset, the information is in the price before any one of them can trade on it. There are legal limits too. Data scraped against a site's terms, data containing personal information, and data that amounts to a company's confidential information all carry risk, and Lesson 7 returns to the last of these.
 
-<EngineersLens title="Every dataset is a sensor">
+<EngineersLens title="Every dataset is a log from someone else's system">
 
-Treat a company's true state, its sales, costs and orders this quarter, as a hidden variable. Each dataset is a sensor on it with its own sampling rate, latency, field of view and bias: filings are a precise sensor read four times a year with a five-week lag; card panels are a noisy, biased sensor read daily. Nowcasting, estimating this quarter before it is reported, is sensor fusion, and Kalman-filter thinking applies: weight each reading by how much you trust it and correct when the precise sensor reports.
+You can't query a company's true state, its sales, costs and orders this quarter, directly. You see only the logs that other systems write about it, each with its own sampling, delay and blind spots. Filings are the audited system of record, written four times a year and published weeks late. A card panel is a log from one component: written daily, but recording only the requests that pass through it, in a format its vendor may change without notice. Estimating this quarter before it is reported means reconstructing what happened from several partial logs, and the first question to ask of any log is the one the Apple example below asks: which requests does it see at all?
 
-The analogy breaks in two places. A thermometer doesn't change the temperature when many people read it, but a dataset that many funds read stops paying, because its information is traded into the price. And the thing being measured can respond: companies learn which metrics investors watch and manage them.
+The analogy breaks in two places. Your own logs don't lose value when other teams read them, but a dataset that many funds read stops paying, because its information is traded into the price. And the system being logged can respond: companies learn which metrics investors watch and manage them, like a service that tunes its own logs to look healthy.
 
 </EngineersLens>
 
@@ -89,11 +89,11 @@ The analogy breaks in two places. A thermometer doesn't change the temperature w
 
 Private companies don't file with the SEC, so most of what investors know about them is sparse, self-reported and lagged:
 
-- **Sparse:** a private company may produce a public price only when it raises money or is sold, years apart. Databases of private companies are assembled from press releases, regulatory notices, websites and the companies themselves, and coverage thins out quickly below the best-known names.
+- **Sparse:** a private company may produce a public price only when it raises money or is sold, years apart. Databases of private companies, such as PitchBook and Crunchbase, are assembled from press releases, regulatory notices, websites and the companies themselves, and coverage thins out quickly below the best-known names.
 - **Self-reported:** private funds report performance to their investors, and to commercial databases only if they choose. Funds with good numbers are likelier to report, so database averages flatter the typical fund.
 - **Lagged and smoothed:** fund holdings are valued by appraisal, usually quarterly, and reported weeks or months later. Appraisals move slowly, so private returns look less volatile than they are, the <Term>mark-to-model</Term> problem from [Public vs private markets](/learn/markets/public-vs-private).
 
-For a buyer of a private company, the decisive data arrives only during a deal: the seller's management accounts, customer contracts and the virtual data room opened for <Term>due diligence</Term>. That information is rich, confidential and available for weeks. Much of the AI work in private markets, which Lessons 6 and 8 return to, is about reading it faster and more completely.
+For a buyer of a private company, the decisive data arrives only during a deal: the seller's management accounts (its internal monthly figures), customer contracts and everything else in the <Term id="data-room">virtual data room</Term>, a secure website where the seller posts documents for bidders during <Term>due diligence</Term>. That information is rich, confidential and available for weeks. Much of the AI work in private markets, which Lessons 6 and 8 return to, is about reading it faster and more completely.
 
 <KeyTakeaways>
 

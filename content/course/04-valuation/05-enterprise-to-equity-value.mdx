@@ -6,15 +6,15 @@ estimatedMinutes: 17
 order: 5
 ---
 
-A software company's board has two offers. A private equity firm will pay <Calc expr="2000e6" fmt="usd-b" digits={0} /> for the business, "cash-free, debt-free". A rival company offers $17 a share. With 100 million shares outstanding, the second offer sounds like <Calc expr="17 * 100e6" fmt="usd-b" />, so the first looks <Calc expr="2000e6 - 17 * 100e6" fmt="usd-m" /> better. Should the board take it?
+A software company's board has two offers. A <Term>private equity</Term> firm such as KKR or Apollo will pay <Calc expr="2000e6" fmt="usd-b" digits={0} /> for the business, "cash-free, debt-free". A rival company offers $17 a share. With 100 million shares outstanding, the second offer sounds like <Calc expr="17 * 100e6" fmt="usd-b" />, so the first looks <Calc expr="2000e6 - 17 * 100e6" fmt="usd-m" /> better. Should the board take it?
 
 Not on that arithmetic. The first offer prices the operating business; the second prices the shares. Those are two different quantities, and comparing them directly is like comparing a price in euros with one in dollars. This lesson gives you the exchange rate: the bridge from enterprise value to equity value, how to count shares when employees hold options, and which multiples belong with which value. By the end you'll answer the board's question and walk Apple from a hypothetical enterprise value to a value per share.
 
 ## Two values for one company
 
-The DCF in [Lesson 3](/learn/valuation/dcf) discounts free cash flow to the firm (the cash the operations produce before anything is paid to lenders or shareholders) at the weighted average cost of capital. Its answer is the value of the operating business to everyone who financed it. That is the <Term>enterprise value</Term> (EV): what the operations are worth, apart from the company's spare cash and its debts.
+The <Term id="discounted-cash-flow">DCF</Term> in [Lesson 3](/learn/valuation/dcf) discounts <Term>free cash flow</Term> to the firm (the cash the operations produce before anything is paid to lenders or shareholders) at the <Term>weighted average cost of capital</Term>. Its answer is the value of the operating business to everyone who financed it. That is the <Term>enterprise value</Term> (EV): what the operations are worth, apart from the company's spare cash and its debts.
 
-Shareholders own something narrower. They are last in line: lenders, preferred shareholders and outside owners of subsidiaries are paid first, and common shareholders keep what is left, including any spare cash. The value of that residual claim is the <Term>equity value</Term>. For a listed company the market's estimate of it is the <Term>market capitalization</Term>: share price times shares outstanding.
+Shareholders own something narrower. They are last in line: lenders, <Term id="preferred-stock">preferred shareholders</Term> and outside owners of subsidiaries (companies it controls) are paid first, and <Term id="common-stock">common shareholders</Term> keep what is left, including any spare cash. The value of that residual claim is the <Term>equity value</Term>. For a listed company the market's estimate of it is the <Term>market capitalization</Term>: share price times shares outstanding.
 
 A house makes the distinction concrete. A house worth $500,000, with a $300,000 mortgage and $20,000 in a safe in the basement, is a $500,000 asset. The owner's equity is $500,000 − $300,000 + $20,000 = $220,000. A buyer who pays "$500,000, cash-free and debt-free" lets the seller keep the $20,000 and expects the seller to pay off the mortgage, so the seller walks away with the same $220,000. The house price is the enterprise value; what the owner pockets is the equity value.
 
@@ -28,7 +28,7 @@ $$
 V_{\text{ops}} + C = D + P + M + E
 $$
 
-where $$V_{\text{ops}}$$ is the value of the operating business, $$C$$ is cash and non-operating investments, $$D$$ is debt, $$P$$ is preferred stock, $$M$$ is minority interest (defined below) and $$E$$ is common equity.
+where $$V_{\text{ops}}$$ is the value of the operating business, $$C$$ is cash and non-operating investments, $$D$$ is debt, $$P$$ is preferred stock, $$M$$ is <Term>minority interest</Term> (defined below) and $$E$$ is common equity.
 
 Two working assumptions: cash and investments are worth their balance-sheet amounts, and debt and preferred stock are worth roughly their book values. The second fails for a company in distress, or when rates have moved a long way since the debt was issued; then use market values.
 
@@ -38,7 +38,7 @@ $$
 E = EV + C - D - P - M
 $$
 
-Define **net debt** as debt minus cash, $$ND = D - C$$. Then
+Define <Term>net debt</Term> as debt minus cash, $$ND = D - C$$. Then
 
 $$
 E = EV - ND - P - M
@@ -60,13 +60,13 @@ The items in the bridge, and why each has its sign:
 | --- | :---: | --- |
 | Cash and short-term investments | + | Not needed to run the business; belongs to the owners |
 | Long-term financial investments and stakes in affiliates | + | Their income is not in the operating cash flows you valued |
-| Debt: loans, bonds, commercial paper | − | Lenders are paid before shareholders |
+| Debt: loans, bonds, <Term>commercial paper</Term> | − | Lenders are paid before shareholders |
 | Lease liabilities | − or 0 | Depends on whether your cash flows are before or after rent (below) |
 | Preferred stock | − | Paid before common shareholders |
 | Minority interest | − | The part of consolidated subsidiaries that outsiders own |
-| Other debt-like items, such as unfunded pension obligations | − | Cash that must be paid out before shareholders see any |
+| Other debt-like items, such as pensions promised beyond the money set aside for them | − | Cash that must be paid out before shareholders see any |
 
-The result is <Term>net debt</Term> and its cousins, subtracted from EV. When cash exceeds debt, net debt is negative and the company has net cash, which adds to equity value.
+The result is net debt and its cousins, subtracted from EV. When cash exceeds debt, net debt is negative and the company has net cash, which adds to equity value.
 
 <Figure caption="The bridge from enterprise value to value per share. Additions are non-operating assets; subtractions are claims that rank ahead of common shareholders. Bar heights are schematic." alt="Diagram. A waterfall of six columns. The first, enterprise value, is a tall bar. Cash and investments is a step up. Debt and debt-like items, preferred stock and minority interest are steps down. The last column, equity value, is the result. An arrow leads from equity value to a box: value per share equals equity value divided by diluted shares.">
   <EvToEquityBridge />
@@ -74,15 +74,15 @@ The result is <Term>net debt</Term> and its cousins, subtracted from EV. When ca
 
 ### Minority interests
 
-When a company owns more than half of a subsidiary, it consolidates it: its financial statements include 100% of the subsidiary's revenue, EBITDA and cash flow, even if outsiders own 20% of it. An EV built on those consolidated numbers therefore values 100% of the subsidiary. The 20% that belongs to others is the <Term>minority interest</Term> (US accounting calls it noncontrolling interest), and it must come off on the way to the parent's equity.
+When a company owns more than half of a subsidiary, it consolidates it: its financial statements include 100% of the subsidiary's revenue, <Term>EBITDA</Term> (operating income plus depreciation and amortization) and cash flow, even if outsiders own 20% of it. An EV built on those consolidated numbers therefore values 100% of the subsidiary. The 20% that belongs to others is the minority interest (US accounting calls it noncontrolling interest), and it must come off on the way to the parent's equity.
 
 The mirror case runs the other way. If the company owns 30% of an affiliate, it does not consolidate it; its share of the affiliate's profit appears below operating income, so it is not in EBITDA or in the operating cash flows. The stake is a non-operating asset and is added, ideally at market value rather than the book value on the balance sheet.
 
 ### Leases in brief
 
-A long lease is economically close to borrowing to buy the asset. Accounting now puts most leases on the balance sheet as liabilities, but the two main standards report the cost differently. <Verify note="Check lease accounting: IFRS 16 (lessee costs as depreciation and interest, most leases on balance sheet) and US GAAP ASC 842 (operating lease cost as a single operating expense; finance leases as amortization and interest).">Under IFRS 16, a lessee's lease cost appears as depreciation and interest, below EBITDA; under US GAAP (ASC 842), the cost of an operating lease stays a single operating expense, above EBITDA.</Verify>
+A long lease is economically close to borrowing to buy the asset. US accounting rules now put most leases on the balance sheet as liabilities, but they report the cost in two ways. <Verify note="Check US GAAP ASC 842: both lease types on the balance sheet; finance lease cost reported as amortization and interest; operating lease cost as a single straight-line operating expense; operating leases are the more common kind for most companies.">For a finance lease, the cost appears as amortization and interest, below EBITDA; for an operating lease, the more common kind, it stays a single operating expense, above EBITDA.</Verify>
 
-The rule that follows is about consistency, not about which standard is right. If the cash flows or EBITDA you valued are *before* rent, the lease liability is debt and comes off in the bridge. If they are *after* rent, the leases are already paid for in your cash flows and subtracting the liability as well would count them twice.
+The rule that follows is about consistency, not about which treatment is right. If the cash flows or EBITDA you valued are *before* rent, the lease liability is debt and comes off in the bridge. If they are *after* rent, the leases are already paid for in your cash flows and subtracting the liability as well would count them twice.
 
 ### Judgment calls
 
@@ -90,9 +90,9 @@ The bridge looks mechanical, but several lines are judgment. Some cash is needed
 
 ## Options and dilution: the treasury stock method
 
-Equity value belongs to all common shares, including the ones that will exist when employees exercise stock options and their restricted stock units vest. Divide by today's basic share count and you overstate the value per share. The share count that includes these claims is <Term>fully diluted shares</Term>, and the reduction in existing holders' share of the company is <Term>dilution</Term>.
+Equity value belongs to all common shares, including the ones that will exist when employees exercise <Term id="option">stock options</Term> and their <Term id="restricted-stock-unit">restricted stock units</Term> (shares promised to employees, delivered once they have stayed long enough) vest. Divide by today's basic share count and you overstate the value per share. The share count that includes these claims is <Term>fully diluted shares</Term>, and the reduction in existing holders' share of the company is <Term>dilution</Term>.
 
-An employee stock option is the right to buy one share at a fixed strike price, $$K$$. Accountants count the dilution from options with the <Term>treasury stock method</Term>, <Verify note="Check that US GAAP (ASC 260) requires the treasury stock method for options and warrants in diluted EPS, using the average market price for the period.">the method US GAAP prescribes for options in diluted earnings per share</Verify>.
+An employee stock option is the right to buy one share at a fixed <Term>strike price</Term>, $$K$$. Accountants count the dilution from options with the <Term>treasury stock method</Term>, <Verify note="Check that US GAAP (ASC 260) requires the treasury stock method for options and warrants in diluted EPS, using the average market price for the period.">the method US accounting rules (<Term id="gaap">US GAAP</Term>) prescribe for options in diluted earnings per share</Verify>.
 
 <Derivation title="The treasury stock method">
 
@@ -112,7 +112,7 @@ $$
 N_{\text{diluted}} = N + k\left(1 - \frac{K}{S}\right)
 $$
 
-Options with $$S \le K$$ (out of the money) would not be exercised and are left out. A restricted stock unit is a share delivered for nothing, $$K = 0$$, so it counts in full. With several grants at different strikes, sum the term for each.
+Options with $$S \le K$$ (<Term id="moneyness">out of the money</Term>) would not be exercised and are left out. A restricted stock unit is a share delivered for nothing, $$K = 0$$, so it counts in full. With several grants at different strikes, sum the term for each.
 
 **The circularity, solved.** In a valuation, $$S$$ is not given: it is the value per share $$v$$ you are trying to find, and the dilution depends on it. Substitute $$S = v$$ and require $$v$$ to be the equity value $$E$$ spread over the diluted shares:
 
@@ -130,7 +130,7 @@ This is the same as assuming every option is exercised and the strike money is a
 
 </Derivation>
 
-The treasury stock method counts only an option's value if exercised today. Options also have time value, which Module 7 prices; a more precise bridge values the options with an option-pricing model and subtracts that value from equity. For deep in-the-money options and for restricted stock units the difference is small. Convertible bonds follow a similar logic: if conversion is worth more than repayment, treat them as shares and take them out of debt, never both.
+The treasury stock method counts only an option's value if exercised today. Options also have <Term id="time-value">time value</Term>, the chance that the price rises further before they expire, which Module 7 prices; a more precise bridge values the options with an option-pricing model and subtracts that value from equity. For deep in-the-money options and for restricted stock units the difference is small. Convertible bonds, which the holder can swap for a fixed number of shares, follow a similar logic: if conversion is worth more than repayment, treat them as shares and take them out of debt, never both.
 
 <WorkedExample title="The board's two offers">
 
@@ -146,9 +146,9 @@ The treasury stock method counts only an option's value if exercised today. Opti
 
 ## Which multiple goes with which value
 
-[Lesson 4](/learn/valuation/relative-valuation) gave the matching rule for multiples: **numerator and denominator must belong to the same investors**. The bridge shows why. Enterprise value is the claim of lenders and shareholders together, so it goes with flows *before* interest, which they share: revenue, EBITDA, operating income (EBIT), free cash flow to the firm. Hence <Term>EV/EBITDA</Term>, EV/EBIT and EV/revenue. Equity value is what remains after the lenders' claim, so it goes with flows *after* interest: net income, free cash flow to equity, book equity. Hence the <Term>price-to-earnings ratio</Term> (share price over earnings per share, or market cap over net income) and price-to-book.
+[Lesson 4](/learn/valuation/relative-valuation) gave the matching rule for multiples: **numerator and denominator must belong to the same investors**. The bridge shows why. Enterprise value is the claim of lenders and shareholders together, so it goes with flows *before* interest, which they share: revenue, EBITDA, operating income (EBIT), free cash flow to the firm. Hence <Term>EV/EBITDA</Term>, EV/EBIT and EV/revenue. Equity value is what remains after the lenders' claim, so it goes with flows *after* interest: <Term>net income</Term>, free cash flow to equity, book equity. Hence the <Term>price-to-earnings ratio</Term> (share price over earnings per share, or market cap over net income) and price-to-book (market cap over book equity).
 
-Mixing them is a bug. Market cap over <Term>EBITDA</Term> divides the shareholders' slice by everyone's cash flow; EV over net income divides everyone's claim by the shareholders' slice. Both produce numbers that look like multiples and mean nothing.
+Mixing them is a bug. Market cap over EBITDA divides the shareholders' slice by everyone's cash flow; EV over net income divides everyone's claim by the shareholders' slice. Both produce numbers that look like multiples and mean nothing.
 
 Here is how much the wrong choice distorts a comparison. Two companies have identical operations: EBITDA of 100, depreciation of 20, a 25% tax rate and a business worth 10 times EBITDA (all in $ millions, all hypothetical). Company A has no debt. Company B has net debt of 500 at 6% interest.
 
@@ -162,13 +162,13 @@ Here is how much the wrong choice distorts a comparison. Two companies have iden
 | Market cap / EBITDA (the bug) | <Calc expr="1000 / 100" fmt="x" /> | <Calc expr="500 / 100" fmt="x" /> |
 | P/E | <Calc expr="1000 / ((100 - 20) * (1 - 25%))" fmt="x" /> | <Calc expr="500 / ((100 - 20 - 6% * 500) * (1 - 25%))" fmt="x" /> |
 
-EV/EBITDA correctly says the two businesses are priced the same. The mismatched multiple says B is half the price, which would send you to buy the riskier, levered company for no reason. P/E is internally consistent but still differs, because B's shareholders carry the debt's risk; that is why analysts prefer EV multiples to compare companies with different capital structures.
+EV/EBITDA correctly says the two businesses are priced the same. The mismatched multiple says B is half the price, which would send you to buy the riskier, levered company for no reason. P/E is internally consistent but still differs, because B's shareholders carry the debt's risk; that is why analysts prefer EV multiples to compare companies with different <Term id="capital-structure">capital structures</Term>.
 
 <EngineersLens title="A multiple has a type; check it">
 
-Treat enterprise value and equity value as two different types: a claim of all investors and a claim of common shareholders. Every flow has a type too. Revenue, EBITDA and EBIT are pre-interest and belong to all investors; net income and EPS are post-interest and belong to shareholders. A valid multiple is type-homogeneous, the way a valid physics formula is dimensionally consistent. A spreadsheet is dynamically typed and will divide anything by anything without complaint, so the type check is yours to run.
+Treat enterprise value and equity value as two different types: a claim of all investors and a claim of common shareholders. Every flow has a type too. Revenue, EBITDA and EBIT are pre-interest and belong to all investors; net income and EPS are post-interest and belong to shareholders. A valid multiple divides like by like, the way a typed codebase won't let you pass a `UserId` where a function expects an `OrderId`, even though both are integers underneath. A spreadsheet is dynamically typed and will divide anything by anything without complaint, so the type check is yours to run.
 
-The analogy breaks at the edges. Some items have no fixed type: leases, stock-based compensation and pension costs are "debt" or "operating" depending on a convention you choose. There the rule is not a compiler's but a reviewer's: pick one convention and apply it to the numerator, the denominator and every company in the comparison.
+The analogy breaks at the edges. Some items have no fixed type: leases, <Term>stock-based compensation</Term> and pension costs are "debt" or "operating" depending on a convention you choose. There the rule is not a compiler's but a reviewer's: pick one convention and apply it to the numerator, the denominator and every company in the comparison.
 
 </EngineersLens>
 
@@ -176,7 +176,7 @@ The analogy breaks at the edges. Some items have no fixed type: leases, stock-ba
 
 <WorkedExample title="From a hypothetical enterprise value to Apple's value per share">
 
-**Step 1: cash and investments.** Apple's balance sheet at the end of fiscal 2026 holds cash, current marketable securities and non-current marketable securities.
+**Step 1: cash and investments.** Apple's balance sheet at the end of <Term id="fiscal-year">fiscal 2026</Term> holds cash, current marketable securities and non-current marketable securities.
 
 <StatementTable
   caption="Apple's cash, investments and debt at fiscal year end"
@@ -202,7 +202,7 @@ That is <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurren
 
 **Step 4: equity value.** Suppose a DCF put Apple's enterprise value at <Calc expr="3000e9" fmt="usd-t" digits={1} />. That number is an assumption chosen to exercise the bridge, not an estimate of what Apple is worth. Equity value is EV minus net debt: <Calc expr="3000e9 - (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 - cash.FY2026 - securitiesCurrent.FY2026 - securitiesNoncurrent.FY2026)" fmt="usd-t" />.
 
-**Step 5: per share.** The cover of the fiscal 2026 10-K reports <Apple k="sharesOutstanding.cover" /> shares outstanding, so the value per basic share is <Calc expr="(3000e9 - (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 - cash.FY2026 - securitiesCurrent.FY2026 - securitiesNoncurrent.FY2026)) / sharesOutstanding.cover" fmt="usd-ps" />. The share count is dated a few weeks after the balance sheet; the gap is small, but a careful bridge notes it.
+**Step 5: per share.** The cover of the fiscal 2026 <Term id="form-10-k">10-K</Term> reports <Apple k="sharesOutstanding.cover" /> shares outstanding, so the value per basic share is <Calc expr="(3000e9 - (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 - cash.FY2026 - securitiesCurrent.FY2026 - securitiesNoncurrent.FY2026)) / sharesOutstanding.cover" fmt="usd-ps" />. The share count is dated a few weeks after the balance sheet; the gap is small, but a careful bridge notes it.
 
 **Step 6: dilution.** <Verify note="Check Apple's FY2026 10-K share-based compensation note: employee awards are mainly restricted stock units, with few or no options outstanding.">Apple's employee awards are mostly restricted stock units</Verify>. Its diluted weighted-average share count for the year exceeded the basic count by <Calc expr="(shares.weightedDiluted.FY2026 - shares.weightedBasic.FY2026) / 1e6" fmt="num" digits={0} /> million shares, or <Calc expr="shares.weightedDiluted.FY2026 / shares.weightedBasic.FY2026 - 1" fmt="pct" digits={2} />. Applying the same ratio to the cover count gives about <Calc expr="(3000e9 - (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 - cash.FY2026 - securitiesCurrent.FY2026 - securitiesNoncurrent.FY2026)) / (sharesOutstanding.cover * shares.weightedDiluted.FY2026 / shares.weightedBasic.FY2026)" fmt="usd-ps" /> per diluted share.
 

@@ -34,12 +34,12 @@
     {"author": "Gary Gorton and K. Geert Rouwenhorst", "year": 2006, "title": "Facts and Fantasies about Commodity Futures", "publisher": "Financial Analysts Journal 62(2)", "for": "how the futures curve affects the return from rolling futures"}
   ],
   "alternatives": [
-    {"author": "Andrew Metrick and Ayako Yasuda", "year": 2010, "title": "The Economics of Private Equity Funds", "publisher": "Review of Financial Studies 23(6)", "url": "https://doi.org/10.1093/rfs/hhp105", "for": "private fund structure, fees and carried interest"},
+    {"author": "Andrew Metrick and Ayako Yasuda", "year": 2010, "title": "The Economics of Private Equity Funds", "publisher": "Review of Financial Studies 23(6)", "url": "https://doi.org/10.1093/rfs/hhq020", "for": "private fund structure, fees and carried interest"},
     {"author": "Institutional Limited Partners Association", "title": "ILPA Principles", "publisher": "ILPA", "url": "https://ilpa.org/ilpa-principles/", "for": "typical fund terms and borrowing against commitments"},
     {"author": "Steven N. Kaplan and Antoinette Schoar", "year": 2005, "title": "Private Equity Performance: Returns, Persistence, and Capital Flows", "publisher": "Journal of Finance 60(4)", "for": "measuring private fund returns against a public index (PME)"},
     {"author": "Steven N. Kaplan and Per Strömberg", "year": 2009, "title": "Leveraged Buyouts and Private Equity", "publisher": "Journal of Economic Perspectives 23(1)", "for": "how buyouts work"},
     {"author": "Cliffwater LLC", "title": "Cliffwater Direct Lending Index", "publisher": "Cliffwater", "for": "the terms of private credit loans"},
-    {"author": "William N. Goetzmann, Jonathan E. Ingersoll Jr. and Stephen A. Ross", "year": 2003, "title": "High-Water Marks and Hedge Fund Management Contracts", "publisher": "Journal of Finance 58(4)", "url": "https://doi.org/10.1111/1540-6261.00576", "for": "hedge fund performance fees and high-water marks"},
+    {"author": "William N. Goetzmann, Jonathan E. Ingersoll Jr. and Stephen A. Ross", "year": 2003, "title": "High-Water Marks and Hedge Fund Management Contracts", "publisher": "Journal of Finance 58(4)", "url": "https://doi.org/10.1111/1540-6261.00581", "for": "hedge fund performance fees and high-water marks"},
     {"author": "William F. Sharpe", "year": 1994, "title": "The Sharpe Ratio", "publisher": "Journal of Portfolio Management", "url": "https://web.stanford.edu/~wfsharpe/art/sr/sr.htm", "for": "the Sharpe ratio"},
     {"author": "Satoshi Nakamoto", "year": 2008, "title": "Bitcoin: A Peer-to-Peer Electronic Cash System", "url": "https://bitcoin.org/bitcoin.pdf", "for": "how bitcoin works"},
     {"author": "US Securities and Exchange Commission", "year": 2024, "title": "Statement on the Approval of Spot Bitcoin Exchange-Traded Products", "publisher": "SEC", "for": "US spot bitcoin ETFs"}

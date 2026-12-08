@@ -1,0 +1,38 @@
+{
+  "_comment": "Credits shown at the foot of each page. Keys are lesson ids, \"quiz\" or \"lab\". Apple figures are credited automatically from data/apple.json.",
+  "writing-the-memo": [
+    {"author": "Annie Duke", "year": 2018, "title": "Thinking in Bets: Making Smarter Decisions When You Don't Have All the Facts", "publisher": "Portfolio (Penguin)", "for": "judging a decision by its reasoning rather than its outcome"},
+    {"author": "Karl Popper", "year": 1959, "title": "The Logic of Scientific Discovery", "publisher": "Hutchinson", "for": "falsifiable claims: a statement is tested by what would prove it wrong"},
+    {"author": "Ziwei Ji and others", "year": 2023, "title": "Survey of Hallucination in Natural Language Generation", "publisher": "ACM Computing Surveys 55(12)", "for": "why language models produce fluent but unsupported figures"},
+    {"author": "Code of Federal Regulations", "title": "17 CFR Part 244: Regulation G (non-GAAP financial measures)", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/17/244.100", "for": "non-GAAP measures and their reconciliation to GAAP"},
+    {"author": "Aswath Damodaran", "year": 2017, "title": "Narrative and Numbers: The Value of Stories in Business", "publisher": "Columbia Business School Publishing", "for": "tying a company's story to numbers that can be checked"},
+    {"author": "Myron J. Gordon", "year": 1959, "title": "Dividends, Earnings, and Stock Prices", "publisher": "Review of Economics and Statistics 41(2)", "for": "the growing perpetuity behind the false-precision example"},
+    {"author": "Amos Tversky and Daniel Kahneman", "year": 1974, "title": "Judgment under Uncertainty: Heuristics and Biases", "publisher": "Science 185(4157)", "url": "https://doi.org/10.1126/science.185.4157.1124", "for": "anchoring"},
+    {"author": "Gary Klein", "year": 2007, "title": "Performing a Project Premortem", "publisher": "Harvard Business Review 85(9)", "for": "naming how a decision could fail before making it"}
+  ],
+  "worked-memo-apple": [
+    {"author": "Tim Koller, Marc Goedhart and David Wessels", "title": "Valuation: Measuring and Managing the Value of Companies, 8th edition", "publisher": "McKinsey & Company; Wiley", "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/valuation-measuring-and-managing-the-value-of-companies", "for": "the DCF and the bridge from enterprise value to value per share"},
+    {"author": "William F. Sharpe", "year": 1964, "title": "Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk", "publisher": "Journal of Finance 19(3)", "url": "https://doi.org/10.1111/j.1540-6261.1964.tb02865.x", "for": "beta and the cost of equity inside the WACC"},
+    {"author": "Myron J. Gordon", "year": 1959, "title": "Dividends, Earnings, and Stock Prices", "publisher": "Review of Economics and Statistics 41(2)", "for": "the growing-perpetuity terminal value"},
+    {"author": "Aswath Damodaran", "year": 2012, "title": "Investment Valuation: Tools and Techniques for Determining the Value of Any Asset, 3rd edition", "publisher": "Wiley", "for": "choosing peers and comparing P/E multiples"},
+    {"author": "Alfred Rappaport and Michael J. Mauboussin", "year": 2001, "title": "Expectations Investing: Reading Stock Prices for Better Returns", "publisher": "Harvard Business School Press", "for": "finding the growth the price implies"},
+    {"author": "US District Court for the Northern District of California", "year": 2021, "title": "Epic Games, Inc. v. Apple Inc., No. 4:20-cv-05640", "publisher": "US District Court, N.D. Cal.", "for": "the court challenge to App Store rules"},
+    {"author": "US Department of Justice", "year": 2024, "title": "United States v. Apple Inc. (complaint, District of New Jersey)", "publisher": "US Department of Justice", "for": "the federal antitrust suit against Apple"},
+    {"author": "US District Court for the District of Columbia", "year": 2024, "title": "United States v. Google LLC, No. 1:20-cv-03010", "publisher": "US District Court, D.D.C.", "for": "Google's payments for default search placement"},
+    {"author": "Fischer Black and Myron Scholes", "year": 1973, "title": "The Pricing of Options and Corporate Liabilities", "publisher": "Journal of Political Economy 81(3)", "url": "https://doi.org/10.1086/260062", "for": "pricing the protective put and the collar's call"}
+  ],
+  "quiz": [
+    {"author": "US Code", "title": "11 U.S.C. 510: Subordination", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/11/510", "for": "subordinated debt paid after senior debt"},
+    {"author": "Myron J. Gordon", "year": 1959, "title": "Dividends, Earnings, and Stock Prices", "publisher": "Review of Economics and Statistics 41(2)", "for": "the terminal value question"},
+    {"author": "Tim Koller, Marc Goedhart and David Wessels", "title": "Valuation: Measuring and Managing the Value of Companies, 8th edition", "publisher": "McKinsey & Company; Wiley", "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/valuation-measuring-and-managing-the-value-of-companies", "for": "the bridge from enterprise value to value per share"},
+    {"author": "Harry Markowitz", "year": 1952, "title": "Portfolio Selection", "publisher": "Journal of Finance 7(1)", "url": "https://doi.org/10.1111/j.1540-6261.1952.tb01525.x", "for": "the volatility of two uncorrelated stocks"},
+    {"author": "Frederick R. Macaulay", "year": 1938, "title": "Some Theoretical Problems Suggested by the Movements of Interest Rates, Bond Yields and Stock Prices in the United States since 1856", "publisher": "National Bureau of Economic Research", "for": "duration and the rates question"},
+    {"author": "Paul Glasserman and Caden Lin", "year": 2023, "title": "Assessing Look-Ahead Bias in Stock Return Predictions Generated by GPT Sentiment Analysis", "publisher": "arXiv", "for": "look-ahead bias in language-model forecasts"}
+  ],
+  "lab": [
+    {"author": "Howard Marks", "title": "Memos from Howard Marks", "publisher": "Oaktree Capital Management", "url": "https://www.oaktreecapital.com/insights", "for": "examples of clear investment writing"},
+    {"author": "Alfred Rappaport and Michael J. Mauboussin", "year": 2001, "title": "Expectations Investing: Reading Stock Prices for Better Returns", "publisher": "Harvard Business School Press", "for": "what the price implies"},
+    {"author": "Gary Klein", "year": 2007, "title": "Performing a Project Premortem", "publisher": "Harvard Business Review 85(9)", "for": "writing down what would change the decision"},
+    {"author": "Ziwei Ji and others", "year": 2023, "title": "Survey of Hallucination in Natural Language Generation", "publisher": "ACM Computing Surveys 55(12)", "for": "checking what AI tools give you"}
+  ]
+}

@@ -19,7 +19,7 @@ The site lists four capabilities, each in one line:
 - **All the time:** "Research agents work your questions 24/7."
 - **Your judgment:** "Manage your own layers. Apply your own judgment."
 
-It describes two teams: applied AI engineers, and market analysts, "domain experts who frame the problem, define the solution you need, and steer the agents to make it happen." The research is "for decision-makers who act on research": investors, CEOs and strategists. The company's focus, as set out for this course, is narrower: AI for capital-allocation decisions in <Term>mid-market</Term> investment firms. The home page illustrates the idea with a chart labeled illustrative: a surprise at one supplier traced through to the companies downstream of it.
+It describes two teams: applied AI engineers, and market analysts, "domain experts who frame the problem, define the solution you need, and steer the agents to make it happen." The research is "for data-driven capital decision-makers": investors, CEOs and strategists. The company's focus, as set out for this course, is narrower: AI for capital-allocation decisions in <Term>mid-market</Term> investment firms. The home page illustrates the idea with a chart labeled illustrative: a surprise at one supplier traced through to the companies downstream of it.
 
 ## Mapping it onto the module
 
@@ -27,9 +27,9 @@ It describes two teams: applied AI engineers, and market analysts, "domain exper
 | --- | --- | --- |
 | Agents that "follow every company, market, and trend … around the clock" | Largely solved: reading, retrieving, summarizing and monitoring ([Lesson 5](/learn/data-ai/largely-solved)) | Provenance and timestamps for every claim; grounding with citations |
 | "Research every company … No more shortlists" | Largely solved tasks, run at scale | Thin and lagged data on small and private companies ([Lesson 1](/learn/data-ai/data-landscape)); evaluation across many companies ([Lesson 4](/learn/data-ai/company-landscape)) |
-| "Integrate signals once reserved for quant hedge funds" | The data landscape and its traps, feeding analysis that is partly solved | Alternative data's proxies, point-in-time correctness, and the multiple-testing bar ([Lesson 2](/learn/data-ai/data-traps)) |
+| "Integrate signals once reserved for quant hedge funds" | The data landscape and its traps, feeding analysis that is partly solved | <Term>Alternative data</Term>'s proxies, <Term id="point-in-time-data">point-in-time</Term> correctness, and the multiple-testing bar ([Lesson 2](/learn/data-ai/data-traps)) |
 | Analysts who "frame the problem … and steer the agents" | Partly solved: people verify ([Lesson 6](/learn/data-ai/partly-solved)) | The verification checklist; errors that compound along long chains |
-| "Apply your own judgment"; "Human decisions. Better informed." | Open: forecasting and judgment stay with people ([Lesson 7](/learn/data-ai/open-problems)) | Calibration, accountability, and information barriers around confidential data |
+| "Apply your own judgment"; "Human decisions. Better informed." | Open: forecasting and judgment stay with people ([Lesson 7](/learn/data-ai/open-problems)) | <Term>Calibration</Term>, accountability, and information barriers around confidential data |
 
 <Figure caption="The module's map from Lesson 5, again. Research agents, as the site describes them, work in the first column and feed the second; the third stays with people." alt="Diagram. Three columns. Largely solved: extraction from documents, summaries, search with citations, screening, KYC and fraud, and execution algorithms; people spot-check. Partly solved: financial models, memo drafts, due-diligence review and comps selection; people verify. Open: return forecasting, calibrated uncertainty, long-horizon reasoning, and judgment and accountability; people decide. An arrow along the bottom runs from answers that can be checked today to ground truth that arrives years later, if ever.">
   <SolvedSpectrum />
@@ -51,7 +51,7 @@ The analogy breaks at ground truth. A service is either down or it isn't, so you
 
 <WorkedExample title="A mid-market firm's capital-allocation question">
 
-**The decision.** A mid-market private equity firm owns a regional industrial-services company. All numbers here are hypothetical. The fund has 60 million dollars left to invest and two uses for it: an add-on acquisition (a smaller company bought to combine with the one the fund owns), or the equity for a new platform deal, a new company to build on. For the add-on, three targets are possible.
+**The decision.** A mid-market private equity firm owns a regional industrial-services company. All numbers here are hypothetical. The fund has 60 million dollars left to invest and two uses for it: an <Term id="add-on-acquisition">add-on acquisition</Term> (a smaller company bought to combine with the one the fund owns), or the equity for a new platform deal, a new company to build on. For the add-on, three targets are possible.
 
 **Where research automation helps.**
 
@@ -62,7 +62,7 @@ The analogy breaks at ground truth. A service is either down or it isn't, so you
 
 **Where it helps, with checks.** A first-pass model of the combined company and a draft memo, verified with the checklist from Lesson 6.
 
-**Where a person decides.** Suppose the preferred target earns 6 million dollars of EBITDA. At 7 times, the price is <Calc expr="7 * 6" fmt="num" digits={0} /> million dollars; at 9 times, <Calc expr="9 * 6" fmt="num" digits={0} /> million, which would leave <Calc expr="60 - 9 * 6" fmt="num" digits={0} /> million of the fund's remaining capital for anything else. Research can show what comparable companies sold for. It can't decide whether this owner will accept 7 times, whether the synergies justify 9, whether management can integrate the business, or whether the fund should keep its capital for a new platform instead. Those are forecasts and judgments, and the <Term>investment committee</Term>, not the agents, is accountable for them.
+**Where a person decides.** Suppose the preferred target earns 6 million dollars of <Term>EBITDA</Term> (operating profit before depreciation and amortization). At 7 times, the price is <Calc expr="7 * 6" fmt="num" digits={0} /> million dollars; at 9 times, <Calc expr="9 * 6" fmt="num" digits={0} /> million, which would leave <Calc expr="60 - 9 * 6" fmt="num" digits={0} /> million of the fund's remaining capital for anything else. Research can show what <Term id="precedent-transaction">comparable companies sold for</Term>. It can't decide whether this owner will accept 7 times, whether the synergies justify 9, whether management can integrate the business, or whether the fund should keep its capital for a new platform instead. Those are forecasts and judgments, and the <Term>investment committee</Term>, not the agents, is accountable for them.
 
 </WorkedExample>
 

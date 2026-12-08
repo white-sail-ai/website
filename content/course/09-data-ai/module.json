@@ -14,7 +14,7 @@
     "Explain why return forecasting is hard and how LLMs leak the future into backtests.",
     "Place WhiteSail's work in the landscape."
   ],
-  "engineersLens": "Finance is adversarial and non-stationary, with tiny labeled datasets and expensive errors: the opposite of most ML success stories. Any edge you find is being competed away while you measure it.",
+  "engineersLens": "Return forecasting is an A/B test that never reaches significance: a tiny effect, one observation per stock per month with no way to buy more traffic, users who keep changing, and competitors who ship your winning variant as soon as it shows a lift. Reading and extracting financial documents are the opposite: unit tests with known answers and fast feedback.",
   "publicPreview": true,
   "description": "What AI has solved in investing, what is partly solved, and what is still open, plus the data traps that make finance harder than most ML problems.",
   "resources": [

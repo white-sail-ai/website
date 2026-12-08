@@ -15,7 +15,7 @@
   "notebook": {
     "file": "m04-apple-dcf-comps.ipynb",
     "title": "Build a DCF and a comps table for Apple",
-    "description": "Computes Apple's historical free cash flow from its 10-K data, builds a five-year DCF with explicit, labeled assumptions, prints sensitivity tables and draws them as heatmaps with the value in every cell, and walks the bridge from enterprise value to value per share. Then it builds a comps table against Microsoft, Alphabet, Amazon, Meta, Dell and HP (margins, EV/EBITDA, P/E and EV/FCF), applies the multiples to Apple by peer group, and compares the answers on a football-field chart. A reverse DCF finds the growth rate that would close the gap. Market values aren't bundled: type them in the marked cell, or the notebook uses each company's 10-K cover public float as a labeled, stale proxy.",
+    "description": "Computes Apple's historical free cash flow from its 10-K data, builds a five-year DCF with explicit, labeled assumptions, prints sensitivity tables and draws them as heatmaps with the value in every cell, and walks the bridge from enterprise value to value per share. Then it builds a comps table against Microsoft, Alphabet, Amazon, Meta, Dell and HP (margins, EV/EBITDA, P/E and EV/FCF), applies the multiples to Apple by peer group, and compares the answers on a football-field chart, one horizontal bar per method spanning its range of values. A reverse DCF finds the growth rate that would close the gap. Market values aren't bundled: type them in the marked cell, or the notebook uses each company's 10-K cover public float as a labeled, stale proxy.",
     "data": ["apple_annual.csv", "peers_fundamentals.csv"]
   },
   "reflection": [

@@ -6,15 +6,15 @@ estimatedMinutes: 17
 order: 8
 ---
 
-A colleague's DCF says a stock is worth 40% more than its price. The model is tidy, with ten years of forecasts, a 3.5% terminal growth rate and a 7.5% discount rate, and three-quarters of its value sits in the terminal value. She wants to recommend buying. What do you check before you agree?
+A colleague's <Term id="discounted-cash-flow">DCF</Term> (discounted cash flow model) says a stock is worth 40% more than its price. The model is tidy, with ten years of forecasts, a 3.5% terminal growth rate and a 7.5% <Term>discount rate</Term>, and three-quarters of its value sits in the <Term>terminal value</Term> (the value of all cash flows after the forecast ends). She wants to recommend buying. What do you check before you agree?
 
-Every valuation method in this module is a function of a few assumptions, and its output is only as good as those inputs and the consistency between them. This lesson is a field guide to the failures that matter most, each with the math to detect it: assumptions that can't hold forever, terminal value dominance, false precision, circular inputs, cash flows discounted at the wrong rate, and anchoring on the price you were trying to test. It ends with Apple valued across a grid of reasonable assumptions, to show how wide an honest answer is.
+Every valuation method in this module is a function of a few assumptions, and its output is only as good as those inputs and the consistency between them. This lesson is a field guide to the failures that matter most, each with the math to detect it: assumptions that can't hold forever, terminal value dominance, false precision, circular inputs, cash flows discounted at the wrong rate, and <Term>anchoring</Term> on the price you were trying to test. It ends with Apple valued across a grid of reasonable assumptions, to show how wide an honest answer is.
 
 ## Garbage in: assumptions that can't be true
 
 A DCF will compute a value for any inputs. Four kinds of input are wrong often enough to check every time.
 
-**Growth above the economy, forever.** A <Term>terminal value</Term> computed as a <Term>growing perpetuity</Term> assumes the company grows at rate $$g$$ forever. If the economy grows at $$G$$, the company's share of it after $$t$$ years is
+**Growth above the economy, forever.** A terminal value computed as a <Term>growing perpetuity</Term> assumes the company grows at rate $$g$$ forever. If the economy grows at $$G$$, the company's share of it after $$t$$ years is
 
 $$
 s_t = s_0 \left(\frac{1+g}{1+G}\right)^t
@@ -24,9 +24,9 @@ which grows without limit whenever $$g > G$$. Take a company that is 1% of the e
 
 **Margins above any peer.** A forecast in which operating margins climb to levels no competitor has reached, and stay there for decades, is a claim that the company can hold off competition indefinitely. Sometimes that is true. It should be argued explicitly, with the comparison against peers from [Lesson 4](/learn/valuation/relative-valuation), not left as a cell in row 14.
 
-**A base year that isn't typical.** A one-stage model scales everything from one year's cash flow, so whatever was unusual about that year is capitalized forever. Apple's free cash flow (cash from operations minus capital expenditure) was <Calc expr="cfo.FY2024 - capex.FY2024" fmt="usd-b" /> in fiscal 2024, <Calc expr="cfo.FY2025 - capex.FY2025" fmt="usd-b" /> in fiscal 2025 and <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" /> in fiscal 2026. Starting from the three-year average instead of the latest year would lower every value built on it by <Calc expr="1 - ((cfo.FY2024 - capex.FY2024) + (cfo.FY2025 - capex.FY2025) + (cfo.FY2026 - capex.FY2026)) / 3 / (cfo.FY2026 - capex.FY2026)" fmt="pct" />. Neither base is correct by default. Working capital swings, tax timing and one-off payments move a single year's cash flow, and the analyst's job is to find out which parts of the latest year will recur before multiplying it by twenty.
+**A base year that isn't typical.** A one-stage model scales everything from one year's cash flow, so whatever was unusual about that year is capitalized forever. Apple's <Term>free cash flow</Term> (cash from operations minus <Term>capital expenditure</Term>) was <Calc expr="cfo.FY2024 - capex.FY2024" fmt="usd-b" /> in <Term id="fiscal-year">fiscal 2024</Term>, <Calc expr="cfo.FY2025 - capex.FY2025" fmt="usd-b" /> in fiscal 2025 and <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" /> in fiscal 2026. Starting from the three-year average instead of the latest year would lower every value built on it by <Calc expr="1 - ((cfo.FY2024 - capex.FY2024) + (cfo.FY2025 - capex.FY2025) + (cfo.FY2026 - capex.FY2026)) / 3 / (cfo.FY2026 - capex.FY2026)" fmt="pct" />. Neither base is correct by default. <Term>Working capital</Term> swings, tax timing and one-off payments move a single year's cash flow, and the analyst's job is to find out which parts of the latest year will recur before multiplying it by twenty.
 
-**Growth without investment.** The quietest error is a model that grows profits while reinvesting little or nothing. [Lesson 3](/learn/valuation/dcf) showed that growth has to be paid for: profit grows at $$g = RR \times \text{ROIC}$$, where $$RR$$ is the fraction of after-tax operating profit (NOPAT) reinvested and ROIC is the <Term>return on invested capital</Term> on the new money, so free cash flow is $$\text{NOPAT}\,(1 - g/\text{ROIC})$$. Put that into a growing perpetuity and you learn what growth is worth.
+**Growth without investment.** The quietest error is a model that grows profits while reinvesting little or nothing. [Lesson 3](/learn/valuation/dcf) showed that growth has to be paid for: profit grows at $$g = RR \times \text{ROIC}$$, where $$RR$$ is the fraction of after-tax operating profit (<Term id="net-operating-profit-after-tax">NOPAT</Term>) reinvested and ROIC is the <Term>return on invested capital</Term> on the new money, so free cash flow is $$\text{NOPAT}\,(1 - g/\text{ROIC})$$. Put that into a growing perpetuity and you learn what growth is worth.
 
 <Derivation title="When growth adds value">
 
@@ -48,7 +48,7 @@ $$
 \frac{\partial V}{\partial g} = \frac{\text{NOPAT}_1}{(r - g)^2}\left(1 - \frac{r}{\text{ROIC}}\right)
 $$
 
-which is positive only when ROIC exceeds $$r$$. Growth that earns less than the cost of capital destroys value, and the faster it comes, the more it destroys.
+which is positive only when ROIC exceeds $$r$$. Growth that earns less than the <Term>cost of capital</Term> destroys value, and the faster it comes, the more it destroys.
 
 </Derivation>
 
@@ -60,7 +60,7 @@ In most DCFs of established companies the terminal value is more than half the a
 
 <Derivation title="The terminal value's share of a DCF">
 
-Suppose free cash flow grows at $$g$$ from year 1, starting at $$\text{FCF}_1$$, and you discount at $$r > g$$. The whole stream is a growing perpetuity worth $$\text{FCF}_1/(r - g)$$. A DCF with an explicit forecast of $$N$$ years puts everything after year $$N$$ into a terminal value, $$TV_N = \text{FCF}_{N+1}/(r-g)$$, whose present value is
+Suppose free cash flow grows at $$g$$ from year 1, starting at $$\text{FCF}_1$$, and you discount at $$r > g$$. The whole stream is a growing perpetuity worth $$\text{FCF}_1/(r - g)$$. A DCF with an explicit forecast of $$N$$ years puts everything after year $$N$$ into a terminal value, $$TV_N = \text{FCF}_{N+1}/(r-g)$$, whose <Term>present value</Term> is
 
 $$
 \frac{\text{FCF}_1 (1+g)^N}{(r-g)(1+r)^N}
@@ -94,15 +94,15 @@ $$
 \frac{\partial \ln V}{\partial g} = \frac{1}{r - g}, \qquad \frac{\partial \ln V}{\partial r} = -\frac{1}{r - g}
 $$
 
-With $$r - g$$ = 5 percentage points, raising $$g$$ by half a point raises the value by about <Calc expr="0.5% / 5%" fmt="pct" digits={0} />; with a 2-point gap, by about <Calc expr="0.5% / 2%" fmt="pct" digits={0} />. The colleague's model, with a 4-point gap, is in the sensitive zone. Check what share of her value is terminal, and what the terminal value implies as a multiple of final-year EBITDA; if that multiple is far above what similar companies trade at today, the perpetuity is doing the work.
+With $$r - g$$ = 5 percentage points, raising $$g$$ by half a point raises the value by about <Calc expr="0.5% / 5%" fmt="pct" digits={0} />; with a 2-point gap, by about <Calc expr="0.5% / 2%" fmt="pct" digits={0} />. The colleague's model, with a 4-point gap, is in the sensitive zone. Check what share of her value is terminal, and what the terminal value implies as a multiple of final-year <Term>EBITDA</Term> (operating income plus depreciation and amortization); if that multiple is far above what similar companies trade at today, the perpetuity is doing the work.
 
 ## False precision: a range, not a point
 
-A DCF that reports a value per share to the cent claims a precision its inputs can't support. The honest output is a range, with the inputs that drive it named. The tool is the <Term>sensitivity analysis</Term> from [Lesson 3](/learn/valuation/dcf), which swept WACC and terminal growth through its five-year Apple model. Here the same idea is applied to the simplest possible model, carried all the way to a value per share.
+A DCF that reports a value per share to the cent claims a precision its inputs can't support. The honest output is a range, with the inputs that drive it named. The tool is the <Term>sensitivity analysis</Term> from [Lesson 3](/learn/valuation/dcf), which swept <Term id="weighted-average-cost-of-capital">WACC</Term> and terminal growth through its five-year Apple model. Here the same idea is applied to the simplest possible model, carried all the way to a value per share.
 
 <WorkedExample title="Apple across an assumption grid">
 
-**The model.** A deliberately simple one: Apple's fiscal 2026 free cash flow, cash from operations of <Apple k="cfo.FY2026" /> minus capital expenditure of <Apple k="capex.FY2026" />, or <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" />, grows at $$g$$ forever and is discounted at $$r$$. Enterprise value is $$\text{FCF}_0 (1+g)/(r-g)$$. Add net cash from the [bridge in Lesson 5](/learn/valuation/enterprise-to-equity-value), <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026" fmt="usd-b" />, and divide by the <Apple k="sharesOutstanding.cover" /> shares on the 10-K cover. The ranges are assumptions chosen to be plausible, not estimates.
+**The model.** A deliberately simple one: Apple's fiscal 2026 free cash flow, cash from operations of <Apple k="cfo.FY2026" /> minus capital expenditure of <Apple k="capex.FY2026" />, or <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" />, grows at $$g$$ forever and is discounted at $$r$$. <Term>Enterprise value</Term> is $$\text{FCF}_0 (1+g)/(r-g)$$. Add <Term id="net-debt">net cash</Term> (cash minus debt) from the [bridge in Lesson 5](/learn/valuation/enterprise-to-equity-value), <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026" fmt="usd-b" />, and divide by the <Apple k="sharesOutstanding.cover" /> shares on the <Term id="form-10-k">10-K</Term> cover. The ranges are assumptions chosen to be plausible, not estimates.
 
 **Value per share:**
 
@@ -128,25 +128,25 @@ $$
 \frac{\sigma_V}{V} \approx \sqrt{\sigma_F^2 + \frac{\sigma_r^2 + \sigma_g^2}{(r-g)^2}}
 $$
 
-With a 5% error in cash flow, one percentage point in each rate and a 5-point gap between them, the value is uncertain by about <Calc expr="sqrt(5%^2 + (1%^2 + 1%^2) / 5%^2)" fmt="pct" digits={0} /> at one standard deviation. The rate terms dominate because they are divided by the small gap $$r - g$$. Inputs that move together, such as inflation pushing both $$r$$ and $$g$$ up, partly cancel in the gap; the formula with independent errors is a rough upper guide.
+With a 5% error in cash flow, one percentage point in each rate and a 5-point gap between them, the value is uncertain by about <Calc expr="sqrt(5%^2 + (1%^2 + 1%^2) / 5%^2)" fmt="pct" digits={0} /> at one standard deviation. The rate terms dominate because they are divided by the small gap $$r - g$$. Inputs that move together, such as <Term>inflation</Term> pushing both $$r$$ and $$g$$ up, partly cancel in the gap; the formula with independent errors is a rough upper guide.
 
 </Derivation>
 
 The same idea, done numerically, is a back-of-envelope Monte Carlo simulation: draw $$r$$ and $$g$$ from ranges you believe, compute the value thousands of times, and report percentiles instead of a point. Two things show up that a single grid hides. Because value is convex in $$g$$, symmetric uncertainty produces a lopsided distribution whose mean is above the value at the mean inputs: at an 8% discount rate, the average of the values at 2% and 4% growth is <Calc expr="(1 / (8% - 2%) + 1 / (8% - 4%)) / 2" fmt="num" digits={2} /> times next year's cash flow, against <Calc expr="1 / (8% - 3%)" fmt="num" digits={2} /> at 3%. And the output distribution is only as good as the input ranges: a simulation of guessed ranges is garbage in with error bars.
 
-<EngineersLens title="Overfitting and error propagation">
+<EngineersLens title="Fitting a DCF to the price is a test that asserts its own output">
 
-A DCF has a dozen free parameters and, if you calibrate it to the share price, one observation. Tuning growth, margins and the discount rate until the model matches the price is <Term>overfitting</Term>: the model then explains the price perfectly and predicts nothing. The remedy is the one you already use, fewer free parameters with priors from outside the sample: growth rates bounded by the economy, margins and returns bounded by peers, a discount rate set before you see the output.
+You've seen the anti-pattern in code review: a snapshot test fails, so someone regenerates the snapshot until it passes. The test now agrees with the code perfectly and checks nothing. Tuning growth, margins and the discount rate until a DCF matches the share price is the same move. A dozen free inputs can match one number in many ways, so the model then "explains" the price perfectly and tells you nothing the price didn't. The fix is the one for tests: set the expected values from outside the thing under test, before you run it. Bound growth by the economy, margins and returns by peers, and choose the discount rate before you see the output.
 
-Error propagation is the other half. $$r - g$$ is a small difference between two uncertain numbers, the same structure that makes subtraction of nearly equal floats lose precision, and the derivation above shows the error growing as the gap shrinks. Where the analogy breaks: in machine learning a held-out test set tells you quickly when you've overfit. A valuation's test set is the company's actual cash flows, which arrive over decades, and the market price is not ground truth, only another estimate.
+Where the analogy breaks: a test runs in seconds, and you can always check the code against its spec. A valuation's spec is the company's actual cash flows, which arrive over decades, and the market price isn't the spec, only another estimate.
 
 </EngineersLens>
 
 ## Circularity
 
-Some inputs depend on the output. The <Term>weighted average cost of capital</Term> weights debt and equity at market values, but the equity's value is what the DCF is computing. Diluted shares depend on the share price ([Lesson 5](/learn/valuation/enterprise-to-equity-value)), and an LBO's interest depends on the debt it is repaying ([Lesson 7](/learn/valuation/lbo-basics)).
+Some inputs depend on the output. The <Term>weighted average cost of capital</Term> weights debt and equity at market values, but the equity's value is what the DCF is computing. <Term id="fully-diluted-shares">Diluted shares</Term> depend on the share price ([Lesson 5](/learn/valuation/enterprise-to-equity-value)), and an <Term id="leveraged-buyout">LBO</Term>'s interest depends on the debt it is repaying ([Lesson 7](/learn/valuation/lbo-basics)).
 
-Each is a fixed-point problem, $$x = f(x)$$. Spreadsheets handle it with iterative calculation, which converges when each pass changes the answer by less than the last (a contraction), and otherwise oscillates or stops after a fixed number of passes at whatever value it reached, without warning. Better options, in order: a closed form when one exists (the treasury stock method has one), target weights for the capital structure instead of current market weights, or an explicit iteration whose convergence you check. Never let a circular reference sit unexamined in a model someone else will edit.
+Each is a fixed-point problem, $$x = f(x)$$. Spreadsheets handle it with iterative calculation, which converges when each pass changes the answer by less than the last (a contraction), and otherwise oscillates or stops after a fixed number of passes at whatever value it reached, without warning. Better options, in order: a closed form when one exists (the <Term>treasury stock method</Term> has one), target weights (the long-run mix of debt and equity the company aims for) instead of current market weights, or an explicit iteration whose convergence you check. Never let a circular reference sit unexamined in a model someone else will edit.
 
 ## Mismatched cash flows and discount rates
 
@@ -155,8 +155,8 @@ A discount rate is the return required on a particular stream of cash, so every 
 | Cash flows | Matching rate | Result | The mismatch and its effect |
 | --- | --- | --- | --- |
 | Free cash flow to the firm (before interest) | WACC | Enterprise value | At the <Term>cost of equity</Term>: too high a rate for the stream, so it undervalues |
-| Free cash flow to equity (after interest and debt flows) | Cost of equity | Equity value | At WACC: too low a rate for a riskier, residual claim, so it overvalues |
-| Nominal (including inflation) | Nominal rate | Value | At a real rate: inflation counted in the cash but not in the rate, so it overvalues |
+| Free cash flow to equity (after interest and debt flows) | Cost of equity | <Term>Equity value</Term> | At WACC: too low a rate for a riskier, residual claim, so it overvalues |
+| Nominal (including inflation) | <Term id="nominal-interest-rate">Nominal rate</Term> | Value | At a <Term id="real-interest-rate">real rate</Term>: inflation counted in the cash but not in the rate, so it overvalues |
 | Real (in today's prices) | Real rate | Value | At a nominal rate: it undervalues |
 
 The real-nominal link is the one from [Why finance exists](/learn/financial-system/why-finance-exists): $$1 + i = (1 + r_{\text{real}})(1 + \pi)$$. The same discipline applies to currency (cash flows in euros need a euro discount rate) and to taxes (after-tax cash flows need an after-tax rate). These errors hide well because each piece looks reasonable on its own; they show up when you ask, for every number in the model, whose cash it is and in what units.
@@ -179,7 +179,7 @@ Back to the colleague's DCF. Check the share of value in the terminal value and 
 
 <KeyTakeaways>
 
-- Check assumptions against hard limits: perpetual growth no faster than the economy, margins and returns justified against peers, and reinvestment consistent with growth, $$g = \rho \cdot \text{ROIC}$$.
+- Check assumptions against hard limits: perpetual growth no faster than the economy, margins and returns justified against peers, and reinvestment consistent with growth, $$g = RR \times \text{ROIC}$$.
 - The terminal value's share of a DCF is $$((1+g)/(1+r))^N$$ in the simplest case and heads to 100% as $$g$$ approaches $$r$$; value sensitivity scales with $$1/(r-g)$$.
 - Report a range with its drivers, not a point. A sensitivity grid or a simple simulation shows how wide an honest answer is.
 - Resolve circular inputs deliberately, and match every cash flow to its rate: firm with WACC, equity with cost of equity, nominal with nominal.

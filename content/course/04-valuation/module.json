@@ -14,7 +14,7 @@
     "Bridge enterprise value to equity value.",
     "Value a startup with the VC method and read a cap table; explain how leverage drives LBO returns."
   ],
-  "engineersLens": "A DCF is a function of a few parameters. Run sensitivity analysis the way you would sweep hyperparameters, and find out which inputs the output is actually sensitive to before you argue about the decimals.",
+  "engineersLens": "A DCF is a function of a few settings. Run a sensitivity analysis the way you'd benchmark a service across configurations: change one setting at a time to find the inputs the output actually depends on, before you argue about the decimals.",
   "publicPreview": false,
   "description": "What a business is worth: time value of money, cost of capital, DCF, comps, the EV-to-equity bridge, startup and LBO valuation, and where valuations go wrong. Worked on Apple.",
   "resources": [

@@ -14,7 +14,7 @@
     "Connect FX and capital flows to rates.",
     "Walk through the 2008, 2020 and 2022 episodes as business and credit cycles."
   ],
-  "engineersLens": "Monetary policy is a control system: the central bank is the controller, inflation is the measured variable, the policy rate is the actuator, and the lags are long and variable, so the controller is always steering by a delayed signal.",
+  "engineersLens": "Monetary policy is an autoscaler with slow boots and late metrics: the Fed moves rates on inflation data that arrive late and get revised, the effect lands a year or more later, and reacting hard to every reading makes it overshoot. Macro data is telemetry with backfills, and a deleveraging spiral is a retry storm.",
   "publicPreview": false,
   "description": "How the economy and central banks move every price at once: inflation and employment, policy rates, the yield curve, and how a rate change reprices bonds, stocks and credit.",
   "resources": [

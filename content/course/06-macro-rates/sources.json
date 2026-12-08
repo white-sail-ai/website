@@ -1,0 +1,76 @@
+{
+  "_comment": "Credits shown at the foot of each page. Keys are lesson ids, \"quiz\" or \"lab\". Apple figures are credited automatically from data/apple.json.",
+  "gdp-inflation-employment": [
+    {"author": "US Bureau of Economic Analysis", "title": "Measuring the Economy: A Primer on GDP and the National Income and Product Accounts", "publisher": "US Department of Commerce", "url": "https://www.bea.gov/resources/methodologies/measuring-the-economy", "for": "how GDP is defined, estimated and revised"},
+    {"author": "US Bureau of Labor Statistics", "title": "Handbook of Methods: Consumer Price Index", "publisher": "US Department of Labor", "url": "https://www.bls.gov/opub/hom/cpi/", "for": "how the CPI basket is priced and weighted"},
+    {"author": "Advisory Commission to Study the Consumer Price Index (Boskin Commission)", "year": 1996, "title": "Toward a More Accurate Measure of the Cost of Living: Final Report to the Senate Finance Committee", "publisher": "US Senate Committee on Finance", "for": "substitution bias in a fixed-basket index"},
+    {"author": "Irving Fisher", "year": 1922, "title": "The Making of Index Numbers", "publisher": "Houghton Mifflin", "for": "the Fisher index"},
+    {"author": "US Bureau of Labor Statistics", "title": "The Employment Situation", "publisher": "US Department of Labor", "url": "https://www.bls.gov/news.release/empsit.toc.htm", "for": "the payroll and household surveys"},
+    {"author": "US Bureau of Labor Statistics", "title": "Current Population Survey", "publisher": "US Department of Labor", "url": "https://www.bls.gov/cps/", "for": "how unemployment and participation are measured"},
+    {"author": "Federal Reserve Bank of St. Louis", "title": "ALFRED: Archival Federal Reserve Economic Data", "publisher": "Federal Reserve Bank of St. Louis", "url": "https://alfred.stlouisfed.org/", "for": "past vintages of revised data"},
+    {"author": "Dean Croushore and Tom Stark", "year": 2001, "title": "A Real-Time Data Set for Macroeconomists", "publisher": "Journal of Econometrics 105(1)", "for": "why backtests need the data as first published"}
+  ],
+  "central-banks": [
+    {"author": "Board of Governors of the Federal Reserve System", "title": "Federal Reserve Act, Section 2A: Monetary Policy Objectives", "publisher": "Federal Reserve Board", "url": "https://www.federalreserve.gov/aboutthefed/section2a.htm", "for": "the Fed's statutory goals"},
+    {"author": "Federal Open Market Committee", "title": "Statement on Longer-Run Goals and Monetary Policy Strategy", "publisher": "Federal Reserve Board", "for": "the 2% inflation goal measured by the PCE price index"},
+    {"author": "European Union", "title": "Treaty on the Functioning of the European Union, Article 127", "publisher": "Official Journal of the European Union", "for": "the ECB's price-stability mandate"},
+    {"author": "Federal Reserve Bank of New York", "title": "Primary Dealers", "publisher": "Federal Reserve Bank of New York", "for": "the dealers the Fed trades with"},
+    {"author": "Joseph Gagnon, Matthew Raskin, Julie Remache and Brian Sack", "year": 2011, "title": "The Financial Market Effects of the Federal Reserve's Large-Scale Asset Purchases", "publisher": "International Journal of Central Banking 7(1)", "for": "how bond buying lowers long-term yields"},
+    {"author": "Federal Open Market Committee", "year": 2011, "title": "FOMC Statement, August 9, 2011", "publisher": "Federal Reserve Board", "url": "https://www.federalreserve.gov/newsevents/press/monetary/20110809a.htm", "for": "calendar-based forward guidance"},
+    {"author": "Milton Friedman", "year": 1961, "title": "The Lag in Effect of Monetary Policy", "publisher": "Journal of Political Economy 69(5)", "for": "long and variable lags"},
+    {"author": "John B. Taylor", "year": 1993, "title": "Discretion versus Policy Rules in Practice", "publisher": "Carnegie-Rochester Conference Series on Public Policy 39", "url": "https://doi.org/10.1016/0167-2231(93)90009-L", "for": "the Taylor rule"},
+    {"author": "Richard Clarida, Jordi Galí and Mark Gertler", "year": 2000, "title": "Monetary Policy Rules and Macroeconomic Stability: Evidence and Some Theory", "publisher": "Quarterly Journal of Economics 115(1)", "for": "why the policy rate must move more than one-for-one with inflation"},
+    {"author": "Athanasios Orphanides", "year": 2001, "title": "Monetary Policy Rules Based on Real-Time Data", "publisher": "American Economic Review 91(4)", "url": "https://doi.org/10.1257/aer.91.4.964", "for": "policy mistakes from mismeasured output gaps"}
+  ],
+  "yield-curve": [
+    {"author": "Friedrich A. Lutz", "year": 1940, "title": "The Structure of Interest Rates", "publisher": "Quarterly Journal of Economics 55(1)", "for": "the expectations hypothesis"},
+    {"author": "John R. Hicks", "year": 1939, "title": "Value and Capital", "publisher": "Clarendon Press", "for": "a premium for holding long-term bonds"},
+    {"author": "Don H. Kim and Jonathan H. Wright", "year": 2005, "title": "An Arbitrage-Free Three-Factor Term Structure Model and the Recent Behavior of Long-Term Yields and Distant-Horizon Forward Rates", "publisher": "Federal Reserve Board, Finance and Economics Discussion Series 2005-33", "for": "the Fed Board's term premium estimate"},
+    {"author": "Tobias Adrian, Richard K. Crump and Emanuel Moench", "year": 2013, "title": "Pricing the Term Structure with Linear Regressions", "publisher": "Journal of Financial Economics 110(1)", "for": "the New York Fed's term premium estimate"},
+    {"author": "Arturo Estrella and Frederic S. Mishkin", "year": 1996, "title": "The Yield Curve as a Predictor of U.S. Recessions", "publisher": "Federal Reserve Bank of New York, Current Issues in Economics and Finance 2(7)", "for": "inversions as a recession signal"},
+    {"author": "Arturo Estrella and Mary R. Trubin", "year": 2006, "title": "The Yield Curve as a Leading Indicator: Some Practical Issues", "publisher": "Federal Reserve Bank of New York, Current Issues in Economics and Finance 12(5)", "for": "which spread to use and how to read it"},
+    {"author": "Federal Reserve Bank of New York", "title": "The Yield Curve as a Leading Indicator", "publisher": "Federal Reserve Bank of New York", "url": "https://www.newyorkfed.org/research/capital_markets/ycfaq", "for": "the recession-probability model"},
+    {"author": "National Bureau of Economic Research", "title": "Business Cycle Dating", "publisher": "NBER", "url": "https://www.nber.org/research/business-cycle-dating", "for": "official US recession dates"}
+  ],
+  "rates-and-valuations": [
+    {"author": "Frederick R. Macaulay", "year": 1938, "title": "Some Theoretical Problems Suggested by the Movements of Interest Rates, Bond Yields and Stock Prices in the United States since 1856", "publisher": "National Bureau of Economic Research", "for": "duration as the average timing of a bond's cash"},
+    {"author": "Myron J. Gordon", "year": 1959, "title": "Dividends, Earnings, and Stock Prices", "publisher": "Review of Economics and Statistics 41(2)", "for": "the growing-perpetuity (Gordon) model"},
+    {"author": "Patricia M. Dechow, Richard G. Sloan and Mark T. Soliman", "year": 2004, "title": "Implied Equity Duration: A New Measure of Equity Risk", "publisher": "Review of Accounting Studies 9(2-3)", "for": "equity duration"}
+  ],
+  "fx-and-capital-flows": [
+    {"author": "Bank for International Settlements", "title": "Triennial Central Bank Survey of Foreign Exchange and OTC Derivatives Markets", "publisher": "Bank for International Settlements", "for": "how much currency trades each day, and the dollar's share"},
+    {"author": "John Maynard Keynes", "year": 1923, "title": "A Tract on Monetary Reform", "publisher": "Macmillan", "for": "covered interest parity"},
+    {"author": "Eugene F. Fama", "year": 1984, "title": "Forward and Spot Exchange Rates", "publisher": "Journal of Monetary Economics 14(3)", "url": "https://doi.org/10.1016/0304-3932(84)90046-1", "for": "the forward premium puzzle"},
+    {"author": "Markus K. Brunnermeier, Stefan Nagel and Lasse H. Pedersen", "year": 2008, "title": "Carry Trades and Currency Crashes", "publisher": "NBER Macroeconomics Annual 23", "for": "carry trades' sudden losses"},
+    {"author": "International Monetary Fund", "title": "Currency Composition of Official Foreign Exchange Reserves (COFER)", "publisher": "International Monetary Fund", "for": "the dollar's share of reserves"},
+    {"author": "Board of Governors of the Federal Reserve System", "title": "Central Bank Liquidity Swaps", "publisher": "Federal Reserve Board", "for": "dollar swap lines"},
+    {"author": "US Bureau of Economic Analysis", "title": "U.S. International Transactions", "publisher": "US Department of Commerce", "for": "the US current-account deficit"}
+  ],
+  "cycles-and-case-studies": [
+    {"author": "National Bureau of Economic Research", "title": "Business Cycle Dating", "publisher": "NBER", "url": "https://www.nber.org/research/business-cycle-dating", "for": "how US recessions are dated"},
+    {"author": "Hyman P. Minsky", "year": 1986, "title": "Stabilizing an Unstable Economy", "publisher": "Yale University Press", "for": "the credit cycle building on itself"},
+    {"author": "John Geanakoplos", "year": 2010, "title": "The Leverage Cycle", "publisher": "NBER Macroeconomics Annual 24", "for": "haircuts and leverage rising and falling with the cycle"},
+    {"author": "Markus K. Brunnermeier and Lasse Heje Pedersen", "year": 2009, "title": "Market Liquidity and Funding Liquidity", "publisher": "Review of Financial Studies 22(6)", "url": "https://doi.org/10.1093/rfs/hhn098", "for": "the margin spiral"},
+    {"author": "Douglas W. Diamond and Philip H. Dybvig", "year": 1983, "title": "Bank Runs, Deposit Insurance, and Liquidity", "publisher": "Journal of Political Economy 91(3)", "url": "https://doi.org/10.1086/261155", "for": "why maturity transformation invites runs"},
+    {"author": "Walter Bagehot", "year": 1873, "title": "Lombard Street: A Description of the Money Market", "publisher": "Henry S. King", "for": "the lender of last resort"},
+    {"author": "Gary Gorton and Andrew Metrick", "year": 2012, "title": "Securitized Banking and the Run on Repo", "publisher": "Journal of Financial Economics 104(3)", "url": "https://doi.org/10.1016/j.jfineco.2011.03.016", "for": "the 2008 run on short-term secured funding"},
+    {"author": "Financial Crisis Inquiry Commission", "year": 2011, "title": "The Financial Crisis Inquiry Report", "publisher": "US Government Publishing Office", "url": "https://www.govinfo.gov/app/details/GPO-FCIC", "for": "the 2008 crisis"},
+    {"author": "US Congress", "year": 2008, "title": "Emergency Economic Stabilization Act of 2008 (H.R. 1424)", "publisher": "Congress.gov", "url": "https://www.congress.gov/bill/110th-congress/house-bill/1424", "for": "TARP"},
+    {"author": "US Congress", "year": 2020, "title": "CARES Act (H.R. 748)", "publisher": "Congress.gov", "url": "https://www.congress.gov/bill/116th-congress/house-bill/748", "for": "the 2020 fiscal response"},
+    {"author": "Board of Governors of the Federal Reserve System", "year": 2023, "title": "Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank", "publisher": "Federal Reserve Board", "for": "the failure of Silicon Valley Bank"}
+  ],
+  "quiz": [
+    {"author": "US Bureau of Labor Statistics", "title": "Handbook of Methods: Consumer Price Index", "publisher": "US Department of Labor", "url": "https://www.bls.gov/opub/hom/cpi/", "for": "the price index question"},
+    {"author": "Dean Croushore and Tom Stark", "year": 2001, "title": "A Real-Time Data Set for Macroeconomists", "publisher": "Journal of Econometrics 105(1)", "for": "the revised-data question"},
+    {"author": "John B. Taylor", "year": 1993, "title": "Discretion versus Policy Rules in Practice", "publisher": "Carnegie-Rochester Conference Series on Public Policy 39", "url": "https://doi.org/10.1016/0167-2231(93)90009-L", "for": "the policy-rule question"},
+    {"author": "Friedrich A. Lutz", "year": 1940, "title": "The Structure of Interest Rates", "publisher": "Quarterly Journal of Economics 55(1)", "for": "the forward-rate and expectations questions"},
+    {"author": "Frederick R. Macaulay", "year": 1938, "title": "Some Theoretical Problems Suggested by the Movements of Interest Rates, Bond Yields and Stock Prices in the United States since 1856", "publisher": "National Bureau of Economic Research", "for": "the duration questions"},
+    {"author": "John Maynard Keynes", "year": 1923, "title": "A Tract on Monetary Reform", "publisher": "Macmillan", "for": "the covered interest parity question"},
+    {"author": "Board of Governors of the Federal Reserve System", "year": 2023, "title": "Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank", "publisher": "Federal Reserve Board", "for": "the bank question"}
+  ],
+  "lab": [
+    {"author": "Frederick R. Macaulay", "year": 1938, "title": "Some Theoretical Problems Suggested by the Movements of Interest Rates, Bond Yields and Stock Prices in the United States since 1856", "publisher": "National Bureau of Economic Research", "for": "bond duration"},
+    {"author": "Myron J. Gordon", "year": 1959, "title": "Dividends, Earnings, and Stock Prices", "publisher": "Review of Economics and Statistics 41(2)", "for": "the growing-perpetuity valuation"},
+    {"author": "Patricia M. Dechow, Richard G. Sloan and Mark T. Soliman", "year": 2004, "title": "Implied Equity Duration: A New Measure of Equity Risk", "publisher": "Review of Accounting Studies 9(2-3)", "for": "why long-dated growth stocks move most"}
+  ]
+}

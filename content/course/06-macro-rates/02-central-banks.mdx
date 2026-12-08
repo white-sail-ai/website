@@ -1,30 +1,28 @@
 ---
 id: central-banks
 title: Central banks
-description: What central banks are told to achieve, how they make a short-term rate stick, what quantitative easing, tightening and forward guidance add, and monetary policy as a feedback controller with long lags and noisy sensors.
+description: What the Federal Reserve is told to achieve, how it makes a short-term rate stick, what quantitative easing, tightening and forward guidance add, and why long lags and revised data make policy overshoot.
 estimatedMinutes: 12
 order: 2
 ---
 
-Inflation has run above target for a year, but the last two jobs reports were weak and growth is stalling. A central bank's policy committee must decide whether to raise its rate again, hold, or start cutting, knowing that whatever it does now will reach inflation only a year or more from now. Markets are trying to guess the answer, because the decision reprices everything.
+Inflation has run above target for a year, but the last two jobs reports were weak and growth is stalling. The Federal Reserve's rate-setting committee must decide whether to raise its rate again, hold, or start cutting, knowing that whatever it does now will reach inflation only a year or more from now. Markets are trying to guess the answer, because the decision reprices everything.
 
-This lesson gives you the machinery behind that decision: what central banks are legally told to achieve, how they make a short-term interest rate stick, what their balance sheet and their words add, and a model of the whole thing as a feedback controller, which explains why central banks so often look late, then too aggressive.
+This lesson gives you the machinery behind that decision: what the Fed is legally told to achieve, how it makes a short-term interest rate stick, what its balance sheet and its words add, and a simple model of policy as a feedback rule, which explains why central banks so often look late, then too aggressive.
 
-## What central banks are told to do
+## What the Fed is told to do
 
-A <Term>central bank</Term> runs <Term>monetary policy</Term>: it manages short-term interest rates and the money banks use to pay each other, in pursuit of goals set by law. Spending and taxes, <Term>fiscal policy</Term>, belong to the government. The mandates differ in emphasis:
+A <Term>central bank</Term> runs <Term>monetary policy</Term>: it manages short-term interest rates and the money banks use to pay each other, in pursuit of goals set by law. Spending and taxes, <Term>fiscal policy</Term>, belong to the government. <Verify note="Federal Reserve System structure: a seven-member Board of Governors in Washington, twelve regional Federal Reserve Banks, and the Federal Open Market Committee (the seven governors, the president of the New York Fed and four other Reserve Bank presidents on a rotating basis), which meets eight times a year. Check federalreserve.gov.">In the United States the central bank is the Federal Reserve: a Board of Governors in Washington plus twelve regional Reserve Banks. Interest rates are set by the <Term>Federal Open Market Committee</Term> (FOMC), the seven governors and five of the regional bank presidents, which meets eight times a year.</Verify>
 
-- <Verify note="Federal Reserve Act, section 2A: maximum employment, stable prices and moderate long-term interest rates; the FOMC has stated a 2% longer-run inflation goal, measured by the PCE price index, since January 2012. Check federalreserve.gov.">The US Federal Reserve has a dual mandate, maximum employment and stable prices, and defines stable prices as 2% inflation measured by the PCE price index.</Verify>
-- <Verify note="Treaty on the Functioning of the European Union, Article 127: the primary objective of the ESCB is price stability; ECB 2021 strategy review: symmetric 2% inflation target over the medium term, measured by HICP. Check ecb.europa.eu.">The European Central Bank's primary objective is price stability, defined as 2% inflation over the medium term; other goals come second.</Verify>
-- <Verify note="Bank of Israel Law, 2010: central goal of price stability; also to support the government's economic policy goals, especially growth, employment and reducing social gaps, and to support financial stability. Inflation target range of 1% to 3% set by the government. Check boi.org.il.">The Bank of Israel's central goal is price stability, with an inflation target range of 1% to 3%, alongside support for growth, employment and the stability of the financial system.</Verify>
+<Verify note="Federal Reserve Act, section 2A: maximum employment, stable prices and moderate long-term interest rates; the FOMC has stated a 2% longer-run inflation goal, measured by the PCE price index, since January 2012. Check federalreserve.gov.">Congress gives the Fed a dual mandate, maximum employment and stable prices, and the Fed defines stable prices as 2% inflation measured by the PCE price index.</Verify> That 2% is its <Term>inflation target</Term>. Not every central bank gets two goals: <Verify note="Treaty on the Functioning of the European Union, Article 127: the primary objective of the ESCB is price stability. Check ecb.europa.eu.">the European Central Bank's primary objective is price stability, with other goals second</Verify>. The dual mandate matters most in the situation from the opening, when inflation is too high and jobs are getting scarce at the same time: the Fed has to weigh one goal against the other rather than chase inflation alone.
 
-Why target positive inflation rather than zero? Measured inflation overstates true inflation slightly (the fixed-basket bias of [the previous lesson](/learn/macro-rates/gdp-inflation-employment)), and a little inflation leaves room to push *real* rates below zero in a slump. Mandates are usually delegated to an independent central bank for a reason engineers will recognize: a controller that the plant's owner can override before every election is one nobody trusts, and trust is what anchors inflation expectations.
+Why target positive inflation rather than zero? Measured inflation overstates true inflation slightly (the fixed-basket bias of [the previous lesson](/learn/macro-rates/gdp-inflation-employment)), and a little inflation leaves room to push *real* rates below zero in a slump. The job is delegated to an independent central bank because a rate-setter that politicians can override before every election is one nobody trusts, and trust is what anchors inflation expectations.
 
 ## Setting the rate
 
-The main tool is a <Term>policy rate</Term>, a target for the overnight rate at which banks lend to each other. In the United States it is the <Term>federal funds rate</Term>; the effective rate in the course data is <Macro k="DFF" />. What banks lend each other overnight are <Term>bank reserves</Term>: deposits at the central bank, which only the central bank can create.
+The Fed's main tool is its <Term>policy rate</Term>, the <Term>federal funds rate</Term>: the overnight rate at which banks lend to each other. The FOMC sets a target range for it; the effective rate in the course data is <Macro k="DFF" />. What banks lend each other overnight are <Term>bank reserves</Term>: deposits at the central bank, which only the central bank can create.
 
-A central bank can't decree a market rate, but it can make any other rate unprofitable. It runs two standing facilities. It will lend reserves to any sound bank, against collateral, at a lending rate, and it pays <Term>interest on reserves</Term> to any bank that leaves them on deposit. No bank borrows in the market above what the central bank charges, and none lends below what the central bank pays. The market rate is trapped in the corridor between them.
+The Fed can't decree a market rate, but it can make any other rate unprofitable. It runs two standing facilities. <Verify note="The Federal Reserve lends to sound depository institutions through the discount window (primary credit rate) and pays interest on reserve balances (IORB); it also runs a standing repo facility. Check federalreserve.gov.">It will lend reserves to any sound bank, against collateral, at a lending rate (through a facility called the discount window), and it pays <Term>interest on reserves</Term> to any bank that leaves them on deposit.</Verify> No bank borrows in the market above what the central bank charges, and none lends below what the central bank pays. The market rate is trapped in the corridor between them.
 
 <FunctionChart
   alt="Illustrative chart of the overnight interest rate against the quantity of reserves banks hold. The curve starts near the 4.5% lending rate when reserves are very scarce, falls steeply through 4.0% around 6 units of reserves, and flattens onto the 3.5% rate paid on reserves once reserves pass about 10 units. A marker at 6 units, labeled scarce reserves, sits at 4.0%, mid-corridor. A marker at 12 units, labeled abundant reserves, sits on the 3.5% floor."
@@ -36,11 +34,11 @@ A central bank can't decree a market rate, but it can make any other rate unprof
   markers={[{ x: 6, label: "Scarce reserves" }, { x: 12, label: "Abundant reserves" }]}
 />
 
-With reserves scarce, the central bank fine-tunes their supply to hold the market rate mid-corridor. With reserves abundant, which is what years of bond buying produced, the market rate sinks to the floor, and the central bank moves it by moving the rate it pays on reserves. <Verify note="The Federal Reserve has operated an 'ample reserves' (floor) framework, steering the federal funds rate with administered rates: interest on reserve balances (IORB, FRED series IORB) and the overnight reverse repo rate; it sets a target range for fed funds. The ECB announced a revised operational framework in March 2024 with a narrowed spread between the main refinancing rate and the deposit facility rate. Check federalreserve.gov and ecb.europa.eu.">The Fed has run such a floor system for years, setting a target range for federal funds and steering it with the rate it pays on reserves (FRED series IORB); the ECB steers with its deposit facility rate.</Verify>
+With reserves scarce, the central bank fine-tunes their supply to hold the market rate mid-corridor. With reserves abundant, which is what years of bond buying produced, the market rate sinks to the floor, and the central bank moves it by moving the rate it pays on reserves. <Verify note="The Federal Reserve has operated an 'ample reserves' (floor) framework, steering the federal funds rate with administered rates: interest on reserve balances (IORB, FRED series IORB) and the overnight reverse repo rate; it sets a target range for fed funds. Check federalreserve.gov.">The Fed has run such a floor system for years, setting a target range for federal funds and steering it with the rate it pays on reserves (FRED series IORB).</Verify>
 
 ## The balance sheet as a tool: QE and QT
 
-A central bank's balance sheet holds government bonds and loans to banks as assets, and currency and reserves as liabilities. When it buys a bond, it pays by crediting the seller's bank with new reserves. Money is created by a keystroke, and the balance sheet grows on both sides.
+The Fed's balance sheet holds government bonds and loans to banks as assets, and currency and reserves as liabilities. When it buys a bond, it pays by crediting the seller's bank with new reserves. Money is created by a keystroke, and the balance sheet grows on both sides. <Verify note="The New York Fed's trading desk conducts open market operations with primary dealers, a designated list of about two dozen banks and broker-dealers (including J.P. Morgan Securities and Goldman Sachs & Co.) that are expected to bid in every Treasury auction. Check the list of primary dealers on newyorkfed.org.">The buying is done by the New York Fed, mostly with <Term id="primary-dealer">primary dealers</Term>: about two dozen large banks and securities firms, such as J.P. Morgan Securities and Goldman Sachs, that trade directly with the Fed and are expected to bid at every Treasury auction.</Verify>
 
 <Term>Quantitative easing</Term> (QE) uses that power at scale, usually when the policy rate is already near zero. Buying long-dated bonds pushes their prices up and yields down through three channels: it removes interest-rate risk from private portfolios, so investors demand a smaller <Term>term premium</Term> on what's left ([Lesson 3](/learn/macro-rates/yield-curve) defines it); it signals that the policy rate will stay low; and in a panic it gives sellers a buyer of last resort. <Term>Quantitative tightening</Term> (QT) runs it backward, usually by letting bonds mature without reinvesting the proceeds. <Verify note="The Fed conducted large-scale asset purchases in several rounds from late 2008 to 2014 and from March 2020 to 2022, and reduced its holdings (QT) in 2017–2019 and from June 2022. FRED series WALCL is total assets. Check federalreserve.gov for dates and amounts.">The Fed ran QE in several rounds after 2008 and again from 2020, and shrank its balance sheet in two periods of QT (FRED series WALCL tracks its total assets).</Verify>
 
@@ -48,23 +46,23 @@ A central bank's balance sheet holds government bonds and loans to banks as asse
 
 Long-term rates depend on where markets expect short rates to go, as Lesson 3 derives. So a central bank can move long rates today by changing those expectations. <Term>Forward guidance</Term> does this with statements about the future path of policy: that rates will stay low until a stated date, or won't rise until unemployment falls below some level. <Verify note="FOMC calendar-based guidance in August 2011 ('at least through mid-2013') and threshold-based guidance in December 2012 (at least as long as unemployment remains above 6.5%, subject to inflation conditions). Check FOMC statements on federalreserve.gov.">The Fed has used both kinds: calendar dates in 2011 and an unemployment threshold in 2012.</Verify> Guidance only works if it is credible, and once believed it binds: breaking it costs the credibility the next round of guidance will need.
 
-## Monetary policy as a control system
+## Policy as a feedback rule
 
-Put the pieces together and you have a feedback loop. The central bank compares measured inflation with its <Term>inflation target</Term> and sets the policy rate, which works through borrowing costs, asset prices and the exchange rate into spending, hiring and prices, with lags of quarters to years.
+Put the pieces together and you have a feedback loop. The Fed compares measured inflation with its target and sets the policy rate, which works through borrowing costs, asset prices and the exchange rate into spending, hiring and prices, with lags of quarters to years: <Verify note="The phrase 'long and variable lags' for the effect of monetary policy is associated with Milton Friedman (1961, 'The Lag in Effect of Monetary Policy', Journal of Political Economy; the idea also appears in his 1959 congressional testimony and A Program for Monetary Stability, 1960).">lags that are "long and variable", in the shorthand associated with Milton Friedman</Verify>.
 
-<Figure caption="Monetary policy as a feedback loop. The controller compares measured inflation with the target and sets the policy rate; the economy responds only after long, variable lags; the sensor (official statistics) is noisy, late and revised. Shocks hit the economy directly." alt="Block diagram. On the top row, left to right: the target (setpoint) enters a comparison node, then a box for the central bank's policy rule (the controller), then the policy rate (the actuator), then a box for transmission with long, variable lags. An arrow runs down to the economy (the plant): spending, hiring, prices. Shocks such as energy, supply and demand enter the economy from below. Inflation leaves the economy to the left, into a box for official statistics (the sensor), which are noisy, late and revised. Measured inflation returns along the bottom and up into the comparison node with a minus sign.">
+<Figure caption="Monetary policy as a feedback loop. The central bank compares measured inflation with the target and sets the policy rate; the economy responds only after long, variable lags; official statistics are noisy, late and revised. Shocks hit the economy directly." alt="Block diagram. On the top row, left to right: the target (setpoint) enters a comparison node, then a box for the central bank's policy rule (the controller), then the policy rate (the actuator), then a box for transmission with long, variable lags. An arrow runs down to the economy (the plant): spending, hiring, prices. Shocks such as energy, supply and demand enter the economy from below. Inflation leaves the economy to the left, into a box for official statistics (the sensor), which are noisy, late and revised. Measured inflation returns along the bottom and up into the comparison node with a minus sign.">
   <PolicyFeedbackLoop />
 </Figure>
 
-<Derivation title="A Taylor-type rule is a proportional controller">
+<Derivation title="A Taylor-type rule leans against both gaps">
 
 Let $$\pi$$ be inflation, $$\pi^*$$ the target, $$x$$ the <Term>output gap</Term> (output's percentage shortfall or excess relative to its non-inflationary potential), and $$r^*$$ the <Term>neutral interest rate</Term>: the real rate that neither speeds up nor slows down an economy at full employment.
 
-**The actuator that matters is the real rate.** Spending responds to the real cost of borrowing, $$r = i - \pi$$, using current inflation as a stand-in for expected inflation (the real-rate identity from [Module 1](/learn/financial-system/why-finance-exists)).
+**The rate that matters is the real rate.** Spending responds to the real cost of borrowing, $$r = i - \pi$$, using current inflation as a stand-in for expected inflation (the real-rate identity from [Module 1](/learn/financial-system/why-finance-exists)).
 
 **Neutral setting.** With inflation on target and no output gap, policy should be neutral: $$r = r^*$$.
 
-**Proportional control.** Away from that point, lean against the errors, in proportion to their size:
+**Lean against the gaps.** Away from that point, push the real rate up or down in proportion to how far inflation and output are from where they should be:
 
 $$
 r - r^* = a_\pi\,(\pi - \pi^*) + a_x\, x, \qquad a_\pi, a_x > 0
@@ -78,7 +76,7 @@ $$
 
 This is a <Term>Taylor rule</Term>. <Verify note="John Taylor (1993), 'Discretion versus policy rules in practice', Carnegie-Rochester Conference Series: coefficients of 0.5 on the inflation gap and 0.5 on the output gap, with a 2% equilibrium real rate and a 2% inflation target.">Taylor's original version set both coefficients to 0.5, with a neutral real rate and an inflation target of 2% each.</Verify>
 
-**The stability condition.** Differentiate with respect to inflation: $$\partial i/\partial \pi = 1 + a_\pi$$, which exceeds 1. When inflation rises a point, the nominal rate must rise *more* than a point, or the real rate falls and policy eases at the moment inflation picks up, a positive feedback loop. This is the Taylor principle: the controller's gain on inflation must exceed one in nominal terms.
+**The stability condition.** Differentiate with respect to inflation: $$\partial i/\partial \pi = 1 + a_\pi$$, which exceeds 1. When inflation rises a point, the nominal rate must rise *more* than a point, or the real rate falls and policy eases at the moment inflation picks up, a positive feedback loop. This is the Taylor principle: the nominal rate must respond more than one-for-one to inflation.
 
 </Derivation>
 
@@ -94,25 +92,25 @@ $$
 
 which is <Calc expr="1% + 3.5% + 0.5 * (3.5% - 2%) + 0.5 * (-0.5%)" fmt="pct" digits={2} />. If the actual policy rate were 4.25%, the rule would call policy <Calc expr="1% + 3.5% + 0.5 * (3.5% - 2%) + 0.5 * (-0.5%) - 4.25%" fmt="pp" digits={2} /> too loose.
 
-**Step 2: sensitivity.** A point of uncertainty in the neutral rate moves the prescription a full point. If inflation is later revised up 0.3 points, the prescription rises by <Calc expr="1.5 * 0.3%" fmt="pp" digits={2} />, because the rule responds 1.5-for-1 to inflation. The rule is only as good as its sensors.
+**Step 2: sensitivity.** A point of uncertainty in the neutral rate moves the prescription a full point. If inflation is later revised up 0.3 points, the prescription rises by <Calc expr="1.5 * 0.3%" fmt="pp" digits={2} />, because the rule responds 1.5-for-1 to inflation. The rule is only as good as its inputs.
 
 **Step 3: today's reading.** Using the latest CPI inflation in the course data, <Macro k="CPIAUCSL" />, and ignoring the output gap, the same rule prescribes <Calc expr="1% + macro.CPIAUCSL + 0.5 * (macro.CPIAUCSL - 2%)" fmt="pct" digits={2} />, against an effective federal funds rate of <Macro k="DFF" />. Treat the comparison as a rough check: the Fed's target is defined for PCE inflation, not CPI.
 
 </WorkedExample>
 
-### Lags, overshoot and noisy sensors
+### Lags, overshoot and revised data
 
-A proportional controller acting through a delay can oscillate. Here is a minimal model. Let $$e_t$$ be inflation's gap from target in quarter $$t$$, and suppose policy set $$L$$ quarters ago is only now biting, so each quarter the gap shrinks in proportion to how tight policy was then: $$e_{t+1} = e_t - b\,(r_{t-L} - r^*)$$. With the rule $$r_t - r^* = k\,e_t$$ this becomes
+A rule that responds to today's inflation, but works only after a delay, can overshoot. Here is a minimal model. Let $$e_t$$ be inflation's gap from target in quarter $$t$$, and suppose policy set $$L$$ quarters ago is only now biting, so each quarter the gap shrinks in proportion to how tight policy was then: $$e_{t+1} = e_t - b\,(r_{t-L} - r^*)$$. With the rule $$r_t - r^* = k\,e_t$$ this becomes
 
 $$
 e_{t+1} = e_t - g\, e_{t-L}, \qquad g = b\,k
 $$
 
-With no lag ($$L = 0$$), $$e_{t+1} = (1-g)\,e_t$$, which converges for any gain $$g$$ between 0 and 2. With a lag, the controller keeps tightening on stale readings while earlier tightening is still in the pipeline, so it overshoots. The largest stable gain falls to $$2\sin\!\big(\pi/(2(2L+1))\big)$$ (here $$\pi$$ is the circle constant): 1 for a one-quarter lag, about 0.35 for four quarters, about 0.18 for eight.
+With no lag ($$L = 0$$), $$e_{t+1} = (1-g)\,e_t$$, which converges for any response $$g$$ between 0 and 2. With a lag, the central bank keeps tightening on stale readings while earlier tightening is still in the pipeline, so it overshoots. The largest response $$g$$ that still settles falls to $$2\sin\!\big(\pi/(2(2L+1))\big)$$ (here $$\pi$$ is the circle constant): 1 for a one-quarter lag, about 0.35 for four quarters, about 0.18 for eight.
 
 <LineChart
   alt="Illustrative simulation of inflation over 24 quarters after a shock lifts it from a 2% target to 5%. With an aggressive response and no lag, inflation falls immediately and smoothly back to 2% within about three years. With the same aggressive response and a four-quarter lag, inflation stays at 5% for four quarters, then falls through the target to about 0.1% in quarter 12, then overshoots back above 3% by quarter 22: an oscillation. With a gentle response and the same lag, inflation falls slowly and settles close to 2% after about five years, dipping only slightly below."
-  caption="Illustrative model, not data: inflation's path after a shock under the rule e(t+1) = e(t) − g·e(t−L). The same aggressive gain (g = 0.25) that works without a lag overshoots and oscillates with a four-quarter lag. A gentler gain (g = 0.1) is slower but settles."
+  caption="Illustrative model, not data: inflation's path after a shock under the rule e(t+1) = e(t) − g·e(t−L). The same aggressive response (g = 0.25) that works without a lag overshoots and oscillates with a four-quarter lag. A gentler response (g = 0.1) is slower but settles."
   x={{ label: "Quarters after the shock", fmt: "num", digits: 0 }}
   y={{ label: "Inflation", fmt: "pct", digits: 1 }}
   yLines={[{ at: 0.02, label: "Target" }]}
@@ -123,23 +121,23 @@ With no lag ($$L = 0$$), $$e_{t+1} = (1-g)\,e_t$$, which converges for any gain 
   ]}
 />
 
-The sensor makes it worse. Inflation and the output gap are measured with noise and revised for years, and the neutral rate and potential output can't be measured at all. <Verify note="Athanasios Orphanides (2001), 'Monetary Policy Rules Based on Real-Time Data', American Economic Review: real-time estimates of the output gap in the 1970s were far more negative than later estimates, so policy looked appropriate in real time but was too loose.">Research on the 1970s found that real-time estimates of the output gap were far too pessimistic, so policy that looked reasonable at the time was too loose in hindsight.</Verify> A high-gain controller amplifies such noise into rate swings. The usual fix is to smooth: move part of the way toward the rule each meeting, in steps of a quarter point. Smoothing is a low-pass filter, and like every filter it adds lag, which is the trade-off central banks live with.
+Measurement makes it worse. Inflation and the output gap are measured with noise and revised for years, and the neutral rate and potential output can't be measured at all. <Verify note="Athanasios Orphanides (2001), 'Monetary Policy Rules Based on Real-Time Data', American Economic Review: real-time estimates of the output gap in the 1970s were far more negative than later estimates, so policy looked appropriate in real time but was too loose.">Research on the 1970s found that real-time estimates of the output gap were far too pessimistic, so policy that looked reasonable at the time was too loose in hindsight.</Verify> A rule that responds strongly turns such errors into rate swings. The usual fix is to smooth: move part of the way toward the rule each meeting, in steps of a quarter point. Smoothing calms the swings but adds delay of its own, which is the trade-off central banks live with.
 
-<EngineersLens title="The central bank is a controller with dead time and a laggy sensor">
+<EngineersLens title="Monetary policy is an autoscaler with slow boots and late metrics">
 
-Map it directly: setpoint, the inflation target; measured variable, inflation as the statistics agencies report it; actuator, the policy rate; plant, the economy; disturbances, energy shocks, supply-chain shocks, fiscal policy. <Verify note="The phrase 'long and variable lags' for the effect of monetary policy is associated with Milton Friedman (1961).">The lags are long and variable, in Milton Friedman's phrase.</Verify> Everything a controls engineer knows about dead time applies: lower the gain, act on a forecast of the output rather than its current value (central banks target forecast inflation, a form of model-predictive control), and expect overshoot when the controller is late and then lunges.
+Picture an autoscaler whose new instances take twenty minutes to boot and whose load metrics arrive ten minutes late. Tell it to add capacity in proportion to the latest reading and it flaps: it keeps adding instances while the last batch is still booting, overshoots, then scales down too far. The Fed has the same problem, measured in quarters: a rate move reaches inflation a year or more later, and the inflation numbers it reacts to arrive late and get revised. The fixes are the ones you would reach for. Move in small steps (quarter-point changes, like a cap on how many instances one scaling event can add). Wait to see the effect before the next move (a cooldown). And scale on a forecast rather than the latest reading, which is why central banks steer by forecast inflation.
 
-The analogy breaks in one important place: this plant models the controller. Households, firms and bond traders forecast what the central bank will do and act on it today, so a credible promise to tighten later can slow the economy now. That is why forward guidance works at all, and why a controller that loses credibility finds its plant has changed under it.
+Where it breaks: traffic doesn't read your autoscaler's config, but the economy reads the Fed. Households, companies and bond traders forecast what the Fed will do and act on it today, so a credible promise to tighten later can slow the economy now. That is why forward guidance works at all, and why a central bank that loses credibility finds that the economy no longer responds the way it used to.
 
 </EngineersLens>
 
 <KeyTakeaways>
 
-- Central banks pursue legal mandates, typically price stability defined as an inflation target, sometimes alongside employment. Independence protects the controller from being overridden.
-- A central bank sets a short-term rate by bracketing it with its own lending and deposit rates. With abundant reserves, the market rate sits on the floor, and the rate paid on reserves is the policy lever.
+- The Fed has a dual mandate from Congress, maximum employment and stable prices, with stable prices defined as 2% PCE inflation. Independence keeps politicians from overriding rate decisions.
+- The Fed sets a short-term rate by bracketing it with its own lending and deposit rates. With abundant reserves, the market rate sits on the floor, and the rate paid on reserves is the policy lever.
 - QE buys long bonds with new reserves to lower long-term yields; QT reverses it. Forward guidance moves long rates through expectations.
-- A Taylor-type rule is a proportional controller on the real rate: $$i = r^* + \pi + a_\pi(\pi - \pi^*) + a_x x$$. The nominal rate must move more than one-for-one with inflation, or policy destabilizes.
-- Long lags and noisy, revised measurements limit how hard the controller can push before it overshoots, which is why central banks move gradually and steer by forecasts.
+- A Taylor-type rule sets the real rate in proportion to the inflation and output gaps: $$i = r^* + \pi + a_\pi(\pi - \pi^*) + a_x x$$. The nominal rate must move more than one-for-one with inflation, or policy destabilizes.
+- Long lags and noisy, revised measurements limit how hard policy can push before it overshoots, which is why central banks move gradually and steer by forecasts.
 
 </KeyTakeaways>
 
@@ -164,8 +162,8 @@ The analogy breaks in one important place: this plant models the controller. Hou
     {
       prompt: "Policy affects inflation with a lag of about a year. A central bank responds to each quarter's inflation reading aggressively. What is the most likely result after a shock?",
       options: [
-        { text: "Inflation overshoots the target in the other direction before settling, or oscillates", correct: true, why: "The controller keeps tightening on stale readings while earlier tightening is still working through. By the time inflation falls, too much tightening is in the pipeline, and it overshoots." },
-        { text: "Inflation returns to target faster than with a gentler response", why: "That is true without a lag. With dead time, high gain makes the loop overshoot and can make it unstable." },
+        { text: "Inflation overshoots the target in the other direction before settling, or oscillates", correct: true, why: "The central bank keeps tightening on stale readings while earlier tightening is still working through. By the time inflation falls, too much tightening is in the pipeline, and it overshoots." },
+        { text: "Inflation returns to target faster than with a gentler response", why: "That is true without a lag. With a lag, a strong response makes policy overshoot and can keep inflation swinging back and forth." },
         { text: "Nothing changes, because lags make policy ineffective", why: "Lags delay the effect; they don't remove it. The danger is that the delayed effect arrives on top of later moves." },
       ],
     },

@@ -21,7 +21,9 @@ content/course/
   data/macro.json              FRED series (values VERIFY until filled in)
   data/ai-landscape.json       Module 9's company landscape (all VERIFY)
   NN-<module>/
-    module.json                id, title, hours, core question, key idea, objectives, engineer's lens
+    module.json                id, title, hours, core question, key idea, objectives, engineer's lens,
+                               and "resources" (More resources)
+    sources.json               credits for each lesson, the quiz and the lab
     NN-<lesson>.mdx            one lesson
     quiz.json                  ten questions
     lab.json                   the lab: an interactive, a notebook, or both
@@ -59,9 +61,14 @@ Every lesson, in this order:
    what the lesson gives the reader to make it. No "In this lesson we will…".
 2. **The core explanation**, with `##` sections (sentence case) and `###` subsections. Math is part
    of the main text: derive what the syllabus asks for, in `<Derivation>` boxes.
-3. At least one **`<EngineersLens>`**: the idea in terms an engineer already owns (systems, queues,
-   invariants, gradients, distributions, type systems, version control). One sharp analogy beats three
-   loose ones; say where the analogy breaks.
+3. At least one **`<EngineersLens>`**: the idea in terms a software engineer already owns. Use
+   everyday software engineering only: APIs and contracts, caches, queues, retries, databases and
+   invariants, version control and diffs, tests and CI, code review, feature flags and A/B tests,
+   monitoring and p99 latency, incidents, dependencies and vendors, build versus buy. No other
+   engineering disciplines (amplifiers, filters, control loops, sensors, physics) and no math or ML
+   theory dressed up as engineering (ReLU, Taylor series, gradients, argmax, low-rank
+   approximations). One sharp analogy beats three loose ones, and an analogy that needs explaining
+   is a bad one. Say where the analogy breaks.
 4. At least one **`<WorkedExample>`**, using Apple wherever it fits.
 5. A **diagram or chart** wherever a picture explains better than text.
 6. **`<KeyTakeaways>`** (three to five bullets) and then a **`<ConceptCheck>`** (two or three
@@ -74,7 +81,18 @@ Aim for **1,500 to 2,500 words** and fit the module's time budget (below).
 - Smart engineers, new to finance. Direct, precise, plain; never condescending, never breathless.
 - American English. "You" for the reader. Short paragraphs. Active verbs.
 - **Define every term the first time it appears**, in the sentence, and wrap it in `<Term>` (below).
-  After the first use in a lesson, plain text is fine.
+  After the first use in a lesson, plain text is fine. Jargon in plain words counts too: "short-term
+  IOUs" needs explaining as much as "commercial paper" does. Quizzes, concept checks and labs may
+  use only terms the course has taught by that point.
+- **Make abstract ideas concrete.** An idea explained only in general terms gets a short example
+  with hypothetical numbers, said to be hypothetical and computed with `<Calc>`.
+- **US first.** Institutions, laws, markets and examples are American. Use another country only when
+  the topic is international by nature (exchange rates, a foreign crisis that moved US markets).
+- **Name real firms.** When a lesson introduces a kind of firm or player (an asset manager, a hedge
+  fund, an exchange, a rating agency), give two to four large, well-known US examples. Anything
+  beyond "X is an example of Y", such as a ranking or a size, goes in `<Verify>`.
+- **Write everything in your own words.** Never copy a sentence from a textbook, website or
+  regulator; a direct quote goes in quotation marks, attributed, and is credited in `sources.json`.
 - Name the mechanism, not the vibe: "bondholders are paid before shareholders" rather than "debt is
   safer".
 - Say "percentage points" for differences between rates. Write numbers as $1,000, 4%, 2.5x, 30 years.
@@ -143,7 +161,7 @@ year ends on the last Saturday of September). Keys are `<name>.<period>`:
 | Balance sheet (at year end) | `cash`, `securitiesCurrent`, `receivables`, `vendorReceivables`, `inventory`, `otherCurrentAssets`, `currentAssets`, `securitiesNoncurrent`, `ppe`, `otherNoncurrentAssets`, `totalAssets`, `payables`, `otherCurrentLiabilities`, `deferredRevenue`, `commercialPaper`, `termDebtCurrent`, `currentLiabilities`, `termDebtNoncurrent`, `otherNoncurrentLiabilities`, `totalLiabilities`, `commonStockApic`, `retainedEarnings`, `aoci`, `equity`, `liabilitiesAndEquity`, `sharesOutstanding`, `unrecognizedTaxBenefits` |
 | Cash flow | `cfo`, `cfi`, `cff` (signed: outflows negative), `da`, `sbc`, `capex`, `buybacks`, `dividendsPaid`, `debtRepaid`, `debtIssued`, `taxesPaid` (payments positive), `change.receivables`, `change.vendorReceivables`, `change.inventory`, `change.payables` (XBRL sign: positive means the balance rose) |
 | Undated | `sharesOutstanding.cover` (cover of the FY2026 10-K), `sharesOutstanding.q2Cover`, `publicFloat` |
-| Market (all VERIFY) | `market.sharePrice`, `market.beta`, `market.impliedVol`, `market.riskFreeRate`, `market.equityRiskPremium`, `market.creditRating` |
+| Market | `market.sharePrice`, `market.beta`, `market.impliedVol`, `market.riskFreeRate`, `market.equityRiskPremium` (all VERIFY); `market.creditRating` (text, from Apple's May 2025 bond term sheet) |
 
 Peers (`peers.json`, each company's latest fiscal year): `MSFT`, `GOOGL`, `AMZN`, `META`, `DELL`,
 `HPQ`, each with `revenue`, `operatingIncome`, `netIncome`, `da`, `cfo`, `capex`, `cash`,
@@ -156,6 +174,46 @@ Formats (`fmt`): `auto` (from the unit), `usd`, `usd-ps` (two decimals), `usd-m`
 years); `digits={n}` overrides
 decimals. Expressions: `+ - * / ^`, parentheses, `5%` literals, and `min max abs sqrt exp ln log10
 pow round floor ceil N phi` (N is the standard normal CDF), constants `pi` and `e`.
+
+## Credits and more resources
+
+Every lesson, lab and quiz page ends with **Sources and credits**, and every module ends with **More
+resources**. `course:check` fails a module that lacks either.
+
+**Credits** live in the module's `sources.json`: a key per lesson id, plus `"quiz"` and `"lab"`, each a
+list of the works whose ideas, rules or evidence the page relies on, in order of first use.
+
+```json
+{
+  "the-players": [
+    { "author": "Eugene F. Fama", "year": 1970, "title": "Efficient Capital Markets: A Review of Theory and Empirical Work",
+      "publisher": "Journal of Finance 25(2)", "url": "https://doi.org/10.2307/2325486", "for": "the efficient-market hypothesis" }
+  ]
+}
+```
+
+- Credit a model or formula with a named author, a study behind a claim, a law or rule, and the
+  official page behind a `<Verify>` note. Three to twelve per page.
+- `title` is required, and `url` or `publisher`. Prefer DOI links and official pages; if you aren't
+  sure of a URL, give the publisher and leave the URL out. Never guess one. URLs must be https.
+- `for` says in a few words what the page uses the work for; it renders as "Source for …".
+- Figures from `data/` (`<Apple>`, `<Calc>`, `<Macro>`, `<Peer>`) are credited automatically under
+  **Data**: don't list them.
+- Keys starting with `_` are comments.
+
+**More resources** live in `module.json` as `resources`: three to eight courses, books, papers or
+guides for readers who want to go deeper, shown on the module page and after its last lesson.
+
+```json
+{ "title": "Financial Markets (2011), ECON 252", "author": "Robert J. Shiller, Yale University (Open Yale Courses)",
+  "type": "course", "free": true, "url": "https://oyc.yale.edu/economics/econ-252", "note": "Why it's worth the reader's time, in a sentence or two." }
+```
+
+`type` is one of `course`, `book`, `article`, `paper`, `guide`, `data`, `video`; `free` is true or
+false. Prefer free resources, and say when one is paid.
+
+The site-wide [credits page](/learn/credits) (`src/app/learn/credits/page.tsx`) covers data sources,
+trademarks, software and fonts. Add to it when you add a data source, a font or a library.
 
 ## Components
 
@@ -205,7 +263,9 @@ use.
 ### Concept check
 
 Two or three questions, three options each, exactly one correct, and a `why` on **every** option
-explaining why it is right or wrong. Test the idea, not the vocabulary.
+explaining why it is right or wrong. Test the idea, not the vocabulary. Write the options in any
+order: the page places them in a fixed order per question, so the right answer isn't always first
+(module quizzes reshuffle on every attempt).
 
 ```mdx
 <ConceptCheck

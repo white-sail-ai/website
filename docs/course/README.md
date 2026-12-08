@@ -40,6 +40,7 @@ certificate. `npm run course:check` prints this table from the content, so it st
 | `/learn/<module>/lab` | The module's lab: an interactive tool, a notebook, or both |
 | `/learn/<module>/quiz` | Ten questions; pass at 70% |
 | `/learn/glossary` | Every term, A to Z |
+| `/learn/credits` | Data sources, trademarks, software and fonts; how the course credits its sources |
 | `/learn/certificate` | The certificate, once earned |
 
 Every page is generated at build time from `content/course/`. A URL comes from the ids in the content
@@ -80,6 +81,17 @@ Three rules cause most build errors:
   [VERIFY] in development.
 - **A `<Term>` must exist in the glossary**, under its id or one of its aliases.
 
+Every page credits its sources and every module ends with further reading:
+
+- **`sources.json`** in each module folder lists, per lesson and for the quiz and lab, the papers,
+  books, laws and official pages the page relies on. They render as "Sources and credits" at the
+  foot of the page, above the data sources, which are added automatically from the figures used.
+- **`resources`** in `module.json` is the module's "More resources" list (three to eight courses,
+  books, papers and guides, marked free or paid), shown on the module page and after its last lesson.
+- `course:check` fails a module that lacks either. [AUTHORING.md](AUTHORING.md#credits-and-more-resources)
+  has the format, and the rules on writing in your own words, US-first examples, real firm names
+  and software-only engineer's lenses.
+
 To add a lesson, copy a neighbor in the module's folder and give it a new `id` and `order`: the
 module picks up every lesson file in its folder and sorts them by `order`. Keep `estimatedMinutes`
 honest: about 200 words a minute, plus time for each derivation and concept check.
@@ -90,7 +102,8 @@ over or under the `hours` budget in its `module.json` is a warning.
 
 `quiz.json` in each module folder has ten questions. Each has four options, the index of the right one,
 and an explanation shown after the attempt. Options are shuffled on every attempt, so never write "all
-of the above". At least three questions per quiz must be numeric or what-if (`"kind": "numeric"` or
+of the above". Lesson concept checks are reordered too, in a fixed order per question, so the right
+answer can be written first without always showing first. At least three questions per quiz must be numeric or what-if (`"kind": "numeric"` or
 `"kind": "what-if"`); the check counts them. The pass mark is `passMark` (0.7). Module 10's review quiz
 has `countsTowardCertificate: false`.
 

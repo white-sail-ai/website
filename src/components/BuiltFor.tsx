@@ -58,7 +58,7 @@ export function BuiltFor() {
     <section id="built-for" aria-labelledby="built-for-title" className={styles.section} data-band="navy">
       <ChartPaper ink="252 247 243" paper="26 50 99" moment={260} className={styles.paper} />
       <SectionHead step="3" tag="Built for" id="built-for-title" tone="navy">
-        For decision-makers who act on research.
+        For data-driven capital decision-makers
       </SectionHead>
       <ul className={styles.audience}>
         {audience.map(({ label, Glyph }, index) => (

@@ -6,13 +6,13 @@ estimatedMinutes: 13
 order: 3
 ---
 
-A pension fund's investment committee is deciding where to put the next slice of its money. One option is an index fund that charges a small fraction of a percent a year. The other is a venture capital fund that charges 2% of the commitment every year and keeps 20% of the profits. The venture fund is worth it only if its returns, after those fees, beat the index fund by enough to pay for ten years without access to the money.
+A pension fund's investment committee is deciding where to put the next slice of its money. One option is an <Term>index fund</Term>, which buys every stock in an index such as the S&P 500 ([the last lesson](/learn/financial-system/the-players) explains both) and charges a small fraction of a percent a year. The other is a venture capital fund that charges 2% of the commitment every year and keeps 20% of the profits. The venture fund is worth it only if its returns, after those fees, beat the index fund by enough to pay for ten years without access to the money.
 
 To decide, the committee needs to know how the chain from owner to manager is built, what each link charges, and what those charges cost in dollars. This lesson gives you all three, including a full calculation of what "2 and 20" takes out of a fund.
 
 ## Owners and managers
 
-The long-horizon players from [the last lesson](/learn/financial-system/the-players), such as pension funds, endowments and sovereign wealth funds, are **asset owners**. Most hire an <Term>asset manager</Term>, a firm paid to invest other people's money under an agreed mandate. A manager's revenue is fees, and its size is measured in <Term>assets under management</Term> (AUM).
+The long-horizon players from [the last lesson](/learn/financial-system/the-players), such as pension funds, endowments and sovereign wealth funds, are **asset owners**. Most hire an <Term>asset manager</Term>, a firm paid to invest other people's money under an agreed mandate; BlackRock, Vanguard, Fidelity and State Street are among the largest. A manager's revenue is fees, and its size is measured in <Term>assets under management</Term> (AUM): the total market value of the money it invests for clients.
 
 That split creates the central tension of the chain, the <Term>principal-agent problem</Term>. The owner (the principal) wants the best return for the risk taken. The manager (the agent) wants high fees and a safe career, and knows more about what it's doing than the owner can see. Fee structures are the owner's main tool for aligning the two, and each aligns them imperfectly in its own way.
 
@@ -20,14 +20,14 @@ That split creates the central tension of the chain, the <Term>principal-agent p
 
 Private funds are usually organized as limited partnerships with two kinds of partner:
 
-- The <Term>limited partners</Term> (LPs) are the investors: pension funds, endowments, family offices. They commit capital, have no say in individual investments, and can lose no more than they put in.
+- The <Term>limited partners</Term> (LPs) are the investors: pension funds such as CalPERS, university endowments such as Yale's, and family offices. They commit capital, have no say in individual investments, and can lose no more than they put in.
 - The <Term>general partner</Term> (GP) is the manager. It raises the fund, picks and runs the investments, and is paid fees and a share of the profits.
 
 In private equity and venture capital, LPs don't hand over their money on day one. They commit an amount, and the GP sends <Term>capital calls</Term> for parts of it as it finds investments. <Verify note="Typical private equity and venture fund terms: a life of about ten years, often with extensions, and an investment period of about five years; check ILPA guidance or a fund-terms survey">A fund typically lives about ten years: an investment period of around five, then several years of growing and selling the companies.</Verify> When the fund sells a company, it pays out the cash in an agreed order, the <Term>distribution waterfall</Term>.
 
 ## Four kinds of fund
 
-A <Term>mutual fund</Term> pools money from the public and lets investors buy or redeem shares every day at the value of the portfolio. An <Term>index fund</Term> is a mutual fund (or an <Term>exchange-traded fund</Term>, or ETF, whose shares trade on an exchange during the day) that holds the securities in a market index so as to match its return cheaply. A <Term>hedge fund</Term> is a private fund that can bet on prices falling as well as rising, borrow to magnify its bets and trade derivatives. <Term>Private equity</Term> (PE) funds buy controlling stakes in mature companies, often with borrowed money. <Term>Venture capital</Term> (VC) funds buy minority stakes in young companies.
+A <Term>mutual fund</Term> pools money from the public and lets investors buy or redeem shares every day at the value of the portfolio. An <Term>index fund</Term> is a mutual fund (or an <Term>exchange-traded fund</Term>, or ETF, whose shares trade on an exchange during the day) that holds the securities in a market index so as to match its return cheaply. A <Term>hedge fund</Term> is a private fund that can bet on prices falling as well as rising, borrow to magnify its bets and trade derivatives. <Term>Private equity</Term> (PE) funds buy controlling stakes in mature companies, often with borrowed money. <Term>Venture capital</Term> (VC) funds buy minority stakes in young companies. The last row of the table names some of the best-known US firms of each kind.
 
 | | Mutual and index funds | Hedge fund | Private equity | Venture capital |
 | --- | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ A <Term>mutual fund</Term> pools money from the public and lets investors buy or
 | Fees | a percentage of assets | management fee plus a share of profits | management fee plus carry | management fee plus carry |
 | Strategy | mostly buys and holds stocks and bonds | long and short, leverage, derivatives | control of mature companies, with debt | minority stakes in startups |
 | Regulation | heavy: registration, disclosure, leverage limits | light | light | light |
+| Well-known US firms | Vanguard, Fidelity, BlackRock (iShares) | Bridgewater Associates, Citadel, Millennium Management, Renaissance Technologies | Blackstone, KKR, Apollo Global Management, Carlyle | Sequoia Capital, Andreessen Horowitz, Accel, Benchmark |
 
 The regulation row follows from the first. <Verify note="US: mutual funds register under the Investment Company Act of 1940; private funds rely on exemptions (sections 3(c)(1) and 3(c)(7)) that limit them to accredited investors or qualified purchasers, while their managers usually register as investment advisers">In the US, funds sold to the public must register with the SEC and follow detailed rules on disclosure, pricing and leverage; private funds avoid most of those rules by selling only to institutions and wealthy individuals, though their managers usually register.</Verify> They trade a wide market for freedom of strategy.
 
@@ -49,7 +50,9 @@ A <Term>management fee</Term> is a yearly percentage of the money managed: of as
 
 <Term>Carried interest</Term>, or carry, is the GP's share of the fund's profit, where profit means what the fund pays out above the capital LPs paid in, fees included. <Verify note="'2 and 20' (a 2% management fee and 20% carried interest or performance fee) as the traditional headline terms; average fees today are often lower, especially for hedge funds">The traditional headline terms are "2 and 20": a 2% management fee and 20% carry.</Verify>
 
-Most private equity funds add a <Term>hurdle rate</Term>, or preferred return: LPs must first get their capital back plus a minimum annual return, compounded, before the GP earns any carry. <Verify note="A hurdle of 8% a year, compounded, is the common convention in private equity; many venture funds have no hurdle">An 8% hurdle is the common convention in private equity; many venture funds have none.</Verify> Hedge funds use a <Term>high-water mark</Term> instead: no performance fee until earlier losses have been made back.
+Most private equity funds add a <Term>preferred return</Term>, also called the <Term>hurdle rate</Term>: a minimum return the LPs must receive before the GP earns any carry. It works like interest on a loan from the LPs. It is charged on all the capital they have paid in and not yet received back, and it compounds every year until they are paid. With an 8% preferred return, LPs who paid in $100 three years ago must receive <Calc expr="100 * 1.08^3" fmt="usd" digits={2} /> before the GP is owed any carry, their $100 back plus <Calc expr="100 * (1.08^3 - 1)" fmt="usd" digits={2} /> of preferred return; after ten years the bar is <Calc expr="100 * 1.08^10" fmt="usd" digits={2} />. <Verify note="A preferred return of 8% a year, compounded, is the common convention in private equity; many venture funds have none">An 8% preferred return is the common convention in private equity; many venture funds have none.</Verify>
+
+Hedge funds use a <Term>high-water mark</Term> instead: the highest value an investor's stake has reached, after fees. The manager earns a performance fee only on gains above it. Suppose the fee is 20% and your $100 stake grows to $120. The manager takes 20% of the $20 gain, <Calc expr="20% * 20" fmt="usd" />, leaving you <Calc expr="120 - 20% * 20" fmt="usd" />: that is the new high-water mark. Next year the stake falls to $90, and the year after it climbs back to $125. The fee that year is charged only on the <Calc expr="125 - (120 - 20% * 20)" fmt="usd" /> above the $116 mark, not on the $35 rise from $90, so the manager is never paid twice for the same gains.
 
 ### The catch-up
 
@@ -134,11 +137,11 @@ Every fee structure rewards some behavior, and knowing which is most of what an 
 
 The return trip takes years. If the startup is sold or goes public, the venture fund receives cash, pays carry to the GP out of the profit, and passes the rest to the pension fund. If it fails, the dollar is gone. Most startups fail, so the fund depends on a few large winners, a <Term>power law</Term> that [Module 8](/learn/strategies) examines.
 
-<EngineersLens title="A request through a chain of proxies">
+<EngineersLens title="Every hop is a vendor: build or buy?">
 
-Think of the dollar as a request passing through a stack of proxies. Each hop adds a toll (a fee), latency (the money can't come back for a decade) and a transformation: a pension promise becomes an LP stake, then preferred shares, then salaries. As with network hops, each adds cost and a point of failure, so ask what each is for.
+Think of the chain as your company's vendor stack. You pay a SaaS vendor, which pays a cloud provider, which pays for data centers. Each layer marks up the one below it, and you accept that because building the layer yourself would cost more or work worse. A pension fund makes the same build-or-buy decision when it pays a venture fund rather than picking startups itself, and the venture fund makes it again when it backs founders rather than building products.
 
-The analogy breaks because a proxy forwards the same bytes, while each financial hop changes the claim and can add real value. The pension fund diversifies across hundreds of managers; the venture fund finds and supervises startups no pension committee could evaluate. The question isn't how many hops there are, but whether each earns its toll.
+So judge each hop the way you would judge a vendor: what does it do that you couldn't do as well yourself, and what does it charge for that? The analogy breaks on how quickly you find out. A slow or flaky vendor shows up in your dashboards within days. A mediocre fund manager can look fine for years, because investment results are noisy and the money is locked up for a decade. That is why owners lean so hard on fee structures: they can't measure a manager's skill quickly, so they try to pay mostly for results.
 
 </EngineersLens>
 
@@ -147,7 +150,7 @@ The analogy breaks because a proxy forwards the same bytes, while each financial
 - Asset owners hire asset managers, and the fee structure is the owner's main tool against the principal-agent problem.
 - In a private fund, LPs commit capital and stay passive; the GP calls it, invests it and is paid a management fee plus carried interest.
 - Mutual and index funds offer daily liquidity under heavy regulation; hedge funds, private equity and venture capital trade liquidity and oversight for freedom of strategy.
-- The waterfall pays LPs their capital, then a compounded hurdle, then the GP's catch-up, then splits the rest 80/20. Once the fund is clearly ahead, a full catch-up leaves the GP with 20% of all profit.
+- The waterfall pays LPs their capital, then a compounded preferred return, then the GP's catch-up, then splits the rest 80/20. Once the fund is clearly ahead, a full catch-up leaves the GP with 20% of all profit.
 - Fees on assets reward gathering assets; carry is a call option that rewards risk; hurdles and high-water marks pay only for beating the alternative.
 
 </KeyTakeaways>

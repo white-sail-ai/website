@@ -47,6 +47,11 @@
       "filed": "2026-05-01",
       "accession": "0000320193-26-000013",
       "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm"
+    },
+    "FWP-2025-05-05": {
+      "title": "Apple Inc. final pricing term sheet (free writing prospectus) for its May 2025 notes",
+      "filed": "2025-05-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036125017410/ny20048442x2_fwp.htm"
     }
   },
   "figures": {
@@ -953,12 +958,14 @@
       "howToSource": "Estimate from monthly returns, or a vendor such as Bloomberg/FactSet; state window and index"
     },
     "market.creditRating": {
-      "label": "Apple senior unsecured credit rating",
-      "value": null,
+      "label": "Apple senior unsecured credit rating (Moody's / S&P)",
+      "value": "Aaa (Moody's) and AA+ (S&P)",
       "unit": "text",
-      "period": "as-of date to be chosen",
-      "status": "VERIFY",
-      "howToSource": "Moody's / S&P rating pages"
+      "period": "as of Apple's May 2025 bond sale",
+      "status": "SEC",
+      "asOf": "2025-05-05",
+      "source": "FWP-2025-05-05",
+      "note": "The term sheet lists 'Aaa (stable) by Moody's' and 'AA+ (stable) by Standard & Poor's'. Press reports say S&P rated Apple's November 2026 notes AA+; confirm Moody's current rating before launch."
     },
     "market.equityRiskPremium": {
       "label": "U.S. equity risk premium assumption",

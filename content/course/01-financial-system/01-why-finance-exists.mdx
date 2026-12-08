@@ -26,14 +26,36 @@ Every promise of future money might not be kept, and every investment might not 
 
 Finance handles risk in three ways. It **pools** it: an insurer collects small premiums from many people so it can pay the few who suffer a loss. It **shares** it: a company sells shares so that many owners split its ups and downs. And it **transfers** it, through contracts that move a specific risk to whoever is most willing to bear it (Module 7 covers these). Underneath all three sits <Term>diversification</Term>: holding many risks that don't all go wrong together.
 
+<Callout type="note" title="What a share is">
+
+A <Term id="share">share</Term>, also called a stock, is a slice of ownership in a company. If a company is divided into a million shares and you own one, you own a millionth of it: a millionth of the profits it pays out as <Term id="dividend">dividends</Term>, a millionth of what is left if it is sold or wound up after every lender has been paid, and usually one vote at shareholder meetings. A share has no promised payment and no end date, which is what makes it riskier than a loan to the same company.
+
+Shares of public companies such as Apple trade on stock exchanges. The <Term id="share-price">share price</Term> you see quoted is the price of the most recent trade between a buyer and a seller; the company receives nothing from that trade. Multiply the price by the number of shares and you get the company's <Term>market capitalization</Term>, what the stock market says the whole company is worth to its owners. [Module 2](/learn/markets/equity) covers shares in depth.
+
+</Callout>
+
 Bearing risk is a service, and it is paid. The extra return investors demand for taking risk is the <Term>risk premium</Term>, and most of this course is about how to measure it.
 
 ### Information
 
 The borrower always knows more than the lender about whether the money will come back. That gap, <Term>asymmetric information</Term>, breaks markets in two predictable ways:
 
-- **Before the deal**, the borrowers most eager to accept a high rate are often the riskiest ones. A lender that raises its rate to cover losses drives away its safest borrowers and is left with worse ones. This is <Term>adverse selection</Term>.
+- **Before the deal**, the people most eager to sign are often the ones the deal is worst for the other side. This is <Term>adverse selection</Term>, and it is easiest to see in insurance.
 - **After the deal**, a borrower who has the money and carries little of the downside may take risks the lender would never approve. This is <Term>moral hazard</Term>.
+
+<WorkedExample title="Adverse selection in health insurance (hypothetical numbers)">
+
+An insurer sells one-year health policies to a town of 100 people. Half are healthy and expect $2,000 of medical bills a year; half have a chronic condition and expect $8,000. Each person knows which group they are in; the insurer can't tell.
+
+**Round 1.** The insurer prices for the average person: <Calc expr="(50 * 2000 + 50 * 8000) / 100" fmt="usd" /> a year. To a healthy person that is $3,000 more than their expected bills, and many decide to go without. Suppose 40 of the 50 healthy people drop out.
+
+**Round 2.** The insurer is left with 10 healthy and 50 sick customers, whose expected claims average <Calc expr="(10 * 2000 + 50 * 8000) / 60" fmt="usd" />. At a price of $5,000 it loses money on every policy, so it raises the price to about $7,000. That drives out most of the remaining healthy customers, and the price heads to $8,000: in the end only the sick are buying.
+
+**What went wrong.** Nothing about anyone's health changed. The *price* changed *who signed up*. The same thing happens to a lender: raise the interest rate to cover defaults and the safest borrowers, who have cheaper options, leave first, so the borrowers who stay are riskier and defaults rise again.
+
+</WorkedExample>
+
+The economist George Akerlof first described this problem in 1970 with used cars: buyers can't tell good cars from bad ones ("lemons"), so they offer an average price, owners of good cars refuse to sell at it, and the market fills up with lemons.
 
 Much of the system's machinery exists to shrink this gap. Banks screen borrowers and monitor loans. Securities law forces public companies to disclose audited accounts. Rating agencies grade debt. And markets turn many people's information into one public number, a price.
 
@@ -183,7 +205,7 @@ $$
 
 or <Calc expr="1100 / (1 + 4%)^2" fmt="usd" digits={2} /> today. So the NPV is <Calc expr="1100 / (1 + 4%)^2 - 1000" fmt="usd" digits={2} />: slightly positive.
 
-**Step 3: price the risk.** The comparison in Step 2 is unfair. A mid-sized manufacturer is far likelier to miss a payment than the US government, so the right discount rate is the Treasury rate *plus* a risk premium. If the family office decides that this borrower's credit risk deserves 2 percentage points more, it should discount at 6%, and the NPV becomes <Calc expr="1100 / (1 + 6%)^2 - 1000" fmt="usd" digits={2} />.
+**Step 3: price the risk.** The comparison in Step 2 is unfair. A mid-sized manufacturer is far likelier to miss a payment than the US government, so the right discount rate is the Treasury rate *plus* a risk premium. If the family office decides that this borrower's <Term>credit risk</Term>, the chance it doesn't repay in full, deserves 2 percentage points more, it should discount at 6%, and the NPV becomes <Calc expr="1100 / (1 + 6%)^2 - 1000" fmt="usd" digits={2} />.
 
 **The answer.** At a 6% hurdle, the family office should say no, or ask for more. The note is worth buying only if the family office believes the manufacturer is nearly as safe as the government. "Ten percent" was never the question. The question was: compared with what, and how risky?
 
@@ -205,14 +227,21 @@ The flows in the diagram don't only run one way. Mature, profitable companies ar
 
 <WorkedExample title="Where Apple's cash went in fiscal 2026">
 
-Apple's fiscal year ends in late September; fiscal 2026 ran from <ApplePeriod p="FY2026" />. Its 10-K reports:
+A company's <Term>fiscal year</Term> is the twelve-month period it uses for its annual accounts, and it doesn't have to match the calendar year. Apple's ends on the last Saturday of September, so fiscal 2026 ran from <ApplePeriod p="FY2026" />. Its annual report to the SEC, the <Term id="form-10-k">10-K</Term>, shows:
 
 - Cash generated by operating activities: <Apple k="cfo.FY2026" />
 - Payments for property, plant and equipment: <Apple k="capex.FY2026" />
 
 So operations produced <Calc expr="cfo.FY2026 - capex.FY2026" fmt="usd-b" /> more cash than Apple spent on physical investment. In the same year it paid <Apple k="dividendsPaid.FY2026" /> in dividends and spent <Apple k="buybacks.FY2026" /> buying back its own shares: <Calc expr="dividendsPaid.FY2026 + buybacks.FY2026" fmt="usd-b" /> in all, or <Calc expr="(dividendsPaid.FY2026 + buybacks.FY2026) / (cfo.FY2026 - capex.FY2026)" fmt="pct" digits={0} /> of the cash left after capital spending.
 
-**What it means.** By the reasoning of this lesson, Apple judged that its shareholders could earn more with that cash than Apple could earn by reinvesting it. The money went to the shareholders who sold their shares and to dividend recipients, who could put it to work elsewhere: in a startup, a bond fund or a mortgage. Module 3 shows where these lines sit in the cash flow statement, and Module 4 asks what the stream of future cash is worth.
+**What it means.** A <Term>share buyback</Term> is a company buying its own shares from investors, usually on the stock market. Companies do it for several reasons, often at once:
+
+- **To return cash they can't reinvest well.** By the reasoning of this lesson, a company that can't earn its investors' opportunity cost on spare cash should hand it back, so they can put it to work elsewhere: in a startup, a bond fund or a mortgage.
+- **To signal that the stock is cheap.** Managers know more about the business than outside investors do: the information gap from earlier in this lesson. Buying shares at today's price helps the shareholders who stay only if the shares are worth more than that price, so a large buyback tells the market that management thinks they are. Investors weigh that signal against the chance that management is wrong, or is buying to prop up the price.
+- **To offset shares issued to employees.** Companies that pay staff partly in stock create new shares every year; buying some back keeps each owner's slice from shrinking.
+- **To raise earnings per share.** The same profit divided among fewer shares is more profit per share. That changes nothing about the company's value on its own, which is why investors look past it.
+
+<Verify note="Apple's stated reasons for its capital return program have changed over time (for years it described a goal of becoming 'net cash neutral'; press reports say it dropped that target on its November 2026 earnings call). Check Apple's latest 10-K and earnings call transcript before stating its reasons.">Which of these reasons drive Apple's buybacks is for Apple to say, and its explanation has changed over the years; its 10-K and its quarterly earnings calls give its current view.</Verify> Whatever the motive, the cash went to the shareholders who sold their shares and to those who received dividends, and they could invest it elsewhere. Module 3 shows where these lines sit in the cash flow statement, and Module 4 asks what the stream of future cash is worth.
 
 </WorkedExample>
 

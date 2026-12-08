@@ -1,0 +1,62 @@
+{
+  "_comment": "Credits shown at the foot of each page. Keys are lesson ids, \"quiz\" or \"lab\". Apple figures are credited automatically from data/apple.json.",
+  "why-finance-exists": [
+    {"author": "Robert C. Merton and Zvi Bodie", "year": 1995, "title": "A Conceptual Framework for Analyzing the Financial Environment, in The Global Financial System: A Functional Perspective", "publisher": "Harvard Business School Press", "for": "the idea of describing finance by the problems it solves rather than by its institutions"},
+    {"author": "George A. Akerlof", "year": 1970, "title": "The Market for \"Lemons\": Quality Uncertainty and the Market Mechanism", "publisher": "Quarterly Journal of Economics 84(3)", "url": "https://doi.org/10.2307/1879431", "for": "adverse selection and the used-car example"},
+    {"author": "Michael Rothschild and Joseph Stiglitz", "year": 1976, "title": "Equilibrium in Competitive Insurance Markets: An Essay on the Economics of Imperfect Information", "publisher": "Quarterly Journal of Economics 90(4)", "url": "https://doi.org/10.2307/1885326", "for": "adverse selection in insurance"},
+    {"author": "Irving Fisher", "year": 1930, "title": "The Theory of Interest", "publisher": "Macmillan", "for": "the link between nominal rates, real rates and inflation"},
+    {"author": "Theo Vermaelen", "year": 1981, "title": "Common Stock Repurchases and Market Signalling: An Empirical Study", "publisher": "Journal of Financial Economics 9(2)", "url": "https://doi.org/10.1016/0304-405X(81)90011-8", "for": "buybacks as a signal that management thinks the stock is cheap"}
+  ],
+  "the-players": [
+    {"author": "Douglas W. Diamond and Philip H. Dybvig", "year": 1983, "title": "Bank Runs, Deposit Insurance, and Liquidity", "publisher": "Journal of Political Economy 91(3)", "url": "https://doi.org/10.1086/261155", "for": "maturity transformation, bank runs and why deposit insurance stops them"},
+    {"author": "Federal Deposit Insurance Corporation", "title": "Understanding Deposit Insurance", "publisher": "FDIC", "url": "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance", "for": "the $250,000 insurance limit"},
+    {"author": "Board of Governors of the Federal Reserve System", "title": "Federal Reserve Act, Section 2A: Monetary Policy Objectives", "publisher": "Federal Reserve", "url": "https://www.federalreserve.gov/aboutthefed/section2a.htm", "for": "the Fed's mandate"},
+    {"author": "US Code", "title": "12 U.S.C. 1821: Insurance funds (depositor preference)", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/12/1821", "for": "the order in which a failed bank's creditors are paid"},
+    {"author": "Code of Federal Regulations", "title": "12 CFR Part 217: Capital Adequacy of Bank Holding Companies, Savings and Loan Holding Companies, and State Member Banks", "publisher": "eCFR", "url": "https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-217", "for": "bank capital and where preferred stock ranks"},
+    {"author": "David F. Swensen", "year": 2009, "title": "Pioneering Portfolio Management (revised edition)", "publisher": "Free Press", "for": "the endowment model"},
+    {"author": "Alaska Permanent Fund Corporation", "title": "Alaska Permanent Fund", "publisher": "APFC", "url": "https://apfc.org", "for": "the sovereign wealth fund example"},
+    {"author": "Eugene F. Fama", "year": 1970, "title": "Efficient Capital Markets: A Review of Theory and Empirical Work", "publisher": "Journal of Finance 25(2)", "url": "https://doi.org/10.2307/2325486", "for": "the efficient-market hypothesis"},
+    {"author": "Sanford J. Grossman and Joseph E. Stiglitz", "year": 1980, "title": "On the Impossibility of Informationally Efficient Markets", "publisher": "American Economic Review 70(3)", "url": "https://www.jstor.org/stable/1805228", "for": "why prices can't be perfectly efficient if information is costly"},
+    {"author": "Andrei Shleifer and Robert W. Vishny", "year": 1997, "title": "The Limits of Arbitrage", "publisher": "Journal of Finance 52(1)", "url": "https://doi.org/10.1111/j.1540-6261.1997.tb03807.x", "for": "limits to arbitrage"},
+    {"author": "S&P Dow Jones Indices", "title": "SPIVA (S&P Indices Versus Active) scorecards", "publisher": "S&P Global", "url": "https://www.spglobal.com/spdji/en/research-insights/spiva/", "for": "how often active funds trail their index"},
+    {"author": "S&P Dow Jones Indices", "title": "S&P 500", "publisher": "S&P Global", "url": "https://www.spglobal.com/spdji/en/indices/equity/sp-500/", "for": "how the S&P 500 is built"},
+    {"author": "Nasdaq, Inc.", "title": "Nasdaq-100 Index", "publisher": "Nasdaq", "url": "https://www.nasdaq.com/nasdaq-100", "for": "how the Nasdaq-100 is built"}
+  ],
+  "asset-management-chain": [
+    {"author": "Michael C. Jensen and William H. Meckling", "year": 1976, "title": "Theory of the Firm: Managerial Behavior, Agency Costs and Ownership Structure", "publisher": "Journal of Financial Economics 3(4)", "url": "https://doi.org/10.1016/0304-405X(76)90026-X", "for": "the principal-agent problem"},
+    {"author": "Andrew Metrick and Ayako Yasuda", "year": 2010, "title": "The Economics of Private Equity Funds", "publisher": "Review of Financial Studies 23(6)", "url": "https://doi.org/10.1093/rfs/hhp105", "for": "management fees, carried interest, hurdles and carry as an option"},
+    {"author": "William N. Goetzmann, Jonathan E. Ingersoll Jr. and Stephen A. Ross", "year": 2003, "title": "High-Water Marks and Hedge Fund Management Contracts", "publisher": "Journal of Finance 58(4)", "url": "https://doi.org/10.1111/1540-6261.00576", "for": "high-water marks"},
+    {"author": "Institutional Limited Partners Association", "title": "ILPA Principles", "publisher": "ILPA", "url": "https://ilpa.org/ilpa-principles/", "for": "typical private fund terms, the preferred return and the catch-up"},
+    {"author": "US Securities and Exchange Commission", "title": "Investment Company Act of 1940 and private fund exemptions", "publisher": "SEC", "url": "https://www.sec.gov/investment/fast-answers/divisionsinvestmentinvcoreg121504htm.html", "for": "how mutual funds and private funds are regulated"}
+  ],
+  "sell-side-buy-side": [
+    {"author": "Lawrence R. Glosten and Paul R. Milgrom", "year": 1985, "title": "Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders", "publisher": "Journal of Financial Economics 14(1)", "url": "https://doi.org/10.1016/0304-405X(85)90044-3", "for": "why a market maker's spread covers adverse selection"},
+    {"author": "Hsuan-Chi Chen and Jay R. Ritter", "year": 2000, "title": "The Seven Percent Solution", "publisher": "Journal of Finance 55(3)", "url": "https://doi.org/10.1111/0022-1082.00236", "for": "IPO underwriting fees"},
+    {"author": "US Securities and Exchange Commission", "year": 2003, "title": "Ten of Nation's Top Investment Firms Settle Enforcement Actions Involving Conflicts of Interest Between Research and Investment Banking (press release 2003-54)", "publisher": "SEC", "url": "https://www.sec.gov/news/press/2003-54.htm", "for": "the research analyst settlement"},
+    {"author": "US Securities and Exchange Commission", "year": 2006, "title": "Commission Guidance Regarding Client Commission Practices Under Section 28(e) of the Securities Exchange Act of 1934", "publisher": "SEC", "url": "https://www.sec.gov/rules/interp/2006/34-54165.pdf", "for": "paying for research with trading commissions"},
+    {"author": "Code of Federal Regulations", "title": "17 CFR 242.606: Disclosure of order routing information", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/17/242.606", "for": "payment for order flow disclosure"},
+    {"author": "Financial Crisis Inquiry Commission", "year": 2011, "title": "The Financial Crisis Inquiry Report", "publisher": "US Government Publishing Office", "url": "https://www.govinfo.gov/app/details/GPO-FCIC", "for": "the rating agencies' role in 2008"}
+  ],
+  "plumbing-and-rules": [
+    {"author": "CPMI and IOSCO", "year": 2012, "title": "Principles for Financial Market Infrastructures", "publisher": "Bank for International Settlements", "url": "https://www.bis.org/cpmi/publ/d101a.pdf", "for": "how central counterparties manage risk and the default waterfall"},
+    {"author": "US Securities and Exchange Commission", "year": 2023, "title": "SEC Finalizes Rules to Reduce Risks in Clearance and Settlement (press release 2023-29)", "publisher": "SEC", "url": "https://www.sec.gov/news/press-release/2023-29", "for": "the move to T+1 settlement"},
+    {"author": "Code of Federal Regulations", "title": "17 CFR 240.15c3-3: Customer protection, reserves and custody of securities", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/17/240.15c3-3", "for": "segregation of customer securities"},
+    {"author": "Securities Investor Protection Corporation", "title": "What SIPC Protects", "publisher": "SIPC", "url": "https://www.sipc.org/for-investors/what-sipc-protects", "for": "protection when a broker fails"},
+    {"author": "DTCC", "title": "About DTCC: clearing and settlement through NSCC and DTC", "publisher": "DTCC", "url": "https://www.dtcc.com", "for": "US clearing and the central securities depository"},
+    {"author": "US Congress", "year": 2010, "title": "Dodd-Frank Wall Street Reform and Consumer Protection Act (H.R. 4173)", "publisher": "congress.gov", "url": "https://www.congress.gov/bill/111th-congress/house-bill/4173", "for": "swap clearing, the FSOC and the Volcker rule"},
+    {"author": "Board of Governors of the Federal Reserve System", "title": "Volcker Rule", "publisher": "Federal Reserve", "url": "https://www.federalreserve.gov/supervisionreg/volcker-rule.htm", "for": "the Volcker rule"},
+    {"author": "Basel Committee on Banking Supervision", "title": "Basel III: international regulatory framework for banks", "publisher": "Bank for International Settlements", "url": "https://www.bis.org/bcbs/basel3.htm", "for": "bank capital and liquidity rules"},
+    {"author": "Financial Industry Regulatory Authority", "title": "About FINRA", "publisher": "FINRA", "url": "https://www.finra.org", "for": "FINRA's role"},
+    {"author": "National Association of Insurance Commissioners", "title": "About the NAIC", "publisher": "NAIC", "url": "https://content.naic.org", "for": "state insurance regulation"},
+    {"author": "Financial Crisis Inquiry Commission", "year": 2011, "title": "The Financial Crisis Inquiry Report", "publisher": "US Government Publishing Office", "url": "https://www.govinfo.gov/app/details/GPO-FCIC", "for": "AIG and the 2008 crisis"},
+    {"author": "Michael J. Fleming and Asani Sarkar", "year": 2014, "title": "The Failure Resolution of Lehman Brothers", "publisher": "Federal Reserve Bank of New York Economic Policy Review 20(2)", "url": "https://www.newyorkfed.org/research/epr/2014/1403flem.html", "for": "how Lehman's cleared and bilateral trades were resolved"}
+  ],
+  "quiz": [
+    {"author": "Douglas W. Diamond and Philip H. Dybvig", "year": 1983, "title": "Bank Runs, Deposit Insurance, and Liquidity", "publisher": "Journal of Political Economy 91(3)", "url": "https://doi.org/10.1086/261155", "for": "the bank-run question"},
+    {"author": "Andrew Metrick and Ayako Yasuda", "year": 2010, "title": "The Economics of Private Equity Funds", "publisher": "Review of Financial Studies 23(6)", "url": "https://doi.org/10.1093/rfs/hhp105", "for": "the carried-interest question"},
+    {"author": "CPMI and IOSCO", "year": 2012, "title": "Principles for Financial Market Infrastructures", "publisher": "Bank for International Settlements", "url": "https://www.bis.org/cpmi/publ/d101a.pdf", "for": "the clearing and netting questions"}
+  ],
+  "lab": [
+    {"author": "Robert C. Merton and Zvi Bodie", "year": 1995, "title": "A Conceptual Framework for Analyzing the Financial Environment, in The Global Financial System: A Functional Perspective", "publisher": "Harvard Business School Press", "for": "mapping each player to the problem it solves"}
+  ]
+}

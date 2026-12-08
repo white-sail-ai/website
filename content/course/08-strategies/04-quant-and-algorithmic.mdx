@@ -2,44 +2,44 @@
 id: quant-and-algorithmic
 title: Quantitative and algorithmic investing
 description: Factor investing, statistical arbitrage, high-frequency trading and execution algorithms; the research loop from hypothesis to live trading and the ways it fails; implementation shortfall; why every strategy has a capacity and every signal decays; and Apple as one row in a factor model.
-estimatedMinutes: 12
+estimatedMinutes: 13
 order: 4
 ---
 
-A researcher shows her fund a backtest of a stock-selection signal: over fifteen years, after estimated costs, it would have earned a Sharpe ratio of 1.5. The fund could put a billion dollars behind it next week. Before it does, it needs to know how many other signals she tried, whether every number in the backtest was known on the day it was used, how much the fund's own trades would move prices, and how many competitors trade something similar.
+A researcher shows her fund a <Term>backtest</Term> of a stock-selection signal, a simulation of how it would have traded in the past: over fifteen years, after estimated costs, it would have earned a <Term>Sharpe ratio</Term> (excess return divided by volatility) of 1.5. The fund could put a billion dollars behind it next week. Before it does, it needs to know how many other signals she tried, whether every number in the backtest was known on the day it was used, how much the fund's own trades would move prices, and how many competitors trade something similar.
 
-This lesson applies the template to quantitative investing: its main families, the research loop that turns an idea into a live strategy, the ways that loop fails, and why every strategy has a maximum size.
+This lesson applies the template to <Term>quantitative investing</Term>: its main families, the research loop that turns an idea into a live strategy, the ways that loop fails, and why every strategy has a maximum size.
 
 ## Rules instead of judgment
 
-In <Term>quantitative investing</Term>, people design the rules and software applies them: models score securities, an optimizer builds the portfolio and algorithms trade it. The families differ mainly in horizon:
+In quantitative investing, people design the rules and software applies them: models score securities, an optimizer (software that picks the weights with the best expected return for the risk) builds the portfolio and algorithms trade it. <Verify note="Renaissance Technologies, Two Sigma, AQR Capital Management and D. E. Shaw as quantitative investment firms; Citadel Securities, Virtu Financial and Jump Trading as high-frequency trading and market-making firms; check each firm's website or recent press coverage">Renaissance Technologies, Two Sigma, AQR Capital Management and D. E. Shaw are well-known quant firms; Citadel Securities, Virtu Financial and Jump Trading are well-known high-frequency traders.</Verify> The families differ mainly in horizon:
 
 | Family | Typical holding period | What it bets on |
 | --- | --- | --- |
-| Factor investing | months to years | premia for characteristics such as value, momentum and quality |
-| Statistical arbitrage | days to weeks | temporary gaps between related prices closing |
-| High-frequency trading | milliseconds to minutes | the bid-ask spread and fleeting price differences |
-| Execution algorithms | minutes to days | nothing: they cut the cost of trades other strategies want |
+| <Term>Factor investing</Term> | months to years | premia for characteristics such as value, <Term>momentum</Term> and quality |
+| <Term>Statistical arbitrage</Term> | days to weeks | temporary gaps between related prices closing |
+| <Term>High-frequency trading</Term> | milliseconds to minutes | the <Term>bid-ask spread</Term> and fleeting price differences |
+| <Term id="execution-algorithm">Execution algorithms</Term> | minutes to days | nothing: they cut the cost of trades other strategies want |
 
 ## Thesis
 
-The common thesis: many small, weak edges, applied across thousands of securities and many periods, add up to a reliable one. [Risk-adjusted performance](/learn/risk-return/risk-adjusted-performance) gave the arithmetic, Grinold's fundamental law, $$\text{IR} \approx \text{IC}\sqrt{\text{BR}}$$. A quant fund accepts a small information coefficient IC and makes it up with breadth BR.
+The common thesis: many small, weak edges, applied across thousands of securities and many periods, add up to a reliable one. [Risk-adjusted performance](/learn/risk-return/risk-adjusted-performance) gave the arithmetic, Grinold's fundamental law, $$\text{IR} \approx \text{IC}\sqrt{\text{BR}}$$: the <Term>information ratio</Term> IR is about the information coefficient IC, the correlation between the manager's forecasts and what happens, times the square root of the breadth BR, the number of independent bets a year. A quant fund accepts a small IC and makes it up with breadth. A forecaster with an IC of 0.02 (an assumption) who makes 2,500 independent bets a year has an IR of about <Calc expr="0.02 * sqrt(2500)" fmt="num" digits={1} />; the same skill applied to 25 bets gives <Calc expr="0.02 * sqrt(25)" fmt="num" digits={1} />.
 
 ### Factor investing
 
-<Term>Factor investing</Term> tilts a portfolio toward characteristics that have historically been rewarded, the <Term id="factor">factors</Term> of [CAPM, beta and factor models](/learn/risk-return/capm-and-factors). Each stock gets a score for each factor, usually standardized across the universe, and the portfolio overweights high scores. The premia are expected to persist either because they pay for a risk that hurts in bad times or because behavioral biases survive the <Term>limits to arbitrage</Term> ([Market efficiency and behavioral finance](/learn/risk-return/efficiency-and-behavior)).
+Factor investing tilts a portfolio toward characteristics that have historically been rewarded, the <Term id="factor">factors</Term> of [CAPM, beta and factor models](/learn/risk-return/capm-and-factors). Each stock gets a score for each factor, usually standardized against all the stocks the fund could hold (its universe), and the portfolio overweights high scores. The premia are expected to persist either because they pay for a risk that hurts in bad times or because behavioral biases survive the <Term>limits to arbitrage</Term> ([Market efficiency and behavioral finance](/learn/risk-return/efficiency-and-behavior)).
 
 ### Statistical arbitrage
 
-<Term>Statistical arbitrage</Term> is Lesson 2's pairs trade at scale: hundreds of long and short positions, neutral to the market, sectors and factors, betting that part of each stock's recent move relative to its peers will reverse. Positions turn over in days, so trading costs decide whether it works.
+Statistical arbitrage is Lesson 2's <Term>pairs trade</Term> at scale: hundreds of long and short positions, neutral to the market, sectors and factors, betting that part of each stock's recent move relative to its peers will reverse. Positions turn over in days, so trading costs decide whether it works.
 
 ### High-frequency trading
 
-<Term>High-frequency trading</Term> firms make markets and arbitrage fleeting price differences, as [Market microstructure](/learn/markets/market-microstructure) described. Their edge is speed and position in the order queue; their profit per trade is tiny and their number of trades enormous.
+High-frequency trading firms make markets and arbitrage fleeting price differences, as [Market microstructure](/learn/markets/market-microstructure) described. Their edge is speed and their place in the queue of orders waiting at each price; their profit per trade is tiny and their number of trades enormous.
 
 ### Execution algorithms
 
-Every strategy must trade, and trading moves prices. An <Term>execution algorithm</Term> splits a large order into many small ones. A VWAP algorithm follows the day's typical volume pattern to match the <Term>volume-weighted average price</Term>; a TWAP algorithm trades equal slices at equal intervals; an implementation-shortfall algorithm trades faster when waiting is risky and slower when its own <Term>market impact</Term> is expensive.
+Every strategy must trade, and trading moves prices. An execution algorithm splits a large order into many small ones. A VWAP algorithm follows the day's typical volume pattern to match the <Term>volume-weighted average price</Term>; a TWAP (time-weighted average price) algorithm trades equal slices at equal intervals; an implementation-shortfall algorithm trades faster when waiting is risky and slower when its own <Term>market impact</Term> is expensive.
 
 The honest yardstick is <Verify note="André Perold, 'The Implementation Shortfall: Paper Versus Reality', Journal of Portfolio Management, 1988; check the paper">André Perold's</Verify> <Term>implementation shortfall</Term>. Suppose the fund decides to buy $$Q$$ shares when the price is $$P_d$$, fills $$q$$ of them at an average price $$\bar P$$, and gives up on the rest when the price has reached $$P_e$$. Then
 
@@ -53,12 +53,12 @@ The first term is the cost of what was bought; the second is the profit forgone 
 
 - **Breadth and consistency.** The same rules, applied without fatigue or favorites to thousands of securities.
 - **Cost control.** Quant funds measure and model their own trading costs, and an edge of a few hundredths of a percent per trade survives only if costs are smaller.
-- **Data and engineering.** Clean, point-in-time databases, fast research infrastructure and, for high-frequency firms, raw speed.
+- **Data and engineering.** Clean databases that record what was known on each date, fast research infrastructure and, for high-frequency firms, raw speed.
 - **Discipline.** There is no story to fall in love with. The research loop has its own temptation, though: falling in love with a backtest.
 
 ## Data used
 
-Prices, volumes and corporate actions; fundamentals and analysts' estimates stored as <Term>point-in-time data</Term>, so a backtest sees each value only from the day it became public; <Term>alternative data</Term>; and, for high-frequency firms, every message to and from the order book. The hard part isn't finding data. It is knowing what was knowable when.
+Prices, volumes and corporate actions such as splits, mergers and dividends; fundamentals and analysts' estimates stored as <Term>point-in-time data</Term>, so a backtest sees each value only from the day it became public; <Term>alternative data</Term>; and, for high-frequency firms, every message to and from the order book. The hard part isn't finding data. It is knowing what was knowable when.
 
 ## Decision process
 
@@ -68,18 +68,18 @@ Prices, volumes and corporate actions; fundamentals and analysts' estimates stor
 
 1. **Hypothesis.** State why the signal should pay, and who loses to it, before looking at the results.
 2. **Data.** Assemble it as it was known on each date, including companies that later failed or were delisted.
-3. **<Term>Backtest</Term>.** Simulate the strategy with realistic costs, delays and borrowing limits.
+3. **Backtest.** Simulate the strategy with realistic costs, delays and borrowing limits.
 4. **Out-of-sample test.** Run it once on data never used in development.
 5. **Live.** Start small, compare live results with the backtest, and scale only if they agree.
 6. **Monitor and retire.** Track the gap between live and expected returns, and shut the strategy down when its edge is gone.
 
 Each step has a trap. <Term>Look-ahead bias</Term> uses figures before they were published; <Term>survivorship bias</Term> tests only on companies that still exist; <Term>overfitting</Term> tunes the rule to the noise of one sample, and trying many rules makes the best look good by luck alone. [Data traps unique to finance](/learn/data-ai/data-traps) derives how good the best of $$N$$ useless strategies looks, and the lab [Spot the leak](/learn/data-ai/lab) lets you find these bugs in a backtest yourself.
 
-<EngineersLens title="The research loop is an ML pipeline with one test set">
+<EngineersLens title="The holdout is a test suite you can't rewrite">
 
-Map the loop onto machine learning: in-sample data is the training set, the out-of-sample period is the test set, and each new signal is a model. The classic leak is the same in both fields: every time you look at the test score and go back to change the model, information about the test set flows into training. After enough rounds the test set is part of the training data, and its score is no longer an estimate of anything.
+Suppose a fixed test suite is the only check before release, and each time it fails you patch the code just enough to make that case pass, then run it again. After twenty rounds the suite is green, but it proves little: the code has been bent around those exact cases, and some patches special-case the test inputs. The suite has stopped being a test and become part of the spec. A quant's out-of-sample period is that suite. Each look at its result, followed by a tweak to the signal, leaks the holdout into the design, until its score is no better than the backtest's.
 
-The analogy breaks on supply. An ML team can often collect fresh test data. A quant gets new data at the rate of one day per day, the process generating it changes over time, and it reacts to the fund's own trading. The holdout is the scarcest resource in the building.
+The analogy breaks on supply. A team can write new test cases whenever it likes. A quant gets new data at the rate of one day per day, the process generating it changes over time, and it reacts to the fund's own trading. The holdout is the scarcest resource in the building.
 
 </EngineersLens>
 
@@ -115,7 +115,7 @@ Capacity also shrinks over time. When other funds find the same signal, their tr
 
 ## Typical return profile
 
-**Factor** strategies earn modest risk-adjusted returns with long, deep drawdowns, <Verify note="The value factor (for example HML in the Kenneth French data library) had a long, deep drawdown through the 2010s into 2020; check the data library">as value suffered in the 2010s</Verify>; they have large capacity and are now sold cheaply as funds. **Statistical arbitrage** earns higher Sharpe ratios over short horizons, with sudden losses when crowded positions unwind together: <Verify note="In August 2007 many quantitative equity market-neutral funds suffered large, simultaneous losses over a few days, consistent with the forced unwinding of similar positions; see Khandani and Lo, 'What Happened to the Quants in August 2007?' (2007/2011)">in August 2007 many quant equity funds lost heavily over a few days as similar portfolios were sold at once</Verify>. **High-frequency** strategies can show very high Sharpe ratios, but small capacity and heavy spending on technology. All of them decay.
+**Factor** strategies earn modest risk-adjusted returns with long, deep <Term id="drawdown">drawdowns</Term> (falls from a previous peak), <Verify note="The value factor (for example HML in the Kenneth French data library) had a long, deep drawdown through the 2010s into 2020; check the data library">as value suffered in the 2010s</Verify>; they have large capacity and are now sold cheaply as funds. **Statistical arbitrage** earns higher Sharpe ratios over short horizons, with sudden losses when crowded positions unwind together: <Verify note="In August 2007 many quantitative equity market-neutral funds suffered large, simultaneous losses over a few days, consistent with the forced unwinding of similar positions; see Khandani and Lo, 'What Happened to the Quants in August 2007?' (2007/2011)">in August 2007 many quant equity funds lost heavily over a few days as similar portfolios were sold at once</Verify>. **High-frequency** strategies can show very high Sharpe ratios, but small capacity and heavy spending on technology. All of them decay.
 
 ## Apple through this lens
 
@@ -123,10 +123,10 @@ A quant model holds no opinion about the iPhone. It sees Apple as one row in a t
 
 <WorkedExample title="Apple as one row in a factor model">
 
-**Step 1: the raw characteristics**, from the 10-K, with the public float (<Apple k="publicFloat" />, dated March 2026) standing in for market value:
+**Step 1: the raw characteristics**, from the 10-K, with the <Term>public float</Term> (<Apple k="publicFloat" />, the market value of the shares outside investors held in March 2026) standing in for market value:
 
 - **Size:** the public float itself, which <Verify note="Apple is among the largest US-listed companies by market capitalization; check a current ranking">puts Apple among the very largest listed companies</Verify>, on the short side of a size factor that buys small companies.
-- **Value:** book equity of <Apple k="equity.FY2026" /> is <Calc expr="equity.FY2026 / publicFloat" fmt="pct" /> of the float, and net income <Calc expr="netIncome.FY2026 / publicFloat" fmt="pct" /> of it. On book-to-market, Apple looks very expensive.
+- **Value:** <Term id="shareholders-equity">book equity</Term> of <Apple k="equity.FY2026" /> is <Calc expr="equity.FY2026 / publicFloat" fmt="pct" /> of the float, and net income <Calc expr="netIncome.FY2026 / publicFloat" fmt="pct" /> of it. On book-to-market, book equity divided by market value, Apple looks very expensive.
 - **Profitability:** gross profit is <Calc expr="grossProfit.FY2026 / totalAssets.FY2026" fmt="pct" digits={0} /> of total assets, a strong quality score.
 - **Investment:** total assets grew <Calc expr="totalAssets.FY2026 / totalAssets.FY2025 - 1" fmt="pct" /> in fiscal 2026, after <Calc expr="totalAssets.FY2025 / totalAssets.FY2024 - 1" fmt="pct" /> the year before.
 - **Market data:** beta (<Apple k="market.beta" fmt="num" digits={2} /> in the course data), momentum and volatility come from price history, not from the 10-K.
@@ -160,7 +160,7 @@ A quant model holds no opinion about the iPhone. It sees Apple as one row in a t
     {
       prompt: "A researcher tests a signal on a held-out period, adjusts the signal, and tests again, twenty times, until the held-out Sharpe ratio looks good. What has happened?",
       options: [
-        { text: "The held-out period has become training data, so its result is no longer an honest test", correct: true, why: "Each look leaked information about the holdout into the model. The final score is biased upward, like the best of twenty backtests." },
+        { text: "The held-out period has become part of the data the signal was designed on, so its result is no longer an honest test", correct: true, why: "Each look leaked information about the holdout into the model. The final score is biased upward, like the best of twenty backtests." },
         { text: "The signal is now robust, because it passed an out-of-sample test", why: "It passed the twentieth try at the same test. A test you can retake until you pass measures persistence, not skill." },
         { text: "Nothing, as long as the held-out data was point-in-time", why: "Point-in-time data prevents look-ahead bias. It doesn't prevent overfitting through repeated testing." },
       ],

@@ -6,22 +6,22 @@ estimatedMinutes: 14
 order: 7
 ---
 
-A listed maker of industrial sensors hears from its bankers that a smaller rival is for sale. The rival's shares are worth <Calc expr="800e6" fmt="usd-m" /> in the market, and a buyout fund is also bidding. The board asks two questions: how much can we pay and still leave our own shareholders better off, and what will the deal do to our earnings per share? The answers turn on what the two companies are worth together that they aren't worth apart, and on who ends up keeping that difference.
+A maker of industrial sensors whose shares trade on a stock exchange hears from its bankers that a smaller rival is for sale. The rival's shares are worth <Calc expr="800e6" fmt="usd-m" /> in the market, and a buyout fund is also bidding. The board asks two questions: how much can we pay and still leave our own shareholders better off, and what will the deal do to our <Term>earnings per share</Term> (EPS)? The answers turn on what the two companies are worth together that they aren't worth apart, and on who ends up keeping that difference.
 
-This lesson gives you the tools for both: synergies valued as a discounted cash flow, the maximum price they justify, the accretion and dilution test boards ask for (and why it misleads), and the process every sale follows from the first page a buyer sees to the day the money moves.
+This lesson gives you the tools for both: <Term id="synergy">synergies</Term> valued as a <Term id="discounted-cash-flow">discounted cash flow</Term>, the maximum price they justify, the <Term id="accretion-dilution-analysis">accretion and dilution</Term> test boards ask for (and why it misleads), and the process every sale follows from the first page a buyer sees to the day the money moves.
 
 ## Two kinds of buyer
 
-A <Term>strategic buyer</Term> is a company in the same or an adjacent business that will combine the target with its own operations and keep it. A <Term>financial buyer</Term>, usually a buyout fund, will run the target on its own and sell it in a few years ([Private equity and buyouts](/learn/strategies/private-equity-buyouts)). They bid for the same companies with different objective functions: the long-run value of the combined company, against the IRR of the fund's equity over a fixed holding period.
+A <Term>strategic buyer</Term> is a company in the same or an adjacent business that will combine the target with its own operations and keep it. A <Term>financial buyer</Term>, usually a buyout fund, will run the target on its own and sell it in a few years ([Private equity and buyouts](/learn/strategies/private-equity-buyouts)). They bid for the same companies with different goals: the long-run value of the combined company, against the <Term id="internal-rate-of-return">IRR</Term> of the fund's equity over a fixed holding period.
 
 ## Thesis
 
-The strategic buyer's thesis is that the two companies are worth more together than apart, by more than the premium it will have to pay. The extra value is <Term id="synergy">synergy</Term>, and it comes in two kinds:
+The strategic buyer's thesis is that the two companies are worth more together than apart, by more than the premium it will have to pay. The extra value is synergy, and it comes in two kinds:
 
 - **Cost synergies:** one head office instead of two, closed duplicate plants, combined purchasing, one sales force. They are largely within the buyer's control and are trusted more.
 - **Revenue synergies:** selling each company's products to the other's customers, new regions through the buyer's distribution, pricing power. They depend on customers' choices and arrive later, so committees usually discount them heavily or leave them out.
 
-The financial buyer's thesis has no synergy in it. It is the value creation plan from the last lesson: operations, add-ons, the multiple and leverage.
+The financial buyer's thesis has no synergy in it. It is the <Term>value creation plan</Term> from the last lesson: operations, add-ons, the multiple and leverage.
 
 ## Edge
 
@@ -47,13 +47,13 @@ The target's shareholders gain the premium $$P - V_T$$. Adding the two gains, $$
 
 </Derivation>
 
-$$S$$ is itself a <Term id="discounted-cash-flow">DCF</Term>: forecast the after-tax synergy each year, subtract the one-off integration costs (severance, systems, closing sites), and discount at a rate that reflects how uncertain the synergies are, which is usually higher for revenue synergies than for cost ones.
+$$S$$ is itself a DCF: forecast the after-tax synergy each year, subtract the one-off integration costs (severance, systems, closing sites), and discount at a rate that reflects how uncertain the synergies are, which is usually higher for revenue synergies than for cost ones.
 
 <WorkedExample title="How much can the sensor maker pay?">
 
 **Assumptions** (all hypothetical, $ millions). The target's standalone value equals its market value, 40 million shares at $20, or 800. The buyer expects cost synergies of 40 a year before tax: half in year 1, all of it from year 2 on, forever. Integration costs 50 before tax, in year 1. The tax rate is 25% and the discount rate 9%.
 
-**Step 1: the synergy value.** After tax, the run-rate synergy is <Calc expr="40 * (1 - 25%)" /> a year. Half of it in year 1 is worth <Calc expr="0.5 * 30 / 1.09" digits={1} /> today. From year 2 the full 30 is a perpetuity worth 30 / 0.09 = <Calc expr="30 / 0.09" digits={1} /> at the end of year 1, or <Calc expr="30 / 0.09 / 1.09" digits={1} /> today. Integration costs <Calc expr="50 * (1 - 25%)" digits={1} /> after tax, <Calc expr="37.5 / 1.09" digits={1} /> today. So:
+**Step 1: the synergy value.** After tax, the run-rate synergy is <Calc expr="40 * (1 - 25%)" /> a year. Half of it in year 1 is worth <Calc expr="0.5 * 30 / 1.09" digits={1} /> today. From year 2 the full 30 is a <Term>perpetuity</Term>, a payment that continues forever, worth 30 / 0.09 = <Calc expr="30 / 0.09" digits={1} /> at the end of year 1, or <Calc expr="30 / 0.09 / 1.09" digits={1} /> today. Integration costs <Calc expr="50 * (1 - 25%)" digits={1} /> after tax, <Calc expr="37.5 / 1.09" digits={1} /> today. So:
 
 $$
 S = \frac{15}{1.09} + \frac{30/0.09}{1.09} - \frac{37.5}{1.09}
@@ -71,15 +71,15 @@ or <Calc expr="15 / 1.09 + 30 / 0.09 / 1.09 - 37.5 / 1.09" digits={1} />.
 
 The premium over the pre-deal market price that a buyer pays for the whole company is the <Term>control premium</Term>: the target's share of the synergy. Competition sets its size, because the winner needs to beat only the second-highest bidder's maximum. If a rival strategic buyer could realize similar synergies, the price is pushed close to $$P_{\max}$$ and the target keeps nearly everything, as in Step 3. If the only rival is a fund with no synergies, the strategic buyer can win with a smaller premium.
 
-<Verify note="Typical US public-company takeover premiums of roughly 20% to 40% over the pre-announcement price; check FactSet Mergerstat or academic studies of takeover premiums">Premiums for listed companies are often 20% to 40% of the pre-announcement share price</Verify>, which is why <Term id="precedent-transaction">precedent transactions</Term> usually show higher multiples than trading comparables.
+<Verify note="Typical US public-company takeover premiums of roughly 20% to 40% over the pre-announcement price; check FactSet Mergerstat or academic studies of takeover premiums">Premiums for listed companies are often 20% to 40% of the pre-announcement share price</Verify>, which is why <Term id="precedent-transaction">precedent transactions</Term>, the prices paid for whole companies in past deals, usually show higher multiples than <Term id="comparable-companies">trading comparables</Term>, the market prices of similar companies' shares.
 
 ## Data used
 
-- **The target's material:** the seller's information memorandum, then a data room of contracts, revenue by customer and product, and monthly accounts.
+- **The target's material:** the seller's written description of the business, then a <Term>data room</Term>, a secure online folder of contracts, revenue by customer and product, and monthly accounts.
 - **The synergy model:** built bottom-up by function and site (which roles are duplicated, which plants overlap, what combined purchasing saves), with the integration costs.
-- **Valuation evidence:** comparable companies, precedent transactions, the target's standalone DCF and, for a fund, its LBO model.
-- **The buyer's own price:** its share price and P/E, which set the cost of a stock deal, and its borrowing cost for a cash one.
-- **Antitrust facts:** the two companies' combined share in each market, which can block the deal. <Verify note="Competitors exchanging competitively sensitive information during merger due diligence typically use 'clean teams' (outside advisers or walled-off staff) to stay within antitrust law; check FTC/DOJ guidance on information exchange in mergers">Competitors share the most sensitive data, such as prices by customer, only with a walled-off clean team of advisers, to stay within antitrust law.</Verify>
+- **Valuation evidence:** comparable companies, precedent transactions, the target's standalone DCF and, for a fund, its <Term id="leveraged-buyout">LBO</Term> model.
+- **The buyer's own price:** its share price and <Term id="price-to-earnings-ratio">P/E</Term> (share price divided by EPS), which set the cost of a stock deal, and its borrowing cost for a cash one.
+- **Antitrust facts:** the two companies' combined share in each market. Antitrust law lets US regulators, the Federal Trade Commission (FTC) and the Department of Justice, block deals that would weaken competition. <Verify note="Competitors exchanging competitively sensitive information during merger due diligence typically use 'clean teams' (outside advisers or walled-off staff) to stay within antitrust law; check FTC/DOJ guidance on information exchange in mergers">Competitors share the most sensitive data, such as prices by customer, only with a walled-off clean team of advisers, to stay within antitrust law.</Verify>
 
 ## Decision process
 
@@ -96,18 +96,18 @@ Most companies are sold through an auction among chosen buyers, run by an invest
 3. **CIM.** They receive the <Term>confidential information memorandum</Term>, the banker's detailed description of the business, its financials and projections, and submit indicative, non-binding offers.
 4. **Management meetings and the data room.** A shortlist meets management and sees the documents behind the CIM.
 5. **LOI.** The preferred buyer signs a <Term>letter of intent</Term>: price, structure and key terms, mostly non-binding, often with exclusivity.
-6. **Due diligence.** The buyer and its advisers test everything the price rests on: earnings, contracts, liabilities, technology, people.
-7. **SPA.** Lawyers negotiate the <Term>share purchase agreement</Term> (for a listed target, a merger agreement): how the price adjusts for debt and working capital, the seller's representations and warranties, indemnities, conditions to closing and break fees.
+6. **Due diligence.** The buyer and its advisers run <Term>due diligence</Term>, testing everything the price rests on: earnings, contracts, liabilities, technology, people.
+7. **SPA.** Lawyers negotiate the <Term>share purchase agreement</Term> (for a listed target, a merger agreement): how the price adjusts for debt and <Term>working capital</Term>, the facts about the business the seller vouches for (representations and warranties), the losses it will pay for if they prove false (indemnities), conditions to closing, and the fees owed if one side walks away (break fees).
 8. **Signing.** Both sides are bound, subject to the conditions.
 9. **Closing.** Once regulators have approved and financing is in place, the money and the shares change hands. <Verify note="Mergers of listed US companies generally require approval by the target's shareholders, and large deals require antitrust filings (Hart-Scott-Rodino in the US) with a waiting period before closing; check SEC and FTC guidance">For a listed target, its shareholders usually vote between signing and closing, and large deals wait for antitrust clearance.</Verify>
 
 ### Who does what
 
-The seller's banker writes the CIM, builds the buyer list, runs the timetable and pushes up the price. The buyer's banker values the target, shapes the bid, may arrange financing and often gives the board a fairness opinion, a letter saying the price is fair from a financial point of view. <Verify note="M&A advisory fees are mostly contingent on the deal closing (success fees), with smaller retainers; check investment-bank engagement letter practice">Bankers are paid mostly when the deal closes</Verify>, an incentive worth remembering when they recommend one. Lawyers draft the NDA and the SPA and handle regulatory filings; accountants produce the quality-of-earnings and tax work; consultants test the market and plan the integration.
+The seller's banker writes the CIM, builds the buyer list, runs the timetable and pushes up the price. The buyer's banker values the target, shapes the bid, may arrange financing and often gives the board a <Term>fairness opinion</Term>, a letter saying the price is fair from a financial point of view. <Verify note="M&A advisory fees are mostly contingent on the deal closing (success fees), with smaller retainers; check investment-bank engagement letter practice">Bankers are paid mostly when the deal closes</Verify>, an incentive worth remembering when they recommend one. Lawyers draft the NDA and the SPA and handle regulatory filings; accountants produce the <Term id="quality-of-earnings-report">quality-of-earnings report</Term> and tax work; consultants test the market and plan the integration. <Verify note="Goldman Sachs, Morgan Stanley and JPMorgan as leading M&A advisers by deal value, and Evercore, Lazard and Centerview Partners as independent advisory firms; check M&A league tables from LSEG (Refinitiv) or Dealogic">Goldman Sachs, Morgan Stanley and JPMorgan advise on many of the largest deals, alongside independent advisory firms such as Evercore, Lazard and Centerview Partners.</Verify>
 
 ### Accretion and dilution
 
-Before approving, most boards ask whether the deal is <Term id="accretion-dilution-analysis">accretive</Term>, raising the acquirer's earnings per share, or dilutive, lowering it. In an all-stock deal the answer comes down to two P/E ratios.
+Before approving, most boards ask whether the deal is accretive, raising the acquirer's earnings per share, or dilutive, lowering it. In an all-stock deal the answer comes down to two P/E ratios.
 
 <Derivation title="When a stock-for-stock deal is accretive">
 
@@ -123,7 +123,7 @@ $$
 E_T\,N_A > E_A\,\frac{P}{p_A} \quad\Longleftrightarrow\quad \frac{P}{E_T} < \frac{p_A N_A}{E_A}
 $$
 
-The deal is accretive before synergies exactly when the P/E paid for the target is below the acquirer's own P/E. In a cash deal the same algebra compares the target's earnings yield at the price paid, $$E_T/P$$, with the after-tax cost of the cash.
+The deal is accretive before synergies exactly when the P/E paid for the target is below the acquirer's own P/E. In a cash deal the same algebra compares the target's <Term>earnings yield</Term> at the price paid, $$E_T/P$$, with the after-tax cost of the cash.
 
 </Derivation>
 
@@ -145,11 +145,11 @@ The deal is accretive before synergies exactly when the P/E paid for the target 
 
 Target shareholders get the premium at closing. The acquirer's return arrives over years, if the synergies do. <Verify note="Academic studies (e.g. Andrade, Mitchell and Stafford 2001; Moeller, Schlingemann and Stulz 2005) find that target shareholders capture most of the announcement-period gains, while acquirers' average announcement returns are close to zero or negative, with wide dispersion">Studies of announcement-day returns find that target shareholders capture most of the gains, while acquirers on average gain little or lose, with wide variation between deals.</Verify> The usual explanations: overpaying in competitive auctions, and integration that costs more and delivers later than modeled.
 
-<EngineersLens title="The winning bid is an argmax over noisy estimates">
+<EngineersLens title="The lowest quote is usually the biggest underestimate">
 
-Five bidders each estimate the target's value with error, and the highest bid wins. The highest of several noisy estimates is biased upward even when each is unbiased, the same effect as picking the best of fifty models by validation score: the winner's score overstates how it will do on new data. In auctions it is called the <Term>winner's curse</Term>. The fixes carry over too: shrink estimates toward a prior, and set the walk-away price before the auction starts, not during it.
+Ask five vendors for a fixed-price quote to build the same system and hire the cheapest. Each estimates the work with error, some high and some low. Even if every vendor is honest and right on average, the lowest of five quotes is most likely the one that underestimated the work, which is why the winning vendor so often overruns. An auction for a company is the same with the sign flipped: the highest of several estimates of value wins, and it is likely to be too high. In auctions this is called the <Term>winner's curse</Term>. The defenses carry over too: if you won, assume your estimate was on the optimistic side, and set the walk-away price before the bidding starts, not during it.
 
-The analogy breaks where bidders' values genuinely differ. A strategic buyer that can close a duplicate plant really can pay more than a fund, so its high bid isn't necessarily an error. The curse bites on what everyone is estimating, such as the target's standalone cash flows, not on a synergy only one bidder has.
+The analogy breaks where bidders' values genuinely differ. A vendor that has built the same system before can quote low and be right; a strategic buyer that can close a duplicate plant really can pay more than a fund, so its high bid isn't necessarily an error. The curse bites on what everyone is estimating, such as the target's standalone cash flows, not on a synergy only one bidder has.
 
 </EngineersLens>
 
@@ -160,7 +160,7 @@ The analogy breaks where bidders' values genuinely differ. A strategic buyer tha
 - **Synergies only it can realize.** A technology that ships inside the next generation of Apple's devices reaches its installed base at once. That is a revenue synergy no financial buyer has, so Apple can rationally pay more than a fund for the same team.
 - **Capacity is not the constraint.** It held <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026" fmt="usd-b" /> of cash and marketable securities at the end of fiscal 2026, and its shares are a currency too.
 - **Accretion tells it almost nothing.** Paying cash, Apple gives up only the after-tax interest on its securities, so buying almost any profitable target would raise its EPS. By the derivation above, that makes accretion a nearly useless test for it; the question is the maximum price.
-- **Scrutiny and integration.** <Verify note="Large acquisitions by the largest technology companies face extended antitrust review in the US and EU; check recent FTC, DOJ and European Commission merger reviews">Large deals by the largest technology companies now face long antitrust reviews</Verify>, and big integrations carry the execution risk behind acquirers' poor average returns.
+- **Scrutiny and integration.** <Verify note="Large acquisitions by the largest technology companies face extended antitrust review by the FTC and the Department of Justice; check recent US merger reviews">Large deals by the largest technology companies now face long antitrust reviews</Verify>, and big integrations carry the execution risk behind acquirers' poor average returns.
 
 <KeyTakeaways>
 

@@ -14,7 +14,7 @@
     "Explain private credit and direct lending.",
     "Walk through the investment process from sourcing to exit, and view Apple through each lens."
   ],
-  "engineersLens": "Each strategy is a different objective function with different constraints and inputs. Same company, different loss function: a growth investor, a buyout fund and a distressed investor look at Apple and see three different problems.",
+  "engineersLens": "Every strategy is a different consumer of the same data: the same filings and prices, read with a different query, a different time budget and different permissions. Point a growth investor, a buyout fund and a distressed investor at Apple's 10-K and they return three different answers to three different questions: is the growth worth the price, could we buy the company and change it, and can it pay its debts?",
   "publicPreview": false,
   "description": "How real investors decide: long-only, long/short, macro, quant, venture capital, buyouts, M&A, distressed and private credit, each with its thesis, edge, data and process.",
   "resources": [

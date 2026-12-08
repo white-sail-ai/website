@@ -73,19 +73,19 @@ export function PriceIndexPipeline() {
   );
 }
 
-/** Lesson 2: monetary policy as a feedback loop with a delay and a noisy sensor. */
+/** Lesson 2: monetary policy as a feedback loop, with long lags and late, revised statistics. */
 export function PolicyFeedbackLoop() {
   return (
     <svg viewBox="0 0 720 330" className={styles.svg} aria-hidden="true">
       <defs>
         <Arrow id="m06-fb" />
       </defs>
-      {/* Setpoint */}
+      {/* Target */}
       <text x="40" y="70" textAnchor="middle" className={styles.title}>
         Target
       </text>
       <text x="40" y="90" textAnchor="middle" className={styles.text} style={mutedFill}>
-        (setpoint)
+        for inflation
       </text>
       <path d="M76,75 H112" className={styles.line} markerEnd="url(#m06-fb)" />
 
@@ -103,15 +103,15 @@ export function PolicyFeedbackLoop() {
       </text>
 
       {/* Forward path */}
-      <Block x={178} y={40} w={150} h={70} title="Central bank" lines={["policy rule", "(controller)"]} mutedFrom={1} />
+      <Block x={178} y={40} w={150} h={70} title="Central bank" lines={["sets the rate", "by a policy rule"]} mutedFrom={1} />
       <path d="M328,75 H366" className={styles.line} markerEnd="url(#m06-fb)" />
-      <Block x={368} y={40} w={130} h={70} title="Policy rate" lines={["(actuator)"]} mutedFrom={0} />
+      <Block x={368} y={40} w={130} h={70} title="Policy rate" lines={["the lever"]} mutedFrom={0} />
       <path d="M498,75 H536" className={styles.line} markerEnd="url(#m06-fb)" />
       <Block x={538} y={40} w={172} h={70} title="Transmission" lines={["long, variable lags"]} soft />
       <path d="M624,110 V168" className={styles.line} markerEnd="url(#m06-fb)" />
 
-      {/* Plant */}
-      <Block x={538} y={170} w={172} h={70} title="Economy (plant)" lines={["spending, hiring,", "prices"]} />
+      {/* Economy */}
+      <Block x={538} y={170} w={172} h={70} title="Economy" lines={["spending, hiring,", "prices"]} />
       <path d="M624,298 V242" className={styles.lineSoft} markerEnd="url(#m06-fb)" />
       <text x="600" y="318" textAnchor="middle" className={styles.text} style={mutedFill}>
         Shocks: energy, supply, demand
@@ -122,7 +122,7 @@ export function PolicyFeedbackLoop() {
       <text x="494" y="196" textAnchor="middle" className={styles.text} fontWeight={700}>
         Inflation
       </text>
-      <Block x={270} y={170} w={180} h={70} title="Official statistics" lines={["the sensor: noisy,", "late and revised"]} soft />
+      <Block x={270} y={170} w={180} h={70} title="Official statistics" lines={["noisy, late", "and revised"]} soft />
       <path d="M270,205 H128 V91" className={styles.line} markerEnd="url(#m06-fb)" />
       <text x="199" y="226" textAnchor="middle" className={styles.text}>
         Measured inflation

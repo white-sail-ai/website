@@ -286,7 +286,9 @@ function checkEntry(t, seen) {
   if (seen.has(t.id)) err(t.file, `duplicate id "${t.id}"`);
   if (t.id && !ID.test(t.id)) err(t.file, `id "${t.id}" must be lowercase words joined by hyphens`);
   if (t.module && !moduleIds.has(t.module)) err(t.file, `term "${t.id}": unknown module "${t.module}"`);
-  if (/[*_`$<>]/.test(t.definition ?? "")) warn(t.file, `term "${t.id}": definitions are plain text (no Markdown, math or tags)`);
+  // A "$" before a digit is a dollar amount, which tooltips show as written; "$$" or "$" before a
+  // letter or backslash is math, which they can't render.
+  if (/[*_`<>]|\$\$|\$(?=[A-Za-z\\{])/.test(t.definition ?? "")) warn(t.file, `term "${t.id}": definitions are plain text (no Markdown, math or tags)`);
   seen.add(t.id);
 }
 for (const t of glossary) checkEntry(t, gids);

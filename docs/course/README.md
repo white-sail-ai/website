@@ -1,6 +1,6 @@
 # Intro to Financial Markets for Engineers
 
-A free, self-paced course of about 20 hours at [`/learn`](https://white-sail.ai/learn). It has two jobs:
+A free, self-paced course of about 21 hours at [`/learn`](https://white-sail.ai/learn). It has two jobs:
 onboarding for engineering candidates, and a public page that search engines index. It is part of the
 marketing site and is built with it as static files, with no server, database or sign-in.
 
@@ -15,19 +15,19 @@ marketing site and is built with it as static files, with no server, database or
 
 | Module | Lessons | Words | Reading, lab and quiz (min) | Lab |
 | --- | --- | --- | --- | --- |
-| 1 The financial system | 5 | 9,758 | 98 | Follow the money (interactive) |
-| 2 Markets and asset classes | 6 | 12,416 | 114 | Trade in an order book (interactive) |
-| 3 Accounting for engineers | 8 | 19,026 | 173 | Break the ledger (interactive) and a notebook on Apple's 10-K data |
-| 4 Valuation | 8 | 18,862 | 181 | Stress-test a DCF of Apple (interactive) and a DCF and comps notebook |
-| 5 Risk, return and portfolios | 6 | 10,533 | 120 | Move the efficient frontier (interactive) and a five-asset notebook |
-| 6 Macro and rates | 6 | 10,027 | 100 | Move the policy rate (interactive) |
-| 7 Derivatives | 5 | 8,544 | 100 | Build an option position on AAPL (interactive) and a Black-Scholes vs Monte Carlo notebook |
-| 8 Investment strategies | 10 | 19,324 | 161 | Same company, five investors (writing) |
-| 9 Financial data and AI | 8 | 13,280 | 123 | Spot the leak (notebook) |
-| 10 Capstone | 2 | 4,407 | 69 | Write your investment memo (template) |
-| **Total** | **64** | **126,177** | **1,239 (20.6 hours)** | |
+| 1 The financial system | 5 | 12,158 | 101 | Follow the money (interactive) |
+| 2 Markets and asset classes | 6 | 13,734 | 120 | Trade in an order book (interactive) |
+| 3 Accounting for engineers | 8 | 19,820 | 173 | Break the ledger (interactive) and a notebook on Apple's 10-K data |
+| 4 Valuation | 8 | 19,612 | 181 | Stress-test a DCF of Apple (interactive) and a DCF and comps notebook |
+| 5 Risk, return and portfolios | 6 | 11,177 | 120 | Move the efficient frontier (interactive) and a five-asset notebook |
+| 6 Macro and rates | 6 | 10,549 | 100 | Move the policy rate (interactive) |
+| 7 Derivatives | 5 | 9,147 | 100 | Build an option position on AAPL (interactive) and a Black-Scholes vs Monte Carlo notebook |
+| 8 Investment strategies | 10 | 20,859 | 164 | Same company, five investors (writing) |
+| 9 Financial data and AI | 8 | 13,735 | 123 | Spot the leak (notebook) |
+| 10 Capstone | 2 | 4,639 | 69 | Write your investment memo (template) |
+| **Total** | **64** | **135,430** | **1,251 (20.9 hours)** | |
 
-Plus 470 glossary terms, ten quizzes of ten questions (Module 10's is an optional review) and the
+Plus 521 glossary terms, ten quizzes of ten questions (Module 10's is an optional review) and the
 certificate. `npm run course:check` prints this table from the content, so it stays current there.
 
 ## Routes
@@ -203,12 +203,13 @@ the certificate (canvas and a hand-written one-page PDF) and the labs use no oth
 
 ## Known gaps
 
-- **Market data is missing, so 112 numbers show "[figure pending]".** The SEC filings don't
-  contain market data. Nineteen values in `content/course/data/` need a dated value and a source:
-  Apple's share price, beta, at-the-money implied volatility, credit rating, the equity risk premium
-  and the 10-year Treasury yield (`apple.json`, under `market`); five FRED series (`macro.json`); and
-  six peers' market values plus two missing investment lines (`peers.json`). Each lesson that prints
-  one shows "[VERIFY]" in development. Filling the 19 values fixes all 112 places at once. Until
+- **Market data is missing, so 102 numbers show "[figure pending]".** The SEC filings don't
+  contain market data. Eighteen values in `content/course/data/` need a dated value and a source:
+  Apple's share price, beta, at-the-money implied volatility, the equity risk premium and the
+  10-year Treasury yield (`apple.json`, under `market`); five FRED series (`macro.json`); and six
+  peers' market values plus two missing investment lines (`peers.json`). Each lesson that prints
+  one shows "[VERIFY]" in development. Filling the 18 values fixes all 102 places at once. (Apple's
+  credit rating is filled in, from the term sheet of its May 2025 bond sale on EDGAR.) Until
   then, lessons in Modules 2, 6, 8 and 10 use public float from each company's 10-K as a dated,
   labeled stand-in for market value.
 - **The risk-free rate is the 10-year yield.** Module 7's option-pricing lesson uses
@@ -236,21 +237,30 @@ the certificate (canvas and a hand-written one-page PDF) and the labs use no oth
   production. First, the host must compress text: an uncompressed math-heavy lesson scores about 80.
   Second, the body font's fallback is metric-matched Arial. Without Arial (some Linux machines),
   text shifts when the web font arrives and lessons score 90-98.
-- **Lesson lengths:** most lessons run 1,600 to 2,400 words and some modules run up to 13% over their
-  time budget, inside the check's 25% tolerance.
+- **Lesson lengths:** most lessons run 1,600 to 2,600 words. Module 1's first two lessons run 2,800
+  and 3,100 words after the owner's review added material (the check warns), and some modules run up
+  to 15% over their time budget, inside the check's 25% tolerance.
+- **Links checked by search, not by opening them.** The build environment can reach sec.gov but not
+  most other hosts (doi.org, Crossref, FRED, federalreserve.gov, publishers, universities), so the
+  sources.json credits and "More resources" links were confirmed by web search, and some credits
+  were written from the authors' knowledge with a publisher instead of a link where the URL was
+  uncertain. Open each link once from a normal browser before launch.
+- **Two UK firms in the AI landscape.** `ai-landscape.json` lists LSEG (London Stock Exchange Group's
+  data business) and Man Group. The course is otherwise US-only; keep them if the landscape should
+  stay complete, or drop them.
 
 ## Fact-checking
 
-[VERIFY.md](VERIFY.md) lists 484 items with file and line, generated by `npm run course:verify`:
+[VERIFY.md](VERIFY.md) lists 527 items with file and line, generated by `npm run course:verify`:
 
 | What | Items | What to do |
 | --- | --- | --- |
-| Apple market data without a value | 6 | Fill in `apple.json` with a dated value and source |
+| Apple market data without a value | 5 | Fill in `apple.json` with a dated value and source |
 | FRED macro series | 5 | Fill in `macro.json` from the series pages |
 | Peer figures without a value | 8 | Fill in `peers.json` |
 | AI landscape companies | 27 | Check name, description and URL |
-| Claims in lessons, in `<Verify>` | 311 | Check against the cited source; dates, events, rules, research findings |
-| Lesson spots printing a missing value | 112 | Fixed by the 19 values above |
+| Claims in lessons, in `<Verify>` | 365 | Check against the cited source; dates, events, rules, research findings |
+| Lesson spots printing a missing value | 102 | Fixed by the 18 values above |
 | Claims in quizzes and labs | 1 | Check against the cited source |
 | `VERIFY:` comments in code, lessons and notebooks | 14 | Check, then remove the comment |
 

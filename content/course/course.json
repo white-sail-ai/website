@@ -2,10 +2,10 @@
   "id": "intro-financial-markets-for-engineers",
   "title": "Intro to Financial Markets for Engineers",
   "tagline": "How money moves, how assets are valued, and where AI helps, for engineers who know the math but not the finance.",
-  "description": "A free, self-paced, 20-hour course for software, ML and data engineers. Ten modules take you from who moves money and why, through accounting, valuation, risk and derivatives, to how real investors decide and where AI works in markets. Apple runs through the whole course as a worked case.",
+  "description": "A free, self-paced, 21-hour course for software, ML and data engineers. Ten modules take you from who moves money and why, through accounting, valuation, risk and derivatives, to how real investors decide and where AI works in markets. Apple runs through the whole course as a worked case.",
   "organization": "WhiteSail AI",
   "language": "en-US",
-  "totalHours": 20,
+  "totalHours": 21,
   "version": "1.0",
   "published": "2026-12-07",
   "audience": [

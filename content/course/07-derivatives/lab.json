@@ -11,13 +11,13 @@
     "Tick **Show the value before expiry** and slide **Days left on the dashed line** from today to zero. Predict where along the price axis the dashed curve sits furthest above the kinked profit line, and where it sinks fastest as expiry nears. Then read **Theta**: the position's change in value per day at today's price.",
     "Select **Remove all legs**, then **Add a leg** and set it to **Short (sell)**: a call sold without owning the shares. Why does **Maximum loss** read *Unlimited*, and which single leg would you add to cap it?",
     "Tick **Set my own price** on any option and raise its premium above the Black-Scholes value. Predict which lines move and which stay put before you look.",
-    "Open the notebook and run it to section 5. Before you run that section, predict how many plain Monte Carlo paths would match the error of 20,000 paths with antithetic variates and a control variate. Then compare with the table."
+    "Open the notebook and run it to section 5. Before you run that section, predict how many plain Monte Carlo paths would match the error of 20,000 paths with antithetic variates (each simulated path paired with its mirror image) and a control variate (a related payoff whose exact price is known, used to cancel part of the error). Then compare with the table."
   ],
   "interactive": "option-payoff",
   "notebook": {
     "file": "m07-black-scholes-monte-carlo.ipynb",
     "title": "Black-Scholes vs Monte Carlo pricing",
-    "description": "Implement the Black-Scholes formula, then price the same options by simulating share prices in the risk-neutral world. You will derive why the simulation grows at the risk-free rate rather than the stock's expected return, measure Monte Carlo error and its $$1/\\sqrt{n}$$ convergence, cut it with antithetic variates and a control variate, and price an Asian option, which has no closed form. Then you check put-call parity, solve for implied volatility with a root-finder, see a volatility skew appear from fat-tailed prices, and compare the closed-form Greeks with finite differences. Every number is simulated from stated, hypothetical assumptions with a fixed seed, so it runs offline in seconds.",
+    "description": "Implement the Black-Scholes formula, then price the same options by simulating share prices in the risk-neutral world. You will derive why the simulation grows at the risk-free rate rather than the stock's expected return, measure Monte Carlo error and its $$1/\\sqrt{n}$$ convergence, cut it with antithetic variates and a control variate, and price an Asian option, which pays on the average price over its life and has no closed-form formula. Then you check put-call parity, solve for implied volatility with a root-finder, see a volatility skew appear from fat-tailed prices, and compare the closed-form Greeks with finite differences. Every number is simulated from stated, hypothetical assumptions with a fixed seed, so it runs offline in seconds.",
     "data": []
   },
   "reflection": [

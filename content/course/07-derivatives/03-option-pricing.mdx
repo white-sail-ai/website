@@ -6,7 +6,7 @@ estimatedMinutes: 14
 order: 3
 ---
 
-A dealer quotes a three-month AAPL call struck at $210 at $8.00 a share, with the stock at $200 (both hypothetical). You can see the share price, the strike, the date and the interest rate. You can't see how much AAPL will move before expiry, and that is the input that matters most. Is $8.00 cheap or dear, and what does it say about the market's view of the missing input?
+A <Term id="market-maker">dealer</Term> quotes a three-month AAPL call struck at $210 at $8.00 a share, with the stock at $200 (both hypothetical). You can see the share price, the <Term id="strike-price">strike</Term>, the date and the interest rate. You can't see how much AAPL will move before expiry, and that is the input that matters most. Is $8.00 cheap or dear, and what does it say about the market's view of the missing input?
 
 This lesson builds the answer in four steps. You'll price an option by copying it with shares and a loan, see why that makes its price an expected value under a special set of probabilities, meet the Black-Scholes formula, then run the formula backward to read the market's volatility and differentiate it to get the risks a trader manages.
 
@@ -46,15 +46,15 @@ In the example, $$\Delta = (20 - 0)/(120 - 80)$$ = <Calc expr="(20 - 0) / (120 -
 
 ### Why the real probability drops out
 
-Nowhere did we ask how likely the up move is. Suppose you believe it is 80% likely. The call's expected payoff is then <Calc expr="0.8 * 20" fmt="usd" />, and discounting that at the risk-free rate gives <Calc expr="0.8 * 20 / 1.05" fmt="usd-ps" />, more than the replicating portfolio costs. Anyone who paid that for the call could be arbitraged: sell them the call, buy the portfolio for <Calc expr="0.5 * 100 + (20 - 0.5 * 120) / 1.05" fmt="usd-ps" />, and the portfolio covers the payout in either state.
+Nowhere did we ask how likely the up move is. Suppose you believe it is 80% likely. The call's expected payoff is then <Calc expr="0.8 * 20" fmt="usd" />, and discounting that at the <Term>risk-free rate</Term> gives <Calc expr="0.8 * 20 / 1.05" fmt="usd-ps" />, more than the replicating portfolio costs. Anyone who paid that for the call could be <Term id="arbitrage">arbitraged</Term>: sell them the call, buy the portfolio for <Calc expr="0.5 * 100 + (20 - 0.5 * 120) / 1.05" fmt="usd-ps" />, and the portfolio covers the payout in either state.
 
 Your belief is already in the stock price. A stock 80% likely to rise to $120 that trades at $100 offers an expected return of <Calc expr="(0.8 * 120 + 0.2 * 80) / 100 - 1" fmt="pct" digits={0} />, well above the 5% risk-free rate; the gap is the <Term>risk premium</Term> investors demand. The option inherits its risk from the stock, so its price is pinned to the stock's, risk premium included.
 
-The number $$q$$ is the probability that makes the stock earn exactly the risk-free rate: $$0.625 \times 120 + 0.375 \times 80 = 105 = 100 \times 1.05$$. Price any derivative by taking its expected payoff under $$q$$ and discounting at the risk-free rate, and you get the replication price. That is <Term>risk-neutral pricing</Term>. It doesn't claim investors ignore risk, and $$q$$ is not a forecast. It is a change of probability measure that lets you skip the risk premium, because the hedge already accounts for it. For $$q$$ to lie between 0 and 1 you need $$d < 1 + r < u$$; otherwise the stock or the bond would dominate the other, an arbitrage.
+The number $$q$$ is the probability that makes the stock earn exactly the risk-free rate: $$0.625 \times 120 + 0.375 \times 80 = 105 = 100 \times 1.05$$. Price any derivative by taking its expected payoff under $$q$$ and discounting at the risk-free rate, and you get the replication price. That is <Term>risk-neutral pricing</Term>. It doesn't claim investors ignore risk, and $$q$$ is not a forecast. It is a change of probabilities (a change of measure, in mathematicians' terms) that lets you skip the risk premium, because the hedge already accounts for it. For $$q$$ to lie between 0 and 1 you need $$d < 1 + r < u$$; otherwise the stock or the bond would dominate the other, an arbitrage.
 
 ## The Black-Scholes model
 
-Now cut the option's life into many short steps, with the stock moving up or down a little at each. As the steps shrink, the stock's log return over the whole period becomes normally distributed. The replication argument holds at every step, with $$\Delta$$ rebalanced as the price moves, and the limit is the <Term>Black-Scholes model</Term>. Its assumptions:
+Now cut the option's life into many short steps, with the stock moving up or down a little at each. As the steps shrink, the stock's <Term id="log-return">log return</Term> over the whole period becomes normally distributed. The replication argument holds at every step, with $$\Delta$$ rebalanced as the price moves, and the limit is the <Term>Black-Scholes model</Term>. <Verify note="Black and Scholes, 'The Pricing of Options and Corporate Liabilities', Journal of Political Economy (1973); Merton, 'Theory of Rational Option Pricing', Bell Journal of Economics and Management Science (1973); Cox, Ross and Rubinstein, 'Option Pricing: A Simplified Approach', Journal of Financial Economics (1979)">Fischer Black and Myron Scholes published it in 1973, and Robert Merton extended it the same year; the tree above is the one-step version of the binomial model that John Cox, Stephen Ross and Mark Rubinstein set out in 1979.</Verify> Its assumptions:
 
 1. The stock's log returns are normal with constant <Term>volatility</Term> $$\sigma$$, the annualized standard deviation, and the price never jumps.
 2. The risk-free rate $$r$$ is constant, and you can borrow and lend at it.
@@ -72,7 +72,7 @@ $$
 d_1 = \frac{\ln(S_0/K) + (r + \tfrac{1}{2}\sigma^2)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T}
 $$
 
-where $$N$$ is the standard normal cumulative distribution function and $$T$$ is in years. Put-call parity gives the put, $$P = Ke^{-rT}N(-d_2) - S_0 N(-d_1)$$. The stock's expected return is missing, for the reason the tree showed.
+where $$N$$ is the standard normal cumulative distribution function and $$T$$ is in years. <Term>Put-call parity</Term> gives the put, $$P = Ke^{-rT}N(-d_2) - S_0 N(-d_1)$$. The stock's expected return is missing, for the reason the tree showed.
 
 <Derivation title="Where the formula comes from (outline)">
 
@@ -98,11 +98,11 @@ For the first, integrate $$S_T$$ against the lognormal density above $$K$$. Comp
 
 </Derivation>
 
-So the formula has two pieces. $$N(d_2)$$ is the risk-neutral probability that the call ends in the money, and $$Ke^{-rT}N(d_2)$$ is the present value of paying the strike in those states. $$S_0 N(d_1)$$ is the present value of receiving the stock in the same states. It exceeds $$S_0 N(d_2)$$ because you exercise only when the stock is high. And $$N(d_1)$$, you'll see below, is the number of shares that hedges the call: the continuous version of the tree's $$\Delta$$.
+So the formula has two pieces. $$N(d_2)$$ is the risk-neutral probability that the call ends <Term id="moneyness">in the money</Term>, and $$Ke^{-rT}N(d_2)$$ is the present value of paying the strike in those states. $$S_0 N(d_1)$$ is the present value of receiving the stock in the same states. It exceeds $$S_0 N(d_2)$$ because you exercise only when the stock is high. And $$N(d_1)$$, you'll see below, is the number of shares that hedges the call: the continuous version of the tree's $$\Delta$$.
 
 <WorkedExample title="Black-Scholes price of a three-month AAPL call">
 
-**The inputs.** Stock $$S_0$$ = $200, strike $$K$$ = $210, $$T$$ = 0.25 years, $$r$$ = 4%, $$\sigma$$ = 25%. All are assumptions. The course's dated figures are pending or differ: AAPL's share price <Apple k="market.sharePrice" />, its implied volatility <Apple k="market.impliedVol" /> and the risk-free rate <Apple k="market.riskFreeRate" />, which is a 10-year Treasury yield; a three-month option should use a three-month rate.
+**The inputs.** Stock $$S_0$$ = $200, strike $$K$$ = $210, $$T$$ = 0.25 years, $$r$$ = 4%, $$\sigma$$ = 25%. All are assumptions. The course's dated figures are pending or differ: AAPL's share price <Apple k="market.sharePrice" />, its <Term>implied volatility</Term> <Apple k="market.impliedVol" /> and the risk-free rate <Apple k="market.riskFreeRate" />, which is a 10-year Treasury yield; a three-month option should use a three-month rate.
 
 **Step 1: $$d_1$$ and $$d_2$$.**
 
@@ -116,7 +116,7 @@ which is <Calc expr="(ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt
 
 **Step 3: the price.** The stock leg is $$200 \times N(d_1)$$ = <Calc expr="200 * N((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25)))" fmt="usd-ps" />. The strike leg is $$210\,e^{-0.01} \times N(d_2)$$ = <Calc expr="210 * exp(-0.04 * 0.25) * N((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25)) - 0.25 * sqrt(0.25))" fmt="usd-ps" />. The call is worth the difference, <Calc expr="200 * N((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25))) - 210 * exp(-0.04 * 0.25) * N((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25)) - 0.25 * sqrt(0.25))" fmt="usd-ps" />, or about <Calc expr="100 * (200 * N((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25))) - 210 * exp(-0.04 * 0.25) * N((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25)) - 0.25 * sqrt(0.25)))" fmt="usd" /> a contract.
 
-**What it means.** The call is out of the money, so all of its price is time value. Under the model's risk-neutral probabilities it has about a one-in-three chance of finishing above $210. At 25% volatility the dealer's $8.00 quote looks dear, unless AAPL is likely to move more than 25% a year.
+**What it means.** The call is out of the money, so all of its price is <Term>time value</Term>. Under the model's risk-neutral probabilities it has about a one-in-three chance of finishing above $210. At 25% volatility the dealer's $8.00 quote looks dear, unless AAPL is likely to move more than 25% a year.
 
 </WorkedExample>
 
@@ -137,9 +137,9 @@ As expiry approaches, the price curve sinks onto the kinked payoff, fastest near
 
 ## Implied volatility
 
-Four of the five inputs are visible: $$S_0$$, $$K$$, $$T$$ and $$r$$. Volatility is about the future and has to be estimated. Traders turn the problem around: take the market price as given and solve for the $$\sigma$$ that reproduces it. That number is the option's <Term>implied volatility</Term>.
+Four of the five inputs are visible: $$S_0$$, $$K$$, $$T$$ and $$r$$. Volatility is about the future and has to be estimated. Traders turn the problem around: take the market price as given and solve for the $$\sigma$$ that reproduces it. That number is the option's implied volatility. <Verify note="Cboe Volatility Index (VIX): computed by Cboe from S&P 500 index option prices as an estimate of the index's expected volatility over the next 30 days; check the VIX methodology on cboe.com">The best-known reading is Cboe's VIX index, which condenses the prices of options on the <Term id="sp-500">S&P 500</Term> into one number: the market's implied volatility for the index over the next 30 days.</Verify>
 
-It is an inverse problem, $$C_{\text{BS}}(\sigma) = C_{\text{market}}$$, with no closed-form solution. But the call price rises strictly with $$\sigma$$, so whenever the market price lies within the no-arbitrage bounds there is exactly one root, and Newton's method finds it fast, using the derivative with respect to volatility, vega $$\nu$$:
+Finding it is an inverse problem, $$C_{\text{BS}}(\sigma) = C_{\text{market}}$$, with no closed-form solution. But the call price rises strictly with $$\sigma$$, so whenever the market price lies within the no-arbitrage bounds there is exactly one root, and Newton's method finds it fast, using the derivative with respect to volatility, <Term>vega</Term> $$\nu$$:
 
 $$
 \sigma_{n+1} = \sigma_n - \frac{C_{\text{BS}}(\sigma_n) - C_{\text{market}}}{\nu(\sigma_n)}
@@ -157,7 +157,7 @@ Back to the opening quote. At $$\sigma_0$$ = 25% the model gives <Calc expr="200
   markers={[{ x: 0.2836, label: "28.4%" }]}
 />
 
-Now "is $8.00 cheap?" becomes a question you can argue in volatility units: will AAPL's volatility over the next three months be above or below the level the quote implies? In practice, implied volatility differs by strike and expiry, a pattern called the <Term>volatility smile</Term>. <Verify note="Equity index and single-stock options typically show a volatility skew, with lower strikes (out-of-the-money puts) trading at higher implied volatility than higher strikes, a pattern pronounced since the October 1987 crash; check an options textbook such as Hull, Options, Futures and Other Derivatives, chapter on volatility smiles">For stock options, lower strikes usually trade at higher implied volatility than higher ones.</Verify> That is the market saying assumption 1 is wrong: real returns have fat tails and jumps. Traders still quote options in Black-Scholes volatility, as a common unit for comparing prices across strikes, the way bond traders quote yields.
+Now "is $8.00 cheap?" becomes a question you can argue in volatility units: will AAPL's volatility over the next three months be above or below the level the quote implies? In practice, implied volatility differs by strike and expiry, a pattern called the <Term>volatility smile</Term>. <Verify note="Equity index and single-stock options typically show a volatility skew, with lower strikes (out-of-the-money puts) trading at higher implied volatility than higher strikes, a pattern pronounced since the October 1987 crash; check an options textbook such as Hull, Options, Futures and Other Derivatives, chapter on volatility smiles">For stock options, lower strikes usually trade at higher implied volatility than higher ones.</Verify> That is the market saying assumption 1 is wrong: real returns have <Term id="fat-tail">fat tails</Term> (extreme moves far more often than a normal distribution predicts) and jumps. Traders still quote options in Black-Scholes volatility, as a common unit for comparing prices across strikes, the way bond traders quote yields.
 
 ## The Greeks: partial derivatives
 
@@ -167,7 +167,7 @@ The price is a function of its inputs, $$C(S, \sigma, t, r)$$ for a given strike
 | --- | --- | --- | --- | --- |
 | <Term>Delta</Term> | $$\partial C/\partial S$$ | $$N(d_1)$$ | dollars per $1 move in the stock | <Calc expr="N((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25)))" fmt="num" digits={3} /> |
 | <Term>Gamma</Term> | $$\partial^2 C/\partial S^2$$ | $$\varphi(d_1)/(S\sigma\sqrt{T})$$ | change in delta per $1 move | <Calc expr="phi((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25))) / (200 * 0.25 * sqrt(0.25))" fmt="num" digits={4} /> |
-| <Term>Vega</Term> | $$\partial C/\partial \sigma$$ | $$S\varphi(d_1)\sqrt{T}$$ | dollars per point of volatility | <Calc expr="200 * phi((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25))) * sqrt(0.25) / 100" fmt="usd-ps" /> |
+| Vega | $$\partial C/\partial \sigma$$ | $$S\varphi(d_1)\sqrt{T}$$ | dollars per point of volatility | <Calc expr="200 * phi((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25))) * sqrt(0.25) / 100" fmt="usd-ps" /> |
 | <Term>Theta</Term> | $$\partial C/\partial t$$ | $$-\frac{S\varphi(d_1)\sigma}{2\sqrt{T}} - rKe^{-rT}N(d_2)$$ | dollars per day that passes | <Calc expr="(-200 * phi((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25))) * 0.25 / (2 * sqrt(0.25)) - 0.04 * 210 * exp(-0.04 * 0.25) * N((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25)) - 0.25 * sqrt(0.25))) / 365" fmt="usd-ps" digits={3} /> |
 
 <Derivation title="The delta of a call is N(d1)">
@@ -192,19 +192,13 @@ $$
 
 </Derivation>
 
-A call's delta lies between 0 and 1; a put's, from differentiating put-call parity, is $$N(d_1) - 1$$. A dealer who sells the call above and buys <Calc expr="N((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25)))" fmt="num" digits={2} /> shares per option is hedged against small moves: <Term>delta hedging</Term>, the tree's replication run continuously. Gamma says how fast that hedge goes stale as the price moves. Theta is negative for a long option: the holder pays for time passing. Vega is positive for calls and puts alike. More volatility widens the spread of outcomes, and because the payoff is cut off at zero, the holder keeps the extra upside without the extra downside. That is why every premium rises when implied volatility does.
+A call's delta lies between 0 and 1; a put's, from differentiating put-call parity, is $$N(d_1) - 1$$. A dealer who sells the call above and buys <Calc expr="N((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25)))" fmt="num" digits={2} /> shares per option is hedged against small moves: <Term>delta hedging</Term>, the tree's replication run continuously. <Verify note="Large US options market makers include Citadel Securities, Susquehanna International Group (SIG) and Jane Street; check each firm's own description">Options market makers such as Citadel Securities, Susquehanna International Group and Jane Street run this kind of hedge across thousands of options at once.</Verify> Gamma says how fast that hedge goes stale as the price moves. Theta is negative for a long option: the holder pays for time passing. Vega is positive for calls and puts alike. More volatility widens the spread of outcomes, and because the payoff is cut off at zero, the holder keeps the extra upside without the extra downside. That is why every premium rises when implied volatility does.
 
-<EngineersLens title="The Greeks are a Taylor expansion">
+<EngineersLens title="A delta hedge is a cached value that goes stale">
 
-For small changes in the inputs, the change in an option's value is a second-order Taylor expansion:
+A dealer who has sold a call holds $$N(d_1)$$ shares against it: the hedge ratio computed at today's price. Treat it as a cached value. It is exactly right at the price it was computed for and drifts out of date as the price moves. Gamma says how fast. With low gamma the cached delta stays good across a wide range of prices; near the strike and close to expiry gamma is high, and a small move makes it stale. Rebalancing is a cache refresh, and each refresh costs money: the bid-ask spread on every share traded. So a dealer picks a refresh policy, such as every day or every $2 move, that trades hedging costs against the risk of acting on a stale value.
 
-$$
-dC \approx \Delta\,dS + \tfrac{1}{2}\Gamma\,dS^2 + \Theta\,dt + \nu\,d\sigma
-$$
-
-It is the local model a second-order optimizer builds of a loss surface. Delta is the gradient, gamma the curvature that says how fast the linear model goes stale, and a delta hedge zeroes the gradient so only curvature is left. The Black-Scholes equation even prices the trade-off: for a delta-hedged option, $$\Theta + \tfrac{1}{2}\sigma^2 S^2 \Gamma = r(C - \Delta S)$$, so whoever is long gamma pays for it in time decay.
-
-The analogy breaks where markets do. The expansion is local, and prices jump: an earnings surprise can move AAPL several daily standard deviations overnight, far outside the radius where a quadratic fits. And one input, $$\sigma$$, is neither observed nor constant, so the function you are differentiating is a model known to be wrong.
+The analogy breaks when prices jump. A cache with a short expiry is refreshed before its value drifts far, but a stock can gap overnight on earnings news. There is no chance to refresh between the old price and the new one, and the stale hedge takes the whole move. And one input, volatility, is never observed, so even a freshly computed delta comes from a model known to be wrong.
 
 </EngineersLens>
 

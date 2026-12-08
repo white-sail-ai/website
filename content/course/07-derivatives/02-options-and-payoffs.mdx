@@ -65,7 +65,7 @@ The kink at the strike is the whole point. Below $200 the call is worthless and 
 
 ## Moneyness, intrinsic value and time value
 
-<Term>Moneyness</Term> says where the price stands relative to the strike. A call is in the money when $$S > K$$, at the money when $$S \approx K$$ and out of the money when $$S < K$$; for a put, reverse the inequalities.
+<Term>Moneyness</Term> says where the price stands relative to the strike. A call is in the money when $$S > K$$, at the money when $$S \approx K$$ and out of the money when $$S < K$$; for a put, reverse the inequalities. With the stock at $200, a call struck at $190 is in the money, one struck at $200 is at the money and one struck at $220 is out of the money.
 
 An option's <Term>intrinsic value</Term> is what it would be worth if it expired now: $$\max(S - K, 0)$$ for a call and $$\max(K - S, 0)$$ for a put. Its market price is usually higher (a deep in-the-money European put can be the exception, because its holder must wait for the strike), and the difference is its <Term>time value</Term>:
 
@@ -73,7 +73,7 @@ $$
 \text{premium} = \text{intrinsic value} + \text{time value}
 $$
 
-Time value is the price of the remaining chance. The stock may still move in the holder's favor, while the kink cuts off losses below zero, so uncertainty helps the holder. Time value is largest at the money, where the outcome is least certain, shrinks deep in or out of the money, and decays to zero at expiry. The $200 call above, with the stock at $200, has no intrinsic value: its <Calc expr="200 * N((ln(200 / 200) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25))) - 200 * exp(-0.04 * 0.25) * N((ln(200 / 200) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25)) - 0.25 * sqrt(0.25))" fmt="usd-ps" /> model price, with 25% volatility and a 4% rate (assumptions), is all time value.
+Time value is the price of the remaining chance. The stock may still move in the holder's favor, while the kink cuts off losses below zero, so uncertainty helps the holder. Time value is largest at the money, where the outcome is least certain, shrinks deep in or out of the money, and decays to zero at expiry. The $200 call above, with the stock at $200, has no intrinsic value: its <Calc expr="200 * N((ln(200 / 200) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25))) - 200 * exp(-0.04 * 0.25) * N((ln(200 / 200) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25)) - 0.25 * sqrt(0.25))" fmt="usd-ps" /> price under the <Term>Black-Scholes model</Term> of [Lesson 3](/learn/derivatives/option-pricing), with 25% <Term>volatility</Term> (the standard deviation of the stock's yearly returns) and a 4% rate (assumptions), is all time value.
 
 <FunctionChart
   alt="Line chart of a call struck at $200 against the stock price, from $150 to $250. Intrinsic value is zero up to $200, then rises one for one to $50 at $250. The value three months before expiry is a smooth curve above it: about $0.10 at $150, $1.98 at $175, $10.94 at $200, $29.09 at $225 and $52.33 at $250. The gap, the time value, is widest at $200."
@@ -88,11 +88,11 @@ Time value is the price of the remaining chance. The stock may still move in the
 
 ## Put-call parity
 
-A call and a put on the same stock, with the same strike and expiry, are not independent products. Their prices are tied by an exact law, and the proof is the same no-arbitrage argument that priced a forward in [Lesson 1](/learn/derivatives/forwards-and-futures).
+A call and a put on the same stock, with the same strike and expiry, are not independent products. Their prices are tied by an exact law, <Term>put-call parity</Term>, and the proof is the same no-arbitrage argument that priced a forward in [Lesson 1](/learn/derivatives/forwards-and-futures).
 
 <Derivation title="Put-call parity from two portfolios">
 
-Assume European options with strike $$K$$ and expiry $$T$$ on a stock that pays no dividends, a risk-free rate $$r$$ (continuously compounded) at which you can borrow and lend, and no trading costs. Build two portfolios today.
+Assume European options with strike $$K$$ and expiry $$T$$ on a stock that pays no dividends, a <Term>risk-free rate</Term> $$r$$ (continuously compounded) at which you can borrow and lend, and no trading costs. Build two portfolios today.
 
 - **Portfolio A:** one call, plus a <Term>zero-coupon bond</Term> that pays $$K$$ at $$T$$. It costs $$C + Ke^{-rT}$$.
 - **Portfolio B:** one put, plus one share. It costs $$P + S_0$$.
@@ -134,17 +134,17 @@ Rearranged, $$C - P = S_0 - Ke^{-rT}$$. The left side is a long call plus a shor
 
 </WorkedExample>
 
-<EngineersLens title="Payoffs are ReLU networks">
+<EngineersLens title="Same output for every input, same price">
 
-The function $$\max(x, 0)$$ is the rectified linear unit, ReLU. A call pays $$\mathrm{ReLU}(S_T - K)$$ and a put pays $$\mathrm{ReLU}(K - S_T)$$. Any continuous piecewise-linear payoff can be written as a straight line plus a weighted sum of ReLUs, one per kink: a one-hidden-layer network whose biases are the strikes and whose weights are the number of options held. Put-call parity is the identity $$\mathrm{ReLU}(x) - \mathrm{ReLU}(-x) = x$$, priced.
+Put-call parity is a claim you already make about code. If two functions return the same output for every possible input, they are interchangeable: a caller can swap one for the other, and no test can tell them apart. Portfolio A (a call plus a bond) and portfolio B (a put plus a share) are two implementations of one function, $$\max(S_T, K)$$, and the table in the derivation is an exhaustive test over the only two cases. In a market, interchangeable things must cost the same. If one is cheaper, traders buy it and sell the other until the gap closes, which is the trade in the worked example.
 
-Pricing keeps the structure. By no-arbitrage, the price of a sum of payoffs is the sum of their prices, so pricing is a linear operator, like an expectation; Lesson 3 shows it is one. The analogy breaks at the edges of the network. Only listed strikes exist, each unit carries its own bid-ask spread, and an American option's holder chooses when to evaluate the function, which no fixed network captures.
+The analogy breaks in two places. The equivalence holds only for European options. An American option lets its holder exercise early, like a caller who may invoke a function before the agreed time, so the equality loosens into the pair of bounds above. And swapping implementations isn't free: each leg has its own <Term>bid-ask spread</Term> and margin, so gaps smaller than those costs stay open.
 
 </EngineersLens>
 
 ## Options on Apple
 
-<Verify note="Standard US listed equity options, including AAPL's: one contract covers 100 shares; American-style exercise; settled by delivery of shares; cleared by the Options Clearing Corporation (OCC). Check OCC and Cboe contract specifications">Options on AAPL trade on several US exchanges. One contract covers 100 shares, can be exercised on any business day up to expiry (American style), settles by delivering shares and is cleared by the Options Clearing Corporation.</Verify> Prices are quoted per share, so a quote of $3.80 costs <Calc expr="100 * 3.80" fmt="usd" /> a contract. AAPL's price on the course's as-of date is <Apple k="market.sharePrice" />. The examples here use a round $200 instead, with premiums near those from Lesson 3's model at 25% volatility, a 4% rate and three months to expiry, all assumptions.
+<Verify note="Cboe Global Markets, Nasdaq and NYSE operate US options exchanges; the OCC clears all US exchange-listed options. Standard US listed equity options, including AAPL's: one contract covers 100 shares; American-style exercise; settled by delivery of shares; cleared by the Options Clearing Corporation (OCC). Check OCC and Cboe contract specifications">Options on AAPL trade on several US options exchanges, run by operators such as Cboe Global Markets, Nasdaq and the New York Stock Exchange. One contract covers 100 shares, can be exercised on any business day up to expiry (American style), settles by delivering shares and is cleared by the Options Clearing Corporation, the clearing house for every US-listed option.</Verify> Prices are quoted per share, so a quote of $3.80 costs <Calc expr="100 * 3.80" fmt="usd" /> a contract. AAPL's price on the course's as-of date is <Apple k="market.sharePrice" />. The examples here use a round $200 instead, with premiums near those from Lesson 3's model at 25% volatility, a 4% rate and three months to expiry, all assumptions.
 
 <WorkedExample title="A covered call and a protective put on 100 AAPL shares">
 
@@ -160,7 +160,7 @@ The engineer from the opening owns 100 shares, and we measure profit from $200.
 | $220 | <Calc expr="100 * (220 - 200)" fmt="usd" /> | <Calc expr="100 * (220 - 200 + 3.80 - max(220 - 220, 0))" fmt="usd" /> | <Calc expr="100 * (220 - 200 - 4.85 + max(190 - 220, 0))" fmt="usd" /> |
 | $250 | <Calc expr="100 * (250 - 200)" fmt="usd" /> | <Calc expr="100 * (250 - 200 + 3.80 - max(250 - 220, 0))" fmt="usd" /> | <Calc expr="100 * (250 - 200 - 4.85 + max(190 - 250, 0))" fmt="usd" /> |
 
-**Reading the table.** The covered call adds <Calc expr="100 * 3.80" fmt="usd" /> in every outcome but caps the gain at <Calc expr="100 * (220 - 200 + 3.80)" fmt="usd" />: above $220 the shares are called away. Its break-even is <Calc expr="200 - 3.80" fmt="usd-ps" />. The protective put costs <Calc expr="100 * 4.85" fmt="usd" /> in every outcome but sets a floor: however far AAPL falls, the loss stops at <Calc expr="100 * (200 - 190 + 4.85)" fmt="usd" />. One sells upside for cash; the other buys insurance with cash. For the engineer worried about earnings, only the put protects her: the call's premium cushions a fall of less than <Calc expr="3.80 / 200" fmt="pct" digits={0} />.
+**Reading the table.** The covered call adds <Calc expr="100 * 3.80" fmt="usd" /> in every outcome but caps the gain at <Calc expr="100 * (220 - 200 + 3.80)" fmt="usd" />: above $220 the call's buyer exercises and takes the shares at $220. Its break-even is <Calc expr="200 - 3.80" fmt="usd-ps" />. The protective put costs <Calc expr="100 * 4.85" fmt="usd" /> in every outcome but sets a floor: however far AAPL falls, the loss stops at <Calc expr="100 * (200 - 190 + 4.85)" fmt="usd" />. One sells upside for cash; the other buys insurance with cash. For the engineer worried about earnings, only the put protects her: the call's premium cushions a fall of less than <Calc expr="3.80 / 200" fmt="pct" digits={0} />.
 
 </WorkedExample>
 
@@ -182,7 +182,7 @@ Combinations go further. A <Term>straddle</Term>, a call and a put at the same s
 
 - A call pays $$\max(S_T - K, 0)$$ and a put $$\max(K - S_T, 0)$$. Buyers pay a premium for a payoff that can't go below zero; writers collect it and take the other side.
 - An option's price is intrinsic value plus time value. Time value is largest at the money and decays to zero at expiry.
-- Put-call parity, $$C + Ke^{-rT} = P + S_0$$, follows from two portfolios with identical payoffs, and any gap is an arbitrage.
+- Put-call parity, $$C + Ke^{-rT} = P + S_0$$, follows from two portfolios with identical payoffs, and any gap is an <Term>arbitrage</Term>.
 - A long call plus a short put at the same strike is a forward: options are the building blocks of linear payoffs too.
 - A covered call sells upside for premium; a protective put pays premium for a floor.
 

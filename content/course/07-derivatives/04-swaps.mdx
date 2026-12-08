@@ -12,7 +12,7 @@ This lesson gives you the two contracts that answer them: the interest-rate swap
 
 ## Interest-rate swaps
 
-An <Term>interest-rate swap</Term> is an agreement to exchange interest payments on a <Term>notional</Term> amount for a set term. One side pays a fixed rate; the other pays a floating rate that resets each period to a market benchmark. For US dollars the benchmark is now <Term id="secured-overnight-financing-rate">SOFR</Term>, <Verify note="SOFR is published by the Federal Reserve Bank of New York from overnight Treasury repo transactions; US dollar LIBOR panel publication ended June 30, 2023, and USD swaps moved to SOFR">the Secured Overnight Financing Rate, an overnight rate on loans backed by Treasuries that the New York Fed publishes and that replaced LIBOR in 2023</Verify>.
+An <Term>interest-rate swap</Term> is an agreement to exchange interest payments on a <Term>notional</Term> amount for a set term. One side pays a fixed rate; the other pays a floating rate that resets each period to a market benchmark. For US dollars the benchmark is now <Term id="secured-overnight-financing-rate">SOFR</Term>, <Verify note="SOFR is published by the Federal Reserve Bank of New York from overnight Treasury repo transactions; US dollar LIBOR panel publication ended June 30, 2023, and USD swaps moved to SOFR">the Secured Overnight Financing Rate, an overnight rate on loans backed by Treasuries that the New York Fed publishes and that, since 2023, has been the standard floating rate for US dollar swaps</Verify>.
 
 The notional is never exchanged; it only sizes the payments. On each payment date the two sides net their payments, so for the side that receives fixed
 
@@ -40,7 +40,7 @@ $$
 B_{\text{fixed}} = N\left(s \sum_{i=1}^{n} \tau_i D(t_i) + D(t_n)\right)
 $$
 
-The floating-rate note is worth par on every reset date. Work backward from the end. At the last reset, $$t_{n-1}$$, the note promises $$N(1 + \tau_n L_n)$$ at $$t_n$$, where $$L_n$$ is the market rate for exactly that period, so discounting at that rate gives $$N$$. At the reset before, the note promises $$\tau_{n-1} L_{n-1} N$$ plus a note worth $$N$$, again $$N(1 + \tau L)$$ discounted at $$L$$, worth $$N$$. By induction, $$B_{\text{float}} = N$$ today, at the start of the first period.
+The floating-rate note is worth <Term id="face-value">par</Term> on every reset date. Work backward from the end. At the last reset, $$t_{n-1}$$, the note promises $$N(1 + \tau_n L_n)$$ at $$t_n$$, where $$L_n$$ is the market rate for exactly that period, so discounting at that rate gives $$N$$. At the reset before, the note promises $$\tau_{n-1} L_{n-1} N$$ plus a note worth $$N$$, again $$N(1 + \tau L)$$ discounted at $$L$$, worth $$N$$. By induction, $$B_{\text{float}} = N$$ today, at the start of the first period.
 
 A new swap is struck at the fixed rate that makes it worth zero to both sides, the <Term>par swap rate</Term>. Setting $$B_{\text{fixed}} = N$$:
 
@@ -75,19 +75,19 @@ $$
 
 with the new discount factors $$D'$$, which is <Calc expr="100 * ((1 - 1 / 1.045^3) / (1 / 1.04 + 1 / 1.043^2 + 1 / 1.045^3) * (1 / 1.05 + 1 / 1.053^2 + 1 / 1.055^3) + 1 / 1.055^3) - 100" fmt="usd-ps" />. On a notional of <Calc expr="100e6" fmt="usd-m" /> that is <Calc expr="1e6 * ((1 - 1 / 1.045^3) / (1 / 1.04 + 1 / 1.043^2 + 1 / 1.045^3) * (1 / 1.05 + 1 / 1.053^2 + 1 / 1.055^3) + 1 / 1.055^3) * 100 - 100e6" fmt="usd-m" digits={2} />, a gain of the same size to the side that pays fixed.
 
-**What it means.** A receive-fixed swap behaves like a fixed-rate bond bought with borrowed floating-rate money: it loses when rates rise, roughly in line with the bond's duration. That is why swaps are the standard tool for adding or removing interest-rate exposure.
+**What it means.** A receive-fixed swap behaves like a fixed-rate bond bought with borrowed floating-rate money: it loses when rates rise, roughly in line with the bond's <Term>duration</Term>, its sensitivity to interest rates. That is why swaps are the standard tool for adding or removing interest-rate exposure.
 
 </WorkedExample>
 
 ## Why companies swap
 
-Back to the manufacturer. It keeps its 5% bonds and enters a three-year swap in which it receives the par rate and pays SOFR.
+Back to the manufacturer. It keeps its 5% bonds and enters a three-year swap in which it receives the par rate and pays SOFR. The other side is a swap dealer, a bank that stands ready to take either side of a swap and hedges what it can't offset; <Verify note="Large US swap dealers registered with the CFTC include JPMorgan Chase, Goldman Sachs, Citigroup and Bank of America; check the CFTC's list of provisionally registered swap dealers">the largest US dealers include JPMorgan Chase, Goldman Sachs, Citigroup and Bank of America</Verify>.
 
 <Figure caption="The manufacturer keeps paying its bondholders 5.00% fixed. A receive-fixed swap at the 4.49% par rate turns its net cost into SOFR plus 0.51 percentage points." alt="Diagram. Three boxes in a row: bondholders on the left, who own the fixed-rate bonds; the company in the middle, which issued them; and a swap dealer on the right, the counterparty. An arrow labeled 5.00% fixed runs from the company to the bondholders. An arrow labeled 4.49% fixed runs from the dealer to the company, and an arrow labeled SOFR runs from the company to the dealer. Below: net cost to the company is 5.00% minus 4.49% plus SOFR, which equals SOFR plus 0.51 points. The bonds don't change; only net payments move, and the notional is never exchanged.">
   <SwapFlows />
 </Figure>
 
-Its net cost is $$5\% - s + \text{SOFR}$$: SOFR plus <Calc expr="5% - (1 - 1 / 1.045^3) / (1 / 1.04 + 1 / 1.043^2 + 1 / 1.045^3)" fmt="pp" digits={2} />. If SOFR averages 3% over the three years it pays <Calc expr="3% + 5% - (1 - 1 / 1.045^3) / (1 / 1.04 + 1 / 1.043^2 + 1 / 1.045^3)" fmt="pct" digits={2} />; if it averages 6%, <Calc expr="6% + 5% - (1 - 1 / 1.045^3) / (1 / 1.04 + 1 / 1.043^2 + 1 / 1.045^3)" fmt="pct" digits={2} />. The margin over SOFR is the manufacturer's credit spread: what lenders charge it above the swap rate.
+Its net cost is $$5\% - s + \text{SOFR}$$: SOFR plus <Calc expr="5% - (1 - 1 / 1.045^3) / (1 / 1.04 + 1 / 1.043^2 + 1 / 1.045^3)" fmt="pp" digits={2} />. If SOFR averages 3% over the three years it pays <Calc expr="3% + 5% - (1 - 1 / 1.045^3) / (1 / 1.04 + 1 / 1.043^2 + 1 / 1.045^3)" fmt="pct" digits={2} />; if it averages 6%, <Calc expr="6% + 5% - (1 - 1 / 1.045^3) / (1 / 1.04 + 1 / 1.043^2 + 1 / 1.045^3)" fmt="pct" digits={2} />. The margin over SOFR is the manufacturer's <Term>credit spread</Term>: what lenders charge it above the swap rate.
 
 Companies swap for three main reasons.
 
@@ -101,7 +101,7 @@ Apple is a large fixed-rate borrower: its term debt stood at <Calc expr="termDeb
 
 The manufacturer's bonds present a fixed-rate interface to bondholders, and its treasury wants a floating-rate one. The swap is an adapter: it wraps the existing obligation and presents the interface the client wants, without touching the implementation. The bonds don't change, and the swap can be removed later by entering an offsetting one. A credit default swap, below, is a similar wrapper: it splits a bond's default risk from its interest-rate risk, so each can go to whoever wants it.
 
-The analogy breaks on state. A software adapter has none of its own and fails only when what it wraps fails. A swap is a new contract with its own value, which drifts as rates move, and with a counterparty that can default. Wrapping the bonds adds collateral calls and counterparty risk that the bonds alone never had.
+The analogy breaks on state. A software adapter has none of its own and fails only when what it wraps fails. A swap is a new contract with its own value, which drifts as rates move, and with a counterparty that can default. Wrapping the bonds adds collateral calls and the risk that the dealer fails, which the bonds alone never had.
 
 </EngineersLens>
 
@@ -139,13 +139,13 @@ $$
 
 </Derivation>
 
-The result is exact in this model and a close approximation in practice, where premiums are paid quarterly and hazard rates vary with maturity. It runs both ways. A company with a 2% annual hazard rate and 40% expected recovery should cost <Calc expr="(1 - 0.4) * 0.02" fmt="bps" /> a year to insure (a basis point is a hundredth of a percentage point). A quoted spread of 300 bps with 40% recovery implies $$\lambda$$ = <Calc expr="0.03 / (1 - 0.4)" fmt="pct" digits={1} /> a year and a five-year default probability of $$1 - e^{-5\lambda}$$, or <Calc expr="1 - exp(-5 * 0.03 / (1 - 0.4))" fmt="pct" digits={1} />. These are risk-neutral probabilities: they include pay for bearing default risk, so they run higher than the default rates investors actually expect. The same logic sets a bond's <Term>credit spread</Term>, which is why a company's CDS spread and its bonds' spread over the risk-free rate move together.
+The result is exact in this model and a close approximation in practice, where premiums are paid quarterly and hazard rates vary with maturity. It runs both ways. A company with a 2% annual hazard rate and 40% expected recovery should cost <Calc expr="(1 - 0.4) * 0.02" fmt="bps" /> a year to insure (a <Term id="basis-point">basis point</Term> is a hundredth of a percentage point). A quoted spread of 300 bps with 40% recovery implies $$\lambda$$ = <Calc expr="0.03 / (1 - 0.4)" fmt="pct" digits={1} /> a year and a five-year default probability of $$1 - e^{-5\lambda}$$, or <Calc expr="1 - exp(-5 * 0.03 / (1 - 0.4))" fmt="pct" digits={1} />. These are risk-neutral probabilities: they include pay for bearing default risk, so they run higher than the default rates investors actually expect. The same logic sets a bond's credit spread, which is why a company's CDS spread and its bonds' spread over the risk-free rate move together.
 
 ## Counterparty risk and central clearing
 
-A swap starts at zero value, but as rates move one side ends up owed money. After the one-point rise in the worked example, the side paying fixed was owed <Calc expr="100 - 100 * ((1 - 1 / 1.045^3) / (1 / 1.04 + 1 / 1.043^2 + 1 / 1.045^3) * (1 / 1.05 + 1 / 1.053^2 + 1 / 1.055^3) + 1 / 1.055^3)" fmt="usd-ps" /> per $100 of notional. If its counterparty failed then, it would lose that amount, the cost of replacing the swap. That is <Term>counterparty risk</Term>. Bilateral swaps contain it with collateral that moves as values change, much like futures margin. <Verify note="Dodd-Frank Act Title VII (2010) and the EU's EMIR (2012) require central clearing of standardized OTC derivatives, including most USD and EUR interest-rate swaps and certain index CDS; check CFTC clearing requirement determinations (2012) and ESMA">Since the 2008 crisis, US and EU rules require most standardized interest-rate swaps and some index CDS to be cleared through a central counterparty</Verify>, which takes margin from both sides; [Plumbing and rules](/learn/financial-system/plumbing-and-rules) covers the mechanics.
+A swap starts at zero value, but as rates move one side ends up owed money. After the one-point rise in the worked example, the side paying fixed was owed <Calc expr="100 - 100 * ((1 - 1 / 1.045^3) / (1 / 1.04 + 1 / 1.043^2 + 1 / 1.045^3) * (1 / 1.05 + 1 / 1.053^2 + 1 / 1.055^3) + 1 / 1.055^3)" fmt="usd-ps" /> per $100 of notional. If its counterparty failed then, it would lose that amount, the cost of replacing the swap. That is <Term>counterparty risk</Term>. Bilateral swaps contain it with collateral that moves as values change, much like futures margin. <Verify note="Dodd-Frank Act Title VII (2010) and the CFTC's clearing requirement determination (December 2012) require central clearing of most standardized US dollar interest-rate swaps and certain index CDS; CME Clearing clears interest-rate swaps and ICE Clear Credit clears CDS; check cftc.gov">Since the 2008 crisis, US rules under the Dodd-Frank Act require most standardized interest-rate swaps, and some index CDS (contracts on a standard basket of companies), to be cleared through a <Term>central counterparty</Term> such as CME Clearing or, for CDS, ICE Clear Credit</Verify>, which takes margin from both sides; [Plumbing and rules](/learn/financial-system/plumbing-and-rules) covers the mechanics.
 
-CDS carry a sharper version of the problem, <Term>wrong-way risk</Term>: exposure that grows at the moment the counterparty becomes likelier to fail. The protection seller has to pay when defaults pile up, which is when it is most likely to be in trouble itself. Protection from a seller who will be bankrupt in the scenario you're insuring against is worth little. [Lesson 5](/learn/derivatives/uses-and-2008) shows that happening in 2008.
+CDS carry a sharper version of the problem, <Term>wrong-way risk</Term>: exposure that grows at the moment the counterparty becomes likelier to fail. The protection seller has to pay when defaults pile up, which is when it is most likely to be in trouble itself. Protection from a seller who will be bankrupt in the scenario you're insuring against is worth little. Buying protection on one large bank from another is the textbook case: the crisis that sinks the first is likely to hurt the second. [Lesson 5](/learn/derivatives/uses-and-2008) shows that happening in 2008.
 
 <KeyTakeaways>
 

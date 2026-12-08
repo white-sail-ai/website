@@ -88,7 +88,7 @@
         { "id": "b", "text": "It halves, because recovery halved" },
         { "id": "c", "text": "It doesn't change, because default is no more likely" }
       ],
-      "explanation": "The spread is $$s = (1 - R)\\lambda$$. The loss given default rises from 60% to 80% of the notional, so with the same hazard rate the spread rises by a factor of 0.8 / 0.6, a third. Default is no more likely, but the protection seller now pays more when it happens, so it charges more. Recovery and spread move in opposite directions, which rules out the halving answer."
+      "explanation": "The spread is $$s = (1 - R)\\lambda$$. The loss on default, $$1 - R$$, rises from 60% to 80% of the notional, so with the same hazard rate the spread rises by a factor of 0.8 / 0.6, a third. Default is no more likely, but the protection seller now pays more when it happens, so it charges more. Recovery and spread move in opposite directions, which rules out the halving answer."
     },
     {
       "id": "correlation-senior-tranche",

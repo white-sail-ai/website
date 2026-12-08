@@ -57,6 +57,22 @@
   color: var(--ink);
 }
 
+/* A sourced number: underlined like a term, and focusable so keyboards reach its source. */
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-decoration: underline dotted rgb(26 50 99 / 0.55);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  cursor: help;
+  border-radius: 2px;
+}
+
+.tipLine {
+  display: block;
+  margin-top: 4px;
+}
+
 .tipLink {
   font-weight: 700;
   text-decoration: underline;

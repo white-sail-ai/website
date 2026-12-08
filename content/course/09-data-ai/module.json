@@ -16,5 +16,55 @@
   ],
   "engineersLens": "Finance is adversarial and non-stationary, with tiny labeled datasets and expensive errors: the opposite of most ML success stories. Any edge you find is being competed away while you measure it.",
   "publicPreview": true,
-  "description": "What AI has solved in investing, what is partly solved, and what is still open, plus the data traps that make finance harder than most ML problems."
+  "description": "What AI has solved in investing, what is partly solved, and what is still open, plus the data traps that make finance harder than most ML problems.",
+  "resources": [
+    {
+      "title": "AI and Finance",
+      "author": "Andrea L. Eisfeldt and Gregor Schubert (NBER Working Paper 33076)",
+      "type": "paper",
+      "free": true,
+      "url": "https://www.nber.org/papers/w33076",
+      "note": "A recent survey of how generative AI is changing financial research, investment and firms' work, and what the early evidence shows; the up-to-date companion to this module's lessons on what AI has and hasn't solved."
+    },
+    {
+      "title": "ALFRED (ArchivaL Federal Reserve Economic Data)",
+      "author": "Federal Reserve Bank of St. Louis",
+      "type": "data",
+      "free": true,
+      "url": "https://alfred.stlouisfed.org/",
+      "note": "Shows economic data as it was published on any past date (vintages) rather than as later revised, a hands-on way to see why point-in-time data matter and how look-ahead bias creeps in."
+    },
+    {
+      "title": "EDGAR Application Programming Interfaces (APIs)",
+      "author": "U.S. Securities and Exchange Commission",
+      "type": "data",
+      "free": true,
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "note": "Free JSON APIs with no key required for every company's filing history and XBRL financial facts, the most important free primary data source for engineers building financial-data pipelines."
+    },
+    {
+      "title": "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance",
+      "author": "David H. Bailey, Jonathan M. Borwein, Marcos López de Prado, Qiji Jim Zhu (Notices of the AMS, 2014)",
+      "type": "paper",
+      "free": true,
+      "url": "https://www.ams.org/notices/201405/rnoti-p458.pdf",
+      "note": "Shows mathematically how trying a modest number of strategy variants produces impressive but spurious backtests, the key reading on the data-traps lesson."
+    },
+    {
+      "title": "Financial Machine Learning",
+      "author": "Bryan T. Kelly and Dacheng Xiu (SSRN / NBER Working Paper 31502)",
+      "type": "paper",
+      "free": true,
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4501707",
+      "note": "The standard academic survey of machine learning in asset pricing and trading (return prediction, factor models, text and alternative data), a deep look at what ML has and has not solved."
+    },
+    {
+      "title": "Advances in Financial Machine Learning",
+      "author": "Marcos López de Prado (Wiley)",
+      "type": "book",
+      "free": false,
+      "url": "https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086",
+      "note": "The best-known practitioner book on structuring financial data for ML, labeling, cross-validation without leakage and honest backtesting, written for quantitatively minded engineers."
+    }
+  ]
 }

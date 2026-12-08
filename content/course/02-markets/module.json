@@ -15,5 +15,55 @@
   ],
   "engineersLens": "An exchange is a matching engine over a priority queue of orders. A capital structure is a priority queue for cash in default: senior claims are paid in full before junior claims see a cent.",
   "publicPreview": false,
-  "description": "What you can own and how trading works: equity, bonds, cash, FX, commodities and alternatives as claims on future cash, and the order book that matches buyers and sellers."
+  "description": "What you can own and how trading works: equity, bonds, cash, FX, commodities and alternatives as claims on future cash, and the order book that matches buyers and sellers.",
+  "resources": [
+    {
+      "title": "Investment Products",
+      "author": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products",
+      "note": "A gentle SEC overview of stocks, bonds, funds and alternative investments and how they trade off risk, return, fees and liquidity, a quick refresher on each asset class in the module."
+    },
+    {
+      "title": "About Treasury Marketable Securities",
+      "author": "U.S. Department of the Treasury (TreasuryDirect)",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.treasurydirect.gov/marketable-securities/",
+      "note": "A primary-source explanation of the bills, notes, bonds, TIPS and floating-rate notes that anchor the US fixed-income market, and of how Treasury sells them at auction."
+    },
+    {
+      "title": "Towards Increasing Complexity: The Evolution of the FX Market",
+      "author": "Federal Reserve Bank of New York (Liberty Street Economics)",
+      "type": "article",
+      "free": true,
+      "url": "https://libertystreeteconomics.newyorkfed.org/2024/01/towards-increasing-complexity-the-evolution-of-the-fx-market/",
+      "note": "A New York Fed piece on how the dollar-dominated foreign exchange market has changed since the late 1990s, which gives context for the cash, FX and commodities lesson."
+    },
+    {
+      "title": "Private Placements under Regulation D",
+      "author": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/private-placements-under-regulation-d-updated-investor-bulletin",
+      "note": "Shows how private securities are sold without public registration (Rule 506, accredited investors, Form D) and why they are hard to resell, which is the legal line between public and private markets."
+    },
+    {
+      "title": "Staff Report on Equity and Options Market Structure Conditions in Early 2021",
+      "author": "U.S. Securities and Exchange Commission staff",
+      "type": "paper",
+      "free": true,
+      "url": "https://www.sec.gov/about/reports-publications/staff-report-equity-options-market-structure-conditions-early-2021",
+      "note": "The SEC staff's analysis of the January 2021 GameStop episode (broker trading restrictions, wholesalers, dark pools, short selling), a real-world case study in modern US market microstructure."
+    },
+    {
+      "title": "Trading and Exchanges: Market Microstructure for Practitioners",
+      "author": "Larry Harris (Oxford University Press)",
+      "type": "book",
+      "free": false,
+      "url": "https://global.oup.com/academic/product/trading-and-exchanges-9780195144703",
+      "note": "The standard practitioner text on how orders, dealers, brokers, exchanges and liquidity actually work, written by a former SEC chief economist; the classic for the microstructure lesson."
+    }
+  ]
 }

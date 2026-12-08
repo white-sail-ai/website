@@ -16,5 +16,55 @@
   ],
   "engineersLens": "Each strategy is a different objective function with different constraints and inputs. Same company, different loss function: a growth investor, a buyout fund and a distressed investor look at Apple and see three different problems.",
   "publicPreview": false,
-  "description": "How real investors decide: long-only, long/short, macro, quant, venture capital, buyouts, M&A, distressed and private credit, each with its thesis, edge, data and process."
+  "description": "How real investors decide: long-only, long/short, macro, quant, venture capital, buyouts, M&A, distressed and private credit, each with its thesis, edge, data and process.",
+  "resources": [
+    {
+      "title": "Hedge Funds (Investor Bulletin)",
+      "author": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-46",
+      "note": "A gentle SEC overview of who may invest in hedge funds, how lighter regulation, fees, lock-ups and leverage work, and why they matter."
+    },
+    {
+      "title": "Berkshire Hathaway Shareholder Letters",
+      "author": "Warren E. Buffett (Berkshire Hathaway Inc.)",
+      "type": "article",
+      "free": true,
+      "url": "https://www.berkshirehathaway.com/letters/letters.html",
+      "note": "Decades of annual letters that are the best-known primary source on fundamental, long-only investing: business quality, capital allocation and price versus value."
+    },
+    {
+      "title": "The Venture Capital Revolution",
+      "author": "Paul Gompers and Josh Lerner (Journal of Economic Perspectives, 2001)",
+      "type": "paper",
+      "free": true,
+      "url": "https://www.aeaweb.org/articles?id=10.1257%2Fjep.15.2.145",
+      "note": "A free, readable academic survey of how venture capitalists screen, stage, monitor and exit investments in young tech firms, and where the model breaks down."
+    },
+    {
+      "title": "Leveraged Buyouts and Private Equity",
+      "author": "Steven N. Kaplan and Per Strömberg (Journal of Economic Perspectives, 2009)",
+      "type": "paper",
+      "free": true,
+      "url": "https://www.aeaweb.org/articles?id=10.1257%2Fjep.23.1.121",
+      "note": "A free survey of how buyout funds are organized and paid, how deals use leverage and governance to create value, and the evidence on returns across boom-and-bust cycles."
+    },
+    {
+      "title": "Private Credit: Characteristics and Risks",
+      "author": "Fang Cai and Sharjil Haque (FEDS Notes, Federal Reserve Board, 2024)",
+      "type": "paper",
+      "free": true,
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/private-credit-characteristics-and-risks-20240223.html",
+      "note": "A Fed staff note describing what private credit funds lend, to whom and on what terms, and the risks they pose to the financial system, an up-to-date primer for the private credit lesson."
+    },
+    {
+      "title": "Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined",
+      "author": "Lasse Heje Pedersen (Princeton University Press)",
+      "type": "book",
+      "free": false,
+      "url": "https://press.princeton.edu/books/paperback/9780691196091/efficiently-inefficient",
+      "note": "Explains the main hedge-fund strategies (discretionary and quant equity, global macro, merger and other arbitrage) with interviews of famous managers, which maps closely onto this module."
+    }
+  ]
 }

@@ -729,3 +729,18 @@
     transition: none;
   }
 }
+
+/* Under every course page, above the site footer: where the credits are. */
+.creditStrip {
+  margin: 0;
+  padding: 0 var(--inset) 28px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.creditStrip a {
+  text-decoration: underline;
+  text-decoration-color: rgb(26 50 99 / 0.35);
+  text-underline-offset: 3px;
+}

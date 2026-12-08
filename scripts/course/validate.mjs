@@ -3,7 +3,8 @@
 //
 // Errors (exit 1): malformed course, module, lesson, quiz or lab files; glossary problems; <Term>s
 // not in the glossary; figure keys and expressions naming data that doesn't exist; broken internal
-// links; the forbidden color; file names that clash when case is ignored. Warnings: lesson
+// links; the forbidden color; file names that clash when case is ignored; lessons without credits
+// (sources.json) and modules without More resources (module.json). Warnings: lesson
 // structure (each lesson should have an EngineersLens, a WorkedExample, KeyTakeaways and a
 // ConceptCheck), likely single-dollar math, likely hard-coded figures, and module time budgets.
 // Ends with words and minutes per lesson and module.
@@ -224,6 +225,45 @@ for (const folder of course.modules ?? []) {
       }
     }
   }
+  // Credits: every lesson names the works it draws on (sources.json), and every module ends with
+  // More resources (module.json). Labs and quizzes may add their own credits.
+  if (lessons.length) {
+    const sfile = path.join(DIR, folder, "sources.json");
+    const sources = fs.existsSync(sfile) ? readJson(sfile) : null;
+    if (!sources) err(sfile, "every module with lessons needs a sources.json with credits for each lesson");
+    else {
+      const pages = new Set([...lessonIds, "quiz", "lab"]);
+      for (const [page, list] of Object.entries(sources)) {
+        if (page.startsWith("_")) continue;
+        if (!pages.has(page)) err(sfile, `"${page}" is not a lesson id in this module, "quiz" or "lab"`);
+        if (!Array.isArray(list)) {
+          err(sfile, `"${page}" must be a list`);
+          continue;
+        }
+        list.forEach((c, i) => {
+          const where = `${page}, entry ${i + 1}`;
+          if (!c.title?.trim()) err(sfile, `${where}: needs a title`);
+          if (!c.url && !c.publisher) err(sfile, `${where}: needs a url or a publisher, so a reader can find it`);
+          if (c.url && !/^https:\/\/\S+$/.test(c.url)) err(sfile, `${where}: url must start with https://`);
+          if (!c.for?.trim()) warn(sfile, `${where}: say what the page uses it for ("for")`);
+        });
+      }
+      for (const l of lessons) if (!sources[l.id]?.length) err(sfile, `lesson "${l.id}" has no credits`);
+    }
+    const resources = meta.resources;
+    if (!Array.isArray(resources) || resources.length < 3) err(mfile, `needs "resources": at least 3 More resources for learners who want to go deeper`);
+    else {
+      if (resources.length > 8) warn(mfile, `${resources.length} More resources; keep it to the best 3 to 8`);
+      resources.forEach((r, i) => {
+        const where = `resources, entry ${i + 1}`;
+        for (const key of ["title", "author", "note", "url", "type"]) if (!r[key]) err(mfile, `${where}: missing "${key}"`);
+        if (r.url && !/^https:\/\/\S+$/.test(r.url)) err(mfile, `${where}: url must start with https://`);
+        if (r.type && !["course", "book", "article", "paper", "guide", "data", "video"].includes(r.type)) err(mfile, `${where}: unknown type "${r.type}"`);
+        if (typeof r.free !== "boolean") err(mfile, `${where}: "free" must be true or false`);
+      });
+    }
+  }
+
   modules.push({ folder, meta, lessons, quiz, lab });
 }
 

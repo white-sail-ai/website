@@ -16,5 +16,47 @@
   ],
   "engineersLens": "The balance sheet is state; the income statement and cash flow statement are diffs over a period. Double entry is an invariant enforced on every write, like a database constraint that never lets the books go out of balance.",
   "publicPreview": false,
-  "description": "Accounting as a ledger with one invariant: double entry, the three financial statements, how they link, and a guided read of Apple's 10-K."
+  "description": "Accounting as a ledger with one invariant: double entry, the three financial statements, how they link, and a guided read of Apple's 10-K.",
+  "resources": [
+    {
+      "title": "Beginners' Guide to Financial Statements",
+      "author": "U.S. Securities and Exchange Commission",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+      "note": "A short SEC primer on the balance sheet, income statement, cash flow statement, footnotes and basic ratios, a good gentle first pass before the module's deeper lessons."
+    },
+    {
+      "title": "How to Read a 10-K/10-Q",
+      "author": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read",
+      "note": "A section-by-section guide to annual and quarterly reports (business, risk factors, MD&A, audited financials, certifications) that supports the reading-a-10-K lesson directly."
+    },
+    {
+      "title": "Accounting online class (webcasts)",
+      "author": "Aswath Damodaran, NYU Stern",
+      "type": "course",
+      "free": true,
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/webcastacctg.htm",
+      "note": "Short free webcasts with slides and quizzes that teach the three statements from a user's point of view, with real-company illustrations, accounting inconsistencies and ratios, built as groundwork for valuation."
+    },
+    {
+      "title": "15.511 Financial Accounting (Summer 2004)",
+      "author": "S. P. Kothari, MIT Sloan (MIT OpenCourseWare)",
+      "type": "course",
+      "free": true,
+      "url": "https://ocw.mit.edu/courses/15-511-financial-accounting-summer-2004/",
+      "note": "A deeper graduate course with lecture notes, problem sets and exams covering receivables, inventory, long-lived assets, leases and deferred taxes, for learners who want more rigor than the basics."
+    },
+    {
+      "title": "Financial Shenanigans, Fourth Edition: How to Detect Accounting Gimmicks and Fraud in Financial Reports",
+      "author": "Howard M. Schilit, Jeremy Perler, Yoni Engelhart (McGraw Hill)",
+      "type": "book",
+      "free": false,
+      "url": "https://www.mhprofessional.com/financial-shenanigans-fourth-edition-how-to-detect-accounting-gimmicks-fraud-in-financial-9781260117271-usa",
+      "note": "The classic catalog of how companies flatter earnings, cash flow and key metrics, with case studies, and the standard deeper read for the red-flags lesson."
+    }
+  ]
 }

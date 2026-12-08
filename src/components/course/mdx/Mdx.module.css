@@ -410,6 +410,12 @@
   cursor: help;
 }
 
+/* A number worked out from hypothetical inputs: no source, so no underline promising one. */
+.numPlain {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .verify {
   padding: 0 4px;
   border-radius: 3px;

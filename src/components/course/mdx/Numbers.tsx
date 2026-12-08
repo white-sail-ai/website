@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { applePeriods, calc, formatNumber, getFigure, type Figure, type Fmt } from "@/lib/course/figures";
 import { namesIn } from "@/lib/course/expr";
 import styles from "./Mdx.module.css";
+import { NumTip } from "./TermTip";
 
 // Numbers in lessons are never typed into the prose: they come from content/course/data/ through
 // these components. A figure still marked VERIFY prints as [VERIFY] in development so it can't be
@@ -28,6 +29,8 @@ function describe(f: Figure) {
   return parts.join(". ");
 }
 
+const sourceLine = (f: Figure) => (f.source ? `Source: ${f.source.title}${f.source.filed ? `, filed ${f.source.filed}` : ""}.` : "Source: to be confirmed.");
+
 function need(key: string, where: string): Figure {
   const f = getFigure(key);
   if (!f) throw new Error(`${where}: no figure "${key}" in content/course/data (apple.json, macro.json or peers.json)`);
@@ -37,11 +40,18 @@ function need(key: string, where: string): Figure {
 /** One Apple figure: <Apple k="revenue.FY2026" /> prints "$478.8 billion" with its source on hover. */
 export function Apple({ k, fmt = "auto", digits }: { k: string; fmt?: Fmt; digits?: number }) {
   const f = need(k, "<Apple>");
+  if (f.text) {
+    return (
+      <NumTip value={f.text} title={`${f.label}, ${f.period}`} lines={[sourceLine(f)]}>
+        {f.text}
+      </NumTip>
+    );
+  }
   if (f.value === null) return <Pending label={f.label} />;
   return (
-    <data className={styles.num} value={String(f.value)} title={describe(f)}>
+    <NumTip value={String(f.value)} title={`${f.label}, ${f.period}`} lines={[sourceLine(f)]}>
       {formatNumber(f.value, fmt, f.unit, digits)}
-    </data>
+    </NumTip>
   );
 }
 
@@ -81,11 +91,21 @@ export function Calc({ expr, fmt = "num", digits, unit = "" }: { expr: string; f
   const value = calc(expr);
   const figures = names.map((n) => getFigure(n)!);
   if (value === null) return <Pending label={`Calculation ${expr} uses a figure still to be verified`} />;
-  const title = figures.length ? `Computed: ${expr}. Inputs: ${figures.map((f) => `${f.label} (${f.period})`).join("; ")}` : `Computed: ${expr}`;
+  const text = formatNumber(value, fmt, unit, digits);
+  // Arithmetic on hypothetical inputs has nothing to source, so it reads as plain text.
+  if (!figures.length) {
+    return (
+      <data className={styles.numPlain} value={String(value)}>
+        {text}
+      </data>
+    );
+  }
+  const inputs = [...new Map(figures.map((f) => [`${f.label}|${f.period}`, `${f.label}, ${f.period}`])).values()];
+  const sources = [...new Set(figures.map(sourceLine))];
   return (
-    <data className={styles.num} value={String(value)} title={title}>
-      {formatNumber(value, fmt, unit, digits)}
-    </data>
+    <NumTip value={String(value)} title="Calculated from" lines={[...inputs, ...sources]}>
+      {text}
+    </NumTip>
   );
 }
 
@@ -198,7 +218,8 @@ export function figureKeysIn(source: string): string[] {
   return [...keys].filter((k) => getFigure(k));
 }
 
-export function DataSources({ keys }: { keys: string[] }) {
+/** The data behind a page's numbers, one list item per source, for its "Sources and credits" section. */
+export function DataSourceItems({ keys }: { keys: string[] }) {
   if (!keys.length) return null;
   const figures = keys.map((k) => getFigure(k)!);
   const bySource = new Map<string, { title: string; url?: string; filed?: string | null; items: Figure[] }>();
@@ -208,28 +229,25 @@ export function DataSources({ keys }: { keys: string[] }) {
     bySource.get(id)!.items.push(f);
   }
   return (
-    <section className={styles.sources} aria-labelledby="data-sources">
-      <h2 id="data-sources">Data sources</h2>
-      <ul>
-        {[...bySource.values()].map((s) => (
-          <li key={s.title}>
-            {s.url ? (
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
-                {s.title}
-              </a>
-            ) : (
-              s.title
-            )}
-            {s.filed ? `, filed ${s.filed}` : ""}.{" "}
-            {Object.entries(Object.groupBy(s.items, (f) => f.period)).map(([period, items], i) => (
-              <span key={period}>
-                {i > 0 && " "}
-                {period[0].toUpperCase() + period.slice(1)}: {(items ?? []).map((f) => f.label).join("; ")}.
-              </span>
-            ))}
-          </li>
-        ))}
-      </ul>
-    </section>
+    <>
+      {[...bySource.values()].map((s) => (
+        <li key={s.title}>
+          {s.url ? (
+            <a href={s.url} target="_blank" rel="noopener noreferrer">
+              {s.title}
+            </a>
+          ) : (
+            s.title
+          )}
+          {s.filed ? `, filed ${s.filed}` : ""}.{" "}
+          {Object.entries(Object.groupBy(s.items, (f) => f.period)).map(([period, items], i) => (
+            <span key={period}>
+              {i > 0 && " "}
+              {period[0].toUpperCase() + period.slice(1)}: {(items ?? []).map((f) => f.label).join("; ")}.
+            </span>
+          ))}
+        </li>
+      ))}
+    </>
   );
 }

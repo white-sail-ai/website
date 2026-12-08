@@ -16,5 +16,55 @@
   ],
   "engineersLens": "A portfolio is a weight vector, risk is a covariance matrix, and portfolio variance is a quadratic form. Alpha is signal, the market is noise, and most of what looks like signal is overfitting.",
   "publicPreview": false,
-  "description": "Measuring return and risk, the math of diversification and the efficient frontier, CAPM and factor models, and how to judge risk-adjusted performance."
+  "description": "Measuring return and risk, the math of diversification and the efficient frontier, CAPM and factor models, and how to judge risk-adjusted performance.",
+  "resources": [
+    {
+      "title": "Beginners' Guide to Asset Allocation, Diversification, and Rebalancing",
+      "author": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset",
+      "note": "A gentle, non-mathematical introduction to why spreading money across and within asset classes reduces risk, the intuition behind the efficient frontier."
+    },
+    {
+      "title": "ECON 252 (2011) - Lecture 4 - Portfolio Diversification and Supporting Financial Institutions",
+      "author": "Robert J. Shiller, Yale University (Open Yale Courses)",
+      "type": "video",
+      "free": true,
+      "url": "https://oyc.yale.edu/economics/econ-252-11/lecture-4",
+      "note": "One lecture, with slides and transcript, that builds from Markowitz mean-variance analysis to the efficient frontier, the tangency portfolio and CAPM beta."
+    },
+    {
+      "title": "The Sharpe Ratio",
+      "author": "William F. Sharpe (Stanford University)",
+      "type": "paper",
+      "free": true,
+      "url": "https://web.stanford.edu/~wfsharpe/art/sr/sr.htm",
+      "note": "The ratio's inventor explains how to compute and interpret it and where it falls short, the primary source for the risk-adjusted performance lesson."
+    },
+    {
+      "title": "Kenneth R. French - Data Library",
+      "author": "Kenneth R. French (Tuck School of Business, Dartmouth)",
+      "type": "data",
+      "free": true,
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+      "note": "Free downloadable Fama-French factor returns and sorted portfolios, the raw data an engineer needs to run their own beta and factor-model regressions."
+    },
+    {
+      "title": "Understanding Asset Prices (Scientific Background on the 2013 Prize in Economic Sciences)",
+      "author": "Economic Sciences Prize Committee of the Royal Swedish Academy of Sciences",
+      "type": "paper",
+      "free": true,
+      "url": "https://www.nobelprize.org/uploads/2013/10/advanced-economicsciences2013.pdf",
+      "note": "The prize committee's account of the work of Fama, Shiller and Hansen, which sets out the evidence on both sides of the efficient-markets versus behavioral-finance debate."
+    },
+    {
+      "title": "A Random Walk Down Wall Street (50th anniversary edition)",
+      "author": "Burton G. Malkiel (W. W. Norton)",
+      "type": "book",
+      "free": false,
+      "url": "https://wwnorton.com/books/A-Random-Walk-Down-Wall-Street/",
+      "note": "The long-running readable classic on market efficiency, indexing and behavioral pitfalls, and a good companion to the diversification and efficiency lessons."
+    }
+  ]
 }

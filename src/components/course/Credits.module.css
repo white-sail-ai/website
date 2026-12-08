@@ -1,0 +1,111 @@
+/* The end-of-page sections: "More resources" (a module's reading list) and "Sources and credits". */
+
+.credits {
+  margin-top: 3em;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.credits h2,
+.resources h2 {
+  margin: 0 0 10px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.credits h3 {
+  margin: 14px 0 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.credits ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.credits li + li {
+  margin-top: 0.35em;
+}
+
+.credits a,
+.resources a {
+  text-decoration: underline;
+  text-decoration-color: rgb(26 50 99 / 0.35);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.credits cite {
+  font-style: italic;
+}
+
+.for {
+  color: var(--muted);
+}
+
+.small {
+  margin-top: 12px;
+  font-size: 0.8125rem;
+}
+
+.resources {
+  margin-top: 3em;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1.5px solid var(--navy);
+  border-radius: 2px;
+  background: var(--raised);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.resources > p {
+  color: var(--muted);
+}
+
+.resources ul {
+  display: grid;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resources li {
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.resources li p {
+  margin: 0;
+}
+
+.resourceHead a {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.by {
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 !important;
+}
+
+.tags span {
+  padding: 1px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}

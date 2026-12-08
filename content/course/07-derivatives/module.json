@@ -16,5 +16,55 @@
   ],
   "engineersLens": "An option is a piecewise-linear payoff function of the underlying price. Its price is the expected value of that function under a probability model, and the Greeks are its partial derivatives.",
   "publicPreview": false,
-  "description": "Derivatives as payoff functions: futures, options, Black-Scholes and the Greeks, swaps and credit default swaps, and how they hedge, lever and blow up. Worked on AAPL options."
+  "description": "Derivatives as payoff functions: futures, options, Black-Scholes and the Greeks, swaps and credit default swaps, and how they hedge, lever and blow up. Worked on AAPL options.",
+  "resources": [
+    {
+      "title": "An Introduction to Options",
+      "author": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63",
+      "note": "A gentle walk-through of calls, puts, strikes, premiums, moneyness, exercise and assignment with worked examples, matching the options and payoffs lesson."
+    },
+    {
+      "title": "Basics of Futures Trading",
+      "author": "U.S. Commodity Futures Trading Commission",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/FuturesMarketBasics/index.htm",
+      "note": "The US futures regulator's primer on standardized contracts, clearinghouses, margin and daily mark-to-market, and on hedging versus speculation."
+    },
+    {
+      "title": "The Prize in Economic Sciences 1997 - Press release",
+      "author": "Royal Swedish Academy of Sciences (NobelPrize.org)",
+      "type": "article",
+      "free": true,
+      "url": "https://www.nobelprize.org/prizes/economic-sciences/1997/press-release/",
+      "note": "A short, readable account of what Black, Scholes and Merton discovered and why the Black-Scholes formula changed option markets, useful context for the option-pricing lesson."
+    },
+    {
+      "title": "18.S096 Topics in Mathematics with Applications in Finance (Fall 2013)",
+      "author": "Peter Kempthorne, Choongbum Lee, Vasily Strela, Jake Xia (MIT OpenCourseWare)",
+      "type": "course",
+      "free": true,
+      "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/",
+      "note": "Video lectures pairing MIT mathematicians with industry practitioners on stochastic calculus, Black-Scholes, volatility and portfolio math, for engineers who want the full derivation."
+    },
+    {
+      "title": "The Financial Crisis Inquiry Report",
+      "author": "Financial Crisis Inquiry Commission (via GovInfo, U.S. Government Publishing Office)",
+      "type": "paper",
+      "free": true,
+      "url": "https://www.govinfo.gov/features/financial-crisis-inquiry-report",
+      "note": "The official US investigation of the 2008 crisis, including detailed chapters on mortgage securities, CDOs, credit default swaps and AIG; the primary source for the derivatives-in-2008 lesson."
+    },
+    {
+      "title": "Options, Futures, and Other Derivatives, 11th Edition",
+      "author": "John C. Hull (Pearson); companion site at the Rotman School, University of Toronto",
+      "type": "book",
+      "free": false,
+      "url": "https://www-2.rotman.utoronto.ca/~hull/ofod/",
+      "note": "The standard textbook on forwards, futures, swaps and option pricing; the author's companion page adds free slides, technical notes and the DerivaGem pricing software."
+    }
+  ]
 }

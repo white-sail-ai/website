@@ -10,6 +10,8 @@ export type Figure = {
   key: string;
   label: string;
   value: number | null;
+  /** A figure that is words, not a number, such as a credit rating ("unit": "text" in the data). */
+  text?: string;
   unit: string;
   period: string;
   asOf?: string | null;
@@ -21,7 +23,7 @@ export type Figure = {
 
 type AppleFigure = {
   label: string;
-  value: number | null;
+  value: number | string | null;
   unit: string;
   period: string;
   asOf?: string;
@@ -102,7 +104,8 @@ export function getFigure(key: string): Figure | undefined {
   return {
     key,
     label: f.label,
-    value: f.value,
+    value: typeof f.value === "number" ? f.value : null,
+    text: typeof f.value === "string" ? f.value : undefined,
     unit: f.unit,
     period: period ? `${period.label} (${period.months})` : f.period,
     asOf: f.asOf,

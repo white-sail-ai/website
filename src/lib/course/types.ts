@@ -21,6 +21,30 @@ export type CourseConfig = {
   certificate: { requiredModules: string[]; note: string };
 };
 
+/** A work a page draws on: a paper, book, rule or official page, listed under "Sources and credits". */
+export type Credit = {
+  title: string;
+  /** Person or organization. */
+  author?: string;
+  year?: number | string;
+  /** Journal, publisher or website. */
+  publisher?: string;
+  url?: string;
+  /** What the page uses it for, such as "adverse selection" or "FDIC insurance limit". */
+  for?: string;
+};
+
+/** A "More resources" entry at the end of a module, for learners who want to go deeper. */
+export type Resource = {
+  title: string;
+  author: string;
+  type: "course" | "book" | "article" | "paper" | "guide" | "data" | "video";
+  free: boolean;
+  url: string;
+  /** One sentence, in our own words: what the learner gets from it. */
+  note: string;
+};
+
 export type ModuleMeta = {
   id: string;
   number: number;
@@ -34,6 +58,8 @@ export type ModuleMeta = {
   /** Free preview once v2 adds sign-in; v1 gates nothing. */
   publicPreview: boolean;
   description: string;
+  /** "More resources", shown at the end of the module's last lesson and on the module page. */
+  resources?: Resource[];
 };
 
 export type LessonMeta = {
@@ -105,6 +131,8 @@ export type ModuleSummary = ModuleMeta & {
   lab: Lab | null;
   /** null only for a module not yet written (no lessons): it shows as "coming soon". */
   quiz: Quiz | null;
+  /** From the module's sources.json: credits for each lesson id, and for "quiz" and "lab". */
+  credits: Record<string, Credit[]>;
 };
 
 /** What client components need to compute progress: ids and counts only. */

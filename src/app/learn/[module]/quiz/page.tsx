@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Credits } from "@/components/course/Credits";
 import { JsonLd } from "@/components/course/JsonLd";
 import { LessonSidebar } from "@/components/course/LessonSidebar";
 import { QuizRunner, type RunnerQuestion } from "@/components/course/quiz/QuizRunner";
@@ -74,6 +75,7 @@ export default async function QuizPage({ params }: PageProps<"/learn/[module]/qu
         <div className={styles.lessonBody}>
           <QuizRunner module={m.id} passMark={quiz.passMark} questions={questions} counts={quiz.countsTowardCertificate} next={next} />
         </div>
+        <Credits credits={m.credits.quiz ?? []} />
       </article>
       <JsonLd
         data={[

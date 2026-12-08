@@ -18,7 +18,7 @@ $$
 R = \frac{P_1 - P_0 + D}{P_0} = \underbrace{\frac{P_1 - P_0}{P_0}}_{\text{price return}} + \underbrace{\frac{D}{P_0}}_{\text{dividend yield}}
 $$
 
-Including the income gives the <Term>total return</Term>; leaving it out gives the price return. The difference matters most for income-heavy assets such as bonds and utility stocks, and it compounds: reinvested income earns returns of its own, so over long horizons the gap between price and total return widens every year. Any time someone quotes a return, ask whether it is price or total return, and over what period. ([Equity](/learn/markets/equity) covers what a dividend is and how it differs from a buyback.)
+Including the income gives the <Term>total return</Term>; leaving it out gives the price return. The difference matters most for income-heavy assets such as bonds and utility stocks (power and water companies, which pay out much of their profit), and it compounds: reinvested income earns returns of its own, so over long horizons the gap between price and total return widens every year. Any time someone quotes a return, ask whether it is price or total return, and over what period. ([Equity](/learn/markets/equity) covers what a dividend is and how it differs from a buyback.)
 
 A simple return can't fall below −100% (you can lose everything, not more), but it has no upper limit. That asymmetry is the first hint that simple returns aren't the most convenient scale to do arithmetic on.
 
@@ -69,13 +69,13 @@ Two quick checks. A stock that rises 50% and then falls 50% has simple returns t
 
 The practical rule follows. Model one asset over time, such as a price series, a volatility estimate or a simulation, in log returns. Build portfolios, attribute performance or report to clients in simple returns. Convert at the boundary with $$R = e^r - 1$$.
 
-<EngineersLens title="Log returns are decibels">
+<EngineersLens title="Returns stack like discount codes">
 
-Engineers already work in a log scale that behaves exactly this way. Gains through a chain of amplifiers multiply, so you quote them in decibels, where they add. Returns through a chain of periods multiply, so you take logs, and they add. Volatility estimates, random-walk models and the square-root-of-time rule in the next lesson all live in log space for the same reason.
+If you have written checkout code, you have met this bug. Apply two 10% discount codes one after the other and the customer saves 19%, not 20%, because the second code works on a price the first one already cut. Returns through time behave the same way: each period's return applies to whatever the earlier periods left you, so returns multiply, and adding them is the classic mistake. A log return turns each multiplier into an amount you can add, which is why the models in the next lesson work in logs.
 
-The analogy also tells you what not to do. You can't add the decibel levels of two sound sources to get the level of both together: power adds in linear units, so you convert, add and convert back. Two assets in a portfolio are sources in parallel, and their simple returns are the linear units.
+A cart works the other way round. If one item is 20% off and another 10% off, the saving on the whole cart is the average of the two discounts, weighted by what each item costs. A portfolio is a cart: its simple return is the average of its holdings' simple returns, weighted by the money in each.
 
-Where it breaks: an amplifier chain carries one signal, but a fund has money flowing in and out. A return that ignores the timing of those flows (time-weighted) measures the manager's decisions; one that weights periods by the money at stake (money-weighted, the internal rate of return you'll meet in Module 4) measures the investor's experience. They can differ widely, and neither is wrong.
+Where it breaks: a cart is priced once, but a fund has money flowing in and out between periods. A return that ignores the timing of those flows (time-weighted) measures the manager's decisions; one that weights periods by the money at stake (money-weighted, the <Term>internal rate of return</Term> from Module 4) measures the investor's experience. They can differ widely, and neither is wrong.
 
 </EngineersLens>
 
@@ -147,7 +147,7 @@ The first fund, as computed above, compounded at <Calc expr="(1 + 60%)^(1/5) - 1
 
 ### Excess and real returns
 
-Two more adjustments run through the rest of this module. The **excess return** is the return minus the risk-free rate, $$R - r_f$$: what an investment earned beyond a riskless alternative. Risk premiums, the CAPM and the Sharpe ratio are all stated in excess returns. The **real return** removes inflation $$\pi$$, $$(1 + R)/(1 + \pi) - 1$$, as in [Why finance exists](/learn/financial-system/why-finance-exists): a 7% return with 3% inflation is a real return of <Calc expr="(1 + 7%) / (1 + 3%) - 1" fmt="pct" digits={2} />. In logs both adjustments become exact subtractions, $$\ln(1+R) - \ln(1+\pi)$$, one more reason analysts like them.
+Two more adjustments run through the rest of this module. The **excess return** is the return minus the <Term>risk-free rate</Term> (what a riskless investment such as a Treasury bill pays), $$R - r_f$$: what an investment earned beyond that alternative. Risk premiums, the CAPM and the Sharpe ratio are all stated in excess returns. The **real return** removes inflation $$\pi$$, $$(1 + R)/(1 + \pi) - 1$$, as in [Why finance exists](/learn/financial-system/why-finance-exists): a 7% return with 3% inflation is a real return of <Calc expr="(1 + 7%) / (1 + 3%) - 1" fmt="pct" digits={2} />. In logs both adjustments become exact subtractions, $$\ln(1+R) - \ln(1+\pi)$$, one more reason analysts like them.
 
 <WorkedExample title="Three years of Apple total returns, on a hypothetical price path">
 

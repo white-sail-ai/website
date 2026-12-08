@@ -20,7 +20,7 @@ $$
 
 Geometrically it is the slope of the line from the risk-free rate to the portfolio in the volatility-return plane, which is why the tangency portfolio of [Diversification and the efficient frontier](/learn/risk-return/diversification-and-the-frontier), the point where that slope peaks, is the maximum-Sharpe portfolio.
 
-Its key property is that leverage doesn't change it. Put a fraction $$k$$ of your capital in a portfolio and the rest in Treasury bills (or borrow, if $$k > 1$$): the excess return becomes $$k(\mu_p - r_f)$$ and the volatility $$k\sigma_p$$, so the ratio is unchanged. If you can borrow and lend at close to the risk-free rate, the right decision is to pick the highest-Sharpe portfolio and then set its risk with leverage, not to pick the portfolio whose raw risk happens to suit you.
+Its key property is that leverage doesn't change it. Put a fraction $$k$$ of your capital in a portfolio and the rest in <Term id="treasury-bill">Treasury bills</Term>, short-term US government debt (or borrow, if $$k > 1$$): the excess return becomes $$k(\mu_p - r_f)$$ and the volatility $$k\sigma_p$$, so the ratio is unchanged. If you can borrow and lend at close to the risk-free rate, the right decision is to pick the highest-Sharpe portfolio and then set its risk with leverage, not to pick the portfolio whose raw risk happens to suit you.
 
 <Derivation title="Annualizing a Sharpe ratio">
 
@@ -42,7 +42,7 @@ A monthly Sharpe ratio is multiplied by $$\sqrt{12}$$, a daily one by about $$\s
 
 A fund averaging 0.6% a month over cash with 4% monthly volatility has a monthly Sharpe ratio of <Calc expr="0.6% / 4%" fmt="num" digits={2} /> and an annual one of <Calc expr="0.6% / 4% * sqrt(12)" fmt="num" digits={2} />.
 
-The assumption matters in practice. Returns that are positively autocorrelated, such as those of an illiquid fund whose holdings are revalued slowly and smoothly, have a measured volatility below their true risk, and multiplying by $$\sqrt{q}$$ inflates the Sharpe ratio further. A strategy that sells insurance against rare crashes has a high Sharpe ratio until the crash, because volatility ignores the shape of the tail ([Measuring risk](/learn/risk-return/measuring-risk) again). The Sharpe ratio is a summary of the first two moments, and it is only as good as they are.
+The assumption matters in practice. Returns that are positively autocorrelated, such as those of an illiquid fund (a private equity or property fund, say) whose holdings are revalued slowly and smoothly, have a measured volatility below their true risk, and multiplying by $$\sqrt{q}$$ inflates the Sharpe ratio further. A strategy that sells insurance against rare crashes has a high Sharpe ratio until the crash, because volatility ignores the shape of the tail ([Measuring risk](/learn/risk-return/measuring-risk) again). The Sharpe ratio is a summary of the first two moments, and it is only as good as they are.
 
 ## Benchmarks, tracking error and the information ratio
 
@@ -68,7 +68,7 @@ $$
 \text{Sortino} = \frac{\mu_p - \tau}{\sqrt{\mathbb{E}\big[\min(R_p - \tau,\,0)^2\big]}}
 $$
 
-For roughly symmetric returns it ranks managers much as the Sharpe ratio does. It earns its keep with asymmetric strategies, such as those holding options. Its weakness is statistical: it is estimated from the minority of observations that fall below the target, so it is noisier still.
+For roughly symmetric returns it ranks managers much as the Sharpe ratio does. It earns its keep with asymmetric strategies, such as those that buy or sell options, contracts that pay off only if a price moves past a set level. Its weakness is statistical: it is estimated from the minority of observations that fall below the target, so it is noisier still.
 
 ### Fees and other ratios
 
@@ -127,11 +127,11 @@ A manager with a true Sharpe ratio of 0.5, which would be very good, needs about
 
 Two effects make it worse. **Selection**: if 100 managers with no skill each run a test at two standard errors, about <Calc expr="100 * (1 - N(2))" fmt="num" digits={1} /> of them will pass in the positive direction by luck alone, and those are the ones whose records get marketed. **Survivorship**: funds that do badly close, and drop out of the databases used to compute average performance, so the survivors look better than the funds investors actually owned. That is <Term>survivorship bias</Term>, and Module 9 shows how it corrupts backtests too.
 
-Backtests suffer from selection even faster, because trying another variation costs nothing. Test 100 strategies with no real edge on five years of data, and the best of them will typically show a Sharpe ratio near the expected maximum of 100 standard normal draws, about 2.5, times the standard error of $$1/\sqrt 5$$: around <Calc expr="2.5 / sqrt(5)" fmt="num" digits={1} />. A backtested Sharpe ratio means little unless you know how many versions were tried to find it.
+<Term id="backtest">Backtests</Term>, simulations of how a strategy would have done on past data, suffer from selection even faster, because trying another variation costs nothing. Test 100 strategies with no real edge on five years of data, and the best of them will typically show a Sharpe ratio near the expected maximum of 100 standard normal draws, about 2.5, times the standard error of $$1/\sqrt 5$$: around <Calc expr="2.5 / sqrt(5)" fmt="num" digits={1} />. A backtested Sharpe ratio means little unless you know how many versions were tried to find it.
 
 <EngineersLens title="A track record is an underpowered A/B test">
 
-The Sharpe ratio is a signal-to-noise ratio: mean over standard deviation. Judging a manager from a track record is an A/B test of "this manager" against "cash", and the derivation above is the familiar result that the standard error of a mean shrinks as $$1/\sqrt{n}$$. A test with an effect size of 0.5 standard deviations per unit needs about 16 units of sample to reach significance; here the unit is a year, and nothing can speed up the calendar. Sampling daily instead of monthly gives you more rows but not more independent information about the mean.
+The Sharpe ratio is an effect size: mean over standard deviation. Judging a manager from a track record is an A/B test of "this manager" against "cash", and the derivation above is the familiar result that the standard error of a mean shrinks as $$1/\sqrt{n}$$. A test with an effect size of 0.5 standard deviations per unit needs about 16 units of sample to reach significance; here the unit is a year, and nothing can speed up the calendar. Sampling daily instead of monthly gives you more rows but not more independent information about the mean.
 
 Where it breaks: an A/B test assumes the treatment effect is stable while you collect data. A manager's edge isn't. Markets adapt, strategies get crowded, and people change jobs, so by the time 16 years have accumulated, the effect you were measuring may be gone. And you can't randomize or rerun history; there is one path, and everyone is looking at it.
 

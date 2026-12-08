@@ -14,7 +14,7 @@
     "Compare managers with Sharpe and information ratios.",
     "Explain market efficiency and the main behavioral biases."
   ],
-  "engineersLens": "A portfolio is a weight vector, risk is a covariance matrix, and portfolio variance is a quadratic form. Alpha is signal, the market is noise, and most of what looks like signal is overfitting.",
+  "engineersLens": "Diversification works like spreading replicas across failure domains: independent failures wash out, but a dependency every holding shares does not. A loss limit is a p99, not an average; a short track record is an underpowered A/B test; and a published anomaly is a disclosed vulnerability, exploited until it stops paying.",
   "publicPreview": false,
   "description": "Measuring return and risk, the math of diversification and the efficient frontier, CAPM and factor models, and how to judge risk-adjusted performance.",
   "resources": [

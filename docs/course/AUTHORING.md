@@ -18,7 +18,7 @@ content/course/
   glossary.json                every term, one list
   data/apple.json              every Apple figure, from SEC EDGAR (generated; don't hand-edit values)
   data/peers.json              peer companies' figures for comps (generated)
-  data/macro.json              FRED series (values VERIFY until filled in)
+  data/macro.json              FRED series (filled by scripts/course/fetch-market.py)
   data/ai-landscape.json       Module 9's company landscape (all VERIFY)
   NN-<module>/
     module.json                id, title, hours, core question, key idea, objectives, engineer's lens,
@@ -128,10 +128,13 @@ These rules are why the course can be trusted. `course:check` and the build enfo
    - `<Calc expr="grossProfit.FY2026 / revenue.FY2026" fmt="pct" />` computes a derived number.
    - `<Macro k="DGS10" />` and `<Peer k="MSFT.revenue" />` for FRED series and peer companies.
    - `<ApplePeriod p="FY2026" />` prints the fiscal year's dates.
-2. **A figure without a value** (`"value": null, "status": "VERIFY"`, such as Apple's share price or
-   beta) renders "[VERIFY]" in development and "[figure pending]" in production. You may use it, and
+2. **A figure without a value** (`"value": null, "status": "VERIFY"`, such as a new market series not
+   yet fetched) renders "[VERIFY]" in development and "[figure pending]" in production. You may use it, and
    should when the lesson needs it, but write the sentence so it still reads when the figure is
    pending, and never substitute a number of your own.
+   Market figures (`"status": "MARKET"`, from `scripts/course/fetch-market.py`) hold for one as-of
+   date. When a sentence judges one ("Apple was the most expensive company in the table"), say "on the
+   course data's as-of date", so a refresh can't silently make it false.
 3. **Hypothetical numbers are fine and encouraged** for teaching, if the text makes clear they're
    assumptions: "Suppose a two-year Treasury yields 4% (an assumption for this example; check today's on
    FRED, series DGS2)." Compute their consequences with `<Calc>` rather than by hand, so the arithmetic

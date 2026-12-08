@@ -203,18 +203,25 @@ the certificate (canvas and a hand-written one-page PDF) and the labs use no oth
 
 ## Known gaps
 
-- **Market data is missing, so 102 numbers show "[figure pending]".** The SEC filings don't
-  contain market data. Eighteen values in `content/course/data/` need a dated value and a source:
-  Apple's share price, beta, at-the-money implied volatility, the equity risk premium and the
-  10-year Treasury yield (`apple.json`, under `market`); five FRED series (`macro.json`); and six
-  peers' market values plus two missing investment lines (`peers.json`). Each lesson that prints
-  one shows "[VERIFY]" in development. Filling the 18 values fixes all 102 places at once. (Apple's
-  credit rating is filled in, from the term sheet of its May 2025 bond sale on EDGAR.) Until
-  then, lessons in Modules 2, 6, 8 and 10 use public float from each company's 10-K as a dated,
-  labeled stand-in for market value.
-- **The risk-free rate is the 10-year yield.** Module 7's option-pricing lesson uses
-  `market.riskFreeRate` as a short rate. When filling the market data, consider adding a 3-month
-  bill rate (FRED `DGS3MO`) for that lesson.
+- **Market data is dated November 30, 2026.** `scripts/course/fetch-market.py` fills Apple's share
+  price, beta, implied volatility, 10-year Treasury yield and equity risk premium (`apple.json`), the
+  five FRED series (`macro.json`) and the peers' market values (`peers.json`), from FRED, Financial
+  Modeling Prep, Cboe's VXAPL index and Aswath Damodaran's monthly implied equity risk premium. It
+  needs the `FRED_API_KEY` and `FMP_API_KEY` environment variables, and `fetch-sec.py` keeps its values
+  when rerun. To move the date, run it with another month-end trading day
+  (`python3 scripts/course/fetch-market.py 2027-03-31`), rebuild, and reread the passages that interpret
+  the numbers, which hold on this date's prices: Module 4's relative valuation ("Apple was the most
+  expensive company in the table"), cost of capital and enterprise-value lessons, Module 8's long/short
+  pair, and the capstone memo ("on this date the memo's answer is pass"), whose chart alt text quotes
+  rounded values. Three details: FRED has no year-over-year CPI change for October 2026 (the October
+  2025 index is missing), so CPI inflation is September 2026's, and the tooltip says so; peers' market
+  values multiply the price by the diluted share count in each 10-K, so they differ from vendors' figures
+  built on the latest share count (Meta's by the most); and Dell and HP have no short-term investments
+  line on their balance sheets, recorded as zero. Module 8's quant, buyout and venture lessons still use
+  the 10-K public float as a dated, labeled measure of market value.
+- **The risk-free rate is the 10-year yield.** Module 7's option-pricing lesson notes that
+  `market.riskFreeRate` is a 10-year yield while a three-month option needs a short rate. Adding a
+  3-month bill rate (FRED `DGS3MO`) to `fetch-market.py` would give that lesson its own.
 - **The notebooks and Colab links point at the repository's `main` branch.** They work once this
   branch is merged; before that, "Open in Colab" and the notebooks' data fallback return 404.
   Downloading a notebook from the lab page works now.
@@ -240,32 +247,28 @@ the certificate (canvas and a hand-written one-page PDF) and the labs use no oth
 - **Lesson lengths:** most lessons run 1,600 to 2,600 words. Module 1's first two lessons run 2,800
   and 3,100 words after the owner's review added material (the check warns), and some modules run up
   to 15% over their time budget, inside the check's 25% tolerance.
-- **Links checked by search, not by opening them.** The build environment can reach sec.gov but not
-  most other hosts (doi.org, Crossref, FRED, federalreserve.gov, publishers, universities), so the
-  sources.json credits and "More resources" links were confirmed by web search, and some credits
-  were written from the authors' knowledge with a publisher instead of a link where the URL was
-  uncertain. Open each link once from a normal browser before launch.
-- **Two UK firms in the AI landscape.** `ai-landscape.json` lists LSEG (London Stock Exchange Group's
-  data business) and Man Group. The course is otherwise US-only; keep them if the landscape should
-  stay complete, or drop them.
+- **Links: checked on December 8, 2026.** All 203 credit and "More resources" links were requested
+  from the build machine. 120 open normally; the sec.gov links open with the declared user agent the
+  SEC asks for; FRED series were confirmed through the FRED API; and every DOI was resolved through
+  Crossref, which also confirmed its title, authors and year (three wrong DOIs were corrected). The
+  rest are canonical addresses on sites that block automated requests (BLS, congress.gov, FINRA, S&P
+  Dow Jones Indices, SSRN, Princeton University Press, Wiley) or were down at the time (NBER); open
+  those once from a normal browser before launch. Credits without a link name a publisher instead.
 
 ## Fact-checking
 
-[VERIFY.md](VERIFY.md) lists 527 items with file and line, generated by `npm run course:verify`:
+[VERIFY.md](VERIFY.md) lists 406 items with file and line, generated by `npm run course:verify`:
 
 | What | Items | What to do |
 | --- | --- | --- |
-| Apple market data without a value | 5 | Fill in `apple.json` with a dated value and source |
-| FRED macro series | 5 | Fill in `macro.json` from the series pages |
-| Peer figures without a value | 8 | Fill in `peers.json` |
 | AI landscape companies | 27 | Check name, description and URL |
-| Claims in lessons, in `<Verify>` | 365 | Check against the cited source; dates, events, rules, research findings |
-| Lesson spots printing a missing value | 102 | Fixed by the 18 values above |
+| Claims in lessons, in `<Verify>` | 364 | Check against the cited source; dates, events, rules, research findings |
 | Claims in quizzes and labs | 1 | Check against the cited source |
 | `VERIFY:` comments in code, lessons and notebooks | 14 | Check, then remove the comment |
 
-Apple's 240 financial-statement figures and the peers' 70 come straight from SEC EDGAR's XBRL data
-(`scripts/course/fetch-sec.py`); spot-check a few against the filings VERIFY.md links. Lessons
+No figure is missing a value. Apple's 240 financial-statement figures and the peers' 72 come straight from SEC EDGAR's XBRL data
+(`scripts/course/fetch-sec.py`); spot-check a few against the filings VERIFY.md links. The 16 market
+figures come from `scripts/course/fetch-market.py`, with their sources listed in VERIFY.md. Lessons
 compute everything else from those figures with `<Calc>`, and label every hypothetical number as an
 assumption. In development, every unchecked claim is highlighted and every missing figure shows
 [VERIFY], so a reviewer can read a lesson and see what's left.

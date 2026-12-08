@@ -1,14 +1,14 @@
 {
-  "_readme": "Macro and market series used in the course, keyed by FRED series ID where one exists. The build machine cannot reach FRED, so every value is null with status VERIFY: fill in value and asOf from the FRED page in url, then set status to FRED. Lessons read these with <Macro k=\"DGS10\" /> or in <Calc> as macro.DGS10.",
+  "_readme": "Macro series used in the course, keyed by FRED series ID. Filled by scripts/course/fetch-market.py from the FRED API: each value is the latest observation on or before the course's market as-of date (2026-11-30), and asOf is that observation's date (the first of the month for monthly series). Lessons read these with <Macro k=\"DGS10\" /> or in <Calc> as macro.DGS10.",
   "series": {
     "DGS10": {
       "label": "10-year U.S. Treasury constant-maturity yield",
       "fredId": "DGS10",
       "units": "percent",
       "frequency": "daily",
-      "value": null,
-      "asOf": null,
-      "status": "VERIFY",
+      "value": 4.93,
+      "asOf": "2026-11-30",
+      "status": "FRED",
       "url": "https://fred.stlouisfed.org/series/DGS10"
     },
     "DGS2": {
@@ -16,9 +16,9 @@
       "fredId": "DGS2",
       "units": "percent",
       "frequency": "daily",
-      "value": null,
-      "asOf": null,
-      "status": "VERIFY",
+      "value": 4.74,
+      "asOf": "2026-11-30",
+      "status": "FRED",
       "url": "https://fred.stlouisfed.org/series/DGS2"
     },
     "DFF": {
@@ -26,9 +26,9 @@
       "fredId": "DFF",
       "units": "percent",
       "frequency": "daily",
-      "value": null,
-      "asOf": null,
-      "status": "VERIFY",
+      "value": 3.89,
+      "asOf": "2026-11-30",
+      "status": "FRED",
       "url": "https://fred.stlouisfed.org/series/DFF"
     },
     "CPIAUCSL": {
@@ -36,20 +36,22 @@
       "fredId": "CPIAUCSL",
       "units": "percent change from a year earlier",
       "frequency": "monthly",
-      "value": null,
-      "asOf": null,
-      "status": "VERIFY",
-      "url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+      "value": 3.72,
+      "asOf": "2026-09-01",
+      "status": "FRED",
+      "url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+      "note": "FRED has no change from a year earlier for October 2026, because the index for the same month a year before is missing. September 2026 is the latest month with one."
     },
     "UNRATE": {
       "label": "U.S. unemployment rate",
       "fredId": "UNRATE",
       "units": "percent",
       "frequency": "monthly",
-      "value": null,
-      "asOf": null,
-      "status": "VERIFY",
+      "value": 4.0,
+      "asOf": "2026-11-01",
+      "status": "FRED",
       "url": "https://fred.stlouisfed.org/series/UNRATE"
     }
-  }
+  },
+  "marketAsOf": "2026-11-30"
 }

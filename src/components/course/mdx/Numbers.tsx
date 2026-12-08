@@ -30,6 +30,8 @@ function describe(f: Figure) {
 }
 
 const sourceLine = (f: Figure) => (f.source ? `Source: ${f.source.title}${f.source.filed ? `, filed ${f.source.filed}` : ""}.` : "Source: to be confirmed.");
+/** The source, then any caveat the data carries (a missing month, a proxy measure). */
+const tipLines = (f: Figure) => [sourceLine(f), ...(f.note && f.status !== "VERIFY" ? [f.note] : [])];
 
 function need(key: string, where: string): Figure {
   const f = getFigure(key);
@@ -42,14 +44,14 @@ export function Apple({ k, fmt = "auto", digits }: { k: string; fmt?: Fmt; digit
   const f = need(k, "<Apple>");
   if (f.text) {
     return (
-      <NumTip value={f.text} title={`${f.label}, ${f.period}`} lines={[sourceLine(f)]}>
+      <NumTip value={f.text} title={`${f.label}, ${f.period}`} lines={tipLines(f)}>
         {f.text}
       </NumTip>
     );
   }
   if (f.value === null) return <Pending label={f.label} />;
   return (
-    <NumTip value={String(f.value)} title={`${f.label}, ${f.period}`} lines={[sourceLine(f)]}>
+    <NumTip value={String(f.value)} title={`${f.label}, ${f.period}`} lines={tipLines(f)}>
       {formatNumber(f.value, fmt, f.unit, digits)}
     </NumTip>
   );

@@ -10,7 +10,8 @@
 //  - "verify" notes on quiz questions and labs;
 //  - comments containing "VERIFY:" anywhere in the course's source, lessons and notebooks.
 // SEC-sourced figures are listed as a count with their filings: they come straight from EDGAR's
-// XBRL data, so spot-checking against the filing is enough.
+// XBRL data, so spot-checking against the filing is enough. Market figures (fetch-market.py) are
+// listed the same way, with their sources.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -43,10 +44,15 @@ const appleText = read(appleFile);
 const apple = JSON.parse(appleText);
 const appleRows = [];
 let secCount = 0;
+let marketCount = 0;
+const marketSources = new Set();
 for (const [key, f] of Object.entries(apple.figures)) {
   if (f.status === "VERIFY" || f.value === null)
     appleRows.push([key, f.label, f.howToSource ?? "", `${rel(appleFile)}:${findLine(appleText, `"${key}"`)}`]);
-  else secCount++;
+  else if (f.status === "MARKET") {
+    marketCount++;
+    marketSources.add(f.source);
+  } else secCount++;
 }
 add(
   "Apple figures without a value",
@@ -77,6 +83,7 @@ for (const [ticker, c] of Object.entries(peers.companies)) {
   for (const [field, f] of Object.entries(c.figures)) {
     if (f.status === "VERIFY" || f.value === null)
       peerRows.push([`${ticker}.${field}`, f.note ?? "", `${rel(peersFile)}:${findLine(peersText, `"${field}"`, start)}`]);
+    else if (f.status === "MARKET") marketCount++;
     else peerSec++;
   }
 }
@@ -173,7 +180,11 @@ add("Marked in code, lessons and notebooks", "Comments containing `VERIFY:`.", [
 
 // ----- Write -----
 
-const sources = Object.values(apple.sources).map((s) => `- [${s.title}](${s.url}), filed ${s.filed}`);
+const link = (s) => `- [${s.title}](${s.url})${s.filed ? `, filed ${s.filed}` : ""}`;
+const sources = Object.entries(apple.sources)
+  .filter(([id]) => !marketSources.has(id))
+  .map(([, s]) => link(s));
+const fredCount = Object.values(macro.series).filter((s) => s.status !== "VERIFY" && s.value !== null).length;
 const total = Object.values(counts).reduce((a, b) => a + b, 0);
 const md = `# Fact-check list
 
@@ -191,6 +202,10 @@ item at its source, then run the script again.
   Spot-check a few against the filings themselves:
 ${sources.map((s) => `  ${s}`).join("\n")}
 - **${peerSec} peer-company figures** come the same way from each company's latest 10-K (see content/course/data/peers.json).
+- **${marketCount + fredCount} market figures** for ${apple.marketAsOf ?? "the as-of date"} (share prices, beta, implied volatility,
+  rates and the equity risk premium) come from scripts/course/fetch-market.py and these sources; rerun it to refresh them:
+${[...marketSources].map((id) => `  ${link(apple.sources[id])}`).join("\n")}
+  - [FRED](https://fred.stlouisfed.org/), ${fredCount} series in content/course/data/macro.json
 - Numbers in lessons computed with \`<Calc>\` are derived from those figures, and hypothetical numbers in
   examples (a $1,000 note, a 4% assumed rate) are labeled as assumptions in the text.
 

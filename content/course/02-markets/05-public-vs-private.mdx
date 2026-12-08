@@ -2,13 +2,13 @@
 id: public-vs-private
 title: Public vs private markets
 description: How public and private markets differ in liquidity, disclosure and how often assets are valued, why infrequent valuation makes private assets look less volatile than they are, what the illiquidity premium pays for, and why companies now stay private longer.
-estimatedMinutes: 13
+estimatedMinutes: 14
 order: 5
 ---
 
-In a year when the stock market falls 20%, a pension fund's private equity portfolio reports a loss of only 4% (both numbers hypothetical). At the next board meeting a trustee proposes moving more money into private equity: it seems to deliver similar returns with far less risk. Before anyone votes, someone should ask whether the private portfolio really was safer, or whether it was only priced less often.
+In a year when the stock market falls 20%, a <Term>pension fund</Term>'s <Term>private equity</Term> portfolio reports a loss of only 4% (both numbers hypothetical). At the next board meeting a trustee proposes moving more money into private equity: it seems to deliver similar returns with far less risk. Before anyone votes, someone should ask whether the private portfolio really was safer, or whether it was only priced less often.
 
-This lesson gives you the tools to answer: the three ways public and private markets differ (liquidity, disclosure and valuation frequency), a model that shows exactly how infrequent pricing hides volatility, what the illiquidity premium is supposed to pay for, and why more of a company's life now happens before the public can invest in it.
+This lesson gives you the tools to answer: the three ways public and private markets differ (how easily you can sell, what you are told and how often the asset is valued), a model that shows exactly how infrequent pricing hides risk, what extra return investors should expect for giving up the ability to sell, and why more of a company's life now happens before the public can invest in it.
 
 ## Same business, two ways to own it
 
@@ -18,19 +18,19 @@ A share of a public software company and a stake in a private one can be claims 
 | --- | --- | --- |
 | Liquidity | Sell in seconds, at a visible price | Negotiate a sale over weeks or months, often at a discount |
 | Disclosure | Audited reports to everyone, on a fixed schedule | Information to investors, by contract |
-| Valuation | Marked to market continuously | Marked to model, usually quarterly |
+| Valuation | The last traded price, updated continuously | An estimate, usually quarterly |
 | Access | Anyone with a brokerage account | Mostly institutions and wealthy investors |
 | Control | Usually dispersed owners | Often one controlling owner or a few |
 
 ## Liquidity
 
-<Term>Liquidity</Term>, the ability to turn a claim into cash quickly without moving its price, is the most visible difference. An Apple shareholder can sell in a fraction of a second at a price everyone can see, paying a cost that is a tiny fraction of the price ([Market microstructure](/learn/markets/market-microstructure) shows how to compute it). An investor in a private company has to find a buyer, agree on a price, get the company's consent (private shares usually carry transfer restrictions such as a right of first refusal) and wait for the paperwork. A stake in a private fund is similar: LPs can sell on the secondary market, but the buyers are few and the price is negotiated.
+<Term>Liquidity</Term>, the ability to turn a claim into cash quickly without moving its price, is the most visible difference. An Apple shareholder can sell in a fraction of a second at a price everyone can see, paying a cost that is a tiny fraction of the price ([Market microstructure](/learn/markets/market-microstructure) shows how to compute it). An investor in a private company has to find a buyer, agree on a price, get the company's consent (private shares usually carry transfer restrictions such as a right of first refusal, the company's right to buy the shares itself at the agreed price) and wait for the paperwork. A stake in a private fund is similar: LPs can sell on the <Term>secondary market</Term>, but the buyers are few and the price is negotiated.
 
-Liquidity is worth something because it is an option: the option to sell when you need cash, when your view changes or when a better opportunity appears. Giving it up is a cost, and investors should expect to be paid for it. That expected payment is the illiquidity premium, which we return to below.
+Liquidity is worth something because it is an option: the option to sell when you need cash, when your view changes or when a better opportunity appears. Giving it up is a cost, and investors should expect to be paid for it. That expected payment is the <Term>illiquidity premium</Term>, which we return to below.
 
 ## Disclosure
 
-<Verify note="US public companies registered with the SEC file annual reports on Form 10-K (with audited financial statements), quarterly reports on Form 10-Q and current reports on Form 8-K for material events; Regulation FD requires material information to be disclosed to all investors at once. Check the SEC's investor guides to these forms and Regulation FD.">A US public company files an annual report on Form 10-K with audited financial statements, quarterly reports on Form 10-Q and current reports on Form 8-K when something material happens, and must share material information with all investors at the same time.</Verify> Every Apple figure in this course comes from those filings: anyone can read Apple's <Term>10-K</Term> the day it is filed, and so can every competitor and every journalist.
+<Verify note="US public companies registered with the SEC file annual reports on Form 10-K (with audited financial statements), quarterly reports on Form 10-Q and current reports on Form 8-K for material events; Regulation FD requires material information to be disclosed to all investors at once. Check the SEC's investor guides to these forms and Regulation FD.">A US public company files an annual report on Form <Term id="form-10-k">10-K</Term> with audited financial statements, quarterly reports on Form <Term id="form-10-q">10-Q</Term> and current reports on Form 8-K when something material happens, and must share material information with all investors at the same time.</Verify> Every Apple figure in this course comes from those filings: anyone can read Apple's 10-K the day it is filed, and so can every competitor and every journalist.
 
 A private company has no such public obligation. Its investors receive what their contracts promise: typically quarterly reports, annual audited accounts and board seats for the largest holders. Everyone else sees nothing. That isn't necessarily worse for the investors inside, who often get more detail and more access to management than public shareholders do. It does mean the price of a private claim is set by a small group with private information, which brings back the <Term>asymmetric information</Term> problem from [Why finance exists](/learn/financial-system/why-finance-exists): the seller of a private stake knows more than the buyer, and the buyer prices that in.
 
@@ -38,11 +38,11 @@ A private company has no such public obligation. Its investors receive what thei
 
 A public share is valued by <Term>mark-to-market</Term>: its value is the last price at which someone actually traded. Apple's market value changes every second the market is open.
 
-A private asset rarely trades, so its holders value it by <Term>mark-to-model</Term>: estimating what it would sell for from the evidence available. <Verify note="Private funds report investments at fair value under ASC 820 (US GAAP); assets without observable market inputs are Level 3 in the fair value hierarchy. Check FASB ASC 820 and an audit guide for investment companies.">Under US accounting rules, private funds report their holdings at fair value, and assets valued from unobservable inputs are classed as Level 3 of the fair-value hierarchy.</Verify> The usual methods are:
+A private asset rarely trades, so its holders value it by <Term>mark-to-model</Term>: estimating what it would sell for from the evidence available. <Verify note="Private funds report investments at fair value under ASC 820 (US GAAP); assets without observable market inputs are Level 3 in the fair value hierarchy. Check FASB ASC 820 and an audit guide for investment companies.">Under US accounting rules, private funds report their holdings at <Term>fair value</Term>, an estimate of what they would sell for today, and assets valued from unobservable inputs are classed as Level 3 of the fair-value hierarchy.</Verify> The usual methods are:
 
-- **The last transaction**, such as the price of the company's most recent funding round.
-- **Comparable companies**: apply the valuation multiples of similar public companies (Module 4 covers these).
-- **Discounted cash flow**: forecast the cash and discount it.
+- **The last transaction**, such as the price at which investors bought new shares in the company's most recent <Term>funding round</Term>.
+- **<Term>Comparable companies</Term>**: apply the <Term id="valuation-multiple">valuation multiples</Term> of similar public companies, such as their price divided by their revenue or earnings (Module 4 covers these).
+- **<Term>Discounted cash flow</Term>**: forecast the cash and discount it to today.
 - **Appraisals**, for real estate and infrastructure, by independent valuers.
 
 Valuations are usually done quarterly, reported with a lag, and audited once a year. Each method involves judgment, and the people making the judgment are often the managers whose fees and fundraising depend on the result.
@@ -51,7 +51,7 @@ Valuations are usually done quarterly, reported with a lag, and audited once a y
 
 **The holding (hypothetical).** A growth fund owns 10% of a private software company. At its last funding round the company's equity was valued at <Calc expr="1000e6" fmt="usd-b" />, so the stake was marked at <Calc expr="10% * 1000e6" fmt="usd-m" />. The company has revenue of <Calc expr="100e6" fmt="usd-m" /> and no debt, so that round valued it at 10 times revenue.
 
-**This quarter.** Comparable public software companies have fallen; their average enterprise value is now 7 times revenue instead of 10. The private company's own business hasn't changed.
+**This quarter.** Comparable public software companies have fallen; their average <Term>enterprise value</Term>, the value of the whole business including any debt, is now 7 times revenue instead of 10. The private company's own business hasn't changed.
 
 **Step 1: the last-round mark.** Keep the round price: the stake is still worth <Calc expr="10% * 1000e6" fmt="usd-m" /> and the quarter's reported return is 0%.
 
@@ -59,7 +59,7 @@ Valuations are usually done quarterly, reported with a lag, and audited once a y
 
 **Step 3: a blended mark.** Many valuers weight the methods, say half each: <Calc expr="0.5 * 10% * 1000e6 + 0.5 * 10% * 7 * 100e6" fmt="usd-m" />, a return of <Calc expr="(0.5 * 10% * 1000e6 + 0.5 * 10% * 7 * 100e6) / (10% * 1000e6) - 1" fmt="pct" digits={0} />.
 
-**What it means.** The same quarter can be reported as 0%, −15% or −30% depending on a defensible choice. Notice the direction of the error, too: methods that lean on old prices report losses late and partially. A further subtlety: funding-round prices are paid for preferred stock with protections that common stock lacks (from the [equity lesson](/learn/markets/equity)), so applying the round price to every share overstates the company's equity value. Module 4 shows how to adjust for that.
+**What it means.** The same quarter can be reported as 0%, −15% or −30% depending on a defensible choice. Notice the direction of the error, too: methods that lean on old prices report losses late and partially. A further subtlety: funding-round prices are paid for preferred stock with protections that common stock lacks (from the [equity lesson](/learn/markets/equity)), so applying the round price to every share overstates the company's <Term>equity value</Term>, the value of all its shares together. Module 4 shows how to adjust for that.
 
 </WorkedExample>
 
@@ -78,7 +78,7 @@ The worked example generalizes. If each quarter's reported value is anchored par
   ]}
 />
 
-How much <Term>volatility</Term> does smoothing hide? A simple model gives an exact answer.
+How much <Term>volatility</Term>, the typical size of the swings in returns (their standard deviation), does smoothing hide? A simple model gives an exact answer.
 
 <Derivation title="How smoothing shrinks measured volatility">
 
@@ -106,42 +106,42 @@ $$
 \operatorname{Var}(\tilde r_t) = \alpha^2 \sigma^2 \sum_{k=0}^{\infty} (1-\alpha)^{2k} = \frac{\alpha^2 \sigma^2}{1 - (1-\alpha)^2} = \frac{\alpha}{2 - \alpha}\, \sigma^2
 $$
 
-**Result.** Reported volatility is $$\sqrt{\alpha/(2-\alpha)}$$ times true volatility, while the average return is the same. With $$\alpha = 0.4$$, as in the chart, reported volatility is <Calc expr="sqrt(0.4 / (2 - 0.4))" fmt="pct" digits={0} /> of the true figure. The smoothing also leaves a fingerprint: consecutive reported returns are correlated (the first-order autocorrelation is $$1 - \alpha$$), whereas market returns are close to uncorrelated from one quarter to the next.
+**Result.** Reported volatility is $$\sqrt{\alpha/(2-\alpha)}$$ times true volatility, while the average return is the same. With $$\alpha = 0.4$$, as in the chart, reported volatility is <Calc expr="sqrt(0.4 / (2 - 0.4))" fmt="pct" digits={0} /> of the true figure. The smoothing also leaves a fingerprint: each reported return leans on the one before, so a good quarter tends to follow a good quarter (statisticians call this autocorrelation; here it is $$1 - \alpha$$), whereas market returns are close to independent from one quarter to the next.
 
 </Derivation>
 
 The consequences run through every number an allocator looks at:
 
-- **Risk is understated.** With volatility halved and the mean unchanged, the <Term>Sharpe ratio</Term> doubles. An optimizer fed these numbers will pour money into the smoothed asset.
-- **Diversification is overstated.** A private asset that reports its losses two or three quarters late looks weakly correlated with public markets, even when it owns the same kinds of businesses.
-- **Drawdowns are understated.** In the chart the market-valued series fell about a quarter from peak to trough; the appraised one, about a seventh.
-- **Rebalancing is distorted.** When public markets fall and private marks lag, private assets swell as a share of the portfolio, and investors with fixed targets are pushed to cut new private commitments. Practitioners call this the denominator effect.
+- **Risk is understated.** With volatility halved and the mean unchanged, the <Term>Sharpe ratio</Term>, return above cash per unit of volatility, doubles. A portfolio model fed these numbers will pour money into the smoothed asset.
+- **<Term>Diversification</Term> is overstated.** A private asset that reports its losses two or three quarters late looks as if it barely moves with public markets, even when it owns the same kinds of businesses.
+- **<Term id="drawdown">Drawdowns</Term>, falls from a peak to a later low, are understated.** In the chart the market-valued series fell about a quarter from peak to trough; the appraised one, about a seventh.
+- **Rebalancing, trading back to target weights, is distorted.** When public markets fall and private marks lag, private assets swell as a share of the portfolio, and investors with fixed targets are pushed to cut new private commitments. Practitioners call this the <Term>denominator effect</Term>.
 
-Analysts can partly undo the smoothing by inverting the filter, $$r_t = (\tilde r_t - (1-\alpha)\tilde r_{t-1})/\alpha$$, with $$\alpha$$ estimated from the autocorrelation. Back to the trustee: the private portfolio's 4% loss in a 20% market fall is what smoothing predicts, not evidence of safety.
+Analysts can partly undo the smoothing by solving the smoothing equation for the true return, $$r_t = (\tilde r_t - (1-\alpha)\tilde r_{t-1})/\alpha$$, with $$\alpha$$ estimated from how strongly each reported return follows the last. Back to the trustee: the private portfolio's 4% loss in a 20% market fall is what smoothing predicts, not evidence of safety.
 
-<EngineersLens title="Appraisal is a low-pass filter">
+<EngineersLens title="Appraisal is a dashboard that averages away the spikes">
 
-The smoothing equation is an exponential moving average: a first-order IIR low-pass filter applied to the true return signal. Its DC gain is 1, so the long-run average return passes through untouched. Its gain falls at high frequency, so quarter-to-quarter noise is attenuated, and its phase lag delays every turning point. Measuring risk from the filtered series is like estimating a sensor's noise from a heavily smoothed reading: you'll conclude the sensor is far more precise than it is.
+Picture a latency dashboard that plots a long moving average instead of the raw requests. The long-run average is right, but every spike is flattened and every incident shows up late. Set your alerts or judge your service-level objective from that line and you'll conclude the service is far steadier than it is. An appraisal-based return series is that dashboard: the same average return, smaller swings, and turning points that arrive quarters late.
 
-Where the analogy breaks: a real filter has fixed, known coefficients. Appraisers' $$\alpha$$ changes over time, tends to fall in a crisis (when marks are stickiest) and is chosen by people with incentives, such as a manager raising its next fund. And you never observe the unfiltered signal, so you can't calibrate against it directly; the best you can do is infer the filter from its fingerprints, like autocorrelation and the lag against public markets.
+Where the analogy breaks: on a dashboard, the averaging window is a setting you can see and change, and the raw samples are still in the logs. An appraiser's $$\alpha$$ isn't published, shifts over time, tends to fall in a crisis (when marks are stickiest) and is chosen by people with incentives, such as a manager raising its next fund. And there are no raw logs: you never observe the true returns, so the best you can do is infer the smoothing from its fingerprints, such as how strongly each quarter's return follows the last and how far it lags public markets.
 
 </EngineersLens>
 
 ## The illiquidity premium
 
-If illiquidity is a cost, investors who bear it should expect a higher return: the <Term>illiquidity premium</Term>. It compensates for not being able to sell when you need to, for being unable to rebalance, for capital calls arriving at bad times, and for the discount you'll pay if you are forced to sell on the secondary market.
+If illiquidity is a cost, investors who bear it should expect a higher return: the illiquidity premium. If a public stock fund is expected to return 7% a year and an investor demands 9% from a similar private fund that locks money up for ten years (hypothetical numbers), the premium is <Calc expr="9% - 7%" fmt="pp" digits={0} />. It compensates for not being able to sell when you need to, for being unable to rebalance, for <Term id="capital-call">capital calls</Term> arriving at bad times, and for the discount you'll pay if you are forced to sell on the secondary market.
 
 Who should collect it? Investors whose liabilities are long and predictable, such as endowments, sovereign wealth funds and some pension funds, can give up liquidity they don't need. Investors who might need cash in a hurry should not.
 
-Measuring the premium is much harder than defining it. Private returns are smoothed and reported as IRRs, so they can't be compared directly with the time-weighted returns of public indexes; fees are large; and the funds that report are not a random sample. Researchers disagree about how large the premium has been after fees, and some argue that investors have accepted lower returns in exchange for not seeing volatility. Treat any single number for "the" illiquidity premium with suspicion, and ask how it handled smoothing, fees and the choice of benchmark.
+Measuring the premium is much harder than defining it. Private returns are smoothed and reported as <Term id="internal-rate-of-return">IRRs</Term>, so they can't be compared directly with the <Term id="time-weighted-return">time-weighted returns</Term> of public indexes; fees are large; and the funds that report are not a random sample. Researchers disagree about how large the premium has been after fees, and some argue that investors have accepted lower returns in exchange for not seeing volatility. Treat any single number for "the" illiquidity premium with suspicion, and ask how it handled smoothing, fees and the choice of public index to compare against.
 
 ## Why companies stay private longer
 
 <Verify note="The number of US-listed domestic companies peaked in the late 1990s and has fallen substantially since; the median age of US companies at IPO has risen since the 1990s. Check Doidge, Karolyi and Stulz (2017), 'The U.S. listing gap', and Jay Ritter's IPO statistics (University of Florida), and the World Bank / WFE series on listed domestic companies.">The number of US-listed companies is well below its late-1990s peak, and companies that do go public are older than they were then.</Verify> <Verify note="Apple was founded in 1976 and went public in December 1980. Check Apple's investor relations history.">Apple, founded in 1976, went public four years later</Verify>; many of today's large technology companies stayed private for a decade or more. Four forces explain the shift:
 
-1. **Private capital is plentiful.** Large venture and growth funds, crossover investors and sovereign wealth funds can now supply amounts that once required an IPO.
+1. **Private capital is plentiful.** Large venture and growth funds, crossover investors (fund managers that buy both public stocks and private stakes) and sovereign wealth funds can now supply amounts that once required an <Term id="initial-public-offering">IPO</Term>. <Verify note="Fidelity and T. Rowe Price mutual funds have bought stakes in late-stage private companies; check the funds' holdings reports.">Fidelity and T. Rowe Price, better known for public stock funds, are examples of crossover investors.</Verify>
 2. **Being public is costly.** Public companies bear the cost of audits and internal-control certification <Verify note="The Sarbanes-Oxley Act of 2002, including Section 404 internal-control reporting and auditor attestation. Check the SEC's summary of the Act.">(required by the Sarbanes-Oxley Act of 2002)</Verify>, quarterly scrutiny, disclosure that competitors read too, and shareholder litigation.
-3. **Employees can get liquidity without an IPO.** Companies run tender offers and allow secondary sales, which relieves one of the main pressures to list.
+3. **Employees can get liquidity without an IPO.** Companies run tender offers, in which the company or an investor offers to buy employees' shares at a set price, and allow secondary sales, which relieves one of the main pressures to list.
 4. **The rules changed.** <Verify note="The JOBS Act of 2012 raised the Section 12(g) holder-of-record threshold that triggers SEC registration to 2,000 holders (or 500 non-accredited investors), from 500. Check the SEC's JOBS Act page.">The JOBS Act of 2012 raised the number of shareholders a company can have before it must register with the SEC from 500 to 2,000</Verify>, so a growing company can stay private with a broad base of employee and investor holders.
 
 The consequence for investors is that more of a successful company's early growth now accrues to private investors, and public markets increasingly get companies when they are larger and more mature. That is one reason private markets have grown, and why the measurement problems in this lesson matter to more people every year.
@@ -150,7 +150,7 @@ The consequence for investors is that more of a successful company's early growt
 
 - Public and private claims on similar businesses differ in liquidity, disclosure, valuation frequency, access and control.
 - Public assets are marked to market; private assets are marked to model, usually quarterly, with judgment and often with incentives attached.
-- Infrequent, anchored valuation smooths reported returns. If reported returns move a fraction $$\alpha$$ toward true returns each period, reported volatility is $$\sqrt{\alpha/(2-\alpha)}$$ of the true figure, while the mean is unchanged: Sharpe ratios look better and correlations lower than they are.
+- Infrequent, anchored valuation smooths reported returns. If reported returns move a fraction $$\alpha$$ toward true returns each period, reported volatility is $$\sqrt{\alpha/(2-\alpha)}$$ of the true figure, while the mean is unchanged: Sharpe ratios look better, and ties to public markets weaker, than they are.
 - The illiquidity premium is the extra return for giving up the option to sell. It suits investors with long, predictable liabilities, and it is hard to measure.
 - Companies stay private longer because private capital is plentiful, public status is costly and the rules allow it, so more early growth goes to private investors.
 
@@ -170,7 +170,7 @@ The consequence for investors is that more of a successful company's early growt
       prompt: "Reported quarterly returns follow r̃(t) = α·r(t) + (1 − α)·r̃(t − 1), with independent true returns. If α = 1, what happens to reported volatility?",
       options: [
         { text: "It equals true volatility", correct: true, why: "With α = 1 the reported return is the true return each quarter: no smoothing. The formula gives √(1/(2 − 1)) = 1." },
-        { text: "It is half the true volatility", why: "Half is the result for α = 0.4. With α = 1 there is no anchoring on the previous value at all." },
+        { text: "It is half the true volatility", why: "Half is the result for α = 0.4. With α = 1 the reported value doesn't lean on the previous one at all." },
         { text: "It is zero", why: "Zero volatility would need α near 0, where reported values barely move. With α = 1 they move fully with the true values." },
       ],
     },

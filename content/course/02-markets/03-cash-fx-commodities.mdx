@@ -2,30 +2,30 @@
 id: cash-fx-commodities
 title: Cash, FX and commodities
 description: The money markets where companies park and borrow short-term cash, how currencies are quoted and why interest rates pin down currency forwards, and how commodity futures are priced from storage and financing costs.
-estimatedMinutes: 13
+estimatedMinutes: 14
 order: 3
 ---
 
 Apple's treasury team ended fiscal 2026 with <Calc expr="cash.FY2026 + securitiesCurrent.FY2026" fmt="usd-b" /> in cash and short-term securities, and the company earned <Calc expr="1 - revenue.unitedStates.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> of its revenue outside the United States. Its treasurers have to decide where to park that cash for a few months at a time, and how much of the foreign revenue to protect against a stronger dollar.
 
-This lesson covers the asset classes behind those decisions: money markets, where cash earns a return without taking much risk; foreign exchange, where interest rates and currency prices are tied together by arbitrage; and commodities, which, unlike every other asset in this module, pay no cash flows at all.
+This lesson covers the asset classes behind those decisions: <Term id="money-market">money markets</Term>, where cash is lent for less than a year and earns a return without taking much risk; <Term>foreign exchange</Term> (FX), where currencies trade and interest rates pin down the prices of currency deals for later dates; and commodities, which, unlike every other asset in this module, pay no cash flows at all.
 
 ## Cash: the money markets
 
-To an investor, "cash" rarely means banknotes or even a bank deposit. It means short-term, high-quality IOUs traded in the <Term>money market</Term>, the market for borrowing and lending for less than a year. The main instruments are:
+To an investor, "cash" rarely means banknotes or even a bank deposit. It means lending money for days or months to very safe borrowers, through securities that promise to repay a fixed amount on a fixed date and that can be sold to someone else before then. They trade in the money market, the market for borrowing and lending for less than a year. The main instruments are:
 
 - **<Term>Treasury bills</Term>**: US government debt maturing in a year or less.
 - **<Term>Commercial paper</Term>**: short-term unsecured notes issued by large companies, Apple among them.
-- **Certificates of deposit**: time deposits issued by banks.
-- **<Term>Repurchase agreements</Term>** (repo): overnight or short-term loans secured by bonds, written as a sale and an agreed buyback. <Verify note="SOFR (Secured Overnight Financing Rate) is published by the New York Fed and based on overnight Treasury repo transactions. Check the New York Fed's SOFR page.">The main US dollar benchmark rate, SOFR, is calculated from overnight repo trades backed by Treasuries.</Verify>
+- **<Term id="certificate-of-deposit">Certificates of deposit</Term>** (CDs): deposits that a bank promises to repay, with interest, on a fixed date.
+- **<Term>Repurchase agreements</Term>** (repo): overnight or short-term loans secured by bonds, written as a sale and an agreed buyback. <Verify note="SOFR (Secured Overnight Financing Rate) is published by the New York Fed and based on overnight Treasury repo transactions. Check the New York Fed's SOFR page.">The main US dollar benchmark rate, the one most floating-rate dollar loans are priced from, is <Term id="secured-overnight-financing-rate">SOFR</Term>, calculated from overnight repo trades backed by Treasuries.</Verify>
 
-Money market funds pool investors' cash and hold these instruments. All of them share two properties that make them "cash-like". They are short, so their duration is tiny: by the rule from [Fixed income](/learn/markets/fixed-income), a three-month bill has a modified duration of about 0.25, so a one-point jump in rates costs it about 0.25%. And they are mostly issued by borrowers with little default risk over a few months.
+<Term id="money-market-fund">Money market funds</Term>, offered by fund managers such as Fidelity, Vanguard and BlackRock, pool investors' cash and hold these instruments. All of them share two properties that make them "cash-like". They are short, so their <Term>duration</Term>, the sensitivity of their price to interest rates, is tiny: by the rule from [Fixed income](/learn/markets/fixed-income), a three-month bill has a modified duration of about 0.25, so a one-point jump in rates costs it about 0.25%. And they are mostly issued by borrowers with little default risk over a few months.
 
 Apple sits on both sides of this market. At the end of fiscal 2026 it held <Apple k="cash.FY2026" /> of cash and cash equivalents and <Apple k="securitiesCurrent.FY2026" /> of current (short-term) marketable securities, and owed <Apple k="commercialPaper.FY2026" /> of commercial paper. Borrowing short while lending short isn't a contradiction: the two portfolios serve different needs and timing, and a borrower as safe as Apple can issue commercial paper at rates close to what its holdings earn.
 
 ### How a bill is priced and quoted
 
-A Treasury bill pays no coupon. It is sold below its face value and repaid at face value, and the difference is the interest. Two different yields are quoted for the same bill, which trips people up.
+A Treasury bill pays no <Term>coupon</Term>. It is sold below its <Term>face value</Term> and repaid at face value, and the difference is the interest. Two different yields are quoted for the same bill, which trips people up.
 
 <WorkedExample title="Two yields for one Treasury bill">
 
@@ -47,29 +47,29 @@ $$
 
 That is <Calc expr="20 / 980 * 365 / 182" fmt="pct" digits={3} />.
 
-**What it means.** The discount yield understates the return twice over: it divides by the larger number (face rather than price) and uses a shorter year. When you compare a bill with a bond, a deposit or a fund, convert both to the same basis first, the same lesson as APR and APY in [Why finance exists](/learn/financial-system/why-finance-exists).
+**What it means.** The discount yield understates the return twice over: it divides by the larger number (face rather than price) and uses a shorter year. When you compare a bill with a bond, a deposit or a fund, convert both to the same basis first, the same lesson as <Term id="annual-percentage-rate">APR</Term> and <Term id="annual-percentage-yield">APY</Term> in [Why finance exists](/learn/financial-system/why-finance-exists).
 
 </WorkedExample>
 
 ## Foreign exchange
 
-<Term>Foreign exchange</Term> (FX) is the market where currencies trade against each other. A quote names two currencies: EUR/USD at 1.10 means one euro (the base currency) costs 1.10 US dollars (the quote currency). If EUR/USD falls to 1.05, the euro has weakened and the dollar strengthened. Dealers quote a bid and an ask; for the most traded pairs the gap is a small fraction of a cent. Most rates are quoted to four decimal places, and a move of one unit in the fourth is called a pip.
+Foreign exchange is the market where currencies trade against each other. A quote names two currencies: EUR/USD at 1.10 means one euro (the base currency) costs 1.10 US dollars (the quote currency). If EUR/USD falls to 1.05, the euro has weakened and the dollar strengthened. Dealers quote a bid and an ask; for the most traded pairs the gap between them, the <Term>bid-ask spread</Term>, is a small fraction of a cent. Most rates are quoted to four decimal places, and a move of one unit in the fourth is called a pip.
 
-<Verify note="The FX market is mostly over the counter, dealer-intermediated, and the largest financial market by turnover. Check the BIS Triennial Central Bank Survey of foreign exchange turnover.">FX trades mostly over the counter between banks and their clients, and by daily turnover it is the largest financial market in the world.</Verify> Companies use it to convert revenue and pay suppliers, investors to buy foreign assets, and central banks to manage reserves.
+<Verify note="The FX market is mostly over the counter, dealer-intermediated, and the largest financial market by turnover. Check the BIS Triennial Central Bank Survey of foreign exchange turnover.">FX trades mostly <Term>over the counter</Term>, between dealer banks, such as JPMorgan Chase and Citigroup, and their clients, and by daily turnover it is the largest financial market in the world.</Verify> Companies use it to convert revenue and pay suppliers, investors to buy foreign assets, and central banks to manage their holdings of foreign currencies.
 
 ### Carry: why interest rates matter for currencies
 
-Suppose dollar deposits pay 4% a year and euro deposits 2% (assumptions for this section). An investor could borrow euros at 2%, convert them to dollars and earn 4%: a <Term>carry trade</Term>. If the exchange rate doesn't move, the investor pockets the 2 percentage point difference. If the dollar weakens by more than 2% over the year, the trade loses money, because the investor must buy back more expensive euros to repay the loan.
+Suppose dollar deposits pay 4% a year and euro deposits 2% (assumptions for this section). An investor could borrow euros at 2%, convert them to dollars and earn 4%: a <Term>carry trade</Term>. If the <Term>exchange rate</Term> doesn't move, the investor pockets the 2 percentage point difference. If the dollar weakens by more than 2% over the year, the trade loses money, because the investor must buy back more expensive euros to repay the loan.
 
 So carry is a bet that the high-rate currency won't fall by as much as the rate gap. Whether, on average, it does is one of the longest-running debates in international finance, which Module 6 returns to. What isn't debated is the shape of the risk: <Verify note="Carry trades tend to earn steady small gains with occasional large losses, often during crises when funding currencies such as the yen or Swiss franc rally. Check Brunnermeier, Nagel and Pedersen (2008), 'Carry Trades and Currency Crashes'.">carry trades tend to earn small gains most of the time and suffer sharp losses when the high-yielding currency falls suddenly, often in a crisis when investors rush to safety.</Verify>
 
 ### Covered interest parity
 
-The carry trade above is unhedged: the investor doesn't know the exchange rate at which they'll convert back. A currency forward fixes that rate today, and once it is fixed, arbitrage pins down what it must be.
+The carry trade above is unhedged: the investor doesn't know the exchange rate at which they'll convert back. A currency <Term id="forward-contract">forward</Term>, a contract to exchange currencies on a future date at a rate fixed today, removes that risk. Once the rate is fixed, <Term>arbitrage</Term>, trading to lock in a profit that carries no risk, pins down what it must be.
 
 <Derivation title="Covered interest parity">
 
-Let $$S$$ be today's spot rate in dollars per euro, $$F$$ the one-year forward rate (agreed today, exchanged in a year), and $$i_{\text{USD}}$$ and $$i_{\text{EUR}}$$ the one-year interest rates on dollars and euros. Start with one dollar and compare two riskless paths to dollars in a year.
+Let $$S$$ be today's <Term id="spot-price">spot rate</Term> (the rate for exchanging currencies now) in dollars per euro, $$F$$ the one-year forward rate (agreed today, exchanged in a year), and $$i_{\text{USD}}$$ and $$i_{\text{EUR}}$$ the one-year interest rates on dollars and euros. Start with one dollar and compare two riskless paths to dollars in a year.
 
 **Path A: stay in dollars.** Invest at the dollar rate:
 
@@ -101,17 +101,17 @@ $$
 
 or <Calc expr="1.10 * 1.04 / 1.02" fmt="num" digits={4} /> dollars per euro. The low-rate currency trades at a forward premium, exactly enough to cancel its lower interest. That gives a result worth remembering: **a fully hedged foreign deposit earns the domestic interest rate**. A US investor who buys euro deposits at 2% and sells the euros forward earns 4%, no more. The extra return of the carry trade comes only from leaving the currency risk open.
 
-<EngineersLens title="No-arbitrage is a consistency check across paths">
+<EngineersLens title="No-arbitrage is a reconciliation job">
 
-Draw the four amounts (dollars now, euros now, dollars later, euros later) as nodes, and the spot rate, forward rate and two interest rates as edges. Covered interest parity says the diagram commutes: converting then investing must give the same result as investing then converting. Arbitrageurs are the system's consistency checker. Any cycle through the graph that returns more than you started with gets traded until it closes, the way a distributed system reconciles two replicas that disagree.
+You've seen a number computed two ways: an account balance kept in a cache and recomputed from the ledger, or an order total stored by one service and summed by another. The two must agree, so you run a reconciliation job that compares them and fixes the one that's off. Covered interest parity is that check for money: investing in dollars, or converting to euros, investing and converting back at the forward rate, must end with the same amount. Arbitrageurs are the reconciliation job, and they're paid to run it. When the two paths disagree, they borrow along the cheaper one and invest along the dearer one, and their trades push the rates back into line.
 
-Where the analogy breaks: the check isn't free to run. Arbitrage uses a bank's balance sheet, which costs capital and is rationed, especially at quarter ends. <Verify note="Persistent deviations from covered interest parity (the cross-currency basis) since the 2008 crisis; check Du, Tepper and Verdelhan (2018), 'Deviations from Covered Interest Rate Parity', Journal of Finance.">Since the 2008 crisis, small but persistent deviations from covered interest parity have been documented in major currency pairs</Verify>, because the profit from closing them no longer covers the cost of the balance sheet it ties up. The invariant holds to within the cost of enforcing it.
+Where the analogy breaks: the job isn't free to run. Arbitrage uses a bank's <Term>balance sheet</Term>, which costs capital and is rationed, especially at quarter ends. <Verify note="Persistent deviations from covered interest parity (the cross-currency basis) since the 2008 crisis; check Du, Tepper and Verdelhan (2018), 'Deviations from Covered Interest Rate Parity', Journal of Finance.">Since the 2008 crisis, small but persistent deviations from covered interest parity have been documented in major currency pairs</Verify>, because the profit from closing them no longer covers the cost of the balance sheet it ties up. The two numbers agree only to within the cost of reconciling them.
 
 </EngineersLens>
 
 ## Apple's currency exposure
 
-A company whose costs and reporting are in dollars but whose sales are in many currencies is, in effect, long those currencies. Apple reports revenue by geographic segment:
+A company whose costs and reporting are in dollars but whose sales are in many currencies is, in effect, long those currencies. Apple reports revenue by geographic <Term>segment</Term>, the regions it manages and reports as separate businesses:
 
 <BarChart
   alt="Bar chart of Apple's fiscal 2026 net sales by geographic segment, in billions of dollars: Americas $198.1B, Europe $127.6B, Greater China $82.4B, Rest of Asia Pacific $39.9B, Japan $30.9B."
@@ -139,9 +139,9 @@ $$
 
 or <Calc expr="10% * (revenue.FY2026 - revenue.unitedStates.FY2026)" fmt="usd-b" />, which is <Calc expr="10% * (1 - revenue.unitedStates.FY2026 / revenue.FY2026)" fmt="pct" /> of total revenue.
 
-**Step 3: why the real effect is smaller.** Costs paid in the same foreign currencies fall too, a natural hedge. <Verify note="Apple's 10-K (Item 7A and the financial instruments note) describes using foreign currency forwards and options to hedge revenue and other exposures. Check the FY2026 10-K.">Apple hedges part of its exposure with currency forwards and options</Verify>, which lock in rates for a while. And over longer periods, the company can raise local prices.
+**Step 3: why the real effect is smaller.** Costs paid in the same foreign currencies fall too, a natural <Term id="hedging">hedge</Term>: an exposure that gains, or here shrinks, when the first one loses. <Verify note="Apple's 10-K (Item 7A and the financial instruments note) describes using foreign currency forwards and options to hedge revenue and other exposures. Check the FY2026 10-K.">Apple hedges part of its exposure with currency forwards and <Term id="option">options</Term></Verify>, which lock in rates for a while. And over longer periods, the company can raise local prices.
 
-**What it means.** For a global company, a move in the dollar is a revenue shock no one in the company caused. When you read a 10-K, look for growth "in constant currency" next to reported growth: the gap is the currency effect. Module 6 connects these moves to interest rates and capital flows.
+**What it means.** For a global company, a move in the dollar is a revenue shock no one in the company caused. When you read a <Term id="form-10-k">10-K</Term>, look for growth "in constant currency" next to reported growth: the gap is the currency effect. Module 6 connects these moves to interest rates and capital flows.
 
 </WorkedExample>
 
@@ -149,11 +149,11 @@ or <Calc expr="10% * (revenue.FY2026 - revenue.unitedStates.FY2026)" fmt="usd-b"
 
 A <Term>commodity</Term> is a standardized physical good: crude oil, natural gas, copper, gold, wheat, coffee. Commodities differ from every other asset in this module in one fundamental way. A share pays dividends, a bond pays coupons, even a bill pays its discount. A barrel of oil pays nothing; it costs money to store and insure. Its return comes only from changes in its price.
 
-Most investors and companies trade commodities through <Term>futures contracts</Term>, exchange-traded agreements to buy or sell a set quantity on a future date at a price fixed today. Module 7 covers how futures work; here the question is how a futures price relates to the spot price, the price for delivery now.
+Most investors and companies trade commodities through <Term>futures contracts</Term>, exchange-traded agreements to buy or sell a set quantity on a future date at a price fixed today, on exchanges such as those run by CME Group. Module 7 covers how futures work; here the question is how a futures price relates to the spot price, the price for delivery now.
 
 ### Cost of carry
 
-Holding the physical commodity for a year means paying to finance it and to store it. A trader who buys spot, stores it and sells a futures contract has locked in a riskless position, so the futures price can't exceed the spot price plus those costs without inviting arbitrage. With spot price $$S$$, financing rate $$r$$ and storage cost $$u$$ per unit paid at the end of the year:
+Holding the physical commodity for a year means paying to finance it and to store it: its <Term>cost of carry</Term>. A trader who buys spot, stores it and sells a futures contract has locked in a riskless position, so the futures price can't exceed the spot price plus those costs without inviting arbitrage. With spot price $$S$$, financing rate $$r$$ and storage cost $$u$$ per unit paid at the end of the year:
 
 $$
 F \le S(1 + r) + u
@@ -161,7 +161,7 @@ $$
 
 Suppose crude oil trades at $70 a barrel, financing costs 4% a year and storage $3 a barrel a year (assumptions for illustration). The one-year futures price can be at most <Calc expr="70 * 1.04 + 3" fmt="usd-ps" />. If it traded at $80, a trader could buy oil, store it, sell the future and lock in <Calc expr="80 - (70 * 1.04 + 3)" fmt="usd-ps" /> a barrel.
 
-The relationship is an inequality, not an equation, because the reverse trade often isn't possible: to profit when futures are cheap you would have to sell oil you hold, and people who hold oil usually hold it because they need it. A refinery that runs out has to shut down. The value of having the physical good on hand is the **convenience yield**, and when it's high, futures can trade far below spot.
+The relationship is an inequality, not an equation, because the reverse trade often isn't possible: to profit when futures are cheap you would have to sell oil you hold, and people who hold oil usually hold it because they need it. A refinery that runs out has to shut down. The value of having the physical good on hand is the <Term>convenience yield</Term>, and when it's high, futures can trade far below spot.
 
 ### Contango and backwardation
 
@@ -178,7 +178,7 @@ Plot futures prices against delivery date and you get the <Term>futures curve</T
   ]}
 />
 
-The shape matters to anyone holding futures, because a futures price converges to the spot price as delivery approaches. On the contango curve above, a one-month contract costs about $70.50. If the spot price stays at $70, that contract loses $0.50 by expiry, <Calc expr="0.5 / 70.5" fmt="pct" /> of its value. An investor who keeps rolling into the next month's contract pays that again every month, about <Calc expr="1 - (1 - 0.5 / 70.5)^12" fmt="pct" /> a year, even though the price of oil never moved. In backwardation the roll works in the investor's favor. This is why a commodity fund can lag the spot price it tracks for years, and Module 7 shows the full mechanics.
+The shape matters to anyone holding futures, because a futures price converges to the spot price as delivery approaches. On the contango curve above, a one-month contract costs about $70.50. If the spot price stays at $70, that contract loses $0.50 by its delivery date, <Calc expr="0.5 / 70.5" fmt="pct" /> of its value. An investor who keeps rolling into the next month's contract pays that again every month, about <Calc expr="1 - (1 - 0.5 / 70.5)^12" fmt="pct" /> a year, even though the price of oil never moved. In backwardation the roll works in the investor's favor. This is why a commodity fund can lag the spot price it tracks for years, and Module 7 shows the full mechanics.
 
 <KeyTakeaways>
 
@@ -193,11 +193,11 @@ The shape matters to anyone holding futures, because a futures price converges t
 <ConceptCheck
   questions={[
     {
-      prompt: "The spot rate is 1.20 dollars per pound. One-year interest rates are 5% in dollars and 3% in pounds. What does covered interest parity say about the one-year forward rate?",
+      prompt: "The spot rate is 1.20 dollars per euro. One-year interest rates are 5% in dollars and 3% in euros. What does covered interest parity say about the one-year forward rate?",
       options: [
-        { text: "It is about 1.223 dollars per pound: the pound trades at a forward premium", correct: true, why: "F = 1.20 × 1.05 / 1.03 ≈ 1.2233. The lower-rate currency must be dearer forward, or borrowing pounds and investing in dollars with a hedge would be a riskless profit." },
-        { text: "It is about 1.177 dollars per pound: the pound trades at a forward discount", why: "That inverts the ratio. The currency with the lower interest rate trades at a premium in the forward market, not a discount." },
-        { text: "It equals 1.20, because no one knows where the pound is going", why: "The forward isn't a forecast; it is set by arbitrage from today's spot rate and the two interest rates." },
+        { text: "It is about 1.223 dollars per euro: the euro trades at a forward premium", correct: true, why: "F = 1.20 × 1.05 / 1.03 ≈ 1.2233. The lower-rate currency must be dearer forward, or borrowing euros and investing in dollars with a hedge would be a riskless profit." },
+        { text: "It is about 1.177 dollars per euro: the euro trades at a forward discount", why: "That inverts the ratio. The currency with the lower interest rate trades at a premium in the forward market, not a discount." },
+        { text: "It equals 1.20, because no one knows where the euro is going", why: "The forward isn't a forecast; it is set by arbitrage from today's spot rate and the two interest rates." },
       ],
     },
     {

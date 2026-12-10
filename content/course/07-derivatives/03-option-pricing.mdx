@@ -194,13 +194,7 @@ $$
 
 A call's delta lies between 0 and 1; a put's, from differentiating put-call parity, is $$N(d_1) - 1$$. A dealer who sells the call above and buys <Calc expr="N((ln(200 / 210) + (0.04 + 0.25^2 / 2) * 0.25) / (0.25 * sqrt(0.25)))" fmt="num" digits={2} /> shares per option is hedged against small moves: <Term>delta hedging</Term>, the tree's replication run continuously. <Verify note="Large US options market makers include Citadel Securities, Susquehanna International Group (SIG) and Jane Street; check each firm's own description">Options market makers such as Citadel Securities, Susquehanna International Group and Jane Street run this kind of hedge across thousands of options at once.</Verify> Gamma says how fast that hedge goes stale as the price moves. Theta is negative for a long option: the holder pays for time passing. Vega is positive for calls and puts alike. More volatility widens the spread of outcomes, and because the payoff is cut off at zero, the holder keeps the extra upside without the extra downside. That is why every premium rises when implied volatility does.
 
-<EngineersLens title="A delta hedge is a cached value that goes stale">
-
-A dealer who has sold a call holds $$N(d_1)$$ shares against it: the hedge ratio computed at today's price. Treat it as a cached value. It is exactly right at the price it was computed for and drifts out of date as the price moves. Gamma says how fast. With low gamma the cached delta stays good across a wide range of prices; near the strike and close to expiry gamma is high, and a small move makes it stale. Rebalancing is a cache refresh, and each refresh costs money: the bid-ask spread on every share traded. So a dealer picks a refresh policy, such as every day or every $2 move, that trades hedging costs against the risk of acting on a stale value.
-
-The analogy breaks when prices jump. A cache with a short expiry is refreshed before its value drifts far, but a stock can gap overnight on earnings news. There is no chance to refresh between the old price and the new one, and the stale hedge takes the whole move. And one input, volatility, is never observed, so even a freshly computed delta comes from a model known to be wrong.
-
-</EngineersLens>
+Keeping a delta hedge current costs money. Gamma is highest near the strike and close to expiry, where a small move makes the hedge stale, and each rebalancing trade pays the <Term>bid-ask spread</Term>. So a dealer picks a rule, such as rebalancing every day or after every $2 move, that trades hedging costs against the risk of holding a stale hedge. No rule protects against a jump: a stock can gap overnight on earnings news, and the hedge takes the whole move. And volatility is never observed, so even a freshly computed delta comes from a model known to be wrong.
 
 <KeyTakeaways>
 

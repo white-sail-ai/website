@@ -2,7 +2,7 @@
 id: alternatives
 title: Alternatives
 description: Private equity, venture capital, private credit, real estate, infrastructure, hedge funds and crypto, each described by the claim you own, its cash flows, its liquidity, its fees and how its returns are measured.
-estimatedMinutes: 14
+estimatedMinutes: 16
 order: 4
 ---
 
@@ -24,7 +24,9 @@ Underneath, every one of them is still a claim on future cash flows, or, for <Te
 
 ## Private funds: the shared plumbing
 
-Private equity, <Term>venture capital</Term>, private credit and most private real estate and infrastructure share one structure, which [Module 1](/learn/financial-system) introduced. Investors, the <Term>limited partners</Term> (LPs), commit capital to a fund run by a <Term>general partner</Term> (GP). <Verify note="Typical private equity fund terms: a fund life of about 10 years with possible extensions, and an investment period of about 5 years. Check a source such as ILPA or a fund-terms survey.">A typical fund has a life of about ten years, invests during roughly the first five and spends the rest managing and selling what it bought.</Verify>
+A word on names first. "Private equity" is used in two ways. Broadly, it means any fund that buys stakes in private companies, at any stage. Narrowly, and more often, it means buyout funds, which buy control of mature companies. Funds that invest in younger companies have their own names: <Term>venture capital</Term> for startups, and <Term>growth equity</Term> for companies that have outgrown the startup stage. This lesson uses "private equity" in the narrow sense.
+
+Private equity, venture capital, growth equity, private credit and most private real estate and infrastructure share one structure, which [Module 1](/learn/financial-system) introduced. Investors, the <Term>limited partners</Term> (LPs), commit capital to a fund run by a <Term>general partner</Term> (GP). <Verify note="Typical private equity fund terms: a fund life of about 10 years with possible extensions, and an investment period of about 5 years. Check a source such as ILPA or a fund-terms survey.">A typical fund has a life of about ten years, invests during roughly the first five and spends the rest managing and selling what it bought.</Verify>
 
 The LP doesn't hand over the money on day one. The GP sends a <Term>capital call</Term> each time it needs cash for a deal or for fees, and returns cash (distributions) as it sells companies. The LP pays a <Term>management fee</Term>, usually a percentage of committed capital during the investment period, plus <Term>carried interest</Term>, a share of profits above a <Term id="hurdle-rate">hurdle</Term>, a minimum return the investors must earn first.
 
@@ -39,13 +41,7 @@ Early on, calls and fees go out and little comes back. Later, <Term id="exit">ex
   yLines={[{ at: 0, label: "Break-even" }]}
 />
 
-<EngineersLens title="A commitment is overcommitted memory">
-
-A capital commitment works like memory an operating system has promised to processes but not yet backed with physical pages. An LP commits more to private funds than it holds in cash, betting that calls arrive gradually and that distributions from older funds will pay for calls from newer ones. Most of the time that's efficient: idle cash earns little.
-
-The analogy also predicts the failure mode. In a downturn, exits stall, so distributions dry up, while GPs keep calling capital for bargains. Demand for real cash arrives all at once, the way every process can touch its pages at the same moment. The LP's equivalent of the out-of-memory killer is a forced sale of fund stakes on the <Term>secondary market</Term>, usually at a discount. Where the analogy breaks: an LP can't refuse a call the way a kernel can deny an allocation. Defaulting on a commitment carries harsh contractual penalties, so the pressure lands on the LP's other, liquid holdings instead.
-
-</EngineersLens>
+Because calls arrive gradually over several years, many LPs commit more to private funds in total than they hold in cash, counting on distributions from older funds to pay the calls of newer ones. Most of the time that's efficient, since idle cash earns little. The risk shows up in a downturn: exits stall, so distributions dry up, while GPs keep calling capital to buy at low prices. An LP can't refuse a call, because defaulting on a commitment carries harsh contractual penalties, so it has to raise the cash from its other, liquid holdings, or sell some of its fund stakes to another investor on the <Term>secondary market</Term>, usually at a discount.
 
 ### How private-fund returns are measured
 
@@ -85,13 +81,17 @@ Computed exactly at 14.33%, the NPV is <Calc expr="-25 - 25/1.1433 - 20/1.1433^2
 
 **Claim:** an LP interest in a venture capital fund, which buys minority stakes in young, fast-growing companies, usually as <Term id="convertible-preferred-stock">convertible preferred stock</Term> (from the [equity lesson](/learn/markets/equity)). Sequoia Capital, Andreessen Horowitz, Accel and Benchmark are well-known US venture firms. **Cash flows:** like private equity, but distributions come later, often only when a company is acquired or goes public. **Liquidity:** the least liquid of all; the companies themselves may not have an exit for a decade. **Fees:** management fee plus carry. **Returns:** IRR and multiples, as above, but outcomes follow a <Term>power law</Term>: most investments return little or nothing, and a few return many times the whole fund. A venture fund's result depends on whether it held one of those few, which makes average returns a poor guide to any single fund.
 
+### Growth equity
+
+**Claim:** an LP interest in a growth equity fund (often just called a growth fund), which buys minority stakes in private companies that have moved past the startup stage: a proven product, substantial and fast-growing revenue, and often profits or a clear path to them. The company sells the stake to pay for expansion, such as new markets, new products or acquisitions, or to let early investors and employees sell some of their shares. Growth equity sits between the other two styles: less risk of total failure than venture capital, because the business already works, and little or no borrowed money, unlike a buyout. <Verify note="General Atlantic, Summit Partners and TA Associates as well-known US growth equity firms; check each firm's own site.">General Atlantic, Summit Partners and TA Associates are well-known US growth equity firms</Verify>, and many venture and buyout firms run growth funds too. **Cash flows:** like venture capital, but exits come sooner, when the company goes public or is sold, often within a few years. **Liquidity:** locked up for the fund's life. **Fees:** management fee plus carry. **Returns:** IRR and multiples; outcomes are less extreme than in venture capital.
+
 ### Private credit
 
 **Claim:** loans made by non-bank lenders, usually funds, directly to companies; Ares Management, Blue Owl Capital and Apollo are large US examples. <Verify note="Most direct-lending (private credit) loans are senior secured and floating-rate; check a Federal Reserve or IMF note on private credit, or the Cliffwater Direct Lending Index methodology.">Private credit loans are mostly senior, secured and floating-rate</Verify>: the interest rate is a benchmark such as <Term id="secured-overnight-financing-rate">SOFR</Term> plus a fixed spread, so the income rises and falls with short-term rates. **Cash flows:** interest, typically paid quarterly, plus fees when the loan is made; principal at maturity. **Liquidity:** loans are held to maturity, not traded; some funds are listed, so their shareholders can sell daily, but the loans underneath still don't trade. **Fees:** management fee, sometimes with an incentive fee on income. **Returns:** yield, and loss rates, the default probability times one minus the <Term>recovery rate</Term> from [Fixed income](/learn/markets/fixed-income). Module 8 covers how these lenders decide whom to lend to.
 
 ### Real estate
 
-**Claim:** land and buildings, owned for rent and eventual sale. **Cash flows:** rents minus operating costs, called <Term>net operating income</Term> (NOI), plus the sale price at the end. **Liquidity:** a building takes months to sell; private real estate funds have redemption queues or fixed lives; listed real estate investment trusts (REITs) trade like stocks. <Verify note="Blackstone as one of the largest managers of private real estate funds (for example BREIT); Prologis and Simon Property Group as large US-listed REITs. Check each firm's latest annual report.">Blackstone runs some of the largest private real estate funds, and Prologis (warehouses) and Simon Property Group (shopping malls) are large US REITs.</Verify> **Fees:** management fees and, in private funds, carry. **Returns:** income return plus appreciation, both measured with appraised values for private holdings.
+**Claim:** land and buildings, owned for rent and eventual sale. **Cash flows:** rents minus operating costs, called <Term>net operating income</Term> (NOI), plus the sale price at the end. **Liquidity:** a building takes months to sell; private real estate funds have redemption queues or fixed lives. The liquid way to own property is a <Term id="real-estate-investment-trust">real estate investment trust</Term> (REIT): a company whose business is owning, and usually operating, income-producing property such as warehouses, apartments, offices, shopping centers or cell towers. <Verify note="US REIT rules: a REIT must invest mostly in real estate, earn most of its income from it, and distribute at least 90% of its taxable income to shareholders as dividends; it pays no corporate income tax on income it distributes. Check IRS rules (Internal Revenue Code sections 856 and 857) or Nareit's REIT basics.">In exchange for paying out at least 90% of its taxable income to shareholders as dividends, a REIT pays no corporate income tax on the income it distributes</Verify>, so it works as a pass-through: rent comes in, and most of it goes straight out to the owners. Most large REITs are listed, so their shares trade on an exchange like any other stock. <Verify note="Blackstone as one of the largest managers of private real estate funds (for example BREIT); Prologis and Simon Property Group as large US-listed REITs. Check each firm's latest annual report.">Blackstone runs some of the largest private real estate funds, and Prologis (warehouses) and Simon Property Group (shopping malls) are large US REITs.</Verify> **Fees:** management fees and, in private funds, carry. **Returns:** income return plus appreciation, both measured with appraised values for private holdings.
 
 Property is priced with a <Term>capitalization rate</Term>, NOI divided by value, which plays the role of a yield. A building with NOI of <Calc expr="5e6" fmt="usd-m" /> a year at a 6% cap rate is worth <Calc expr="5e6 / 6%" fmt="usd-m" />. If cap rates rise to 7%, as they tend to when interest rates rise, the same building is worth <Calc expr="5e6 / 7%" fmt="usd-m" />, a fall of <Calc expr="1 - (5e6 / 7%) / (5e6 / 6%)" fmt="pct" /> with no change in rent. Long-lived real assets have a <Term>duration</Term> too: their value is sensitive to interest rates, like a long bond's.
 
@@ -113,6 +113,7 @@ A hedge fund is a fund structure, not an asset class: a lightly regulated pool f
 | --- | --- | --- | --- | --- |
 | Private equity | Fund stake in controlled private companies | Locked for the fund's life | Committed capital plus carry | IRR, TVPI, DPI |
 | Venture capital | Fund stake in minority startup stakes | Locked, longest exits | Committed capital plus carry | IRR, TVPI, DPI |
+| Growth equity | Fund stake in minority stakes in proven, growing companies | Locked for the fund's life | Committed capital plus carry | IRR, TVPI, DPI |
 | Private credit | Loans held to maturity | Locked; some listed vehicles | Invested capital, sometimes income | Yield, losses, IRR |
 | Real estate | Rents and sale value | Months to sell; REITs trade daily | Assets, plus carry in funds | Income plus appraised gains |
 | Infrastructure | Regulated or contracted service income | Low | Committed or invested capital plus carry | Cash yield, IRR |

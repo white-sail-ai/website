@@ -2,7 +2,7 @@
 id: yield-curve
 title: The yield curve
 description: The term structure of interest rates, the forward rates it locks in, the expectations hypothesis derived from rolling versus holding, the term premium, and what an inverted curve has and hasn't signaled.
-estimatedMinutes: 12
+estimatedMinutes: 11
 order: 3
 ---
 
@@ -128,14 +128,6 @@ $$
 So a forward rate overstates the expected future rate by the premium. If the forward is 5.0% and the market's true expectation for next year's rate is 4.5%, the premium is about half a point, and a borrower who rolls short debt expects to save that half point a year, in exchange for bearing the risk that rates jump.
 
 The premium can't be observed; it is estimated with models, and it moves. <Term id="quantitative-easing">QE</Term>, the central bank's large-scale bond buying, aims to compress it by taking duration out of private hands. <Verify note="Model-based estimates of the 10-year term premium, such as the Federal Reserve Board's Kim-Wright estimate (FRED series THREEFYTP10) and the New York Fed's Adrian-Crump-Moench (ACM) estimate, were negative for long stretches of the late 2010s and 2020-2021. Check FRED and newyorkfed.org.">Some model estimates of the 10-year term premium were negative for long stretches of the late 2010s (FRED series THREEFYTP10 is one such estimate)</Verify>, which would happen if investors valued long bonds as a hedge, since they tend to rise in value when the economy and stocks fall. The practical consequence: the slope of the curve is expected rate changes *plus* a premium, and you can't read one without a view on the other.
-
-<EngineersLens title="Spot rates are snapshots; forward rates are the diffs">
-
-Version control can store a file's history as full snapshots or as a chain of diffs, and either one rebuilds the other. The yield curve works the same way. Each spot rate is a snapshot: the total growth to year $$n$$, $$(1+y_n)^n$$. Each forward rate is the diff between consecutive snapshots: what year $$n$$ adds on top of year $$n-1$$. The rebuild rule is the identity derived above, $$(1+y_n)^n = (1+y_{n-1})^{n-1}(1+f_{n-1,n})$$, which is why the two curves carry the same information. And as with diffs, the forwards show you where the change happens: when the curve slopes up, each extra year adds more than the average so far, so the forwards sit above the spot curve.
-
-Where it breaks: a diff records a change that has already happened. A forward rate is a price agreed today for a year that hasn't happened yet: the market's forecast of that year's rate plus a term premium for the risk of being wrong. Reading forwards as pure forecasts ignores that premium, which can't be observed and moves over time.
-
-</EngineersLens>
 
 ## Inversion and what it has signaled
 

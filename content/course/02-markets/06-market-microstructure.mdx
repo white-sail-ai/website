@@ -38,30 +38,7 @@ When an order arrives that can trade against the book, the exchange's matching e
 
 The trade happens at the resting order's price. The order that was waiting **made** <Term>liquidity</Term> (it offered others a chance to trade at once), the one that arrived and crossed **took** it, and <Verify note="Maker-taker pricing on US equity exchanges: takers pay an access fee and makers receive a rebate, with access fees capped under Regulation NMS Rule 610. Check exchange fee schedules and the current Rule 610 cap.">many exchanges charge the taker a fee and pay the maker a small rebate</Verify>.
 
-<EngineersLens title="An exchange is a matching engine over two priority queues">
-
-Strip away the networking and an exchange is a state machine with two priority queues per stock: bids keyed by (highest price, earliest time) and asks keyed by (lowest price, earliest time). Every incoming order runs the same loop:
-
-```python
-def on_order(order):
-    opposite = asks if order.side == "buy" else bids
-    while order.qty > 0 and opposite and crosses(order, opposite.peek()):
-        resting = opposite.peek()          # best price, then earliest arrival
-        qty = min(order.qty, resting.qty)
-        record_trade(price=resting.price, qty=qty)
-        order.qty -= qty
-        resting.qty -= qty
-        if resting.qty == 0:
-            opposite.pop()
-    if order.qty > 0 and order.kind == "limit":
-        same_side(order).push(order)       # rest behind earlier orders at its price
-```
-
-A market order always "crosses"; a limit order crosses while the opposite best price is at or better than its limit. The invariant the loop maintains is that the book is never crossed: after every event the best bid is below the best ask.
-
-Where the analogy breaks: production engines aren't binary heaps. Most messages are cancellations, so books are usually a sorted map from price to a FIFO queue with an index for O(1) cancels. Opening and closing auctions match orders in a single batch at one price instead of continuously. <Verify note="Some futures markets use pro-rata (size-based) allocation at a price level rather than strict time priority; check CME Group's matching algorithm documentation.">Some futures markets allocate fills at a price level in proportion to size rather than by time.</Verify> And in US equities there isn't one book but many venues, each with its own queue, stitched together by routing rules.
-
-</EngineersLens>
+Every incoming order goes through the same steps. While it can trade against the best resting order on the other side, it fills against that order at the resting order's price, taking the best price first and, within a price, the earliest order first. A market order can always trade; a limit order can trade only while the best opposite price is at or better than its limit. Whatever remains of a limit order then joins the book behind the earlier orders at its price. Because any bid at or above the best ask trades at once, the book is never crossed: after every order, the best bid sits below the best ask. <Verify note="Some futures markets use pro-rata (size-based) allocation at a price level rather than strict time priority; check CME Group's matching algorithm documentation.">Not every market uses time priority: some futures markets split the fills at a price level in proportion to the size of each order.</Verify>
 
 ## Walking the book: slippage
 
@@ -134,7 +111,7 @@ The structure around them matters too. <Verify note="US equities trade on many r
 
 - A market order is certain to execute and uncertain in price; a limit order is certain in price and uncertain to execute.
 - The limit order book holds resting bids (highest first) and asks (lowest first). Most exchanges match by price-time priority: best price, then earliest arrival.
-- An exchange is a matching engine over two priority queues; its invariant is that the book is never crossed.
+- Each new order trades against the best resting orders until it can't trade further, and any limit order left over joins the book, so the best bid always sits below the best ask.
 - A market order larger than the depth at the best price walks the book. Its cost is the half-spread plus the depth it consumes, and it leaves a wider spread behind.
 - Spreads pay market makers for processing, inventory risk and adverse selection, so they widen around news and for thinly traded stocks.
 

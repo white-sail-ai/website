@@ -6,7 +6,6 @@
     {"author": "Alphabet Inc.", "title": "Annual Report on Form 10-K", "publisher": "US Securities and Exchange Commission (EDGAR)", "for": "Alphabet's three share classes"},
     {"author": "Kevin Rock", "year": 1986, "title": "Why New Issues Are Underpriced", "publisher": "Journal of Financial Economics 15(1-2)", "for": "IPO underpricing as payment for the information gap"},
     {"author": "Jay R. Ritter", "title": "IPO Data", "publisher": "Warrington College of Business, University of Florida", "url": "https://site.warrington.ufl.edu/ritter/ipo-data/", "for": "average first-day returns on US IPOs"},
-    {"author": "US Securities and Exchange Commission", "year": 2023, "title": "SEC Finalizes Rules to Reduce Risks in Clearance and Settlement (press release 2023-29)", "publisher": "SEC", "url": "https://www.sec.gov/news/press-release/2023-29", "for": "T+1 settlement, which sets the ex-dividend date"},
     {"author": "Merton H. Miller and Franco Modigliani", "year": 1961, "title": "Dividend Policy, Growth, and the Valuation of Shares", "publisher": "Journal of Business 34(4)", "for": "why dividends and buybacks at a fair price move value rather than create it"},
     {"author": "US Code", "title": "26 U.S.C. 4501: Repurchase of corporate stock", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/26/4501", "for": "the 1% excise tax on buybacks"}
   ],

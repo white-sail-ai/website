@@ -2,7 +2,7 @@
 id: measuring-risk
 title: Measuring risk
 description: Volatility and how it scales with time, drawdown, value at risk and expected shortfall, and why fat tails make the most popular risk number fail when it matters most.
-estimatedMinutes: 14
+estimatedMinutes: 13
 order: 2
 ---
 
@@ -178,13 +178,7 @@ The difference is invisible at this scale exactly where it matters. Zoom into th
 
 Where do fat tails come from? One clean mechanism: volatility isn't constant. Markets alternate between calm and turbulent regimes, and volatility clusters, with big moves followed by big moves. A mixture of a calm normal and a turbulent normal is fat-tailed even though each piece is thin-tailed. That breaks the "identically distributed" half of i.i.d., which is why a VaR estimated in a calm year understates the risk of the next crisis.
 
-<EngineersLens title="VaR is your p99 latency; expected shortfall is what the slowest 1% feel">
-
-You already run these measures on services. Volatility is like the standard deviation of response times: a fair summary of the typical spread, and silent about the worst requests. VaR is a percentile: the p99 latency of your losses, the line that 99% of days stay under. Expected shortfall is the mean of everything beyond p99, which is what users on the slowest requests actually feel. Anyone who has been on call learns that averages hide tails, and that a service can meet its p99 target while its p99.9 is a disaster. Portfolios are the same.
-
-Where the analogy breaks: you collect millions of latency samples a day; a portfolio gives you about 252 daily returns a year. Estimating a 99.9% tail from data takes decades, by which time the market has changed. And your latency tail is capped by a timeout. A portfolio's loss tail has no timeout short of losing everything, or more, with leverage.
-
-</EngineersLens>
+Tail estimates also run short of data. A year supplies only about 252 daily returns, so estimating a 99.9% loss from history takes decades, by which time the market has changed. And nothing caps the loss tail short of losing the whole position, or more than that with leverage.
 
 <KeyTakeaways>
 

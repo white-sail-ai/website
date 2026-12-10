@@ -41,13 +41,7 @@ The first column is not free of hard problems. Following every company continuou
 
 The home page's ripple illustration splits the same way. Knowing which companies supply and buy from which, from filings, earnings calls and news, and noticing when a surprise at one reaches the others, is reading and linking: largely solved for each document, demanding at scale because every entity must be resolved and every link dated. Estimating what the surprise means for each company's revenue is analysis, partly solved and in need of checks. Deciding whether to act on it is judgment.
 
-<EngineersLens title="Research agents as an observability stack">
-
-Monitoring every company is like monitoring every service in a large system. Coverage and freshness scale with compute: adding a company is like adding a service to the dashboards. What doesn't scale is the quality of the alerts and the decision about what to do when one fires, which is why on-call engineers exist.
-
-The analogy breaks at ground truth. A service is either down or it isn't, so you can measure an alert's precision within minutes. Whether a supplier's warning mattered for a downstream company may be clear only after two quarters, if ever. Measuring the agents is itself one of the open problems of Lesson 7, and the place where engineering judgment is most needed.
-
-</EngineersLens>
+Coverage and freshness scale with compute: adding a company to follow costs little. What doesn't scale is the quality of the alerts and the decision about what to do when one fires. Alert precision, the share of alerts that turn out to matter, is also hard to measure: whether a supplier's warning mattered for a downstream company may be clear only after two quarters, if ever, so measuring the agents is itself one of the open problems of Lesson 7.
 
 <WorkedExample title="A mid-market firm's capital-allocation question">
 

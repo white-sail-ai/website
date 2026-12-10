@@ -17,6 +17,9 @@
 
 .main {
   padding: clamp(32px, 6vh, 72px) var(--inset) clamp(64px, 12vh, 120px);
+  /* Course text is a step larger than the rest of the site: long technical reading. Text without its
+     own size (quiz options, concept-check prompts, lab controls) inherits this. */
+  font-size: 1.125rem;
 }
 
 /* ----- Shared marks ----- */
@@ -27,7 +30,7 @@
   align-items: center;
   gap: 6px 10px;
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -60,7 +63,7 @@
   border-radius: 50%;
   background: var(--paper);
   font-family: var(--font-display);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1;
   color: var(--ink);
@@ -89,7 +92,7 @@
 .lede {
   max-width: 38em;
   margin-top: 18px;
-  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -118,7 +121,7 @@
 .h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.1875rem;
+  font-size: 1.3125rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.3;
@@ -142,7 +145,7 @@
 }
 
 .small {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .actions {
@@ -205,7 +208,7 @@
 }
 
 .fact dt {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -266,7 +269,7 @@
   aspect-ratio: 1;
   border: 2px solid var(--amber);
   border-radius: 50%;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1;
   color: var(--ink);
@@ -284,7 +287,7 @@
 }
 
 .partNumber {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -333,7 +336,7 @@
 }
 
 .cardMeta {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--muted);
@@ -352,7 +355,7 @@
 }
 
 .cardQuestion {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -410,7 +413,7 @@
 
 .itemText {
   grid-column: 2;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -418,7 +421,7 @@
 .itemMeta {
   grid-column: 3;
   grid-row: 1;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--muted);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -429,7 +432,7 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--muted);
 }
@@ -485,7 +488,7 @@
 }
 
 .pagerLabel {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -533,7 +536,7 @@
 }
 
 .sideModule {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -560,7 +563,7 @@
   align-items: flex-start;
   gap: 10px;
   padding: 7px 0 7px 12px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.4;
   color: var(--muted);
   transition: color 0.2s var(--ease);
@@ -599,7 +602,7 @@
   flex-wrap: wrap;
   gap: 6px 14px;
   margin-top: 14px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 
@@ -640,7 +643,7 @@
 }
 
 .notebookMeta {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 
@@ -680,7 +683,7 @@
     gap: 10px;
     min-height: 48px;
     padding: 8px 16px;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     cursor: pointer;
     list-style: none;
@@ -734,7 +737,7 @@
 .creditStrip {
   margin: 0;
   padding: 0 var(--inset) 28px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--muted);
 }

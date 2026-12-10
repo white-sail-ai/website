@@ -64,13 +64,7 @@ ORDER BY concept, period_end, accepted_at DESC;
 
 Then assume you trade no earlier than the session after acceptance: a filing accepted after the close can't be acted on at that close.
 
-<EngineersLens title="Bitemporal data, and checking out the right commit">
-
-Database engineers call this a bitemporal table: each row has a valid time (the period it describes) and a transaction time (when the system learned it). A backtest is a replay, and it must read the database as it stood at each decision, as if checking out the commit from that date. Look-ahead bias is reading from HEAD.
-
-The analogy breaks in two places. Survivorship bias is a repository whose deleted files were purged from history, so no checkout can recover them: you have to keep delisted companies deliberately. And adjusting prices for splits is a rewrite of history, like a rebase: right for computing returns, wrong for replaying what a trader saw on the screen. Keep both versions.
-
-</EngineersLens>
+Database engineers call this layout a bitemporal table: each row has a valid time (the period it describes) and a transaction time (when the system learned it), and a backtest reads the table as it stood at each decision. An as-of query can't recover what was never stored, so keep delisted companies deliberately. Keep both raw and split-adjusted prices too: adjusted prices are right for computing returns, raw ones for replaying what a trader saw on the screen.
 
 ## Low signal-to-noise
 

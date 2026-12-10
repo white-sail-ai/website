@@ -93,13 +93,7 @@ If the exchange rate doesn't move, the trade earns <Calc expr="1.045 - 1.005" fm
 
 The return's distribution is the problem. Most years the high-rate currency drifts sideways or up and the trade collects its gap. But carry positions are often leveraged and crowded, and when something frightens markets, everyone unwinds at once: they sell the high-yielder and buy back the funding currency to repay their loans, which pushes the funding currency up and forces the next round of selling. If the yen rises 10% against the dollar, the trade above loses <Calc expr="1.005 - 1.045 * 0.9" fmt="pct" digits={2} /> of the amount borrowed; at five times leverage, that is <Calc expr="5 * (1.005 - 1.045 * 0.9)" fmt="pct" digits={0} /> of the investor's own money, wiping out about eight years of the 4% carry. <Verify note="Sharp yen appreciations associated with carry-trade unwinds: October 1998, late 2008 and early August 2024 (after a Bank of Japan rate increase and weak US data). Check exchange-rate data (FRED DEXJPUS) and contemporary reporting.">Sharp yen rallies in 1998, 2008 and 2024 were each blamed on carry trades unwinding.</Verify>
 
-<EngineersLens title="Judge the carry trade by its tail latency, not its mean">
-
-A service with a fine median response time can still be unusable if its 99.9th percentile is ten seconds. The carry trade is that service: the typical year is a small, steady gain, but the risk is concentrated in rare, large losses. Sizing it by its average return and everyday volatility is like capacity-planning from the median.
-
-The analogy breaks in a way that makes carry worse. A slow request is usually independent of other trouble; a carry crash arrives exactly when other risky assets are falling, liquidity is vanishing and lenders are calling in leverage, because the crash is caused by everyone heading for the exit together. The tail isn't only fat; it's correlated with every other tail in the portfolio.
-
-</EngineersLens>
+So the typical year's small, steady gain hides risk concentrated in rare, large losses, and sizing the trade by its average return and everyday volatility understates it. Those losses are also correlated with other risks: a carry crash arrives when other risky assets are falling, liquidity is vanishing and lenders are calling in leverage, because it is caused by everyone heading for the exit together.
 
 ## The dollar's special role
 

@@ -2,7 +2,7 @@
 id: lbo-basics
 title: LBO basics
 description: How a leveraged buyout turns debt into equity returns, the three return drivers derived, a five-year mid-market LBO worked year by year, why buyout funds live by cash flow and covenants, and the downside case.
-estimatedMinutes: 17
+estimatedMinutes: 16
 order: 7
 ---
 
@@ -82,13 +82,7 @@ The equity earns the asset return plus a bonus proportional to leverage, $$D/E$$
 
 Debt paydown deserves the same scrutiny. It isn't free money: it is the company's own <Term>free cash flow</Term>, which accrues to the equity by shrinking what is owed. An all-equity buyer would collect the same cash as a growing cash balance, and more of it, because it pays no interest. What leverage changes is the size of the check that the gain is measured against.
 
-<EngineersLens title="Leverage is running a cluster hot">
-
-Capacity planning has the same trade. Run a cluster at 50% utilization and it rides out a traffic spike; run it at 90% and the same hardware serves nearly twice the load, until a modest spike tips it over. Leverage runs the sponsor's equity hot. With 60% debt, a <Calc expr="200e6" fmt="usd-m" /> check controls a <Calc expr="500e6" fmt="usd-m" /> business, so every point by which the business's return beats or misses the <Term>cost of debt</Term> becomes two and a half points for the equity. The headroom is the gap between what the business earns and what it owes, and <Term id="covenant">covenants</Term> (conditions in the loan agreement, below) are the alert that fires before the cluster falls over, handing control to the lenders.
-
-The analogy breaks at the alert. When a cluster runs short of headroom you can add servers, and running hot didn't change the traffic. A company near its covenant can't cheaply add equity, and its leverage changes the business itself: interest and repayments take cash it could have invested, and customers, suppliers and staff who fear a <Term>default</Term> go elsewhere. Thin headroom makes the business worse in exactly the states where you need the slack.
-
-</EngineersLens>
+Leverage does more than resize the check: it changes the business itself. Interest and repayments take cash the company could have invested, and customers, suppliers and staff who fear a <Term>default</Term> (a missed payment or a broken loan condition) take their business elsewhere. A company close to breaking its loan terms also can't cheaply raise fresh equity, so thin headroom between what the business earns and what it owes makes the business worse in exactly the bad years when it most needs the slack.
 
 ## A five-year buyout, worked
 
@@ -186,7 +180,7 @@ Leverage cuts both ways, and the same model shows how. Keep the purchase, the fi
 
 </WorkedExample>
 
-The middle case is instructive too. If EBITDA stays flat and the exit multiple holds at 10.0x, the levered sponsor earns a MOIC of <Calc expr="(500 - (300 * 1.09^5 - 30 * (1.09^5 - 1) / 9%)) / 200" fmt="x" digits={2} />, an IRR of <Calc expr="((500 - (300 * 1.09^5 - 30 * (1.09^5 - 1) / 9%)) / 200)^(1/5) - 1" fmt="pct" />, while the all-equity buyer earns <Calc expr="(1 + 5 * 30 / 500)^(1/5) - 1" fmt="pct" /> a year. With no growth, the business's cash yield on its price (6%) is below the 9% cost of debt, and the derivation predicted exactly this: a negative spread makes leverage destroy return.
+The middle case is instructive too. If EBITDA stays flat and the exit multiple holds at 10.0x, the levered sponsor earns a MOIC of <Calc expr="(500 - (300 * 1.09^5 - 30 * (1.09^5 - 1) / 9%)) / 200" fmt="x" digits={2} />, an IRR of <Calc expr="((500 - (300 * 1.09^5 - 30 * (1.09^5 - 1) / 9%)) / 200)^(1/5) - 1" fmt="pct" />, while the all-equity buyer earns <Calc expr="(1 + 5 * 30 / 500)^(1/5) - 1" fmt="pct" /> a year. With no growth, the business's cash yield on its price (6%) is below the 9% <Term>cost of debt</Term>, and the derivation predicted exactly this: a negative spread makes leverage destroy return.
 
 Three lessons come out of the cases. A buyout's return is mostly a bet on EBITDA and cash conversion; leverage magnifies whichever way that bet goes. The exit multiple is the driver you don't control, so a deal that needs expansion to work is a bet on the market. And because the downside ends in a negotiation with lenders, the covenant headroom, not the base-case IRR, is often what decides how much debt a careful sponsor takes. [Module 8](/learn/strategies) returns to buyouts as a strategy: how funds source deals, build value creation plans and exit.
 

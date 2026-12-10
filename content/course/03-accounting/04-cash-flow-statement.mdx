@@ -128,13 +128,7 @@ Bitwise's first month, from the entries in [Lesson 1](/learn/accounting/double-e
 
 </WorkedExample>
 
-<EngineersLens title="The indirect method is a diff, not a log">
-
-Imagine you have two snapshots of a database and one summary of the period's activity (net income), but not the transaction log of the one table you care about (cash). You can still diff the snapshots row by row and attribute each change to a cause. That is the indirect method: it recovers the net change in every balance sheet line exactly, but not the gross flows behind it. Receivables rising by $4 could mean $100 billed and $96 collected, or $10 billed and $6 collected. The direct method is the real log; the indirect method is the diff.
-
-Where it breaks: a pure diff would match the snapshots exactly, and the cash flow statement doesn't. Acquisitions, currency moves and non-cash transactions change balance sheet lines without moving cash, so the changes on the statement are not the plain differences between balance sheets. Apple's accounts payable rose by <Calc expr="payables.FY2026 - payables.FY2025" fmt="usd-b" /> between its fiscal 2025 and 2026 balance sheets, while its cash flow statement shows an increase of <Apple k="change.payables.FY2026" />. And the sorting into operating, investing and financing is a reporting convention, not something the data dictate.
-
-</EngineersLens>
+The indirect method recovers the net change in each balance sheet line, not the gross flows behind it: receivables rising by $4 could mean $100 billed and $96 collected, or $10 billed and $6 collected. Only the direct method shows the gross amounts. And on a real statement, the changes are not always the plain differences between two balance sheets, because acquisitions, currency moves and other non-cash transactions change balances without moving cash. Apple's accounts payable rose by <Calc expr="payables.FY2026 - payables.FY2025" fmt="usd-b" /> between its fiscal 2025 and 2026 balance sheets, while its cash flow statement shows an increase of <Apple k="change.payables.FY2026" />.
 
 ## Apple's cash flow statement
 

@@ -2,7 +2,7 @@
 id: cycles-and-case-studies
 title: Cycles and case studies
 description: The business and credit cycles, the leverage arithmetic that turns a downturn into a crisis, and three episodes traced from decision to mechanism to asset prices: 2008, 2020 and the 2022 rate shock.
-estimatedMinutes: 11
+estimatedMinutes: 10
 order: 6
 ---
 
@@ -54,15 +54,7 @@ Leverage also depends on what lenders will allow. A lender of short-term secured
   <LeverageSpiral />
 </Figure>
 
-The same loop runs through funding as well as collateral. An institution that funds long-term assets with short-term borrowing, the <Term>maturity transformation</Term> of [Why finance exists](/learn/financial-system/why-finance-exists), can face a <Term>bank run</Term> whether its lenders are depositors or money-market investors who decline to roll over their loans. Hence the central bank's role as <Term>lender of last resort</Term>: lending to solvent institutions against good collateral cuts the loop before fire sales do.
-
-<EngineersLens title="A deleveraging spiral is a retry storm">
-
-When a service slows, clients time out and retry, the retries add load, the service slows further, and more clients retry. Each client behaves sensibly; together they turn a blip into an outage. A margin spiral has the same structure: each fund's sale is a rational response to its own margin call, and the sales are the load that triggers the next round of calls. The ingredients match too: a shared resource (market liquidity), tight coupling (common lenders and similar holdings) and a positive feedback path.
-
-The remedies carry over partly. Exponential backoff has no equivalent, because a fund facing a margin call has hours, not the option to wait. Circuit breakers do: a central bank lending freely against collateral, or buying the assets everyone is selling, takes load off the system. The new failure mode is moral hazard: if the breaker always trips, clients learn to run hotter.
-
-</EngineersLens>
+The same loop runs through funding as well as collateral. An institution that funds long-term assets with short-term borrowing, the <Term>maturity transformation</Term> of [Why finance exists](/learn/financial-system/why-finance-exists), can face a <Term>bank run</Term> whether its lenders are depositors or money-market investors who decline to roll over their loans. Hence the central bank's role as <Term>lender of last resort</Term>: lending to solvent institutions against good collateral cuts the loop before fire sales do. The backstop has a cost, <Term>moral hazard</Term>: institutions that expect to be rescued every time learn to run with more leverage and less liquidity.
 
 ## Three case studies
 

@@ -5,7 +5,7 @@
 // not in the glossary; figure keys and expressions naming data that doesn't exist; broken internal
 // links; the forbidden color; file names that clash when case is ignored; lessons without credits
 // (sources.json) and modules without More resources (module.json). Warnings: lesson
-// structure (each lesson should have an EngineersLens, a WorkedExample, KeyTakeaways and a
+// structure (each lesson should have a WorkedExample, KeyTakeaways and a
 // ConceptCheck), likely single-dollar math, likely hard-coded figures, and module time budgets.
 // Ends with words and minutes per lesson and module.
 //
@@ -169,7 +169,7 @@ for (const folder of course.modules ?? []) {
   const mfile = path.join(DIR, folder, "module.json");
   const meta = readJson(mfile);
   if (!meta) continue;
-  for (const key of ["id", "title", "part", "hours", "coreQuestion", "keyIdea", "objectives", "engineersLens", "description"])
+  for (const key of ["id", "title", "part", "hours", "coreQuestion", "keyIdea", "objectives", "description"])
     if (meta[key] === undefined || meta[key] === "") err(mfile, `missing "${key}"`);
   if (typeof meta.publicPreview !== "boolean") err(mfile, `"publicPreview" must be true or false`);
   if (moduleIds.has(meta.id)) err(mfile, `duplicate module id "${meta.id}"`);
@@ -203,7 +203,8 @@ for (const folder of course.modules ?? []) {
       const half = readJson(f);
       if (half) checkQuiz(f, half, 5, 2);
     }
-    if (lessons.length && !halves.length) err(qfile, "every module with lessons needs a quiz.json");
+    if (lessons.length && !halves.length && (course.certificate?.requiredModules ?? []).includes(meta.id))
+      err(qfile, "every module the certificate requires needs a quiz.json");
   }
 
   const lfile = path.join(DIR, folder, "lab.json");
@@ -335,7 +336,7 @@ function checkLink(file, href, line) {
 
 // ----- Lessons: terms, figures, links, structure, lints, counts -----
 
-const STRUCTURE = ["EngineersLens", "WorkedExample", "KeyTakeaways", "ConceptCheck"];
+const STRUCTURE = ["WorkedExample", "KeyTakeaways", "ConceptCheck"];
 function words(body) {
   const t = body
     .replace(/\$\$[\s\S]*?\$\$/g, " ")

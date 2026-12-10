@@ -2,7 +2,7 @@
 id: open-problems
 title: Open problems
 description: Why return forecasting resists AI, how language models leak the future into backtests and how to guard against it, numeric hallucination, calibrated uncertainty, long-horizon reasoning, evaluation and contamination, explainability, and compliance with MNPI rules.
-estimatedMinutes: 12
+estimatedMinutes: 11
 order: 7
 ---
 
@@ -12,7 +12,7 @@ Almost certainly not as it stands, and the reason is the first of the open probl
 
 ## Return forecasting
 
-Three properties from [Lesson 2](/learn/data-ai/data-traps) make returns the hardest target in finance. The market is adversarial: a predictable return is an opportunity, and traders act on it until it shrinks, which is the logic of the [efficient market hypothesis](/learn/risk-return/efficiency-and-behavior). It is <Term id="non-stationarity">non-stationary</Term>: relationships change as regimes, rules and participants change. And the <Term>signal-to-noise ratio</Term> is tiny, so even a real edge takes decades to confirm.
+Three properties from [Lesson 2](/learn/data-ai/data-traps) make returns the hardest target in finance. The market is adversarial: a predictable return is an opportunity, and traders act on it until it shrinks, which is the logic of the [efficient market hypothesis](/learn/risk-return/efficiency-and-behavior); even your own trading moves the price you are trying to predict. It is <Term id="non-stationarity">non-stationary</Term>: relationships change as regimes, rules and participants change. And the <Term>signal-to-noise ratio</Term> is tiny, so even a real edge takes decades to confirm, and you can't buy more history: it arrives at one month per month.
 
 A useful way to feel how small the signal is: suppose a forecast and next month's return are jointly normal with mean zero and correlation $$\rho$$. The probability that they have the same sign is a known result for the bivariate normal:
 
@@ -89,14 +89,6 @@ Measuring progress is itself unsolved. Finance benchmarks built from public fili
 ## Compliance and MNPI
 
 <Term>Material nonpublic information</Term> (MNPI) is information about a company that isn't public and would matter to a reasonable investor; trading on it is generally illegal. Investment firms that both buy companies privately and trade public securities, <Verify note="Blackstone, KKR and Apollo run private equity alongside credit and other businesses that trade public securities; check each firm's 10-K">such as Blackstone, KKR and Apollo</Verify>, keep information barriers between the teams. AI systems strain those walls: a deal team's <Term id="data-room">data room</Term>, an <Term id="expert-network">expert-network</Term> call and the monthly accounts of a company the fund owns may all be MNPI, and once they enter a shared search index, prompt history, cache or a model fine-tuned on them, they can surface in answers to someone on the wrong side of the wall. Information is hard to remove from a model's weights once trained in. Walls have to extend to every store an AI system keeps. <Verify note="SEC and FINRA recordkeeping requirements for business communications (e.g., Exchange Act Rule 17a-4, Advisers Act Rule 204-2); whether AI prompts and outputs are covered depends on use; check current guidance">Regulated firms must also keep records of business communications, which may include what their AI tools were asked and answered</Verify>, and alternative data bought from vendors must not itself carry confidential or personal information.
-
-<EngineersLens title="Return forecasting is an A/B test that never reaches significance">
-
-Picture an A/B test with four handicaps. The true lift is a fraction of a percent, buried in noise. You get one observation per user per month and can't buy more traffic: history arrives at one month per month. The user base keeps changing, so last year's result may not hold this year. And every competitor sees your variant the moment it wins and ships it too, which erases the lift. No product team would ever call that test, and forecasting returns is that test. Extraction and fraud scoring, the largely solved problems of Lesson 5, sit at the other end: they are unit tests with known expected values and fast, plentiful feedback.
-
-The analogy breaks at the adversary. Competitors copy a winning feature over months, and users don't change their behavior to defeat it. In a market, other traders act on a profitable signal within days or seconds, and your own trading moves the price you are trying to predict. Use the lens as a map all the same: the more a task looks like a unit test, the more you can expect machine learning to solve it; the more it looks like this A/B test, the less.
-
-</EngineersLens>
 
 <KeyTakeaways>
 

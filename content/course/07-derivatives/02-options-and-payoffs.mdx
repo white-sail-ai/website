@@ -2,7 +2,7 @@
 id: options-and-payoffs
 title: Options and payoffs
 description: Calls and puts, long and short, as payoff functions; moneyness, intrinsic and time value; put-call parity derived from no-arbitrage; and covered calls and protective puts on AAPL.
-estimatedMinutes: 11
+estimatedMinutes: 10
 order: 2
 ---
 
@@ -134,13 +134,7 @@ Rearranged, $$C - P = S_0 - Ke^{-rT}$$. The left side is a long call plus a shor
 
 </WorkedExample>
 
-<EngineersLens title="Same output for every input, same price">
-
-Put-call parity is a claim you already make about code. If two functions return the same output for every possible input, they are interchangeable: a caller can swap one for the other, and no test can tell them apart. Portfolio A (a call plus a bond) and portfolio B (a put plus a share) are two implementations of one function, $$\max(S_T, K)$$, and the table in the derivation is an exhaustive test over the only two cases. In a market, interchangeable things must cost the same. If one is cheaper, traders buy it and sell the other until the gap closes, which is the trade in the worked example.
-
-The analogy breaks in two places. The equivalence holds only for European options. An American option lets its holder exercise early, like a caller who may invoke a function before the agreed time, so the equality loosens into the pair of bounds above. And swapping implementations isn't free: each leg has its own <Term>bid-ask spread</Term> and margin, so gaps smaller than those costs stay open.
-
-</EngineersLens>
+Parity holds exactly only in the derivation's frictionless market. In practice each leg of the trade has its own <Term>bid-ask spread</Term> and margin, so gaps smaller than those costs stay open.
 
 ## Options on Apple
 

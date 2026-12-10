@@ -131,13 +131,7 @@ Every number above is an estimate from incomplete data, and most are revised. GD
 
 Revisions matter to anyone who tests a strategy on history. A model that "predicted" recessions from today's revised GDP series was using data no one had at the time. <Verify note="ALFRED (Archival FRED, alfred.stlouisfed.org) stores past vintages of FRED series as they were first published and later revised.">The St. Louis Fed's ALFRED archive keeps each vintage of a series as it was published</Verify>, so a backtest can use only what was known on each date. Module 9 treats this as one of finance's central [data traps](/learn/data-ai/data-traps).
 
-<EngineersLens title="Macro data is telemetry with late events and backfills">
-
-Think of the statistical agencies as a monitoring pipeline over a very large distributed system. GDP is a quarterly aggregate computed before all the logs have arrived: the advance estimate fills gaps with models, and later releases backfill as surveys and tax records land. Payrolls are a sampled metric with known sampling error. Core inflation is a dashboard view that hides the two noisiest series so the trend shows through.
-
-The same habits apply: never alert on one data point, and store every vintage, or your history will silently rewrite itself. Where the analogy breaks: in a monitoring system the definitions are fixed and only the data arrive late. Here the definitions change too. Baskets are reweighted, seasonal factors re-estimated and whole GDP histories rebased, so a long series is several measurement systems stitched together.
-
-</EngineersLens>
+Definitions change as well as numbers. Baskets are reweighted, seasonal factors re-estimated and whole GDP histories recomputed in comprehensive revisions, so a long series is several measurement methods stitched together. And the payroll count is itself a survey estimate with sampling error, so a single month's surprise, like the one in the opening, is weak evidence on its own.
 
 ## Apple in the national accounts
 

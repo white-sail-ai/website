@@ -1,0 +1,44 @@
+{
+  "id": "basics",
+  "number": 0,
+  "title": "Accounting basics",
+  "part": "I",
+  "hours": 0.25,
+  "coreQuestion": "What do the numbers in a company's annual report mean?",
+  "keyIdea": "Three statements describe a company: what it earned over a period, what it owns and owes on one date, and where its cash went. A dozen terms from them come up in every module that follows.",
+  "objectives": [
+    "Name the three financial statements and the question each one answers.",
+    "Walk down an income statement from revenue to net income, and compute margins and earnings per share.",
+    "Explain depreciation and amortization, and compute EBITDA from operating income.",
+    "Tell assets, liabilities and shareholders' equity apart, and say why book value differs from market value.",
+    "Compute free cash flow, and explain why profit and cash differ."
+  ],
+  "publicPreview": true,
+  "description": "A short primer before Module 1: the accounting words the course uses from the start, such as revenue, margins, EBITDA, book value and free cash flow, each defined in plain terms and found in Apple's annual report.",
+  "resources": [
+    {
+      "title": "Beginners' Guide to Financial Statements",
+      "author": "U.S. Securities and Exchange Commission",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+      "note": "The SEC's own short walk through the balance sheet, income statement and cash flow statement, with the same vocabulary as this primer and a few more ratios."
+    },
+    {
+      "title": "How to Read a 10-K/10-Q",
+      "author": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "type": "guide",
+      "free": true,
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read",
+      "note": "Where each of the numbers in this lesson sits in a real annual or quarterly report, section by section."
+    },
+    {
+      "title": "Accounting online class (webcasts)",
+      "author": "Aswath Damodaran, NYU Stern",
+      "type": "course",
+      "free": true,
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/webcastacctg.htm",
+      "note": "A free short course on reading financial statements, taught by a valuation professor with an investor's eye; a good bridge to Module 3."
+    }
+  ]
+}

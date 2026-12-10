@@ -2,7 +2,7 @@
 id: uses-and-2008
 title: Uses and 2008
 description: Hedging, speculation and structured products; how derivatives lever a position; and what went wrong in 2008, from securitization and CDO tranches to correlation and an insurer's uncollateralized CDS book, and what changed after.
-estimatedMinutes: 11
+estimatedMinutes: 10
 order: 5
 ---
 
@@ -89,13 +89,7 @@ The 2008 crisis began with American mortgages, but derivatives and structured pr
 
 </WorkedExample>
 
-<EngineersLens title="Tranching is replication, and every replica sat in one zone">
-
-A senior tranche is like data replicated across several servers that survives as long as fewer than $$k$$ of them fail. If failures are independent, losing $$k$$ at once is vanishingly rare, so the data is safe and the tranche earns its AAA. Anyone who has run production knows the catch: replicas in the same availability zone, behind the same network switch or running the same bad deploy fail together. Redundancy protects against independent failures, not against a shared failure domain. A nationwide fall in house prices was the zone outage that took down every replica at once.
-
-The analogy breaks on what you can see. An engineer can look up which zone each replica runs in. No one could read the correlation of mortgage defaults off a diagram: it had to be estimated from a history with no nationwide price fall in it, and it rose during the crisis because defaults fed each other. Foreclosures pushed house prices down, which caused more defaults, and forced sellers of mortgage securities pushed prices down for every other holder.
-
-</EngineersLens>
+The correlation of mortgage defaults can't be observed directly. Before 2008 it had to be estimated from a history with no nationwide fall in house prices in it, and it rose during the crisis because defaults fed each other: foreclosures pushed house prices down, which caused more defaults, and forced sellers of mortgage securities pushed prices down for every other holder.
 
 ### Tranches of tranches
 

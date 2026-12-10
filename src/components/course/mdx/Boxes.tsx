@@ -3,16 +3,6 @@ import styles from "./Mdx.module.css";
 
 // The lesson boxes. Each is a server component: plain HTML, no JavaScript in the browser.
 
-function LensGlyph() {
-  // Two brackets around a dot: an engineer's view of the idea.
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M8 4H5v16h3M16 4h3v16h-3" />
-      <circle cx="12" cy="12" r="2.6" className={styles.accent} />
-    </svg>
-  );
-}
-
 function ExampleGlyph() {
   // A ruled ledger page with a total line.
   return (
@@ -39,25 +29,6 @@ function WarningGlyph() {
       <path d="M12 3 22 20H2Z" />
       <path d="M12 10v4.5M12 17.5v.5" />
     </svg>
-  );
-}
-
-/** The analogy box: the concept in terms an engineer already knows. */
-export function EngineersLens({ title, children }: { title?: string; children: ReactNode }) {
-  const id = useId();
-  return (
-    <aside className={`${styles.box} ${styles.lens}`} aria-labelledby={id}>
-      <p className={styles.boxLabel} id={id}>
-        <LensGlyph />
-        Engineer&apos;s lens{title ? <span className="sr-only">: {title}</span> : null}
-      </p>
-      {title && (
-        <p className={styles.boxTitle} aria-hidden="true">
-          {title}
-        </p>
-      )}
-      {children}
-    </aside>
   );
 }
 

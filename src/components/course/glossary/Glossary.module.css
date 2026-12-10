@@ -38,7 +38,7 @@
 .count {
   min-height: 1.4em;
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 
@@ -78,7 +78,7 @@
   padding-bottom: 6px;
   border-bottom: 1.5px solid var(--navy);
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   color: var(--ink);
   scroll-margin-top: calc(var(--header-h) + 140px);
 }
@@ -103,7 +103,7 @@
 
 .term {
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   color: var(--ink);
 }
 
@@ -124,7 +124,7 @@
 }
 
 .meta {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 

@@ -40,6 +40,16 @@ export default async function QuizPage({ params }: PageProps<"/learn/[module]/qu
   const next = nextModule
     ? { href: `/learn/${nextModule.id}`, label: `On to Module ${nextModule.number}` }
     : { href: "/learn/certificate", label: "See your certificate" };
+  // The pager at the foot of the page, shown whether or not the quiz has been passed.
+  const lastLesson = m.lessons[m.lessons.length - 1];
+  const back = m.lab
+    ? { href: `/learn/${m.id}/lab`, label: `Lab: ${m.lab.title}` }
+    : lastLesson
+      ? { href: `/learn/${m.id}/${lastLesson.id}`, label: lastLesson.title }
+      : { href: `/learn/${m.id}`, label: "Module overview" };
+  const onward = nextModule
+    ? { href: `/learn/${nextModule.id}`, kind: "Next module", label: `Module ${nextModule.number}: ${nextModule.title}` }
+    : { href: "/learn/certificate", kind: "Finish", label: "Your certificate" };
 
   // Markdown and $$math$$ in questions are rendered here, at build time, and handed to the client.
   const questions: RunnerQuestion[] = await Promise.all(
@@ -76,6 +86,16 @@ export default async function QuizPage({ params }: PageProps<"/learn/[module]/qu
           <QuizRunner module={m.id} passMark={quiz.passMark} questions={questions} counts={quiz.countsTowardCertificate} next={next} />
         </div>
         <Credits credits={m.credits.quiz ?? []} />
+        <nav className={styles.pager} aria-label="Modules">
+          <Link href={back.href}>
+            <span className={styles.pagerLabel}>Previous</span>
+            <span className={styles.pagerTitle}>{back.label}</span>
+          </Link>
+          <Link href={onward.href}>
+            <span className={styles.pagerLabel}>{onward.kind}</span>
+            <span className={styles.pagerTitle}>{onward.label}</span>
+          </Link>
+        </nav>
       </article>
       <JsonLd
         data={[

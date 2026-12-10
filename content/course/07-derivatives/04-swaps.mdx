@@ -97,13 +97,7 @@ Companies swap for three main reasons.
 
 Apple is a large fixed-rate borrower: its term debt stood at <Calc expr="termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026" fmt="usd-b" /> at the end of fiscal 2026. <Verify note="Apple's 10-K describes using interest rate swaps to convert some fixed-rate term debt to floating rates (fair value hedges); check the Financial Instruments and Debt notes in the FY2026 10-K for the notional outstanding, if any">Its 10-K describes using interest rate swaps to convert part of its fixed-rate debt to floating rates.</Verify>
 
-<EngineersLens title="A swap is an adapter">
-
-The manufacturer's bonds present a fixed-rate interface to bondholders, and its treasury wants a floating-rate one. The swap is an adapter: it wraps the existing obligation and presents the interface the client wants, without touching the implementation. The bonds don't change, and the swap can be removed later by entering an offsetting one. A credit default swap, below, is a similar wrapper: it splits a bond's default risk from its interest-rate risk, so each can go to whoever wants it.
-
-The analogy breaks on state. A software adapter has none of its own and fails only when what it wraps fails. A swap is a new contract with its own value, which drifts as rates move, and with a counterparty that can default. Wrapping the bonds adds collateral calls and the risk that the dealer fails, which the bonds alone never had.
-
-</EngineersLens>
+A swap leaves the bonds unchanged, and an offsetting swap can undo it later. But it is a new contract with its own value, which drifts as rates move, and with a counterparty that can default: it adds collateral calls and the risk that the dealer fails, which the bonds alone never carried.
 
 ## Credit default swaps
 
@@ -113,7 +107,7 @@ A <Term>credit default swap</Term> insures against the default of a named borrow
   <CdsFlows />
 </Figure>
 
-The buyer doesn't have to own the bonds. A CDS lets a bank hedge a loan, or anyone take a view on a borrower's credit, without trading its bonds. How should the spread be set?
+The buyer doesn't have to own the bonds. A CDS separates a bond's default risk from its interest-rate risk, so a bank can hedge a loan, or anyone take a view on a borrower's credit, without trading its bonds. How should the spread be set?
 
 <Derivation title="The credit triangle: spread = (1 − R) × hazard rate">
 

@@ -62,7 +62,7 @@
 .kind {
   display: block;
   margin-bottom: 4px;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -76,7 +76,7 @@
   height: 30px;
   border: 2px solid var(--amber);
   border-radius: 50%;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1;
 }
 
@@ -136,7 +136,7 @@ fieldset:disabled .option {
   padding: 1px 8px;
   border: 1px solid currentColor;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -152,7 +152,7 @@ fieldset:disabled .option {
   padding: 12px 14px;
   border-left: 3px solid var(--navy);
   background: rgb(26 50 99 / 0.05);
-  font-size: 0.9688rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
 }
 
@@ -176,7 +176,7 @@ fieldset:disabled .option {
 
 .count {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 .result {
@@ -198,7 +198,7 @@ fieldset:disabled .option {
 .resultTitle {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;

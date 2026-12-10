@@ -54,7 +54,6 @@ export type ModuleMeta = {
   coreQuestion: string;
   keyIdea: string;
   objectives: string[];
-  engineersLens: string;
   /** Free preview once v2 adds sign-in; v1 gates nothing. */
   publicPreview: boolean;
   description: string;
@@ -129,7 +128,7 @@ export type ModuleSummary = ModuleMeta & {
   folder: string;
   lessons: LessonMeta[];
   lab: Lab | null;
-  /** null only for a module not yet written (no lessons): it shows as "coming soon". */
+  /** null for a module not yet written (no lessons), which shows as "coming soon", or one the certificate doesn't require. */
   quiz: Quiz | null;
   /** From the module's sources.json: credits for each lesson id, and for "quiz" and "lab". */
   credits: Record<string, Credit[]>;

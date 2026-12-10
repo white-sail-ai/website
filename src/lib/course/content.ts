@@ -110,12 +110,13 @@ export function validateQuiz(quiz: Quiz, file: string, expectCount = 10) {
   if (reasoning < 3) throw new ContentError(file, `needs at least 3 numeric or what-if questions, has ${reasoning}`);
 }
 
-function readQuiz(folder: string, written: boolean): Quiz | null {
+function readQuiz(folder: string, written: boolean, required: boolean): Quiz | null {
   const file = path.join(DIR, folder, "quiz.json");
   if (!fs.existsSync(file)) {
-    // A module still being written (no lessons yet) shows as "coming soon"; a written one needs its quiz.
-    if (!written) return null;
-    throw new ContentError(file, "every module with lessons needs a quiz.json");
+    // A module still being written (no lessons yet) shows as "coming soon", and a module the
+    // certificate doesn't need (the Module 0 primer) may go without; every other one needs its quiz.
+    if (!written || !required) return null;
+    throw new ContentError(file, "every module the certificate requires needs a quiz.json");
   }
   const raw = readJson<Partial<Quiz>>(file);
   const quiz: Quiz = {
@@ -195,7 +196,7 @@ function loadModules(): LoadedModule[] {
   modulesCache = course.modules.map((folder) => {
     const file = path.join(DIR, folder, "module.json");
     const meta = readJson<ModuleMeta>(file);
-    need(file, meta as unknown as Record<string, unknown>, ["id", "title", "part", "hours", "coreQuestion", "keyIdea", "objectives", "engineersLens", "description"]);
+    need(file, meta as unknown as Record<string, unknown>, ["id", "title", "part", "hours", "coreQuestion", "keyIdea", "objectives", "description"]);
     if (typeof meta.publicPreview !== "boolean") throw new ContentError(file, `"publicPreview" must be true or false`);
     if (seen.has(meta.id)) throw new ContentError(file, `duplicate module id "${meta.id}"`);
     checkResources(file, meta.resources);
@@ -220,7 +221,7 @@ function loadModules(): LoadedModule[] {
         return rest;
       }),
       lab: readLab(folder),
-      quiz: readQuiz(folder, lessons.length > 0),
+      quiz: readQuiz(folder, lessons.length > 0, course.certificate.requiredModules.includes(meta.id)),
       credits: readCredits(folder, new Set([...lessonIds, "quiz", "lab"])),
       bodies,
     };

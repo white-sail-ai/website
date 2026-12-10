@@ -2,7 +2,7 @@
 id: public-vs-private
 title: Public vs private markets
 description: How public and private markets differ in liquidity, disclosure and how often assets are valued, why infrequent valuation makes private assets look less volatile than they are, what the illiquidity premium pays for, and why companies now stay private longer.
-estimatedMinutes: 14
+estimatedMinutes: 12
 order: 5
 ---
 
@@ -41,7 +41,7 @@ A public share is valued by <Term>mark-to-market</Term>: its value is the last p
 A private asset rarely trades, so its holders value it by <Term>mark-to-model</Term>: estimating what it would sell for from the evidence available. <Verify note="Private funds report investments at fair value under ASC 820 (US GAAP); assets without observable market inputs are Level 3 in the fair value hierarchy. Check FASB ASC 820 and an audit guide for investment companies.">Under US accounting rules, private funds report their holdings at <Term>fair value</Term>, an estimate of what they would sell for today, and assets valued from unobservable inputs are classed as Level 3 of the fair-value hierarchy.</Verify> The usual methods are:
 
 - **The last transaction**, such as the price at which investors bought new shares in the company's most recent <Term>funding round</Term>.
-- **<Term>Comparable companies</Term>**: apply the <Term id="valuation-multiple">valuation multiples</Term> of similar public companies, such as their price divided by their revenue or earnings (Module 4 covers these).
+- **<Term>Comparable companies</Term>**: apply the <Term id="valuation-multiple">valuation multiples</Term> of similar public companies, such as their value divided by their revenue, their earnings or their <Term>EBITDA</Term> (earnings before interest, taxes, depreciation and amortization, a rough measure of the profit a business makes from its operations, defined in [Accounting basics](/learn/basics/accounting-terms)). Module 4 covers these multiples.
 - **<Term>Discounted cash flow</Term>**: forecast the cash and discount it to today.
 - **Appraisals**, for real estate and infrastructure, by independent valuers.
 
@@ -49,7 +49,7 @@ Valuations are usually done quarterly, reported with a lag, and audited once a y
 
 <WorkedExample title="Marking a private stake when public markets fall">
 
-**The holding (hypothetical).** A growth fund owns 10% of a private software company. At its last funding round the company's equity was valued at <Calc expr="1000e6" fmt="usd-b" />, so the stake was marked at <Calc expr="10% * 1000e6" fmt="usd-m" />. The company has revenue of <Calc expr="100e6" fmt="usd-m" /> and no debt, so that round valued it at 10 times revenue.
+**The holding (hypothetical).** A <Term>growth equity</Term> fund, one that buys minority stakes in private companies past the startup stage (see [Alternatives](/learn/markets/alternatives)), owns 10% of a private software company. At its last funding round the company's equity was valued at <Calc expr="1000e6" fmt="usd-b" />, so the stake was marked at <Calc expr="10% * 1000e6" fmt="usd-m" />. The company has revenue of <Calc expr="100e6" fmt="usd-m" /> and no debt, so that round valued it at 10 times revenue.
 
 **This quarter.** Comparable public software companies have fallen; their average <Term>enterprise value</Term>, the value of the whole business including any debt, is now 7 times revenue instead of 10. The private company's own business hasn't changed.
 
@@ -78,54 +78,23 @@ The worked example generalizes. If each quarter's reported value is anchored par
   ]}
 />
 
-How much <Term>volatility</Term>, the typical size of the swings in returns (their standard deviation), does smoothing hide? A simple model gives an exact answer.
-
-<Derivation title="How smoothing shrinks measured volatility">
-
-**Assumptions.** True returns $$r_t$$ are independent from quarter to quarter, with mean $$\mu$$ and variance $$\sigma^2$$. Each quarter the reported return moves a fraction $$\alpha$$ (with $$0 < \alpha \le 1$$) of the way toward the true return and keeps the rest of last quarter's reported return:
+A simple model puts a number on it. Suppose that each quarter the reported return moves only a fraction $$\alpha$$ of the way toward the true return and keeps the rest of last quarter's reported return:
 
 $$
 \tilde r_t = \alpha\, r_t + (1 - \alpha)\, \tilde r_{t-1}
 $$
 
-**Step 1: unroll the recursion.** Substitute for $$\tilde r_{t-1}$$, then $$\tilde r_{t-2}$$, and so on, assuming the process has been running a long time:
+If true returns are independent from one quarter to the next, the average reported return is the same as the true one, but the reported <Term>volatility</Term>, the typical size of the swings in returns (their standard deviation), shrinks to
 
 $$
-\tilde r_t = \alpha \sum_{k=0}^{\infty} (1-\alpha)^k\, r_{t-k}
+\tilde\sigma = \sqrt{\frac{\alpha}{2 - \alpha}}\;\sigma
 $$
 
-**Step 2: the mean is unchanged.** Take expectations and sum the geometric series:
+With $$\alpha = 0.4$$, as in the chart, reported volatility is <Calc expr="sqrt(0.4 / (2 - 0.4))" fmt="pct" digits={0} /> of the true figure.
 
-$$
-E[\tilde r_t] = \alpha \mu \sum_{k=0}^{\infty} (1-\alpha)^k = \alpha \mu \cdot \frac{1}{\alpha} = \mu
-$$
+That flatters every number an allocator looks at. The <Term>Sharpe ratio</Term>, return above cash per unit of volatility, looks about twice as good as it is. Because the private asset reports its losses late, it seems to barely move with public markets, so its <Term>diversification</Term> benefit looks larger than it is, and its <Term id="drawdown">drawdowns</Term>, falls from a peak to a later low, look shallower. Lagging marks also distort rebalancing: when public markets fall and private marks don't yet, private assets swell as a share of the portfolio, and investors with fixed targets are pushed to cut new private commitments. Practitioners call this the <Term>denominator effect</Term>.
 
-**Step 3: the variance shrinks.** The $$r_{t-k}$$ are independent, so their variances add, each scaled by the square of its weight:
-
-$$
-\operatorname{Var}(\tilde r_t) = \alpha^2 \sigma^2 \sum_{k=0}^{\infty} (1-\alpha)^{2k} = \frac{\alpha^2 \sigma^2}{1 - (1-\alpha)^2} = \frac{\alpha}{2 - \alpha}\, \sigma^2
-$$
-
-**Result.** Reported volatility is $$\sqrt{\alpha/(2-\alpha)}$$ times true volatility, while the average return is the same. With $$\alpha = 0.4$$, as in the chart, reported volatility is <Calc expr="sqrt(0.4 / (2 - 0.4))" fmt="pct" digits={0} /> of the true figure. The smoothing also leaves a fingerprint: each reported return leans on the one before, so a good quarter tends to follow a good quarter (statisticians call this autocorrelation; here it is $$1 - \alpha$$), whereas market returns are close to independent from one quarter to the next.
-
-</Derivation>
-
-The consequences run through every number an allocator looks at:
-
-- **Risk is understated.** With volatility halved and the mean unchanged, the <Term>Sharpe ratio</Term>, return above cash per unit of volatility, doubles. A portfolio model fed these numbers will pour money into the smoothed asset.
-- **<Term>Diversification</Term> is overstated.** A private asset that reports its losses two or three quarters late looks as if it barely moves with public markets, even when it owns the same kinds of businesses.
-- **<Term id="drawdown">Drawdowns</Term>, falls from a peak to a later low, are understated.** In the chart the market-valued series fell about a quarter from peak to trough; the appraised one, about a seventh.
-- **Rebalancing, trading back to target weights, is distorted.** When public markets fall and private marks lag, private assets swell as a share of the portfolio, and investors with fixed targets are pushed to cut new private commitments. Practitioners call this the <Term>denominator effect</Term>.
-
-Analysts can partly undo the smoothing by solving the smoothing equation for the true return, $$r_t = (\tilde r_t - (1-\alpha)\tilde r_{t-1})/\alpha$$, with $$\alpha$$ estimated from how strongly each reported return follows the last. Back to the trustee: the private portfolio's 4% loss in a 20% market fall is what smoothing predicts, not evidence of safety.
-
-<EngineersLens title="Appraisal is a dashboard that averages away the spikes">
-
-Picture a latency dashboard that plots a long moving average instead of the raw requests. The long-run average is right, but every spike is flattened and every incident shows up late. Set your alerts or judge your service-level objective from that line and you'll conclude the service is far steadier than it is. An appraisal-based return series is that dashboard: the same average return, smaller swings, and turning points that arrive quarters late.
-
-Where the analogy breaks: on a dashboard, the averaging window is a setting you can see and change, and the raw samples are still in the logs. An appraiser's $$\alpha$$ isn't published, shifts over time, tends to fall in a crisis (when marks are stickiest) and is chosen by people with incentives, such as a manager raising its next fund. And there are no raw logs: you never observe the true returns, so the best you can do is infer the smoothing from its fingerprints, such as how strongly each quarter's return follows the last and how far it lags public markets.
-
-</EngineersLens>
+Back to the trustee: the private portfolio's 4% loss in a 20% market fall is what smoothing predicts, not evidence of safety.
 
 ## The illiquidity premium
 
@@ -139,7 +108,7 @@ Measuring the premium is much harder than defining it. Private returns are smoot
 
 <Verify note="The number of US-listed domestic companies peaked in the late 1990s and has fallen substantially since; the median age of US companies at IPO has risen since the 1990s. Check Doidge, Karolyi and Stulz (2017), 'The U.S. listing gap', and Jay Ritter's IPO statistics (University of Florida), and the World Bank / WFE series on listed domestic companies.">The number of US-listed companies is well below its late-1990s peak, and companies that do go public are older than they were then.</Verify> <Verify note="Apple was founded in 1976 and went public in December 1980. Check Apple's investor relations history.">Apple, founded in 1976, went public four years later</Verify>; many of today's large technology companies stayed private for a decade or more. Four forces explain the shift:
 
-1. **Private capital is plentiful.** Large venture and growth funds, crossover investors (fund managers that buy both public stocks and private stakes) and sovereign wealth funds can now supply amounts that once required an <Term id="initial-public-offering">IPO</Term>. <Verify note="Fidelity and T. Rowe Price mutual funds have bought stakes in late-stage private companies; check the funds' holdings reports.">Fidelity and T. Rowe Price, better known for public stock funds, are examples of crossover investors.</Verify>
+1. **Private capital is plentiful.** Large venture capital and growth equity funds, crossover investors (fund managers that buy both public stocks and private stakes) and sovereign wealth funds can now supply amounts that once required an <Term id="initial-public-offering">IPO</Term>. <Verify note="Fidelity and T. Rowe Price mutual funds have bought stakes in late-stage private companies; check the funds' holdings reports.">Fidelity and T. Rowe Price, better known for public stock funds, are examples of crossover investors.</Verify>
 2. **Being public is costly.** Public companies bear the cost of audits and internal-control certification <Verify note="The Sarbanes-Oxley Act of 2002, including Section 404 internal-control reporting and auditor attestation. Check the SEC's summary of the Act.">(required by the Sarbanes-Oxley Act of 2002)</Verify>, quarterly scrutiny, disclosure that competitors read too, and shareholder litigation.
 3. **Employees can get liquidity without an IPO.** Companies run tender offers, in which the company or an investor offers to buy employees' shares at a set price, and allow secondary sales, which relieves one of the main pressures to list.
 4. **The rules changed.** <Verify note="The JOBS Act of 2012 raised the Section 12(g) holder-of-record threshold that triggers SEC registration to 2,000 holders (or 500 non-accredited investors), from 500. Check the SEC's JOBS Act page.">The JOBS Act of 2012 raised the number of shareholders a company can have before it must register with the SEC from 500 to 2,000</Verify>, so a growing company can stay private with a broad base of employee and investor holders.

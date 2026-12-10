@@ -39,13 +39,7 @@ A <Term>clearing house</Term> that guarantees trades is a <Term>central counterp
   <BilateralVsCleared />
 </Figure>
 
-<EngineersLens title="From N squared links to N">
-
-With $$N$$ firms trading bilaterally, every pair needs its own legal agreement, collateral arrangement and credit check: up to $$N(N-1)/2$$ relationships. Twenty dealers means <Calc expr="20 * 19 / 2" fmt="num" />. Route every trade through a hub and the count drops to $$N$$, here 20, and netting collapses each firm's many flows into one number. It is the move you make when you replace a full mesh of point-to-point integrations with a message broker.
-
-The analogy breaks at the hub. When a message broker fails you restart it and replay the queue. A CCP that runs out of resources leaves losses someone must absorb, and because it concentrates the system's counterparty risk in one place, every member is hit at once. That is why CCPs are among the most tightly regulated firms in finance, why their margin models are conservative and why the waterfall exists. Netting through a hub also needs a standard contract the CCP can value every day, so bespoke trades stay bilateral.
-
-</EngineersLens>
+With $$N$$ firms trading bilaterally, every pair needs its own legal agreement, collateral arrangement and credit check: up to $$N(N-1)/2$$ relationships, or <Calc expr="20 * 19 / 2" fmt="num" /> for twenty dealers. Through a CCP the count drops to $$N$$, and netting collapses each firm's many flows into one number. The cost is concentration: the CCP holds the system's counterparty risk in one place, so if it runs out of resources, every member is hit at once. That is why CCPs are among the most tightly regulated firms in finance, why their margin models are conservative and why the waterfall exists. Clearing also needs a standard contract the CCP can value every day, so bespoke trades stay bilateral.
 
 <WorkedExample title="Netting four dealers' payments">
 

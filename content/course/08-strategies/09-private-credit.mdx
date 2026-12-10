@@ -2,7 +2,7 @@
 id: private-credit
 title: Private credit
 description: Direct lending and unitranche loans to mid-market companies; maintenance and incurrence covenants; the yield build-up from base rate, spread and discount; expected loss and the spread a lender needs; why the market grew, its risks, and how Apple's borrowing differs.
-estimatedMinutes: 13
+estimatedMinutes: 12
 order: 9
 ---
 
@@ -42,7 +42,7 @@ The borrower's <Term id="quality-of-earnings-report">quality-of-earnings report<
 
 ### Covenants: the lender's early warning
 
-[LBO basics](/learn/valuation/lbo-basics) introduced covenants, conditions written into a loan. A maintenance covenant is tested every quarter whether or not the borrower does anything, typically a maximum ratio of debt to EBITDA. An incurrence covenant is tested only when the borrower acts, for example to borrow more or pay a dividend. Maintenance covenants give a direct lender its seat at the table: a breach lets it reprice the loan, demand fresh equity from the sponsor or, in the end, take control, before the company runs out of cash.
+[LBO basics](/learn/valuation/lbo-basics) introduced covenants, conditions written into a loan. A maintenance covenant is tested every quarter whether or not the borrower does anything, typically a maximum ratio of debt to EBITDA. An incurrence covenant is tested only when the borrower acts, for example to borrow more or pay a dividend. Maintenance covenants give a direct lender its seat at the table: a breach lets it reprice the loan, demand fresh equity from the sponsor or, in the end, take control, before the company runs out of cash. Because the test uses quarterly accounts, it can trip late.
 
 The lender sets a maintenance covenant with a cushion. If debt $$D$$ is fixed and the cap is $$L_{\max}$$ times EBITDA, a breach happens when EBITDA falls to $$D/L_{\max}$$. With leverage today of $$L = D/\text{EBITDA}$$, the fall it can absorb is
 
@@ -123,7 +123,7 @@ Now the what-if. In a recession, suppose the default probability doubles to 5% a
 
 ## Typical return profile
 
-Direct lending returns are mostly income: steady quarterly interest that rises and falls with the base rate, with losses that arrive in clusters when the economy turns. The payoff is lopsided: the upside is capped at the interest, the downside is not. The best case is being repaid with interest; the worst is losing the loss-given-default share of principal. Reported returns look smoother still, because the loans don't trade and are valued by <Term>mark-to-model</Term>; [Public vs. private markets](/learn/markets/public-vs-private) shows how much volatility that hides.
+Direct lending returns are mostly income: steady quarterly interest that rises and falls with the base rate, with losses that arrive in clusters when the economy turns. In most quarters actual losses are zero, so a quiet record proves little: because defaults cluster, a portfolio whose loans each carry a 2.5% annual chance of default can go several years with almost no defaults before a recession hits many borrowers at once. The payoff is lopsided: the upside is capped at the interest, the downside is not. The best case is being repaid with interest; the worst is losing the loss-given-default share of principal. Reported returns look smoother still, because the loans don't trade and are valued by <Term>mark-to-model</Term>; [Public vs. private markets](/learn/markets/public-vs-private) shows how much volatility that hides.
 
 The risks follow from the structure:
 
@@ -131,14 +131,6 @@ The risks follow from the structure:
 - **Mark-to-model.** The value of a stressed loan is an estimate, often made by the manager that earns fees on it.
 - **Rate shocks.** The chart above: higher base rates raise the lender's income and erode the borrower's coverage, turning interest-rate risk into credit risk.
 - **Loosening terms.** <Verify note="As competition among direct lenders and with the syndicated loan market has grown, some larger direct-lending deals have been made with fewer or looser maintenance covenants (covenant-lite) and more payment-in-kind (PIK) interest; check Moody's, Fitch or IMF analyses of private credit">As competition among lenders grows, some loans are made with looser covenants and with interest that may be paid in kind.</Verify> <Term>Payment-in-kind</Term> interest is added to the loan instead of paid in cash, and a borrower switching to it is an early sign of stress.
-
-<EngineersLens title="A loan book's record is an uptime record">
-
-Running a loan book is like being on call for a mature service. Most weeks nothing happens and the spread arrives on schedule; once in a while there is a large incident, a default, and it costs far more than a quiet week earns. Expected loss is the average cost of incidents, but in almost every quarter the actual cost is zero. That makes the track record treacherous. A portfolio with a 2.5% default rate per loan per year can go several years with almost no defaults, the way three quiet years of uptime tell you little about how a service behaves at peak load. And the incidents cluster: a recession is the traffic spike that hits every borrower at once.
-
-The analogy breaks at the fix. An on-call engineer can repair the service herself; a lender can't run the business. What maintenance covenants give it is an alert that fires while the business still has value, and a seat at the table: the right to reprice the loan, ask the sponsor for more equity or, in the end, take control. The alert is checked only quarterly, from the accounts, so it can fire late.
-
-</EngineersLens>
 
 ## Apple through this lens
 

@@ -2,7 +2,7 @@
 id: private-and-startup-valuation
 title: Private and startup valuation
 description: Why DCF struggles for startups, the venture capital method, pre-money and post-money valuation, dilution across rounds, option pools, and a cap table worked from seed to Series B.
-estimatedMinutes: 17
+estimatedMinutes: 16
 order: 6
 ---
 
@@ -152,13 +152,7 @@ Three things to read off the tables. First, the Series B diluted every holder by
 
 **The founder's question, answered.** The Series A pool top-up is <Calc expr="15% * 15e6 - 1e6" fmt="num" /> new options worth <Calc expr="(15% * 15e6 - 1e6) * 32 / 15" fmt="usd-m" digits={2} /> at the round's price. Counted in the pre-money, it makes the effective pre-money valuation <Calc expr="24e6 - (15% * 15e6 - 1e6) * 32 / 15" fmt="usd-m" digits={2} />, not <Calc expr="24e6" fmt="usd-m" />. A rival offer with a higher headline pre-money is better only if its effective pre-money, after its own pool requirement, is higher.
 
-<EngineersLens title="A cap table is append-only; percentages are a view">
-
-Think of the cap table as a database table with one row per holder and a share count, and of each holder's percentage as a view on it: its count divided by the total. A financing round never updates an existing row; it inserts new ones (the investor's shares, new pool shares), and the view recomputes. That is why every existing holder is diluted by the same factor in a round with no pool change, and why the order of the inserts matters: rows added before the investor's price is set (the pool, in the shuffle) are paid for by the holders already in the table.
-
-The analogy breaks at exit. The view shows ownership, not payout, because preferred shares carry rights that the share count doesn't record. When the sale price is low, the percentages stop being the dollars, as the next section shows.
-
-</EngineersLens>
+A cap table's percentages show ownership, not payout. Preferred shares carry rights that the share count doesn't record, and when the company sells for a low price, the percentages stop matching the dollars, as the next section shows.
 
 ## Liquidation preferences in brief
 

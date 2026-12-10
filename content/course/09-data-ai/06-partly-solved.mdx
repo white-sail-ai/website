@@ -118,13 +118,7 @@ Use it on any model, memo or comps table a tool produced, before anyone relies o
 9. **Spot-check at random.** Check a random sample of claims, not only the ones that look wrong; plausible errors don't look wrong.
 10. **Record what the tool did and what you changed.** An audit trail protects the decision and teaches you where the tool fails.
 
-<EngineersLens title="AI output is a pull request from a fast, confident junior">
-
-Review AI-generated analysis the way you review a pull request from a capable new colleague who never says "I'm not sure". Run the tests (the invariants in items 2 and 3), check the dependencies (sources and dates), read the diff against something known to be good (last year's model, the audited accounts), and ask why each design choice was made (the assumptions).
-
-The analogy breaks where it matters most. Code has tests that fail when behavior is wrong. A financial model can pass every test, balancing, tying out, internally consistent, while its growth assumption is fantasy. There is no test suite for judgment, and production feedback, the investment's actual result, arrives years later and once.
-
-</EngineersLens>
+Where you can, also compare the output with work known to be good, such as last year's model or the audited accounts. Items 1 to 4 catch inconsistency, but a model can pass all of them while its growth assumption is unrealistic; that is what items 5 to 7 are for.
 
 <KeyTakeaways>
 

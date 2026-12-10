@@ -8,7 +8,7 @@ order: 2
 
 A portfolio manager at a <Term>long-only</Term> fund, one that buys shares and never bets on falls, has room for one more large holding. The fund owns only high-quality businesses, and Apple is on the shortlist. The question for this week's <Term>investment committee</Term>, the people who approve each investment, is narrow: at what price, if any, should the fund own Apple, and what would make it change its mind?
 
-What follows is a complete <Term>investment memo</Term>, the decision record described in [the previous lesson](/learn/capstone/writing-the-memo). It answers that question in the six parts of the [lab's template](/learn/capstone/lab) and has been checked against the lab's checklist. It is the model answer for your own capstone. It runs longer than yours needs to, because the valuation steps are shown in full, and it ends with notes on reviewing a memo the way you'd review code.
+What follows is a complete <Term>investment memo</Term>, the decision record described in [the previous lesson](/learn/capstone/writing-the-memo). It answers that question in the six parts of the [lab's template](/learn/capstone/lab) and has been checked against the lab's checklist. It is the model answer for your own capstone. It runs longer than yours needs to, because the valuation steps are shown in full, and it ends with notes on how to review a memo.
 
 <Callout type="warning" title="An educational example, not investment advice">
 
@@ -156,13 +156,9 @@ A real memo records here what each tool did and what you had to fix. An example 
 - **Sources and market data.** Every figure traces to a filing or a named market-data source. The share price, peers' market values, beta and implied volatility are dated (closing prices on one as-of date), and the older public float is labeled as such. Catches invented, stale or undated market data.
 - **Re-derivation.** The DCF was rebuilt independently and matched; the [Module 4 lab](/learn/valuation/lab) reproduces it. Catches formula slips in a generated model, such as a terminal value built on this year's cash flow instead of next year's.
 
-<EngineersLens title="Review a memo like a pull request">
+## Reviewing the memo
 
-Read the memo the way you'd review a change before merging it. Are the inputs pinned, each with a source and a date, like dependencies with versions? Are the magic numbers named: is 8.5% labeled as an assumption, with where it came from? Can you reproduce the output from the memo alone, as you'd rerun a build? Does every claim come with a test, a trigger that fails visibly if the claim is false? Is the change scoped, so the memo decides one thing rather than everything about Apple?
-
-The review breaks down where the analogy does. There is no CI: you can't run the market against the memo before merging, and the tests run once, years later, in a noisy environment. So the review has to weigh the reasoning itself, and the most useful question is the one a good reviewer asks of any design: what would have to be true for this to be wrong, and how soon would we know?
-
-</EngineersLens>
+A reviewer should be able to trace every input to a dated source, find every assumption (such as the 8.5% discount rate) labeled as one with where it came from, reproduce the valuation from the memo alone, and find a trigger behind every claim. No review can test the memo against the market in advance: its triggers are tested once, years later, amid noise. So the most useful review question is what would have to be true for the memo to be wrong, and how soon the fund would know.
 
 <KeyTakeaways>
 

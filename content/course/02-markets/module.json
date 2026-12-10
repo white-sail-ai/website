@@ -13,7 +13,6 @@
     "Compare public and private markets on liquidity, disclosure and valuation frequency.",
     "Explain how a limit order book matches orders, and what spread and slippage cost."
   ],
-  "engineersLens": "An exchange is a matching engine over two priority queues of orders, bids and asks. A capital structure is a priority queue for cash in default: senior claims are paid in full before junior claims see a cent.",
   "publicPreview": false,
   "description": "What you can own and how trading works: equity, bonds, cash, FX, commodities and alternatives as claims on future cash, and the order book that matches buyers and sellers.",
   "resources": [

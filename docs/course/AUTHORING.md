@@ -21,11 +21,12 @@ content/course/
   data/macro.json              FRED series (filled by scripts/course/fetch-market.py)
   data/ai-landscape.json       Module 9's company landscape (all VERIFY)
   NN-<module>/
-    module.json                id, title, hours, core question, key idea, objectives, engineer's lens,
+    module.json                id, title, hours, core question, key idea, objectives,
                                and "resources" (More resources)
     sources.json               credits for each lesson, the quiz and the lab
     NN-<lesson>.mdx            one lesson
-    quiz.json                  ten questions
+    quiz.json                  ten questions (optional only in a module the certificate doesn't
+                               require, such as the Module 0 primer)
     lab.json                   the lab: an interactive, a notebook, or both
 src/components/course/figures/mNN.tsx     diagrams for module NN
 src/components/course/labs/mNN/*.tsx      the module's interactive lab
@@ -61,17 +62,9 @@ Every lesson, in this order:
    what the lesson gives the reader to make it. No "In this lesson we will…".
 2. **The core explanation**, with `##` sections (sentence case) and `###` subsections. Math is part
    of the main text: derive what the syllabus asks for, in `<Derivation>` boxes.
-3. At least one **`<EngineersLens>`**: the idea in terms a software engineer already owns. Use
-   everyday software engineering only: APIs and contracts, caches, queues, retries, databases and
-   invariants, version control and diffs, tests and CI, code review, feature flags and A/B tests,
-   monitoring and p99 latency, incidents, dependencies and vendors, build versus buy. No other
-   engineering disciplines (amplifiers, filters, control loops, sensors, physics) and no math or ML
-   theory dressed up as engineering (ReLU, Taylor series, gradients, argmax, low-rank
-   approximations). One sharp analogy beats three loose ones, and an analogy that needs explaining
-   is a bad one. Say where the analogy breaks.
-4. At least one **`<WorkedExample>`**, using Apple wherever it fits.
-5. A **diagram or chart** wherever a picture explains better than text.
-6. **`<KeyTakeaways>`** (three to five bullets) and then a **`<ConceptCheck>`** (two or three
+3. At least one **`<WorkedExample>`**, using Apple wherever it fits.
+4. A **diagram or chart** wherever a picture explains better than text.
+5. **`<KeyTakeaways>`** (three to five bullets) and then a **`<ConceptCheck>`** (two or three
    questions).
 
 Aim for **1,500 to 2,500 words** and fit the module's time budget (below).
@@ -93,6 +86,8 @@ Aim for **1,500 to 2,500 words** and fit the module's time budget (below).
   beyond "X is an example of Y", such as a ranking or a size, goes in `<Verify>`.
 - **Write everything in your own words.** Never copy a sentence from a textbook, website or
   regulator; a direct quote goes in quotation marks, attributed, and is credited in `sources.json`.
+- Explain finance in its own terms. Don't frame ideas as software analogies (caches, queues, pipelines,
+  diffs): readers found them distracting, and the course dropped its engineer's-lens boxes for that reason.
 - Name the mechanism, not the vibe: "bondholders are paid before shareholders" rather than "debt is
   safer".
 - Say "percentage points" for differences between rates. Write numbers as $1,000, 4%, 2.5x, 30 years.
@@ -224,12 +219,6 @@ All are available in every lesson without imports. Leave a blank line after an o
 a closing one, so the Markdown inside is parsed.
 
 ```mdx
-<EngineersLens title="A ledger is a database with one invariant">
-
-Text…
-
-</EngineersLens>
-
 <Derivation title="Duration as a derivative">   (open by default; add open={false} to fold)
 
 Steps, with $$…$$ math.
@@ -469,6 +458,7 @@ module's hours; `course:check` warns when a module is off by more than 25%.
 
 | Module | Hours | Lessons | Lab | Quiz | Minutes per lesson |
 | --- | --- | --- | --- | --- | --- |
+| 0 Accounting basics (primer) | 0.25 | 1 | none | none | about 14 |
 | 1 The financial system | 1.5 | 5 | 20 | 15 | about 12 |
 | 2 Markets and asset classes | 2 | 6 | 20 | 15 | about 14 |
 | 3 Accounting for engineers | 3 | 8 | 30 | 15 | about 17 |

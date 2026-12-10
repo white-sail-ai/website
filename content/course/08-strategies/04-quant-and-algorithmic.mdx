@@ -75,13 +75,7 @@ Prices, volumes and corporate actions such as splits, mergers and dividends; fun
 
 Each step has a trap. <Term>Look-ahead bias</Term> uses figures before they were published; <Term>survivorship bias</Term> tests only on companies that still exist; <Term>overfitting</Term> tunes the rule to the noise of one sample, and trying many rules makes the best look good by luck alone. [Data traps unique to finance](/learn/data-ai/data-traps) derives how good the best of $$N$$ useless strategies looks, and the lab [Spot the leak](/learn/data-ai/lab) lets you find these bugs in a backtest yourself.
 
-<EngineersLens title="The holdout is a test suite you can't rewrite">
-
-Suppose a fixed test suite is the only check before release, and each time it fails you patch the code just enough to make that case pass, then run it again. After twenty rounds the suite is green, but it proves little: the code has been bent around those exact cases, and some patches special-case the test inputs. The suite has stopped being a test and become part of the spec. A quant's out-of-sample period is that suite. Each look at its result, followed by a tweak to the signal, leaks the holdout into the design, until its score is no better than the backtest's.
-
-The analogy breaks on supply. A team can write new test cases whenever it likes. A quant gets new data at the rate of one day per day, the process generating it changes over time, and it reacts to the fund's own trading. The holdout is the scarcest resource in the building.
-
-</EngineersLens>
+The out-of-sample test works only once. Each time a researcher looks at its result and then adjusts the signal, information about the held-out period leaks into the design, until its score is no more honest than the backtest's. Fresh data is scarce: it arrives one day at a time, the process generating it changes, and it reacts to the fund's own trading.
 
 ### Capacity and decay
 

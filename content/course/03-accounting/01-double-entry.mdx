@@ -2,7 +2,7 @@
 id: double-entry
 title: Double-entry bookkeeping
 description: Accounting from first principles, with debits and credits as a sign convention, journal entries and the ledger, and the accounting equation as an invariant every entry must preserve.
-estimatedMinutes: 15
+estimatedMinutes: 14
 order: 1
 ---
 
@@ -182,15 +182,9 @@ At the end of each period, the bookkeeper "closes" the revenue and expense accou
   <StateAndDiffs />
 </Figure>
 
-<EngineersLens title="State, diffs and an invariant">
+Post the period's journal entries to the opening balance sheet and you get the closing one. The income statement explains the change in retained earnings (before dividends), and the cash flow statement explains the change in cash.
 
-The balance sheet is state: a snapshot of every permanent account at one instant. The income statement and the cash flow statement are diffs over a period. Each explains the change in one part of that state: the income statement explains the change in retained earnings (before dividends), and the cash flow statement explains the change in cash. Replay the period's journal entries over the opening balance sheet and you reproduce the closing one, the way replaying a write-ahead log over a snapshot reproduces a database.
-
-Double entry is an invariant on that log, enforced the way a database enforces a constraint: every transaction must pass one assertion before it commits, that its signed amounts sum to zero. A transaction that fails is rejected, so the books can never drift out of balance one write at a time. A trial balance that doesn't balance is a failed assertion, and it proves some entry got in without being checked.
-
-Here the analogy breaks. An invariant checks only what it states. An entry posted to the wrong account, an amount mistyped identically on both sides, a transaction never recorded, or a fictitious sale booked with a matching fictitious receivable all pass the assertion. Double entry guarantees the books are consistent, not that they are true. And unlike a database row, many balances are not observed but estimated: depreciation depends on a guess about the machine's life, and receivables on a guess about who will pay. Much of the analyst's craft, and [Lesson 7](/learn/accounting/red-flags-and-adjustments), is about what the invariant can't see.
-
-</EngineersLens>
+The balancing rule catches unequal sides and nothing else. An entry posted to the wrong account, an amount mistyped identically on both sides, a transaction never recorded, or a fictitious sale booked with a matching fictitious receivable all balance, so double entry guarantees the books are consistent, not that they are true. Many balances are also estimates: depreciation rests on a guess about the machine's life, and receivables on a guess about who will pay. Much of the analyst's craft, and [Lesson 7](/learn/accounting/red-flags-and-adjustments), is about what the balancing rule can't catch.
 
 <KeyTakeaways>
 

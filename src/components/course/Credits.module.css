@@ -4,7 +4,7 @@
   margin-top: 3em;
   padding-top: 18px;
   border-top: 1px solid var(--rule);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--muted);
 }
@@ -12,7 +12,7 @@
 .credits h2,
 .resources h2 {
   margin: 0 0 10px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink);
@@ -20,7 +20,7 @@
 
 .credits h3 {
   margin: 14px 0 6px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--ink);
 }
@@ -52,7 +52,7 @@
 
 .small {
   margin-top: 12px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 .resources {
@@ -61,7 +61,7 @@
   border: 1.5px solid var(--navy);
   border-radius: 2px;
   background: var(--raised);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.55;
 }
 
@@ -105,7 +105,7 @@
   padding: 1px 8px;
   border: 1px solid var(--rule);
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
   color: var(--ink);
 }

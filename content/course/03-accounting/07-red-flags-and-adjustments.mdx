@@ -90,13 +90,7 @@ Over five years the excluded charges add up to <Calc expr="62 / 483" fmt="pct" /
 
 Real one-offs exist, and adjusting for them is legitimate. Apple's effective tax rate was <Apple k="effectiveTaxRate.FY2024" /> in fiscal 2024, against <Apple k="effectiveTaxRate.FY2025" /> in fiscal 2025 and <Apple k="effectiveTaxRate.FY2026" /> in fiscal 2026. <Verify note="Apple FY2024 10-K, MD&A and income taxes note: one-time income tax charge related to the European Commission's State Aid decision raised the FY2024 effective tax rate">Apple's fiscal 2024 report attributes the high fiscal 2024 rate mainly to a one-time charge for back taxes owed in Ireland, which it had disputed in court for years.</Verify> To estimate normal earnings, an analyst might tax fiscal 2024's pretax income at the following year's rate: net income would have been <Calc expr="pretaxIncome.FY2024 * (1 - effectiveTaxRate.FY2025)" fmt="usd-b" /> instead of the reported <Apple k="netIncome.FY2024" />. What makes the adjustment defensible is that the item didn't recur. (The cash side of the same charge, paid the following year, appears in [the cash flow statement lesson](/learn/accounting/cash-flow-statement).)
 
-<EngineersLens title="Excluded tests in a CI pipeline">
-
-A team whose build keeps failing starts marking tests as "flaky" and excluding them from the pass rate. One exclusion with a written reason is reasonable; a new exclusion every week means the suite is failing and the dashboard is lying. Non-GAAP adjustments work the same way. Each add-back can be defensible on its own, so judge the pattern: how many there are, whether they recur, whether they only ever remove costs, and whether the gap between adjusted and GAAP earnings keeps widening.
-
-The analogy breaks in one direction. A flaky test carries no information, so excluding it is always about noise. Some adjustments do carry information: removing the amortization of acquired intangibles can make two companies more comparable, not less. The test isn't "never adjust"; it's "adjust symmetrically, consistently and for a reason you could defend to a buyer of the whole company".
-
-</EngineersLens>
+Judge the adjustments as a set. Each add-back can be defensible on its own, so look at the pattern: how many there are, whether they recur, whether they only ever remove costs, and whether the gap between adjusted and GAAP earnings keeps widening. The standard isn't to never adjust; it is to adjust symmetrically, consistently and for a reason you could defend to a buyer of the whole company.
 
 ## Stock-based compensation
 

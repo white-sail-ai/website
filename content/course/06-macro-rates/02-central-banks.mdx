@@ -2,7 +2,7 @@
 id: central-banks
 title: Central banks
 description: What the Federal Reserve is told to achieve, how it makes a short-term rate stick, what quantitative easing, tightening and forward guidance add, and why long lags and revised data make policy overshoot.
-estimatedMinutes: 12
+estimatedMinutes: 11
 order: 2
 ---
 
@@ -121,15 +121,7 @@ With no lag ($$L = 0$$), $$e_{t+1} = (1-g)\,e_t$$, which converges for any respo
   ]}
 />
 
-Measurement makes it worse. Inflation and the output gap are measured with noise and revised for years, and the neutral rate and potential output can't be measured at all. <Verify note="Athanasios Orphanides (2001), 'Monetary Policy Rules Based on Real-Time Data', American Economic Review: real-time estimates of the output gap in the 1970s were far more negative than later estimates, so policy looked appropriate in real time but was too loose.">Research on the 1970s found that real-time estimates of the output gap were far too pessimistic, so policy that looked reasonable at the time was too loose in hindsight.</Verify> A rule that responds strongly turns such errors into rate swings. The usual fix is to smooth: move part of the way toward the rule each meeting, in steps of a quarter point. Smoothing calms the swings but adds delay of its own, which is the trade-off central banks live with.
-
-<EngineersLens title="Monetary policy is an autoscaler with slow boots and late metrics">
-
-Picture an autoscaler whose new instances take twenty minutes to boot and whose load metrics arrive ten minutes late. Tell it to add capacity in proportion to the latest reading and it flaps: it keeps adding instances while the last batch is still booting, overshoots, then scales down too far. The Fed has the same problem, measured in quarters: a rate move reaches inflation a year or more later, and the inflation numbers it reacts to arrive late and get revised. The fixes are the ones you would reach for. Move in small steps (quarter-point changes, like a cap on how many instances one scaling event can add). Wait to see the effect before the next move (a cooldown). And scale on a forecast rather than the latest reading, which is why central banks steer by forecast inflation.
-
-Where it breaks: traffic doesn't read your autoscaler's config, but the economy reads the Fed. Households, companies and bond traders forecast what the Fed will do and act on it today, so a credible promise to tighten later can slow the economy now. That is why forward guidance works at all, and why a central bank that loses credibility finds that the economy no longer responds the way it used to.
-
-</EngineersLens>
+Measurement makes it worse. Inflation and the output gap are measured with noise and revised for years, and the neutral rate and potential output can't be measured at all. <Verify note="Athanasios Orphanides (2001), 'Monetary Policy Rules Based on Real-Time Data', American Economic Review: real-time estimates of the output gap in the 1970s were far more negative than later estimates, so policy looked appropriate in real time but was too loose.">Research on the 1970s found that real-time estimates of the output gap were far too pessimistic, so policy that looked reasonable at the time was too loose in hindsight.</Verify> A rule that responds strongly turns such errors into rate swings. The usual fix is to smooth: move part of the way toward the rule each meeting, in steps of a quarter point. Smoothing calms the swings but adds delay of its own, which is the trade-off central banks live with. The other fix is to steer by forecasts: set policy for where inflation is expected to be a year or more ahead, when today's move takes effect, rather than for the latest reading. And because households, companies and bond traders act today on what they expect the Fed to do, a credible promise to tighten later can slow the economy now; a central bank that loses credibility loses that lever.
 
 <KeyTakeaways>
 

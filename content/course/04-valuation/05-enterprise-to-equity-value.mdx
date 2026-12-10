@@ -2,7 +2,7 @@
 id: enterprise-to-equity-value
 title: Enterprise value vs equity value
 description: How to walk from what a business is worth to what one share is worth, through cash, debt, leases, minority interests, preferred stock and dilution, worked on Apple.
-estimatedMinutes: 17
+estimatedMinutes: 16
 order: 5
 ---
 
@@ -164,13 +164,7 @@ Here is how much the wrong choice distorts a comparison. Two companies have iden
 
 EV/EBITDA correctly says the two businesses are priced the same. The mismatched multiple says B is half the price, which would send you to buy the riskier, levered company for no reason. P/E is internally consistent but still differs, because B's shareholders carry the debt's risk; that is why analysts prefer EV multiples to compare companies with different <Term id="capital-structure">capital structures</Term>.
 
-<EngineersLens title="A multiple has a type; check it">
-
-Treat enterprise value and equity value as two different types: a claim of all investors and a claim of common shareholders. Every flow has a type too. Revenue, EBITDA and EBIT are pre-interest and belong to all investors; net income and EPS are post-interest and belong to shareholders. A valid multiple divides like by like, the way a typed codebase won't let you pass a `UserId` where a function expects an `OrderId`, even though both are integers underneath. A spreadsheet is dynamically typed and will divide anything by anything without complaint, so the type check is yours to run.
-
-The analogy breaks at the edges. Some items have no fixed type: leases, <Term>stock-based compensation</Term> and pension costs are "debt" or "operating" depending on a convention you choose. There the rule is not a compiler's but a reviewer's: pick one convention and apply it to the numerator, the denominator and every company in the comparison.
-
-</EngineersLens>
+Some items have no fixed side. Leases, <Term>stock-based compensation</Term> (pay in shares and options rather than cash) and pension costs can be treated as debt-like or as operating costs, depending on a convention you choose. Pick one convention and apply it to the numerator, the denominator and every company in the comparison.
 
 ## Apple's bridge
 
@@ -206,7 +200,7 @@ That is <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurren
 
 **Step 6: dilution.** <Verify note="Check Apple's FY2026 10-K share-based compensation note: employee awards are mainly restricted stock units, with few or no options outstanding.">Apple's employee awards are mostly restricted stock units</Verify>. Its diluted weighted-average share count for the year exceeded the basic count by <Calc expr="(shares.weightedDiluted.FY2026 - shares.weightedBasic.FY2026) / 1e6" fmt="num" digits={0} /> million shares, or <Calc expr="shares.weightedDiluted.FY2026 / shares.weightedBasic.FY2026 - 1" fmt="pct" digits={2} />. Applying the same ratio to the cover count gives about <Calc expr="(3000e9 - (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 - cash.FY2026 - securitiesCurrent.FY2026 - securitiesNoncurrent.FY2026)) / (sharesOutstanding.cover * shares.weightedDiluted.FY2026 / shares.weightedBasic.FY2026)" fmt="usd-ps" /> per diluted share.
 
-**Step 7: check the types.** The assumed EV is <Calc expr="3000e9 / (operatingIncome.FY2026 + da.FY2026)" fmt="x" /> Apple's fiscal 2026 EBITDA (operating income plus depreciation and amortization), and the equity value is <Calc expr="(3000e9 - (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 - cash.FY2026 - securitiesCurrent.FY2026 - securitiesNoncurrent.FY2026)) / netIncome.FY2026" fmt="x" /> its net income. Those are the matched pairs.
+**Step 7: check the pairings.** The assumed EV is <Calc expr="3000e9 / (operatingIncome.FY2026 + da.FY2026)" fmt="x" /> Apple's fiscal 2026 EBITDA (operating income plus depreciation and amortization), and the equity value is <Calc expr="(3000e9 - (commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 - cash.FY2026 - securitiesCurrent.FY2026 - securitiesNoncurrent.FY2026)) / netIncome.FY2026" fmt="x" /> its net income. Those are the matched pairs.
 
 **What it means.** For Apple the bridge is small: net cash is <Calc expr="(cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurrent.FY2026 - commercialPaper.FY2026 - termDebtCurrent.FY2026 - termDebtNoncurrent.FY2026) / 3000e9" fmt="pct" /> of the assumed EV, so the per-share answer depends almost entirely on the DCF. For a leveraged company the bridge can swallow most of the enterprise value, and a small error in EV becomes a large error in equity. The market runs the same bridge backward: at the share price on the data's as-of date (<Apple k="market.sharePrice" />), Apple's market capitalization would be <Calc expr="market.sharePrice * sharesOutstanding.cover" fmt="usd-t" /> and its enterprise value <Calc expr="market.sharePrice * sharesOutstanding.cover + commercialPaper.FY2026 + termDebtCurrent.FY2026 + termDebtNoncurrent.FY2026 - cash.FY2026 - securitiesCurrent.FY2026 - securitiesNoncurrent.FY2026" fmt="usd-t" />.
 
@@ -235,7 +229,7 @@ That is <Calc expr="cash.FY2026 + securitiesCurrent.FY2026 + securitiesNoncurren
     {
       prompt: "An analyst finds that a heavily indebted retailer trades at 4x market capitalization to EBITDA while its peers trade at 9x EV/EBITDA. What should she conclude?",
       options: [
-        { text: "Nothing yet: the comparison mixes types. She should compute the retailer's EV/EBITDA first.", correct: true, why: "Market cap is the shareholders' claim; EBITDA is cash flow for all investors. Adding the retailer's debt to get EV may well bring its multiple close to the peers'." },
+        { text: "Nothing yet: the multiple is mismatched. She should compute the retailer's EV/EBITDA first.", correct: true, why: "Market cap is the shareholders' claim; EBITDA is cash flow for all investors. Adding the retailer's debt to get EV may well bring its multiple close to the peers'." },
         { text: "The retailer is cheap and worth buying.", why: "Heavy debt shrinks market cap without shrinking EBITDA, so market cap / EBITDA makes any levered company look cheap. The number says nothing about value." },
         { text: "The retailer is expensive, because debt makes it riskier.", why: "Debt does add risk to the equity, but the mismatched multiple can't measure that. Fix the multiple before drawing any conclusion." },
       ],

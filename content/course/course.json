@@ -2,7 +2,7 @@
   "id": "intro-financial-markets-for-engineers",
   "title": "Intro to Financial Markets for Engineers",
   "tagline": "How money moves, how assets are valued, and where AI helps, for engineers who know the math but not the finance.",
-  "description": "A free, self-paced, 21-hour course for software, ML and data engineers. Ten modules take you from who moves money and why, through accounting, valuation, risk and derivatives, to how real investors decide and where AI works in markets. Apple runs through the whole course as a worked case.",
+  "description": "A free, self-paced, 21-hour course for software, ML and data engineers. A short accounting primer and ten modules take you from who moves money and why, through accounting, valuation, risk and derivatives, to how real investors decide and where AI works in markets. Apple runs through the whole course as a worked case.",
   "organization": "WhiteSail AI",
   "language": "en-US",
   "totalHours": 21,
@@ -25,12 +25,13 @@
     "Map where AI already works in investing, where it fails and why, including finance-specific data traps."
   ],
   "parts": [
-    { "id": "I", "title": "How the system works", "modules": ["financial-system", "markets"] },
+    { "id": "I", "title": "How the system works", "modules": ["basics", "financial-system", "markets"] },
     { "id": "II", "title": "The analyst's toolkit", "modules": ["accounting", "valuation", "risk-return"] },
     { "id": "III", "title": "The forces and instruments", "modules": ["macro-rates", "derivatives"] },
     { "id": "IV", "title": "How investors decide", "modules": ["strategies", "data-ai", "capstone"] }
   ],
   "modules": [
+    "00-basics",
     "01-financial-system",
     "02-markets",
     "03-accounting",

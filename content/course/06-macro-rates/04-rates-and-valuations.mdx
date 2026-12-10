@@ -2,7 +2,7 @@
 id: rates-and-valuations
 title: How rates flow into valuations
 description: How a change in interest rates reaches every price, through bond duration, the equity duration of the Gordon model, credit spreads and property cap rates, and how much Apple's value moves for a one-point change in its discount rate.
-estimatedMinutes: 11
+estimatedMinutes: 10
 order: 4
 ---
 
@@ -78,15 +78,7 @@ A young growth company is valued mostly for cash it will generate far in the fut
   ]}
 />
 
-The formula holds cash flows fixed, and that is where judgment comes in. If rates rise because expected inflation rose, a company that can raise its prices also raises its nominal growth, $$g$$ rises alongside $$r$$, and $$r - g$$ barely moves. If rates rise because *real* rates rose, or the equity risk premium widened, there is no cushion. The same logic underlies multiples: a price-to-earnings ratio is a payout ratio divided by $$r - g$$ ([Relative valuation](/learn/valuation/relative-valuation)), so multiples compress when real rates rise.
-
-<EngineersLens title="Duration is the average latency of an asset's cash">
-
-Think of each future payment as a response that arrives after some latency: the number of years you wait for it. Discounting charges every payment for each year it waits, so raising the discount rate by one point cuts a payment's present value by roughly one percent for every year of latency, $$-t\,\Delta r$$. Duration is the latency averaged over all the payments, weighted by what each is worth today, so it gives the hit for the whole asset in one number. A Treasury bill's cash arrives within months; a 10-year bond's average latency is about eight years; a growth stock's runs to decades. That one number orders their rate sensitivity.
-
-Where the analogy breaks: a response's payload doesn't change because the network got slower. Cash flows do. If the shock that raised rates also raises a company's revenue (inflation it can pass on) or cuts it (a recession), the payments change size as the rate changes, and the duration estimate is wrong in a direction only economics can tell you.
-
-</EngineersLens>
+The formula holds cash flows fixed, and that is where judgment comes in. If rates rise because expected inflation rose, a company that can raise its prices also raises its nominal growth, $$g$$ rises alongside $$r$$, and $$r - g$$ barely moves. If rates rise because *real* rates rose, or the equity risk premium widened, there is no cushion. And if the tightening brings on a recession, cash flows shrink as the discount rate rises, so value falls by more than duration alone predicts. The same logic underlies multiples: a price-to-earnings ratio is a payout ratio divided by $$r - g$$ ([Relative valuation](/learn/valuation/relative-valuation)), so multiples compress when real rates rise.
 
 ## Apple's sensitivity to rates
 

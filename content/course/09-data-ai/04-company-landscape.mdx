@@ -52,13 +52,7 @@ A demo shows the best case. These questions find the typical one.
 | **Security and compliance** | Where is my data stored and processed? Is it used to train models? Who can see it? Are there audit logs and access controls? Can it keep confidential deal data walled off? | Research tools touch client data and, in deals, <Term>material nonpublic information</Term>. A leak or a wall breach is far costlier than a wrong answer. |
 | **Fit and cost** | Does it work inside our tools? How is it priced as usage grows? Can we export our data and leave? | Models improve every few months; being locked in to one is a risk. |
 
-<EngineersLens title="Evaluate a vendor like a production dependency">
-
-You already know how to adopt a dependency for a production system: check where it comes from (supply chain), run your own tests against it, review its security, read its license and plan how you'd replace it. A financial AI vendor is that, with the provenance and the test suite mattering most.
-
-The analogy breaks in one important way. A library pinned to a version behaves the same tomorrow. A model-based service changes under you, often without a visible version bump, its outputs vary from run to run, and the documents it reads keep changing. So evaluation can't be a one-time audit; treat it like monitoring a service, with a fixed test set you rerun on a schedule and whenever the vendor ships a change.
-
-</EngineersLens>
+Evaluation can't be a one-time audit. A model-based service can change without any visible new version, its outputs vary from run to run, and the documents it reads keep changing. Keep a fixed test set and rerun it on a schedule and whenever the vendor ships a change.
 
 <WorkedExample title="A twenty-question test built from Apple's 10-K">
 

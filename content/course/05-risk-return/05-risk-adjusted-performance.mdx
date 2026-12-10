@@ -2,7 +2,7 @@
 id: risk-adjusted-performance
 title: Risk-adjusted performance
 description: The Sharpe ratio and how to annualize it, tracking error and the information ratio, why choosing a benchmark is a decision, the Sortino ratio, and why a short track record can't separate skill from luck.
-estimatedMinutes: 13
+estimatedMinutes: 12
 order: 5
 ---
 
@@ -114,7 +114,7 @@ $$
 n \ge \frac{4}{S^2}
 $$
 
-A manager with a true Sharpe ratio of 0.5, which would be very good, needs about <Calc expr="4 / 0.5^2" fmt="num" digits={0} /> years of data before the track record distinguishes it from zero. Most careers, and most fund lifetimes, are shorter.
+A manager with a true Sharpe ratio of 0.5, which would be very good, needs about <Calc expr="4 / 0.5^2" fmt="num" digits={0} /> years of data before the track record distinguishes it from zero. Most careers, and most fund lifetimes, are shorter. And an edge rarely holds still that long: markets adapt, strategies get crowded and people change jobs, so by the time 16 years of data have accumulated, the edge being measured may be gone.
 
 <FunctionChart
   alt="Line chart of the years of returns needed for a Sharpe ratio to be two standard errors from zero, against the true annual Sharpe ratio from 0.25 to 1.5. The requirement is 4 divided by the Sharpe ratio squared: 64 years at 0.25, 16 years at 0.5, 4 years at 1.0 and about 1.8 years at 1.5."
@@ -128,14 +128,6 @@ A manager with a true Sharpe ratio of 0.5, which would be very good, needs about
 Two effects make it worse. **Selection**: if 100 managers with no skill each run a test at two standard errors, about <Calc expr="100 * (1 - N(2))" fmt="num" digits={1} /> of them will pass in the positive direction by luck alone, and those are the ones whose records get marketed. **Survivorship**: funds that do badly close, and drop out of the databases used to compute average performance, so the survivors look better than the funds investors actually owned. That is <Term>survivorship bias</Term>, and Module 9 shows how it corrupts backtests too.
 
 <Term id="backtest">Backtests</Term>, simulations of how a strategy would have done on past data, suffer from selection even faster, because trying another variation costs nothing. Test 100 strategies with no real edge on five years of data, and the best of them will typically show a Sharpe ratio near the expected maximum of 100 standard normal draws, about 2.5, times the standard error of $$1/\sqrt 5$$: around <Calc expr="2.5 / sqrt(5)" fmt="num" digits={1} />. A backtested Sharpe ratio means little unless you know how many versions were tried to find it.
-
-<EngineersLens title="A track record is an underpowered A/B test">
-
-The Sharpe ratio is an effect size: mean over standard deviation. Judging a manager from a track record is an A/B test of "this manager" against "cash", and the derivation above is the familiar result that the standard error of a mean shrinks as $$1/\sqrt{n}$$. A test with an effect size of 0.5 standard deviations per unit needs about 16 units of sample to reach significance; here the unit is a year, and nothing can speed up the calendar. Sampling daily instead of monthly gives you more rows but not more independent information about the mean.
-
-Where it breaks: an A/B test assumes the treatment effect is stable while you collect data. A manager's edge isn't. Markets adapt, strategies get crowded, and people change jobs, so by the time 16 years have accumulated, the effect you were measuring may be gone. And you can't randomize or rerun history; there is one path, and everyone is looking at it.
-
-</EngineersLens>
 
 <WorkedExample title="Choosing between the two managers">
 

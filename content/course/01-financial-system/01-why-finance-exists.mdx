@@ -63,15 +63,7 @@ Much of the system's machinery exists to shrink this gap. Banks screen borrowers
   <ThreeProblems />
 </Figure>
 
-Each institution you'll meet in this module is a specialist in one or more of these problems. A bank solves time (it turns deposits you can withdraw tomorrow into 30-year mortgages, a trick called <Term>maturity transformation</Term>) and information (it screens borrowers). An insurer solves risk. An exchange solves <Term>liquidity</Term>: the ability to turn a claim back into cash quickly without moving its price. Each takes a cut for its service, and each cut is a price you can reason about.
-
-<EngineersLens title="A network of nodes with incentives">
-
-Model the financial system as a distributed system for allocating one scarce resource, capital, across two dimensions: time and uncertain future states of the world. Savers and users are endpoints. Intermediaries are nodes that each solve one hard sub-problem, such as matching, buffering, routing or verification, and charge for it like a paid API.
-
-Two design lessons carry over directly. First, follow the incentives, not the org chart: every node optimizes for its own fee, spread or carry, so ask what each one is paid for before trusting what it tells you. Second, prices are the system's signaling layer. An interest rate is a single number that tells every saver and borrower at once how scarce money-now is compared with money-later, much as a queue's backpressure tells producers to slow down.
-
-</EngineersLens>
+Each institution you'll meet in this module is a specialist in one or more of these problems. A bank solves time (it turns deposits you can withdraw tomorrow into 30-year mortgages, a trick called <Term>maturity transformation</Term>) and information (it screens borrowers). An insurer solves risk. An exchange solves <Term>liquidity</Term>: the ability to turn a claim back into cash quickly without moving its price. Each takes a cut for its service, and each cut is a price you can reason about. Because every intermediary is paid for its own piece of the job, follow the incentives: ask what a player is paid for before trusting what it tells you. And prices carry information through the whole system. An interest rate is a single number that tells every saver and borrower at once how scarce money now is compared with money later.
 
 ## The price of time
 

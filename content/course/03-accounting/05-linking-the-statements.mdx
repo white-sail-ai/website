@@ -16,13 +16,7 @@ The first four lessons built the statements one at a time. [Double entry](/learn
 
 Two of those statements describe a period and one describes a moment. That is the key to linking them. The balance sheet at the end of a year equals the balance sheet at the start plus everything that happened in between, and the income statement and the cash flow statement are two different summaries of "everything that happened". Every link below is one line of a roll-forward: opening balance, plus the flows, equals closing balance.
 
-<EngineersLens title="Two snapshots and two change logs">
-
-Treat the balance sheet as a database snapshot taken at year end, and the other two statements as aggregated change logs between consecutive snapshots. The income statement logs the changes to one column, equity, that come from running the business. The cash flow statement logs every change to another column, cash, grouped by cause. Linking the statements is the reconciliation you would run after a data migration: each log's total must equal the difference between the two snapshots for its column.
-
-The analogy breaks in a useful place. A database log records every write; the cash flow statement records only writes that move cash. Equipment bought on credit, an acquisition paid for in shares and a currency translation all change balances without appearing in it. So when you rebuild a balance-sheet line from published flows you will often find a gap, and the notes to the statements are where the non-cash transactions that explain it are disclosed.
-
-</EngineersLens>
+The cash flow statement records only transactions that move cash, though. Equipment bought on credit, an acquisition paid for in shares and a currency translation all change balances without appearing in it. So when you rebuild a balance-sheet line from published flows you will often find a gap, and the notes to the statements disclose the non-cash transactions that explain it.
 
 ## The links
 
@@ -123,7 +117,7 @@ Before the purchase, Northwind's balance sheet shows cash of $2,000, PP&E of $3,
 | Capital expenditure (investing) | −1,200 |
 | Change in cash | −1,100 |
 
-Now check every link. The invariant holds in every column of the balance sheet. The cash flow statement's −$1,100 equals the change in the cash line, from $2,000 to $900. Equity fell by exactly the $300 of lost net income. And PP&E rolls forward: $3,000 + $1,200 − $400 = $3,800.
+Now check every link. The accounting equation holds in every column of the balance sheet. The cash flow statement's −$1,100 equals the change in the cash line, from $2,000 to $900. Equity fell by exactly the $300 of lost net income. And PP&E rolls forward: $3,000 + $1,200 − $400 = $3,800.
 
 Run the clock to the end of the machine's life. In years 2 and 3 the depreciation entry repeats: net income down $300 a year, operating cash up $100 a year, and no more capex.
 

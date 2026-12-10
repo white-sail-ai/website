@@ -10,7 +10,7 @@
 .lede {
   margin-top: 0.5em;
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 .question {
@@ -44,7 +44,7 @@
   height: 28px;
   border: 2px solid var(--amber);
   border-radius: 50%;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1;
 }
 
@@ -107,7 +107,7 @@
 
 .feedback {
   margin-top: 14px;
-  font-size: 0.9688rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
 }
 

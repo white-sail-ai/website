@@ -2,7 +2,7 @@
 id: cash-fx-commodities
 title: Cash, FX and commodities
 description: The money markets where companies park and borrow short-term cash, how currencies are quoted and why interest rates pin down currency forwards, and how commodity futures are priced from storage and financing costs.
-estimatedMinutes: 14
+estimatedMinutes: 17
 order: 3
 ---
 
@@ -101,13 +101,7 @@ $$
 
 or <Calc expr="1.10 * 1.04 / 1.02" fmt="num" digits={4} /> dollars per euro. The low-rate currency trades at a forward premium, exactly enough to cancel its lower interest. That gives a result worth remembering: **a fully hedged foreign deposit earns the domestic interest rate**. A US investor who buys euro deposits at 2% and sells the euros forward earns 4%, no more. The extra return of the carry trade comes only from leaving the currency risk open.
 
-<EngineersLens title="No-arbitrage is a reconciliation job">
-
-You've seen a number computed two ways: an account balance kept in a cache and recomputed from the ledger, or an order total stored by one service and summed by another. The two must agree, so you run a reconciliation job that compares them and fixes the one that's off. Covered interest parity is that check for money: investing in dollars, or converting to euros, investing and converting back at the forward rate, must end with the same amount. Arbitrageurs are the reconciliation job, and they're paid to run it. When the two paths disagree, they borrow along the cheaper one and invest along the dearer one, and their trades push the rates back into line.
-
-Where the analogy breaks: the job isn't free to run. Arbitrage uses a bank's <Term>balance sheet</Term>, which costs capital and is rationed, especially at quarter ends. <Verify note="Persistent deviations from covered interest parity (the cross-currency basis) since the 2008 crisis; check Du, Tepper and Verdelhan (2018), 'Deviations from Covered Interest Rate Parity', Journal of Finance.">Since the 2008 crisis, small but persistent deviations from covered interest parity have been documented in major currency pairs</Verify>, because the profit from closing them no longer covers the cost of the balance sheet it ties up. The two numbers agree only to within the cost of reconciling them.
-
-</EngineersLens>
+What enforces parity is arbitrageurs, mostly large banks: when the two paths disagree, they borrow along the cheaper one and invest along the dearer one, and their trades push the rates back into line. That trade isn't free, though. It ties up a bank's <Term>balance sheet</Term>, which costs capital and is rationed, especially at quarter ends. <Verify note="Persistent deviations from covered interest parity (the cross-currency basis) since the 2008 crisis; check Du, Tepper and Verdelhan (2018), 'Deviations from Covered Interest Rate Parity', Journal of Finance.">Since the 2008 crisis, small but persistent deviations from covered interest parity have been documented in major currency pairs</Verify>, because the profit from closing them no longer covers that cost. In practice the two paths agree to within the cost of the arbitrage.
 
 ## Apple's currency exposure
 
@@ -165,7 +159,7 @@ The relationship is an inequality, not an equation, because the reverse trade of
 
 ### Contango and backwardation
 
-Plot futures prices against delivery date and you get the <Term>futures curve</Term>. When later contracts are more expensive, as cost of carry suggests, the curve is in **contango**. When later contracts are cheaper, because the market is short of the physical good today, it is in **backwardation**.
+Plot the futures prices for one commodity against their delivery dates and you get the <Term>futures curve</Term>. It has two basic shapes, and a market moves between them as supply and demand change.
 
 <LineChart
   alt="Line chart of two illustrative futures curves from delivery now to 12 months out. Both start at a spot price of $70. The contango curve rises steadily to $76 at 12 months. The backwardation curve falls to $68 at 3 months, $66.50 at 6 months and $65 at 12 months."
@@ -178,7 +172,26 @@ Plot futures prices against delivery date and you get the <Term>futures curve</T
   ]}
 />
 
-The shape matters to anyone holding futures, because a futures price converges to the spot price as delivery approaches. On the contango curve above, a one-month contract costs about $70.50. If the spot price stays at $70, that contract loses $0.50 by its delivery date, <Calc expr="0.5 / 70.5" fmt="pct" /> of its value. An investor who keeps rolling into the next month's contract pays that again every month, about <Calc expr="1 - (1 - 0.5 / 70.5)^12" fmt="pct" /> a year, even though the price of oil never moved. In backwardation the roll works in the investor's favor. This is why a commodity fund can lag the spot price it tracks for years, and Module 7 shows the full mechanics.
+**Contango: later delivery costs more.** This is the shape when the commodity is plentiful. Inventories are high, no one is in a hurry to get hold of the physical good, and whoever owns it is happy to store it. Each later contract then trades close to the cost-of-carry ceiling: the spot price plus financing and storage up to its delivery date. The curve slopes up because waiting costs money, and a buyer for later delivery pays the holder for carrying the good until then. <Verify note="Oil futures went into steep contango in spring 2020, when COVID-19 lockdowns cut demand and US storage filled; the May 2020 WTI contract settled below zero on April 20, 2020. Check EIA and CME Group reports on the April 2020 oil market.">In spring 2020, when lockdowns cut oil demand and storage tanks filled up, the oil futures curve went into extreme contango, and one contract close to delivery briefly traded below zero: holders who had nowhere to store the oil paid others to take it.</Verify>
+
+**Backwardation: later delivery costs less.** This is the shape when the commodity is scarce right now. A supply shock (a war, a hurricane that shuts refineries, a poor harvest) or a jump in demand drains inventories, and the users who need the physical good today, such as refiners, utilities and food processors, bid up the spot price. Later contracts stay lower because the market expects supply to recover by then. Scarcity is what makes the convenience yield high: having the good on hand is worth more than the cost of storing it, so no one stores it to sell later at a lower price, and the near end of the curve sits above the far end. <Verify note="Oil and natural gas futures moved into steep backwardation after Russia's invasion of Ukraine in February 2022. Check the EIA's Short-Term Energy Outlook and market commentary from 2022.">After Russia's invasion of Ukraine in February 2022, oil and gas futures went into steep backwardation.</Verify>
+
+### Rolling a contract
+
+Most people who trade oil futures never want a tanker of oil delivered. An investor who wants to own oil for the long run, such as a commodity index fund, buys a contract for a nearby month and, shortly before that contract reaches delivery, sells it and buys the next month's contract. Swapping an expiring contract for a later one to keep the same exposure is called **rolling** the contract, and the investor does it every month for as long as they hold the position.
+
+The shape of the curve decides what rolling costs, because a futures price converges to the spot price as delivery approaches: on the delivery date, a contract to buy oil now is the same thing as buying oil now, so the two prices must match.
+
+- **In contango, rolling costs money.** On the contango curve above, a one-month contract costs about $70.50 when spot is $70. If the spot price stays at $70, that contract drifts down to $70 by delivery, a loss of $0.50, or <Calc expr="0.5 / 70.5" fmt="pct" /> of its value. Roll into the next contract at $70.50 and the same thing happens again: about <Calc expr="1 - (1 - 0.5 / 70.5)^12" fmt="pct" /> a year, even though the price of oil never moved.
+- **In backwardation, rolling earns money.** Each new contract is bought below spot and drifts up toward it as delivery approaches, so the investor gains even if the spot price stays flat.
+
+The gain or loss from the slope of the curve is called the **roll yield**. It is why a commodity fund can lag, or beat, the spot price it tracks for years. Module 7 covers the mechanics of futures in full.
+
+### What investors do about it
+
+- **Long-term investors in contango** can't avoid the roll cost, but they can reduce it: some funds hold contracts further out, where the curve is usually flatter, or spread their holdings across several delivery months. <Verify note="Physically backed gold exchange-traded funds, such as SPDR Gold Shares, hold gold bullion in vaults rather than futures. Check the fund's prospectus.">For gold, which is cheap to store, investors can skip futures altogether and buy funds that hold the metal itself in vaults.</Verify>
+- **Traders with storage profit from steep contango.** They buy the commodity at spot, store it and sell a futures contract at the higher price, earning the difference minus financing and storage. This is the cost-of-carry trade from above, and it is what keeps contango from getting steeper than storage costs allow, until storage runs out.
+- **In backwardation, holders of inventory sell and futures investors gain.** With spot above later prices, holding the good costs more than it earns, so anyone who can spare it sells it now. That releases inventory exactly when the market is short, which is how backwardation helps end a shortage. Investors who hold futures, meanwhile, earn the roll yield, which is why some commodity strategies tilt toward the commodities whose curves are most backwardated.
 
 <KeyTakeaways>
 
@@ -186,7 +199,7 @@ The shape matters to anyone holding futures, because a futures price converges t
 - An FX quote such as EUR/USD 1.10 prices the base currency in the quote currency. A carry trade earns the interest-rate gap if the exchange rate doesn't move against it, and is exposed to sudden reversals.
 - Covered interest parity, $$F = S(1 + i_{\text{USD}})/(1 + i_{\text{EUR}})$$, follows from arbitrage: a fully hedged foreign deposit earns the domestic rate.
 - Apple earns <Calc expr="1 - revenue.unitedStates.FY2026 / revenue.FY2026" fmt="pct" digits={0} /> of its revenue outside the US, so a stronger dollar cuts reported revenue unless hedges, local costs or price changes offset it.
-- Commodities pay no cash flows. Futures prices are capped by spot plus financing and storage; the futures curve is in contango or backwardation, and that shape decides whether rolling futures costs or earns money.
+- Commodities pay no cash flows. Futures prices are capped by spot plus financing and storage. Plentiful supply puts the futures curve in contango (later delivery costs more) and scarcity puts it in backwardation (later delivery costs less); the shape decides whether rolling futures from one month to the next costs or earns money.
 
 </KeyTakeaways>
 
@@ -201,7 +214,7 @@ The shape matters to anyone holding futures, because a futures price converges t
       ],
     },
     {
-      prompt: "A 91-day Treasury bill with a $1,000 face value sells for $990. Which yield is higher, and why?",
+      prompt: "A 91-day Treasury bill with a $1,000 face value sells for $990. Dealers quote it two ways, as a discount yield and as an investment yield. Which of the two is higher, and why?",
       options: [
         { text: "The investment yield, because it divides the $10 gain by the $990 price and uses a 365-day year", correct: true, why: "The discount yield divides by face value and annualizes over 360 days, both of which make it smaller than the return you actually earn." },
         { text: "The discount yield, because it is based on the larger face value", why: "Dividing by the larger number makes a yield smaller, not larger." },

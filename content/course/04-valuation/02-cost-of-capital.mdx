@@ -164,13 +164,7 @@ This is why the weights in the worked example matter. Applied with 2.5% growth, 
   markers={[{ x: 0.085, label: "8.5%" }]}
 />
 
-<EngineersLens title="r − g is a short interval timed with two skewed clocks">
-
-You have seen this in request tracing. Measure a request's latency as the server's timestamp minus the client's, with each clock off by up to 5 milliseconds. A two-second request comes out fine. A 10-millisecond request could read anywhere from 0 to 20: each timestamp is nearly right, but the difference between two close numbers inherits all of their error. The growing-perpetuity denominator is such a difference. If WACC is 9% give or take a point (beta and the equity risk premium are no more certain than that) and growth is 3% give or take a point, then $$\text{WACC} - g$$ is 6 points give or take 2, a relative error of a third, and the value inherits it.
-
-The analogy breaks at the remedy. In tracing you fix the measurement: synchronize the clocks, or time the interval on one machine. A valuation has no single clock. The discount rate and the growth rate are separate estimates, and no rearrangement of the formula removes their error. What helps is what [Lesson 3](/learn/valuation/dcf) does: report the value as a range across plausible inputs, and check it against a method that doesn't depend on the same subtraction, such as the multiples of [Lesson 4](/learn/valuation/relative-valuation).
-
-</EngineersLens>
+The same denominator is where input errors pile up. If WACC is 9% give or take a point (beta and the equity risk premium are no more certain than that) and growth is 3% give or take a point, then $$\text{WACC} - g$$ is 6 points give or take 2, a relative error of a third, and the value inherits it. No rearrangement of the formula removes that error. What helps is what [Lesson 3](/learn/valuation/dcf) does: report the value as a range across plausible inputs, and check it against a method that doesn't depend on the same subtraction, such as the multiples of [Lesson 4](/learn/valuation/relative-valuation).
 
 <Callout type="warning" title="Four common ways to get the rate wrong">
 

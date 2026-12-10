@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { BarChart, FunctionChart, LineChart } from "../charts/Charts";
 import { allFigures } from "../figures";
 import { AILandscape } from "../AILandscape";
-import { Callout, Derivation, EngineersLens, Figure, KeyTakeaways, WorkedExample } from "./Boxes";
+import { Callout, Derivation, Figure, KeyTakeaways, WorkedExample } from "./Boxes";
 import { ConceptCheck, type ConceptCheckQuestion } from "./ConceptCheck";
 import { Apple, ApplePeriod, Calc, Macro, Peer, StatementTable, Verify } from "./Numbers";
 import { Term } from "./Term";
@@ -15,7 +15,6 @@ import styles from "./Mdx.module.css";
  */
 export function lessonComponents(where: string): MDXComponents {
   return {
-    EngineersLens,
     Derivation,
     WorkedExample,
     KeyTakeaways,

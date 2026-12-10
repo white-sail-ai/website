@@ -14,7 +14,6 @@
     "Tell the sell side from the buy side, and say who earns what along the way.",
     "Explain what exchanges, clearing houses, custodians and regulators do, and how 2008 changed them."
   ],
-  "engineersLens": "Treat the system as a network of nodes with incentives. Follow one dollar from a pension contribution, through a pension fund, a venture fund and a startup, to an engineer's payroll, and note who takes a cut at each hop and why.",
   "publicPreview": true,
   "description": "Who moves money and why: the players of the financial system, what each optimizes for, and how one dollar travels from a pension contribution to a startup's payroll.",
   "resources": [

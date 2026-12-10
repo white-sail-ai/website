@@ -115,13 +115,7 @@ A trader buys one crude oil futures contract on 1,000 barrels at $70.00 a barrel
 
 </WorkedExample>
 
-<EngineersLens title="Merge the diff every night">
-
-A forward is a long-lived feature branch. The two sides drift apart for months and reconcile once, at delivery, when the losing side may owe a lot and may not pay. A futures contract merges to main every night. The clearing house computes the diff (the day's price change times the position), moves cash to settle it, and resets the baseline to the new price. Because each merge is small, a party that disappears can cost the system at most about one day's move, and the margin is sized to cover that.
-
-The analogy breaks on what a merge costs. Settling the diff takes cash, today. A hedger whose position will be right in the end can still be forced out halfway if it can't fund the margin calls, a liquidity risk that a forward, settled once, doesn't carry.
-
-</EngineersLens>
+Daily settlement is what makes futures safe to trade with strangers. Because losses are collected every evening, a party that defaults can leave the clearing house short by about one day's price move, and initial margin is sized to cover that. The cost is liquidity: a hedger whose position will be right in the end can still be forced out halfway if it can't fund the margin calls, a risk that a forward, settled once, doesn't carry.
 
 ## Hedging with futures: an airline and its fuel
 

@@ -2,7 +2,7 @@
 id: investment-process
 title: The investment process
 description: How an investment firm turns a thousand opportunities into a few decisions, from sourcing, screening, due diligence and the IC memo to monitoring and exit; who does what, where decisions fail, and where data and tools help.
-estimatedMinutes: 13
+estimatedMinutes: 12
 order: 10
 ---
 
@@ -17,6 +17,8 @@ Each stage costs more per company than the last, so each one exists to throw out
 <Figure caption="An illustrative year at a hypothetical mid-market buyout fund. Each stage costs more per company than the one before, so each discards most of what reaches it." alt="Funnel diagram with illustrative counts. 1,000 companies sourced; 150 screened in for a closer look; 40 receive an indicative offer; 10 reach a letter of intent and full due diligence; 5 receive final investment committee approval; 4 close. Beside each stage, the usual reasons deals stop there: outside the fund's criteria; price expectations or weak fit; management meetings and early findings; due diligence findings or financing; outbid, or terms fail at signing.">
   <DealFunnel />
 </Figure>
+
+Each gate can make two mistakes, and their costs differ by stage. Letting a weak company through the screen costs an analyst an afternoon; letting one through due diligence costs a month and an adviser's bill. Throwing out a good company costs the same at every stage: the deal is gone, and the firm never learns what it would have returned. So the early gates should be loose and the late ones strict. Winning can mislead as well: the deals a firm wins are the ones other bidders valued less, so a high win rate can mean its model is the most optimistic one at the table, the <Term>winner's curse</Term> of [Mergers and acquisitions](/learn/strategies/mergers-and-acquisitions).
 
 ## Stage by stage
 
@@ -64,16 +66,6 @@ The <Term>exit</Term> is planned at entry: the memo names likely buyers. The mai
 
 Notice the pattern in the last column. Tools help most where the work is reading, extracting and checking large amounts of text and numbers, which is most of the hours in the early stages. They help least with the judgment at the center of each stage: whether this management team can deliver this plan, and what to pay. [Module 9](/learn/data-ai) examines that boundary in detail: what AI already does well in this workflow, what it does partly, and where it fails.
 
-<EngineersLens title="The funnel is a CI pipeline: cheap checks first">
-
-A good CI pipeline runs the linter and unit tests on every change in seconds, and saves the hour-long integration suite and the manual QA pass for the changes that survive them. The funnel has the same shape. Screening is the linter: it costs little per company, so letting a weak company through costs an analyst an afternoon. Due diligence is the integration suite: letting a weak company through costs a month and an adviser's bill. Throwing out a good company costs the same at every stage: a good deal gone for good. So the early gates should be loose and the late ones strict.
-
-Run the numbers. Suppose 3% of the 1,000 sourced companies would be good investments at the price they'll sell for (an assumption), so 30 are good. A screen that passes 90% of the good ones and 13% of the rest lets through <Calc expr="0.9 * 30 + 0.13 * 970" digits={0} />, of which only <Calc expr="0.9 * 30 / (0.9 * 30 + 0.13 * 970)" fmt="pct" digits={0} /> are good. Tighten it to pass 70% of good companies and 5% of the rest, and the batch shrinks to <Calc expr="0.7 * 30 + 0.05 * 970" digits={0} /> with <Calc expr="0.7 * 30 / (0.7 * 30 + 0.05 * 970)" fmt="pct" digits={0} /> good, but <Calc expr="0.3 * 30" digits={0} /> good companies are now never examined. Which is better depends on what the next stage costs, the same trade-off as deciding which checks must pass before the expensive suite runs.
-
-The analogy breaks on feedback. A change your pipeline wrongly rejects gets rerun or fixed, and someone notices; a company you screen out is never seen again, and you never learn what it would have returned. Outcomes arrive five years late, after the market has changed. And the inputs push back: the deals you win are the ones other bidders valued less, so a high win rate can mean your model is the most optimistic one at the table, the <Term>winner's curse</Term> of [Mergers and acquisitions](/learn/strategies/mergers-and-acquisitions).
-
-</EngineersLens>
-
 ## Where decisions fail
 
 The process exists because experienced people make predictable mistakes, and three show up in almost every post-mortem.
@@ -110,7 +102,7 @@ Public-market investors run a compressed version of the same loop. A long-only f
 
 - The private-market process runs sourcing, screening, due diligence, the IC memo and approval, monitoring and exit. Each stage costs more per company than the last and discards most of what reaches it.
 - Due diligence runs in commercial, financial, legal and technical streams, and its findings should change a number, the price or the decision. A dollar of EBITDA removed is worth the multiple in price.
-- Build the funnel like a CI pipeline: loose, cheap gates early and strict, expensive ones late, knowing you never see the outcomes of the deals you rejected.
+- Keep the early gates loose and the late ones strict: passing a weak company costs more at each stage, rejecting a good one loses it at any stage, and you never see the outcomes of the deals you rejected.
 - Good teams fail through anchoring, deal fever and sunk cost. Criteria set in advance, walk-away prices, pre-mortems and a record of reasons are the defenses.
 - Data and tools help most with reading, extracting and checking, and least with the judgment calls at the center of each stage.
 

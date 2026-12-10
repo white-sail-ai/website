@@ -2,7 +2,7 @@
 id: long-short-equity
 title: Long/short equity
 description: How a book of longs and shorts makes money, gross versus net exposure, dollar-neutral versus beta-neutral hedging, the mechanics and dangers of short selling, crowding, and Apple against Microsoft as a pair.
-estimatedMinutes: 12
+estimatedMinutes: 11
 order: 2
 ---
 
@@ -55,14 +55,6 @@ The four terms are the market bet, the alpha spread, stock-specific noise and th
 </Derivation>
 
 Two conclusions follow. The market term depends on the <Term>beta-adjusted net exposure</Term> $$N_\beta$$, not on dollar net: a book with equal dollars long and short still bets on the market if its longs have higher <Term>betas</Term> than its shorts. And the <Term>alpha</Term> and noise terms scale with the size of each side, so more gross means more of both. The short side earns when its stocks have negative alpha, $$-S\alpha_S > 0$$, but with zero alpha a short loses the market's excess return times its beta, which on average is positive: shorts pay the <Term>equity risk premium</Term>.
-
-<EngineersLens title="A hedged book is an A/B test with a control arm">
-
-An A/B test shows each version of a page to its own group of users. A holiday, an outage or a marketing push hits both groups alike, so when you compare them those shared swings cancel and what's left is the effect of the change. A long/short book uses the same trick: the market is the shared swing, and the gap between the longs and the shorts is the measurement. Beta-neutral sizing is comparing rates instead of raw counts: if the longs move 1.2 times as much as the market and the shorts 0.9 times, you scale the shorts up until both sides react equally.
-
-The analogy breaks in the assignment. An A/B test's groups are matched by random assignment and stay matched. Betas are estimates that drift, and in a crowded unwind or a squeeze the shared shock hits the two sides in opposite directions: longs fall and shorts rise together, and the hedge adds to the loss instead of cancelling it.
-
-</EngineersLens>
 
 ## Edge
 

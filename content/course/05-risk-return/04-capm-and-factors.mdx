@@ -2,7 +2,7 @@
 id: capm-and-factors
 title: CAPM, beta and factor models
 description: Deriving the capital asset pricing model from the market portfolio, splitting risk into systematic and idiosyncratic parts, alpha as a regression intercept, and multi-factor models.
-estimatedMinutes: 13
+estimatedMinutes: 12
 order: 4
 ---
 
@@ -151,13 +151,7 @@ $$
 
 where $$\Omega$$ is the $$K \times K$$ covariance of the factors and $$D$$ is diagonal, holding each stock's idiosyncratic variance. For 3,000 stocks, a full covariance matrix has <Calc expr="3000 * 3001 / 2" fmt="num" /> free parameters, estimated from perhaps a few thousand days of returns; a five-factor model needs <Calc expr="3000 * 5 + 5 * 6 / 2 + 3000" fmt="num" />.
 
-<EngineersLens title="Factors are shared dependencies">
-
-When two of your services fail at the same moment, you look first for something they share: the same database, the same auth provider, the same cloud region. A factor model reads stock returns the same way. Each stock's return is its exposure to a few shared drivers (the market, size, value, momentum) plus trouble of its own, and two stocks move together only through the drivers they share. Beta is how heavily a stock leans on the market, the way one service can lean hard on a database that another barely touches. Diversifying removes each stock's own trouble but not the shared drivers, which is why only exposure to those drivers earns a premium.
-
-Where it breaks: you can read your dependencies from config files and call graphs. Factor exposures can only be estimated from noisy returns, they drift as businesses change, and the list of factors is itself a research choice: researchers have proposed hundreds, and which ones are real is disputed. And stocks in one industry move together even when the model says they share nothing beyond the factors; in a crisis, so does almost everything, as if a dependency nobody had drawn suddenly appeared.
-
-</EngineersLens>
+The savings rest on assumptions. Loadings are estimated from noisy returns and drift as businesses change. And the residuals are not truly independent: stocks in the same industry move together beyond what the standard factors capture, and in a crisis almost everything does.
 
 <KeyTakeaways>
 

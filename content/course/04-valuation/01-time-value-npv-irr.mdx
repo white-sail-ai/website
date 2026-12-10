@@ -2,7 +2,7 @@
 id: time-value-npv-irr
 title: Time value, NPV and IRR
 description: Annuities and growing perpetuities from the geometric series, the NPV rule, IRR as the root of a function and how to find it numerically, where IRR misleads, and why funds report MOIC as well.
-estimatedMinutes: 17
+estimatedMinutes: 16
 order: 1
 ---
 
@@ -182,13 +182,7 @@ Near a simple root, the number of correct digits roughly doubles each step. From
 
 Newton is fast but fragile. Where the slope is nearly flat it overshoots, and when NPV has several roots it converges to whichever one is near the starting guess. <Verify note="Check that spreadsheet IRR functions (Excel IRR, Google Sheets IRR) iterate from an optional guess argument and can return different roots or an error depending on it">Spreadsheet IRR functions iterate from a starting guess, which is why they accept one as an optional argument</Verify>; a different guess can return a different answer.
 
-<EngineersLens title="NPV is a lookup by key; IRR is a search by value">
-
-Picture the NPV curve as a table keyed by discount rate. Asking for the NPV at your <Term>cost of capital</Term> is a lookup by key: it always returns exactly one row, cheaply. Asking for the IRR is a search by value, "which rate gives an NPV of zero?", and like any search on a column whose values aren't unique, it can return no rows, one row or several. An iterative solver makes it worse: it returns whichever match lies nearest its starting guess and says nothing about the others. A team that reports only IRR has swapped a query with exactly one answer, "what is this worth at our cost of capital?", for one that may have none or several.
-
-The analogy breaks in one instructive place. In a database, finding the key that holds a value is often the whole point. Here the key you find is only a summary of the curve. The decision depends on the NPV at *your* discount rate, and the IRR alone doesn't tell you that.
-
-</EngineersLens>
+The NPV at your <Term>cost of capital</Term>, the return the firm's investors require, always has exactly one value; the IRR can have none, one or several. And even a unique IRR only summarizes the NPV curve: the decision depends on the NPV at *your* discount rate, which the IRR alone doesn't tell you.
 
 ### Where IRR misleads
 

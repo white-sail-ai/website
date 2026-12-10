@@ -391,7 +391,7 @@
       "title": "Site Reliability Engineering: Monitoring Distributed Systems",
       "publisher": "O'Reilly Media",
       "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
-      "for": "alert precision and on-call, in the engineer's lens"
+      "for": "alert precision, and why noisy alerts get ignored"
     },
     {
       "author": "Steven N. Kaplan and Per Strömberg",

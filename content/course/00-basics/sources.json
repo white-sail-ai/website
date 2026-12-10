@@ -1,0 +1,11 @@
+{
+  "accounting-terms": [
+    {"author": "US Securities and Exchange Commission", "title": "Beginners' Guide to Financial Statements", "publisher": "SEC", "url": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements", "for": "the three statements and their main lines"},
+    {"author": "US Securities and Exchange Commission (Investor.gov)", "title": "How to Read a 10-K/10-Q", "publisher": "Investor.gov", "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read", "for": "the annual and quarterly reports US public companies file"},
+    {"author": "Financial Accounting Standards Board", "year": 1985, "title": "Statement of Financial Accounting Concepts No. 6: Elements of Financial Statements", "publisher": "FASB", "for": "what assets, liabilities and equity are"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 260: Earnings per Share", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "basic and diluted earnings per share"},
+    {"author": "Code of Federal Regulations", "title": "17 CFR Part 244: Regulation G (non-GAAP financial measures)", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/cfr/text/17/244.100", "for": "EBITDA as a measure outside accounting standards"},
+    {"author": "Financial Accounting Standards Board", "title": "Accounting Standards Codification Topic 230: Statement of Cash Flows", "publisher": "FASB", "url": "https://asc.fasb.org", "for": "the three sections of the cash flow statement"},
+    {"author": "Michael C. Jensen", "year": 1986, "title": "Agency Costs of Free Cash Flow, Corporate Finance, and Takeovers", "publisher": "American Economic Review 76(2)", "for": "free cash flow as the cash left after funding the business"}
+  ]
+}

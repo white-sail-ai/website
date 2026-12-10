@@ -2,7 +2,7 @@
 id: fundamental-long-only
 title: Fundamental long-only investing
 description: Quality, value and growth at a reasonable price; holding periods, concentration and benchmark-relative risk; the process from screen to sell; and what each style sees in Apple's numbers.
-estimatedMinutes: 12
+estimatedMinutes: 11
 order: 1
 ---
 
@@ -39,14 +39,6 @@ The largest possible underweight in a stock is its benchmark weight. Overweights
 The asymmetry is large. Suppose a company is 0.05% of the index (an assumption), the manager is sure it will halve, and the rest of the index is flat. Selling all of it adds <Calc expr="0.05% * 50%" fmt="pp" digits={3} /> to her active return. A 3-point overweight in a stock she expects to rise 50% adds <Calc expr="3% * 50%" fmt="pp" />. So long-only managers express almost all their skill through what they own.
 
 Two other choices shape a long-only fund. **Holding periods** run to years, because the thesis concerns cash flows that change slowly, and turnover costs money and taxes. **Concentration** ranges from 20 or 30 stocks to several hundred. More concentration means more <Term>tracking error</Term>, the volatility of the active return ([Module 5](/learn/risk-return/risk-adjusted-performance) defines it), and a wider spread of outcomes around the benchmark.
-
-<EngineersLens title="A portfolio is the benchmark plus a diff">
-
-Treat the benchmark as the main branch and the portfolio as main plus a diff. The client can check out main for almost nothing; the manager is paid only for the diff, the vector of active weights. The long-only rule says no entry can delete more than main contains: you can remove a line, but you can't write a negative one. So negative views are clipped at the benchmark weight, and most of the diff's information lives in its additions.
-
-The analogy breaks at review time. A code diff is judged line by line, on its merits. A portfolio diff is judged as a whole, by its result after fees, over periods so short that luck dominates.
-
-</EngineersLens>
 
 ## Thesis
 

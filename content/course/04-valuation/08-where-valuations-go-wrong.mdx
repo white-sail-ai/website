@@ -2,7 +2,7 @@
 id: where-valuations-go-wrong
 title: Where valuations go wrong
 description: The common ways a valuation fails, with the math to spot each one, from impossible assumptions to terminal value dominance, false precision, circularity, mismatched rates and anchoring, and Apple's value across an assumption grid.
-estimatedMinutes: 17
+estimatedMinutes: 16
 order: 8
 ---
 
@@ -134,14 +134,6 @@ With a 5% error in cash flow, one percentage point in each rate and a 5-point ga
 
 The same idea, done numerically, is a back-of-envelope Monte Carlo simulation: draw $$r$$ and $$g$$ from ranges you believe, compute the value thousands of times, and report percentiles instead of a point. Two things show up that a single grid hides. Because value is convex in $$g$$, symmetric uncertainty produces a lopsided distribution whose mean is above the value at the mean inputs: at an 8% discount rate, the average of the values at 2% and 4% growth is <Calc expr="(1 / (8% - 2%) + 1 / (8% - 4%)) / 2" fmt="num" digits={2} /> times next year's cash flow, against <Calc expr="1 / (8% - 3%)" fmt="num" digits={2} /> at 3%. And the output distribution is only as good as the input ranges: a simulation of guessed ranges is garbage in with error bars.
 
-<EngineersLens title="Fitting a DCF to the price is a test that asserts its own output">
-
-You've seen the anti-pattern in code review: a snapshot test fails, so someone regenerates the snapshot until it passes. The test now agrees with the code perfectly and checks nothing. Tuning growth, margins and the discount rate until a DCF matches the share price is the same move. A dozen free inputs can match one number in many ways, so the model then "explains" the price perfectly and tells you nothing the price didn't. The fix is the one for tests: set the expected values from outside the thing under test, before you run it. Bound growth by the economy, margins and returns by peers, and choose the discount rate before you see the output.
-
-Where the analogy breaks: a test runs in seconds, and you can always check the code against its spec. A valuation's spec is the company's actual cash flows, which arrive over decades, and the market price isn't the spec, only another estimate.
-
-</EngineersLens>
-
 ## Circularity
 
 Some inputs depend on the output. The <Term>weighted average cost of capital</Term> weights debt and equity at market values, but the equity's value is what the DCF is computing. <Term id="fully-diluted-shares">Diluted shares</Term> depend on the share price ([Lesson 5](/learn/valuation/enterprise-to-equity-value)), and an <Term id="leveraged-buyout">LBO</Term>'s interest depends on the debt it is repaying ([Lesson 7](/learn/valuation/lbo-basics)).
@@ -165,7 +157,7 @@ One more mismatch is double counting. If the free cash flow you discount include
 
 ## Anchoring to the price
 
-The last failure is psychological. An analyst who knows the share price before building the model tends to finish near it: inputs that produce a value far from the price feel wrong and get adjusted, and inputs that land close feel right. This is <Term>anchoring</Term>, and it turns a DCF into an expensive way of restating the price.
+The last failure is psychological. An analyst who knows the share price before building the model tends to finish near it: inputs that produce a value far from the price feel wrong and get adjusted, and inputs that land close feel right. This is <Term>anchoring</Term>, and it turns a DCF into an expensive way of restating the price. A dozen free inputs can match one price in many ways, so a model tuned until it matches the price tells you nothing the price didn't.
 
 Two habits help. Write down your assumptions, and the reasons for them, before you look at the price. And run the model backward: instead of asking what the company is worth, ask what the price assumes. This is a reverse DCF. Setting the one-stage value equal to the market's enterprise value, $$EV = \text{FCF}_0(1+g)/(r-g)$$, and solving for $$g$$:
 

@@ -131,7 +131,7 @@
   border-radius: 6px;
   background: var(--raised);
   box-shadow: 0 10px 24px -14px rgb(18 34 74 / 0.45);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   transform: translateX(12px);
   pointer-events: none;
@@ -167,7 +167,7 @@
   margin: 0 0 10px;
   padding: 0;
   list-style: none;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--ink);
 }
 
@@ -194,14 +194,14 @@ ul.legend[class] li + li {
 
 .caption {
   margin-top: 10px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--muted);
 }
 
 .table {
   margin-top: 10px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 .table summary {

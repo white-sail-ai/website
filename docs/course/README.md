@@ -15,6 +15,7 @@ marketing site and is built with it as static files, with no server, database or
 
 | Module | Lessons | Words | Reading, lab and quiz (min) | Lab |
 | --- | --- | --- | --- | --- |
+| 0 Accounting basics (primer) | 1 | 1,581 | 14 | None (no lab or quiz) |
 | 1 The financial system | 5 | 12,158 | 101 | Follow the money (interactive) |
 | 2 Markets and asset classes | 6 | 13,734 | 120 | Trade in an order book (interactive) |
 | 3 Accounting for engineers | 8 | 19,820 | 173 | Break the ledger (interactive) and a notebook on Apple's 10-K data |
@@ -34,7 +35,7 @@ certificate. `npm run course:check` prints this table from the content, so it st
 
 | URL | Page |
 | --- | --- |
-| `/learn` | Course home: outcomes, the ten modules, your progress, export and import |
+| `/learn` | Course home: outcomes, the primer and ten modules, your progress, export and import |
 | `/learn/<module>` | A module: objectives, lessons, lab and quiz |
 | `/learn/<module>/<lesson>` | A lesson |
 | `/learn/<module>/lab` | The module's lab: an interactive tool, a notebook, or both |
@@ -68,7 +69,7 @@ error, so a broken lesson can't be deployed.
 Each lesson is one `.mdx` file in its module's folder, such as
 `content/course/04-valuation/03-dcf.mdx`. Front matter (id, title, summary, estimated minutes, order)
 comes first; the body is Markdown plus the course's components (`<Term>`, `<Derivation>`,
-`<EngineersLens>`, `<WorkedExample>`, `<KeyTakeaways>`, `<ConceptCheck>`, charts and diagrams).
+`<WorkedExample>`, `<KeyTakeaways>`, `<ConceptCheck>`, charts and diagrams).
 [AUTHORING.md](AUTHORING.md) documents each one; the model lesson is
 `01-financial-system/01-why-finance-exists.mdx`.
 
@@ -89,8 +90,7 @@ Every page credits its sources and every module ends with further reading:
 - **`resources`** in `module.json` is the module's "More resources" list (three to eight courses,
   books, papers and guides, marked free or paid), shown on the module page and after its last lesson.
 - `course:check` fails a module that lacks either. [AUTHORING.md](AUTHORING.md#credits-and-more-resources)
-  has the format, and the rules on writing in your own words, US-first examples, real firm names
-  and software-only engineer's lenses.
+  has the format, and the rules on writing in your own words, US-first examples, and real firm names.
 
 To add a lesson, copy a neighbor in the module's folder and give it a new `id` and `order`: the
 module picks up every lesson file in its folder and sorts them by `order`. Keep `estimatedMinutes`

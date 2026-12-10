@@ -2,7 +2,7 @@
 id: efficiency-and-behavior
 title: Market efficiency and behavioral finance
 description: What the efficient market hypothesis claims and what it doesn't, the joint-hypothesis problem, anomalies, the behavioral biases that move prices, and the limits to arbitrage that let mispricing survive.
-estimatedMinutes: 12
+estimatedMinutes: 11
 order: 6
 ---
 
@@ -41,7 +41,7 @@ To test efficiency you need to know what return the market should deliver, and t
 
 An <Term>anomaly</Term> is a pattern in returns that the standard risk model doesn't explain. The best known are the factors of [CAPM, beta and factor models](/learn/risk-return/capm-and-factors): value, size, low beta, and the engineer's discovery from the opening, momentum. <Verify note="Momentum: Jegadeesh and Titman (1993), 'Returns to Buying Winners and Selling Losers', Journal of Finance. Post-earnings-announcement drift: Ball and Brown (1968) and Bernard and Thomas (1989). Check the papers.">Momentum was documented in US stocks in 1993, and the post-earnings-announcement drift, in which prices keep moving in the direction of an earnings surprise for weeks after the announcement, goes back to the late 1960s.</Verify>
 
-Two findings temper the excitement. First, many anomalies shrink once they are published. <Verify note="McLean and Pontiff (2016), 'Does Academic Research Destroy Stock Return Predictability?', Journal of Finance: anomaly returns are about 26% lower out of sample and about 58% lower after publication. Check the paper.">A study of nearly a hundred published anomalies found their returns substantially lower after publication than in the original samples</Verify>, consistent with investors trading them away. Second, many were never real. <Verify note="Harvey, Liu and Zhu (2016), '... and the Cross-Section of Expected Returns', Review of Financial Studies: hundreds of factors published; argue for a t-statistic hurdle of about 3. Check the paper.">Researchers have proposed hundreds of return-predicting factors, and a widely cited critique argues that, given how many have been tried, a new one should clear a much higher statistical bar than the conventional two standard errors.</Verify> That is the <Term id="multiple-testing">multiple-testing</Term> problem, trying many ideas and keeping the lucky winners, from [Risk-adjusted performance](/learn/risk-return/risk-adjusted-performance), applied to a whole field.
+Two findings temper the excitement. First, many anomalies shrink once they are published. <Verify note="McLean and Pontiff (2016), 'Does Academic Research Destroy Stock Return Predictability?', Journal of Finance: anomaly returns are about 26% lower out of sample and about 58% lower after publication. Check the paper.">A study of nearly a hundred published anomalies found their returns substantially lower after publication than in the original samples</Verify>, consistent with investors trading them away: each trade on a mispricing pushes the price toward where it should be. A premium that is pay for bearing risk need not shrink this way, because someone still has to bear the risk. Second, many were never real. <Verify note="Harvey, Liu and Zhu (2016), '... and the Cross-Section of Expected Returns', Review of Financial Studies: hundreds of factors published; argue for a t-statistic hurdle of about 3. Check the paper.">Researchers have proposed hundreds of return-predicting factors, and a widely cited critique argues that, given how many have been tried, a new one should clear a much higher statistical bar than the conventional two standard errors.</Verify> That is the <Term id="multiple-testing">multiple-testing</Term> problem, trying many ideas and keeping the lucky winners, from [Risk-adjusted performance](/learn/risk-return/risk-adjusted-performance), applied to a whole field.
 
 ## Behavioral finance
 
@@ -78,14 +78,6 @@ The cleanest evidence comes from cases where one price is mechanically tied to a
 The evidence supports a position between the extremes. Prices are hard to beat, so the default for most money is a low-cost, diversified portfolio, and any active strategy has to clear its costs and the statistics of the last lesson before it earns trust. But prices aren't perfect. Some documented patterns persist because exploiting them means bearing a risk, or a discomfort, that most investors avoid.
 
 If you believe you have an edge, you should be able to say which kind it is. Better information is rarer than it looks, since public data is shared by everyone. Better processing of the same information is possible but competitive. A willingness to bear what others won't, such as holding unloved stocks through years of underperformance or buying in a panic when others must sell, is the most durable. And you should be able to name who is on the other side of your trade, and why they are willing to lose. Module 8 looks at how professional investors answer those questions.
-
-<EngineersLens title="A published anomaly is a disclosed vulnerability">
-
-A security hole that only you know about is valuable; once it is disclosed, everyone can use it and the window closes fast. A return anomaly works the same way. While few investors know a pattern, it pays. Once a paper publishes it, more money chases it, the buying pushes prices to where the pattern no longer pays, and returns shrink. The published-anomaly evidence above is that window closing, measured. And as in security work, the people searching for the same holes are as capable and as well funded as you.
-
-Where it breaks: in software, a vendor ships the patch. In markets nobody does; the exploiting is the patch, because every trade on the pattern moves the price toward where it should be. And not every pattern is a bug. If a premium is pay for bearing a risk that hurts in bad times, it works more like an on-call allowance: it lasts, because someone has to carry the pager. Deciding which kind of pattern you've found is the joint-hypothesis problem again.
-
-</EngineersLens>
 
 <WorkedExample title="Alpha or factor? The joint hypothesis in numbers">
 

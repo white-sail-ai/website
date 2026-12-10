@@ -2,7 +2,7 @@
 id: relative-valuation
 title: Relative valuation
 description: Comparable companies and precedent transactions; EV/EBITDA, P/E and EV/Revenue and the rule for building them; why multiples differ, derived from the Gordon model; and how to choose peers. Apple against six peers.
-estimatedMinutes: 17
+estimatedMinutes: 16
 order: 4
 ---
 
@@ -19,7 +19,7 @@ The idea is the law of one price: similar assets should sell at similar prices. 
 
 To compare companies of different sizes, divide each one's value by a measure of what it produces. The ratio is a <Term>valuation multiple</Term>. It is scale-free, so a company ten times larger at the same multiple is valued the same way.
 
-Multiples are fast and anchored in real prices, and they need fewer explicit assumptions than a DCF. The catch is that the assumptions are still there, hidden inside the peers' prices. A multiple tells you whether a company is cheap *relative to its peers*; it can't tell you whether the peers themselves are fairly priced.
+Multiples are fast and anchored in real prices, and they need fewer explicit assumptions than a DCF. The catch is that the assumptions are still there, hidden inside the peers' prices. A multiple tells you whether a company is cheap *relative to its peers*; it can't tell you whether the peers themselves are fairly priced. And peers' multiples rise and fall together with interest rates and market mood, so last year's comparison may not describe this year.
 
 Precedent transactions need extra care. Their prices come from merger announcements and filings, so they are sparse and often old, and each reflects the financing conditions and market mood of its own date. They also include what the buyer expected to gain from combining the businesses, savings a different buyer might not have. Use them to estimate what a whole company might sell for, not what a minority stake (too small to control the company) in a listed one is worth. Investment banks build both kinds of table when they advise on a sale, and a board weighing an offer usually asks its bank for a <Term>fairness opinion</Term>, a letter saying whether the price is fair to shareholders, which rests heavily on them.
 
@@ -158,14 +158,6 @@ $$
 A company at 25 times earnings, paying out 80% (dividends and buybacks together) with a 9% cost of equity, is priced for long-run growth of <Calc expr="(25 * 9% - 0.8) / (25 + 0.8)" fmt="pct" /> a year forever (check: <Calc expr="0.8 * (1 + (25 * 9% - 0.8) / (25 + 0.8)) / (9% - (25 * 9% - 0.8) / (25 + 0.8))" fmt="x" />). That turns "is 25x expensive?" into a question you can argue with evidence: can this company grow that fast, for that long?
 
 Use the two methods together. A DCF makes every assumption explicit but rests on forecasts; comps rest on real prices but hide their assumptions. When they disagree, the gap points to the assumption to investigate, which is more useful than either number alone.
-
-<EngineersLens title="Comps are a cost-per-request estimate">
-
-Asked what a new service will cost to run, you rarely model every component. You take the cost per million requests of similar services you already run, pick a typical value, and multiply it by the new service's expected traffic. That is a comps analysis: cost per request is the multiple, traffic is EBITDA or earnings, and the real work is deciding which services count as similar. A read-heavy cache and a write-heavy database have very different costs per request, and averaging carefully over the wrong neighbors still gives the wrong answer. Apple shows it: by margin its nearest peers are platforms; by capital spending, hardware makers.
-
-The analogy breaks where it matters. Your other services' costs are real bills. Peers' multiples are other investors' current opinions, and they move together: if a whole sector is overpriced, comps copy the error faithfully, so relative valuation can say "cheap relative to peers" but never "cheap." And the ratios drift: a peer group's multiples rise and fall with interest rates and market mood, so last year's comparison may not describe this year.
-
-</EngineersLens>
 
 <KeyTakeaways>
 

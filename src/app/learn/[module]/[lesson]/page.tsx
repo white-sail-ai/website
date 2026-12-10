@@ -36,11 +36,16 @@ export default async function LessonPage({ params }: PageProps<"/learn/[module]/
   const at = sequence.findIndex((s) => s.module === module && s.lesson === lesson);
   const prevLesson = sequence[at - 1];
   const nextInModule = m.lessons[index + 1];
+  const nextLesson = sequence[at + 1];
   const next = nextInModule
     ? { href: `/learn/${m.id}/${nextInModule.id}`, label: nextInModule.title, kind: "Next lesson" }
     : m.lab
       ? { href: `/learn/${m.id}/lab`, label: `Lab: ${m.lab.title}`, kind: "Next: the lab" }
-      : { href: `/learn/${m.id}/quiz`, label: "The module quiz", kind: "Next: the quiz" };
+      : m.quiz
+        ? { href: `/learn/${m.id}/quiz`, label: "The module quiz", kind: "Next: the quiz" }
+        : nextLesson
+          ? { href: `/learn/${nextLesson.module}/${nextLesson.lesson}`, label: nextLesson.title, kind: "Next module" }
+          : { href: "/learn", label: "Course overview", kind: "Back to" };
   const prev = prevLesson
     ? { href: `/learn/${prevLesson.module}/${prevLesson.lesson}`, label: prevLesson.title }
     : { href: "/learn", label: "Course overview" };

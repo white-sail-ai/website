@@ -46,13 +46,7 @@ The model then receives the question and those passages, with instructions to an
 
 Grounding matters for three reasons. A model's memory is frozen at its <Term>training cutoff</Term>, so it can't know last week's 10-Q, but a retrieval index can. Memory is unreliable for exact figures: a model can produce a revenue number that is close to right and wrong, a <Term>hallucination</Term>, while a retrieved passage holds the exact figure. And citations turn every claim into one you can check. RAG fails in recognizable ways: the retriever misses the right passage, or finds the right passage from the wrong year (this year's and last year's 10-K read almost identically); splitting a document separates a table from its header and units; or the model cites a passage that doesn't support its claim. Each is detectable by reading the citation.
 
-<EngineersLens title="A citation is a pointer you can dereference">
-
-An answer without a source is a value you can only check by recomputing it. An answer with a citation is a value plus a pointer into the source document, and checking it is a lookup: follow the pointer and compare. That changes the economics of review, which is why grounded search is solved enough to rely on.
-
-The analogy breaks because a valid pointer is not a correct value. A citation can point to the right page while the answer misreads the number on it, or to a passage that is merely about the same topic. You still have to dereference and compare, and at scale you check a random sample rather than every claim.
-
-</EngineersLens>
+Citations change the cost of review. Without a source, checking an answer means redoing the work; with one, it means opening the cited passage and comparing, which is why grounded search is reliable enough to use. The comparison still has to happen, because an answer can cite the right page and misread the number on it, and at scale you check a random sample of claims rather than every one.
 
 ## Screening
 

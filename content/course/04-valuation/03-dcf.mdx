@@ -2,7 +2,7 @@
 id: dcf
 title: Discounted cash flow
 description: Forecast free cash flow from its drivers, add a terminal value, discount at WACC and build the sensitivity table every DCF needs. Worked on Apple, including how much of the value sits in the terminal value.
-estimatedMinutes: 17
+estimatedMinutes: 16
 order: 3
 ---
 
@@ -170,23 +170,15 @@ The grid varies two inputs at once. Varying each input alone, with the rest at t
 
 Notice the asymmetry: lowering WACC helps more than raising it hurts, because value is convex in the rate.
 
+The grid also carries a danger. An analyst who already wants to buy drifts toward the low-WACC, high-growth corner, and some cell will support almost any answer. The defense is to fix the assumptions, with reasons, before you look at the results, and to report the whole range rather than a favorite cell.
+
 ### Running it backward: what is the price assuming?
 
 A DCF can also run in reverse. Instead of asking what the business is worth, take the market's valuation as given and solve for the assumption that justifies it. Suppose the market valued Apple's operations at <Calc expr="3.5e12" fmt="usd-t" digits={1} /> (a hypothetical figure; Lesson 5 shows how to get the real one from the share price). Holding WACC at 8.5% and terminal growth at 2.5%, what five-year growth rate makes the model's answer equal that value?
 
 Enterprise value is a smooth, increasing function of the growth rate, so this is a one-dimensional root-finding problem, exactly like <Term id="internal-rate-of-return">IRR</Term> in [Lesson 1](/learn/valuation/time-value-npv-irr), and bisection solves it in a few dozen steps. The root is about 12.2% a year; check: at 12.2% the model gives <Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.122 / (1 + 8.5%)) * (1 - (1.122 / (1 + 8.5%))^5) / (1 - (1.122 / (1 + 8.5%))) + 1.122^5 * (1 + 2.5%) / ((8.5% - 2.5%) * (1 + 8.5%)^5))" fmt="usd-t" />. Solving instead for terminal growth gives about 4.3% (<Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 8.5%)) * (1 - (1.05 / (1 + 8.5%))^5) / (1 - (1.05 / (1 + 8.5%))) + 1.05^5 * (1 + 4.3%) / ((8.5% - 4.3%) * (1 + 8.5%)^5))" fmt="usd-t" />), and for WACC about 7.0% (<Calc expr="(cfo.FY2026 - capex.FY2026) * ((1.05 / (1 + 6.95%)) * (1 - (1.05 / (1 + 6.95%))^5) / (1 - (1.05 / (1 + 6.95%))) + 1.05^5 * (1 + 2.5%) / ((6.95% - 2.5%) * (1 + 6.95%)^5))" fmt="usd-t" />).
 
-The reverse question is often the more useful one. "Is the stock cheap?" invites an argument about a dozen inputs. "Do you believe Apple can grow its free cash flow 12% a year for five years?" is a single claim you can test against its history and its markets.
-
-<EngineersLens title="Benchmark a DCF the way you'd benchmark a config">
-
-Strip away the spreadsheet and a DCF is a function with a handful of settings: base cash flow, growth for each forecast year, WACC and terminal growth. Treat it like a service you are benchmarking across configurations. Change one setting at a time from a baseline to find out which ones move the result; run the two that matter on a grid; and report the spread of results, not your favorite run. The table above is that grid, and its finding is the usual one: two settings move the output a lot, and the rest barely matter.
-
-The analogy also names the main danger. Run enough configurations and one of them will make any change look faster; publishing only that run is cherry-picking. An analyst who already wants to buy drifts toward the low-WACC, high-growth corner the same way. The defense is the one you'd apply to a benchmark: fix the configuration, with reasons, before you look at the results, and publish every run.
-
-Where the analogy breaks: a benchmark measures a real system, so you can rerun it and check. A DCF has nothing to measure against. The market price isn't ground truth, only another model's output, and the true value shows up slowly, if ever, as the cash arrives.
-
-</EngineersLens>
+The reverse question is often the more useful one. "Is the stock cheap?" invites an argument about a dozen inputs. "Do you believe Apple can grow its free cash flow 12% a year for five years?" is a single claim you can test against its history and its markets. Taking the price as given doesn't make it the true value, though: it is other investors' estimate, and the true value shows up slowly, if ever, as the cash arrives.
 
 The [module lab](/learn/valuation/lab) is a DCF explorer for Apple built on the same model: change growth, WACC and terminal growth, and watch the value, the terminal value's share and the sensitivity grid respond.
 

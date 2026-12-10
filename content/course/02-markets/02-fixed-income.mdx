@@ -2,11 +2,11 @@
 id: fixed-income
 title: Fixed income
 description: How bonds are priced, what yield to maturity means, how duration and convexity measure a bond's sensitivity to rates, how credit ratings and spreads price default, and who gets paid first when a company fails.
-estimatedMinutes: 14
+estimatedMinutes: 15
 order: 2
 ---
 
-A <Term>pension fund</Term> is offered a five-year <Term>bond</Term> from a company as creditworthy as Apple, priced to yield 5%. Before it buys, the fund's risk committee asks two questions. If interest rates rise by one percentage point next month, how much will the bond lose? And if the company ever failed, where would the fund stand in line?
+A <Term>pension fund</Term> is offered a five-year <Term>bond</Term> from a company as creditworthy as Apple, at a price that would earn the fund 5% a year if the company makes every payment it owes. Before it buys, the fund's risk committee asks two questions. If interest rates rise by one percentage point next month, how much will the bond lose? And if the company ever failed, where would the fund stand in line?
 
 This lesson gives you the machinery to answer both: how a bond's price follows from its cash flows, what its yield means, how to measure the price's sensitivity to rates, how the risk of not being paid shows up in ratings and in the extra yield investors demand, and who gets paid first when a company fails.
 
@@ -35,9 +35,17 @@ Apple borrows through two kinds of <Term>debt</Term>: <Term>commercial paper</Te
 
 Apple's cash and securities exceed its debt, and it repaid <Apple k="debtRepaid.FY2026" /> of term debt in fiscal 2026 without issuing any. So why borrow at all? Debt is the cheapest capital a company this safe can raise, far cheaper than equity, and its interest is tax-deductible, so some debt lowers the company's overall <Term>cost of capital</Term>, the average return its lenders and shareholders require; Module 4 puts numbers on that. <Verify note="Apple first issued bonds in 2013, partly to fund dividends and buybacks without repatriating cash held overseas, which before the Tax Cuts and Jobs Act of 2017 would have triggered US tax. Check Apple's 10-K filings for 2013 to 2017 and coverage of its April 2013 bond offering.">Apple also began borrowing at a time when much of its cash was held abroad, where bringing it home would have triggered US tax.</Verify>
 
-## Pricing a bond
+## Yield and price
 
-A bond's price is the <Term>present value</Term> of its promised cash flows, discounted at one rate $$y$$, the <Term>yield to maturity</Term> (YTM). With an annual coupon $$C$$, face value $$F$$ and $$T$$ years to maturity:
+Bond investors rarely talk about prices. They talk about yields, because a yield lets you compare bonds with different coupons, maturities and prices in one number.
+
+The <Term>yield to maturity</Term> (YTM), usually called just the bond's **yield**, is the annual return you would earn if you bought the bond at today's price, held it until it matures, and received every coupon and the face value exactly as the bond promises. A bond bought for $1,000 that pays $40 a year and then $1,000 back yields 4%. Buy the same bond for less than $1,000 and you still collect the same payments, so your annual return, its yield, is higher than 4%; pay more and the yield is lower.
+
+Formally, the yield is the one discount rate that makes the <Term>present value</Term> of the bond's promised payments equal to its price. So price and yield are two ways of quoting the same thing: given the yield, you can compute the price, and given the price, you can solve for the yield.
+
+### Pricing a bond from its yield
+
+Write the yield as $$y$$. With an annual coupon $$C$$, face value $$F$$ and $$T$$ years to maturity, the price is each payment discounted for its own date:
 
 $$
 P(y) = \sum_{t=1}^{T} \frac{C}{(1+y)^t} + \frac{F}{(1+y)^T}
@@ -49,7 +57,7 @@ $$
 P(y) = \frac{C}{y}\left(1 - \frac{1}{(1+y)^T}\right) + \frac{F}{(1+y)^T}
 $$
 
-You've seen the logic in [Why finance exists](/learn/financial-system/why-finance-exists): each payment is discounted for its own date. Three facts follow at once:
+This is the discounting from [Why finance exists](/learn/financial-system/why-finance-exists), applied to every payment. Three facts follow at once:
 
 - **Price and yield move in opposite directions.** Every term falls as $$y$$ rises.
 - **A bond trades at par when its coupon rate equals its yield**, above par (at a premium) when the coupon is higher, and below par (at a discount) when it's lower.
@@ -63,11 +71,15 @@ $$
 
 which is <Calc expr="40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5" fmt="usd-ps" />, a discount to par because the coupon is below the yield.
 
-### What the yield means
+### What the yield assumes
 
 Usually you know the price and solve for the yield. In general there's no closed form, but $$P(y)$$ is strictly decreasing for positive cash flows, so the equation has exactly one root and bisection or Newton's method finds it in a few iterations.
 
-The YTM is the return you earn if three assumptions hold: you hold the bond to maturity, every payment arrives in full and on time, and you reinvest each coupon at the same yield. For a government bond the second assumption is close to safe. For a risky company it isn't, so the YTM is the **promised** return, not the expected one. It is also different from the current yield, the coupon divided by the price (here <Calc expr="40 / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="pct" digits={2} />), which ignores the pull of the price toward par.
+The YTM is the return you earn if three assumptions hold: you hold the bond to maturity, every payment arrives in full and on time, and you reinvest each coupon at the same yield. For a US government bond the second assumption is close to safe. For a risky company it isn't, which is why finance people call the YTM the **promised yield**, or promised return.
+
+The word is easy to misread. "Promised" is standard finance lingo, and it doesn't mean anyone guarantees you that return. It means the return built into the payments the issuer has promised to make: what you earn **if** the issuer keeps its promise, regardless of whether it actually does. A struggling company's bond quoted at a 12% yield isn't offering you 12%. It is promising 12%, and because some issuers like it will miss payments, the return investors can expect is lower. The gap between promised and expected return is the subject of the credit section below.
+
+The YTM is also different from the current yield, the coupon divided by the price (here <Calc expr="40 / (40/1.05 + 40/1.05^2 + 40/1.05^3 + 40/1.05^4 + 1040/1.05^5)" fmt="pct" digits={2} />), which ignores the pull of the price toward par.
 
 ## Duration: how much the price moves
 
@@ -174,7 +186,7 @@ Duration and convexity are the two numbers bond investors use to compare rate ri
 
 ## Credit: ratings and spreads
 
-The YTM above assumed the company pays. <Term>Credit risk</Term> is the chance it doesn't: a <Term>default</Term>, a missed payment or broken promise that lets creditors enforce their claims. Investors price it in two connected ways.
+The promised yield above assumed the company pays. <Term>Credit risk</Term> is the chance it doesn't: a <Term>default</Term>, a missed payment or broken promise that lets creditors enforce their claims. Investors price it in two connected ways.
 
 A <Term>credit rating</Term> is a <Term>rating agency</Term>'s grade of default risk. <Verify note="Rating scales: S&P and Fitch use AAA, AA, A, BBB, BB, B, CCC and below (with + and -); Moody's uses Aaa, Aa, A, Baa, Ba, B, Caa and below (with 1 to 3). Investment grade is BBB- / Baa3 or better. Check the agencies' rating definitions.">S&P and Fitch grade from AAA down through AA, A, BBB, BB, B and CCC; Moody's uses Aaa, Aa, A, Baa and so on. Bonds rated BBB- (Baa3) or better are <Term>investment grade</Term>; lower-rated bonds are <Term id="high-yield-bond">high yield</Term>.</Verify> The line matters in practice because many funds may only hold investment-grade debt, so a downgrade across it forces selling. Apple's senior unsecured rating is <Apple k="market.creditRating" />, <Verify note="Apple's senior unsecured ratings (Moody's Aaa and S&P AA+ in its May 2025 bond term sheet) are among the highest of any company; check the agencies' sites or Apple's latest debt prospectus supplement.">among the highest of any company</Verify>.
 
@@ -186,7 +198,7 @@ $$
 \text{expected loss} \approx p\,(1 - R)
 $$
 
-A borrower with a 2% annual default probability and a 40% recovery rate costs lenders about <Calc expr="2% * (1 - 40%)" fmt="pct" digits={1} /> a year, so its spread must be at least that. Observed spreads are usually wider than expected loss alone: investors also want a premium for bearing default risk, which tends to strike in <Term id="recession">recessions</Term> when everything else is falling, and for the lower <Term>liquidity</Term> of corporate bonds. Spreads widen when the economy weakens, which Module 6 picks up.
+A borrower with a 2% annual default probability and a 40% recovery rate costs lenders about <Calc expr="2% * (1 - 40%)" fmt="pct" digits={1} /> a year, so its spread must be at least that. This is the gap between promised and expected return: a risky bond's expected return is roughly its promised yield minus its expected loss. Observed spreads are usually wider than expected loss alone: investors also want a premium for bearing default risk, which tends to strike in <Term id="recession">recessions</Term> when everything else is falling, and for the lower <Term>liquidity</Term> of corporate bonds. Spreads widen when the economy weakens, which Module 6 picks up.
 
 ## The capital-structure waterfall
 
@@ -205,26 +217,20 @@ Before any of these, the costs of the bankruptcy itself (lawyers, advisers, admi
 
 Recoveries follow seniority: here 100% for the secured lenders, <Calc expr="(600 - 40 - 300) / 400" fmt="pct" digits={0} /> for senior bondholders and zero for everyone below. The first class that isn't paid in full is the one that, in practice, ends up owning the reorganized company. Module 8 calls it the <Term>fulcrum security</Term> and shows how investors in failing companies hunt for it.
 
-<EngineersLens title="A capital structure is a priority queue for cash in default">
-
-Model default as draining a pool of value $$V$$ through a queue of claims ordered by seniority. Each claim is dequeued in turn and served in full while cash remains; the first claim that can't be served in full takes what's left; everything behind it gets nothing.
-
 As a formula, a claim of size $$F$$ that sits behind claims totaling $$A$$ receives
 
 $$
 \min\left(\max(V - A,\ 0),\ F\right)
 $$
 
-Common equity is the last claim in the queue, with no cap: $$\max(V - A, 0)$$, the best-effort tier from the [equity lesson](/learn/markets/equity).
+Common equity is the last claim, with no cap: $$\max(V - A, 0)$$, the shareholders' payoff from the [equity lesson](/learn/markets/equity).
 
-Where the analogy breaks: a real bankruptcy is a negotiation, not a scheduler. $$V$$ isn't observed; it is argued over by appraisers and creditors with opposite incentives. Collateral is valued asset by asset, so a secured lender can be partly unsecured. And junior classes often get something they aren't strictly entitled to, because the senior classes would rather give it up than fight a long, costly court case. Treat strict priority as the starting point of the bargaining, not its result.
-
-</EngineersLens>
+Strict priority is where a real bankruptcy starts, not always where it ends, because the process is a negotiation. $$V$$ isn't observed; it is argued over by appraisers and creditors with opposite incentives. Collateral is valued asset by asset, so a secured lender whose collateral is worth less than its loan is unsecured for the difference. And junior classes often get something they aren't strictly entitled to, because the senior classes would rather give it up than fight a long, costly court case.
 
 <KeyTakeaways>
 
 - A bond's price is the present value of its coupons and face value at one discount rate, the yield to maturity. Price and yield move in opposite directions.
-- YTM is the promised return if you hold to maturity, every payment is made and coupons are reinvested at the same yield. For risky issuers it overstates the expected return.
+- The YTM is the bond's **promised** yield: the return if you hold to maturity, every payment is made as promised and coupons are reinvested at the same yield. "Promised" is finance lingo for what the issuer has promised to pay, not a guarantee; for risky issuers the expected return is lower.
 - Modified duration is $$-\frac{1}{P}\frac{dP}{dy}$$, which equals Macaulay duration (the PV-weighted average time of the cash flows) divided by $$1 + y$$. A price changes by about $$-D_{\text{mod}}\,\Delta y$$; convexity corrects the estimate upward in both directions.
 - Credit ratings grade default risk; credit spreads price it, covering expected loss, a premium for bearing it and illiquidity.
 - In default, value flows down the capital structure in order of seniority. Each claim gets what is left after the claims ahead of it, up to what it is owed.

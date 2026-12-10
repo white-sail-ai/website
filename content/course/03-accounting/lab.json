@@ -21,7 +21,7 @@
     "data": ["aapl_companyfacts_subset.json", "apple_annual.csv"]
   },
   "reflection": [
-    "The balance sheet is state; the income statement and the cash flow statement are diffs over a period. Which transaction in the lab changed net income without changing cash, and which changed cash without changing net income?",
+    "The balance sheet is a snapshot at one date; the income statement and the cash flow statement explain how equity and cash changed over a period. Which transaction in the lab changed net income without changing cash, and which changed cash without changing net income?",
     "The indirect cash flow statement is built from the non-cash accounts. Why does that make it tie to the change in cash only when every entry balances?",
     "A backtest, a test of a trading rule on past data, uses each year's earnings per share as reported today. What could go wrong, and how would the notebook's `as_of()` function fix it?",
     "If you ran the notebook over thousands of companies, which check would you run on every filing, and what would your pipeline do when it fails?"

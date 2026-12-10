@@ -213,15 +213,7 @@ or <Calc expr="24000 * 80% / (10% + 12%)" fmt="usd" />. Without discounting it w
   yLines={[{ at: 3, label: "3x" }]}
 />
 
-<EngineersLens title="Churn is a retention curve flattened to one number">
-
-If you have built a product, you have seen a retention dashboard: of the users who signed up in a given month, the share still active one, two, three months later. The LTV formula reads that curve as if a fixed share of the remaining customers, $$c$$, left every period. Then the survivors shrink geometrically, the average customer stays $$1/c$$ periods, and halving churn doubles the undiscounted LTV. It is the same shortcut as forecasting next quarter's active users from one monthly drop-off rate.
-
-Real retention curves are not that shape. They fall steeply at first, as users who never adopt the product leave, and then flatten. A churn rate measured on a mature customer base, applied to new customers, overstates their LTV; one measured in their first year understates the survivors'. Plot churn by cohort age before trusting a single number.
-
-Where the analogy breaks: a retention dashboard counts users, and every user counts the same. LTV counts dollars. In a business that sells to other businesses, a few large customers who expand can outweigh many small ones who leave, which is how net revenue retention can top 100% while the customer count falls. And each new customer cost CAC to win, and the next one, from a channel that is already saturated, usually costs more than the average did.
-
-</EngineersLens>
+The formula's single churn rate is a simplification. Real cohorts lose customers fastest at first, as those who never adopt the product leave, and more slowly after that, so a churn rate measured on a mature customer base overstates new customers' LTV, and one measured in their first year understates the survivors'. Look at churn by cohort age before trusting a single number. And LTV counts dollars, not customers: in a business that sells to other businesses, a few large customers who expand can outweigh many small ones who leave, which is how net revenue retention can top 100% while the customer count falls. CAC, for its part, is an average: the next customer, from a channel that is already saturated, usually costs more.
 
 <KeyTakeaways>
 

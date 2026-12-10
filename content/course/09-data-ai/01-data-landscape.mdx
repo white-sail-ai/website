@@ -2,7 +2,7 @@
 id: data-landscape
 title: The data landscape
 description: Filings, market data, transcripts, news, alternative data and private-market data, described by what each measures, how often and how fast it arrives, how much of the market it covers, and where it misleads.
-estimatedMinutes: 11
+estimatedMinutes: 10
 order: 1
 ---
 
@@ -59,15 +59,7 @@ News arrives continuously: wire services such as Dow Jones Newswires, Bloomberg 
 | Satellite and geolocation | Activity: cars in parking lots, oil in storage tanks, ships at sea, phones at stores | Cloud cover, revisit gaps, and what a count actually means for sales |
 | Job postings and web-scraped prices | Hiring plans, pricing power, inflation | Postings that are never filled; site redesigns break scrapers |
 
-Three properties make alternative data harder than it looks. Coverage is narrow: a card panel says a lot about restaurants and little about a chipmaker. History is short, often a few years, which is too few business cycles to test anything properly (Lesson 2 shows why). And value decays: once many funds buy the same dataset, the information is in the price before any one of them can trade on it. There are legal limits too. Data scraped against a site's terms, data containing personal information, and data that amounts to a company's confidential information all carry risk, and Lesson 7 returns to the last of these.
-
-<EngineersLens title="Every dataset is a log from someone else's system">
-
-You can't query a company's true state, its sales, costs and orders this quarter, directly. You see only the logs that other systems write about it, each with its own sampling, delay and blind spots. Filings are the audited system of record, written four times a year and published weeks late. A card panel is a log from one component: written daily, but recording only the requests that pass through it, in a format its vendor may change without notice. Estimating this quarter before it is reported means reconstructing what happened from several partial logs, and the first question to ask of any log is the one the Apple example below asks: which requests does it see at all?
-
-The analogy breaks in two places. Your own logs don't lose value when other teams read them, but a dataset that many funds read stops paying, because its information is traded into the price. And the system being logged can respond: companies learn which metrics investors watch and manage them, like a service that tunes its own logs to look healthy.
-
-</EngineersLens>
+Three properties make alternative data harder than it looks. Coverage is narrow: a card panel says a lot about restaurants and little about a chipmaker. History is short, often a few years, which is too few business cycles to test anything properly (Lesson 2 shows why). And value decays: once many funds buy the same dataset, the information is in the price before any one of them can trade on it. The company being measured can also respond: once it learns which metrics investors watch, it can manage them. There are legal limits too. Data scraped against a site's terms, data containing personal information, and data that amounts to a company's confidential information all carry risk, and Lesson 7 returns to the last of these.
 
 <WorkedExample title="How much of Apple can a US card panel see?">
 

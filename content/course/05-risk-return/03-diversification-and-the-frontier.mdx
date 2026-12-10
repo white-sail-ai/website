@@ -2,7 +2,7 @@
 id: diversification-and-the-frontier
 title: Diversification and the efficient frontier
 description: Covariance and correlation, the algebra of portfolio variance, why diversification stops at the average covariance, and the mean-variance derivation of the efficient frontier and the capital market line.
-estimatedMinutes: 15
+estimatedMinutes: 14
 order: 3
 ---
 
@@ -103,15 +103,9 @@ Each asset's own variance washes out, but the covariance it shares with everythi
   yLines={[{ at: 0.1643, label: "Floor for ρ = 0.3" }]}
 />
 
+Two limits apply. A portfolio earns the weighted average of its holdings, so diversification narrows the range of outcomes rather than guaranteeing a good one. And correlations are not fixed: in a crisis they tend to rise together, which raises the floor exactly when protection matters most.
+
 The part of risk that diversifies away and the part that doesn't will get names in the next lesson, and the distinction decides which risks the market pays you to bear.
-
-<EngineersLens title="Spread replicas across failure domains">
-
-If you run replicated services, you have met this floor before. Put ten replicas of a service on ten machines in the same rack and you are protected against a disk dying, not against the rack losing power. Failures that are independent wash out as you add replicas; a dependency they all share stays, however many you add. That is $$\sigma_p^2 \to \overline{\text{cov}}$$. Each company's own trouble, a failed product or a lawsuit, is a machine-level failure that a large portfolio absorbs. The economy is the rack every stock sits in.
-
-Where it breaks: a replicated service survives if any one replica does, while a portfolio earns the weighted average of all its holdings, so diversification narrows the range of outcomes rather than guaranteeing a good one. And your rack layout doesn't change under load, but correlations do: in a crisis they tend to rise together, as if the failure domains you counted on had quietly merged into one.
-
-</EngineersLens>
 
 ## The efficient frontier
 

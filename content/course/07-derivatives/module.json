@@ -14,7 +14,6 @@
     "Describe interest-rate swaps and credit default swaps.",
     "Explain how derivatives hedge and speculate, and what went wrong in 2008."
   ],
-  "engineersLens": "A derivative is an interface, not an implementation: a contract that promises a payoff tied to another asset's price, without anyone having to own the asset. If shares, bonds and cash can implement the same interface, the two must cost the same. That one idea, no-arbitrage pricing, sets every price in this module.",
   "publicPreview": false,
   "description": "Derivatives as payoff functions: futures, options, Black-Scholes and the Greeks, swaps and credit default swaps, and how they hedge, lever and blow up. Worked on AAPL options.",
   "resources": [

@@ -2,7 +2,7 @@
 id: balance-sheet
 title: The balance sheet
 description: What a company owns, what it owes and what is left for shareholders, read through Apple's balance sheet, covering working capital, PP&E and depreciation, intangibles and goodwill, debt and equity.
-estimatedMinutes: 16
+estimatedMinutes: 15
 order: 3
 ---
 
@@ -12,7 +12,7 @@ This lesson shows you how to read a balance sheet line by line, and uses Apple's
 
 ## What a balance sheet shows
 
-The <Term>balance sheet</Term> is a company's state at one date, the last day of a fiscal year or quarter: every asset, every liability, and the equity left over. As [Lesson 1](/learn/accounting/double-entry) showed, assets equal liabilities plus equity to the dollar.
+The <Term>balance sheet</Term> is a company's financial position at one date, the last day of a fiscal year or quarter: every asset, every liability, and the equity left over. As [Lesson 1](/learn/accounting/double-entry) showed, assets equal liabilities plus equity to the dollar.
 
 Both sides are sorted. Assets split into <Term id="current-asset">current assets</Term>, expected to turn into cash or be used up within a year (or within one operating cycle, the time from buying materials to collecting for the finished goods, if that's longer), and non-current assets, which serve for longer. Liabilities split the same way into <Term id="current-liability">current liabilities</Term>, due within a year, and non-current ones. US companies list assets from the most liquid down. Here is the hypothetical Bitwise from Lesson 1, at the end of its first month:
 
@@ -139,13 +139,7 @@ Bitwise's $12,000 of equipment, with no salvage value and a 24-month life, depre
 
 Book value is a cost-based number, not a market value. A fully depreciated machine still in use, or a building bought decades ago, is carried far below what it would fetch. Apple's net PP&E was <Apple k="ppe.FY2026" /> at the end of fiscal 2026, only <Calc expr="ppe.FY2026 / totalAssets.FY2026" fmt="pct" /> of its total assets: a small physical base for a company with <Apple k="revenue.FY2026" /> of annual sales.
 
-<EngineersLens title="Depreciation is amortized analysis">
-
-A dynamic array occasionally pays for an expensive resize, yet over many appends each append costs O(1): the resize is spread across the operations that benefit from it. Capex is the resize, a lumpy cash outlay. Depreciation is its amortized cost, charged evenly to the periods that use the asset, so that each period's income statement shows what operating in that period really cost. The cash flow statement shows the actual, lumpy cost in the year it was paid. Neither view is wrong; they answer different questions.
-
-Where it breaks: an amortized bound is a theorem, and depreciation is an estimate. Management chooses the useful life and the salvage value. Assume a longer life and each year's expense falls and reported profit rises, with no change in the business, which is why a change in depreciation policy is a classic red flag. And nothing observed ties the schedule to reality: if the machine becomes obsolete early, the books find out only when the company cuts the asset's recorded value and books the cut as an expense, an <Term>impairment</Term>.
-
-</EngineersLens>
+Depreciation itself is an estimate: management chooses the useful life and the salvage value. Assume a longer life and each year's expense falls and reported profit rises, with no change in the business, which is why a change in depreciation policy is a classic red flag. And if a machine becomes obsolete early, the books catch up only when the company cuts the asset's recorded value and books the cut as an expense, an <Term>impairment</Term>.
 
 ## Intangibles and goodwill
 
@@ -185,7 +179,7 @@ Companies that hold the shares they buy back, rather than cancelling them, show 
 
 <KeyTakeaways>
 
-- The balance sheet is the company's state at one date. Current items turn over within a year; non-current items serve longer. Assets always equal liabilities plus equity.
+- The balance sheet is the company's financial position at one date. Current items turn over within a year; non-current items serve longer. Assets always equal liabilities plus equity.
 - Operating working capital, which leaves out cash, securities and debt, shows the business model. When it's negative, suppliers and customers fund the company, and with stable days, growth releases cash instead of consuming it.
 - PP&E is carried at cost minus accumulated depreciation. Depreciation spreads capex over an estimated useful life, and the estimate is management's.
 - Bought intangibles and goodwill appear on the balance sheet; internally built ones, like Apple's brand, mostly don't. US GAAP tests goodwill for impairment instead of amortizing it.

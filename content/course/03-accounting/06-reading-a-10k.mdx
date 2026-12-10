@@ -49,13 +49,7 @@ Few analysts read it front to back. A faster order: the statements in Item 8 to 
 
 MD&A is also where companies present adjusted figures that aren't defined by accounting rules. Read them with the GAAP numbers beside them.
 
-<EngineersLens title="Read a 10-K as a diff">
-
-A 10-K is a versioned document. Each year's draft starts from last year's, and lawyers edit it line by line because every sentence carries liability. So the most informative way to read it is as a diff against last year's: a new risk factor, a deleted sentence about a key customer, a changed revenue-recognition policy, a redefined segment. Run the two years' text through a diff tool and read the changes first, as you would review a pull request before reading the whole codebase.
-
-Where the analogy breaks: some changes are noise, such as rewording because the SEC changed a rule. The year's biggest news may already have come out in 8-Ks and 10-Qs, so the annual diff confirms it rather than reveals it. And the numbers need more care than the text, because a later filing can recast an earlier year's figures, so a diff of two years' tables can show changes that are <Term id="restatement">restatements</Term>, revisions of figures already reported, rather than events.
-
-</EngineersLens>
+Read the whole 10-K against last year's, too. Each year's draft starts from the previous one and is edited line by line, because every sentence carries liability, so the changes are where the news is: a new risk factor, a deleted sentence about a key customer, a changed revenue-recognition policy, a redefined segment. Some changes are noise, such as rewording after an SEC rule change, and the year's biggest news has often come out already in 8-Ks and 10-Qs.
 
 ## Reading the notes
 
@@ -144,7 +138,7 @@ This course's Apple figures come from there. A script reads Apple's company fact
 
 - **The same idea can carry different tags.** Companies choose among similar concepts and can define their own: Apple's segment members carry an `aapl:` prefix. Check the concept before you compare two companies.
 - **Signs follow the concept, not the page.** `us-gaap:IncreaseDecreaseInAccountsReceivable` is positive when receivables rose, even though the cash flow statement shows that rise as a subtraction.
-- **Prior years get recast.** A 10-K reports two or three years, and a later filing can restate an earlier one. The company-facts file keeps every version, so you must choose: the latest, or the one that was public on a given date. This course takes each year from the latest 10-K that reports it. A <Term>backtest</Term>, which tests a trading rule on past data, needs the other choice, as [Module 9](/learn/data-ai) explains.
+- **Prior years get recast.** A 10-K reports two or three years, and a later filing can <Term id="restatement">restate</Term> an earlier one, revising figures already reported. The company-facts file keeps every version, so you must choose: the latest, or the one that was public on a given date. This course takes each year from the latest 10-K that reports it. A <Term>backtest</Term>, which tests a trading rule on past data, needs the other choice, as [Module 9](/learn/data-ai) explains.
 
 ## A checklist for a first pass
 
@@ -153,7 +147,7 @@ This course's Apple figures come from there. A script reads Apple's company fact
 3. **Segments and categories.** Where sales and profit come from, and what the segments don't carry.
 4. **MD&A.** For each big change: price, volume, mix or currency? Then the liquidity section and the critical accounting estimates.
 5. **Notes.** Revenue recognition, debt maturities, leases and commitments, taxes, stock-based compensation, contingencies, subsequent events.
-6. **Risk factors.** Read the diff against last year's, not the whole list.
+6. **Risk factors.** Read what changed from last year's, not the whole list.
 7. **Auditor and controls.** The opinion, any critical audit matters, and Item 9A.
 8. **Shareholders.** Buybacks, dividends and the change in share count.
 9. **Questions.** Write down the three things you couldn't answer. They are your agenda for the earnings call, the 10-Qs and the next lessons.
@@ -163,7 +157,7 @@ This course's Apple figures come from there. A script reads Apple's company fact
 - A 10-K is the audited, certified, legally binding annual report; its fixed structure means the same information is always in the same place.
 - Read in the order that answers questions: statements, then MD&A for why, then the notes for how, then business and risks with questions in hand.
 - Segments follow how management runs the business. Apple's five geographic segments add up to total sales, but their operating income adds up to more than the company's, because R&D and other corporate costs sit outside them.
-- The most informative reading of a 10-K is a diff against last year's.
+- The most informative reading of a 10-K compares it with last year's, line by line: the changes are where the news is.
 - XBRL makes every number a tagged data point. Check the concept, the sign convention and which version of a restated year you are using.
 
 </KeyTakeaways>

@@ -10,7 +10,7 @@ export function generateMetadata() {
   return courseMetadata({ title: course.title, description: course.description, path: "/learn" });
 }
 
-const hours = (h: number) => `${h} ${h === 1 ? "hour" : "hours"}`;
+const hours = (h: number) => (h < 1 ? `${Math.round(h * 60)} minutes` : `${h} ${h === 1 ? "hour" : "hours"}`);
 
 export default function CourseLanding() {
   const course = getCourse();
@@ -135,7 +135,7 @@ export default function CourseLanding() {
           <h2 id="course-map" className={styles.h2}>
             Course map
           </h2>
-          <p className={styles.muted}>Four parts, ten modules. Take them in order: each builds on the one before.</p>
+          <p className={styles.muted}>A short primer, then ten modules in four parts. Take them in order: each builds on the one before.</p>
         </div>
         {course.parts.map((part) => (
           <div key={part.id} className={styles.part}>

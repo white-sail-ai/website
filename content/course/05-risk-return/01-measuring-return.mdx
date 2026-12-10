@@ -2,7 +2,7 @@
 id: measuring-return
 title: Measuring return
 description: Simple, log, annualized and total returns; which ones add over time and which add across a portfolio; and why the average return overstates what you actually earn.
-estimatedMinutes: 13
+estimatedMinutes: 12
 order: 1
 ---
 
@@ -69,15 +69,7 @@ Two quick checks. A stock that rises 50% and then falls 50% has simple returns t
 
 The practical rule follows. Model one asset over time, such as a price series, a volatility estimate or a simulation, in log returns. Build portfolios, attribute performance or report to clients in simple returns. Convert at the boundary with $$R = e^r - 1$$.
 
-<EngineersLens title="Returns stack like discount codes">
-
-If you have written checkout code, you have met this bug. Apply two 10% discount codes one after the other and the customer saves 19%, not 20%, because the second code works on a price the first one already cut. Returns through time behave the same way: each period's return applies to whatever the earlier periods left you, so returns multiply, and adding them is the classic mistake. A log return turns each multiplier into an amount you can add, which is why the models in the next lesson work in logs.
-
-A cart works the other way round. If one item is 20% off and another 10% off, the saving on the whole cart is the average of the two discounts, weighted by what each item costs. A portfolio is a cart: its simple return is the average of its holdings' simple returns, weighted by the money in each.
-
-Where it breaks: a cart is priced once, but a fund has money flowing in and out between periods. A return that ignores the timing of those flows (time-weighted) measures the manager's decisions; one that weights periods by the money at stake (money-weighted, the <Term>internal rate of return</Term> from Module 4) measures the investor's experience. They can differ widely, and neither is wrong.
-
-</EngineersLens>
+A fund adds one complication: money flows in and out between periods. A <Term>time-weighted return</Term> chains the returns between flows and ignores their timing, so it measures the manager's decisions; a money-weighted return, the <Term>internal rate of return</Term> from Module 4, weights each period by the money at stake, so it measures the investor's experience. They can differ widely, and neither is wrong.
 
 ### Log returns in models
 

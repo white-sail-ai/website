@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { MoreResources } from "@/components/course/Credits";
 import { JsonLd } from "@/components/course/JsonLd";
-import { EngineersLens } from "@/components/course/mdx/Boxes";
 import { ProgressBar, QuizStatus, Tick } from "@/components/course/progress/ProgressUI";
 import { getCourse, getModule, getModules, moduleMinutes } from "@/lib/course/content";
 import { breadcrumbLd, courseMetadata } from "@/lib/course/seo";
@@ -51,7 +50,7 @@ export default async function ModulePage({ params }: PageProps<"/learn/[module]"
         <div className={styles.headProgress}>
           <ProgressBar scope={m.id} />
           <p className={`${styles.small} ${styles.muted}`}>
-            About {m.hours} {m.hours === 1 ? "hour" : "hours"}: {minutes.reading} min reading
+            About {m.hours < 1 ? `${Math.round(m.hours * 60)} minutes` : `${m.hours} ${m.hours === 1 ? "hour" : "hours"}`}: {minutes.reading} min reading
             {m.lab ? `, ${m.lab.estimatedMinutes} min lab` : ""}
             {m.quiz ? `, ${minutes.quiz} min quiz` : ""}.
           </p>
@@ -67,21 +66,14 @@ export default async function ModulePage({ params }: PageProps<"/learn/[module]"
       </header>
 
       <section className={styles.section} aria-labelledby="objectives">
-        <div className={styles.columns}>
-          <div>
-            <h2 id="objectives" className={styles.h2}>
-              What you&apos;ll be able to do
-            </h2>
-            <ul className={styles.bullets} style={{ marginTop: 20 }}>
-              {m.objectives.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ul>
-          </div>
-          <EngineersLens>
-            <p>{m.engineersLens}</p>
-          </EngineersLens>
-        </div>
+        <h2 id="objectives" className={styles.h2}>
+          What you&apos;ll be able to do
+        </h2>
+        <ul className={styles.bullets} style={{ marginTop: 20, maxWidth: "44rem" }}>
+          {m.objectives.map((o) => (
+            <li key={o}>{o}</li>
+          ))}
+        </ul>
       </section>
 
       <section className={styles.section} aria-labelledby="lessons">

@@ -14,7 +14,6 @@
     "Trace one transaction through all three statements.",
     "Navigate Apple's 10-K, spot earnings-quality red flags, and compute the key ratios."
   ],
-  "engineersLens": "The balance sheet is state; the income statement and cash flow statement are diffs over a period. Double entry is an invariant enforced on every write, like a database constraint that never lets the books go out of balance.",
   "publicPreview": false,
   "description": "Accounting as a ledger with one invariant: double entry, the three financial statements, how they link, and a guided read of Apple's 10-K.",
   "resources": [

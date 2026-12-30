@@ -63,6 +63,14 @@
       "free": false,
       "url": "https://global.oup.com/academic/product/trading-and-exchanges-9780195144703",
       "note": "The standard practitioner text on how orders, dealers, brokers, exchanges and liquidity actually work, written by a former SEC chief economist; the classic for the microstructure lesson."
+    },
+    {
+      "title": "How to Build an Exchange",
+      "author": "Jane Street (YouTube, 2017)",
+      "type": "video",
+      "free": true,
+      "url": "https://www.youtube.com/watch?v=b1e4t2k2KJY",
+      "note": "A talk on designing an electronic exchange for high throughput, predictable latency, fairness and reliability: the engineering behind the order book in the microstructure lesson and the lab."
     }
   ]
 }

@@ -64,6 +64,22 @@
       "free": false,
       "url": "https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086",
       "note": "The best-known practitioner book on structuring financial data for ML, labeling, cross-validation without leakage and honest backtesting, written for quantitatively minded engineers."
+    },
+    {
+      "title": "Lessons from Reverse Engineering Excel AI Agents",
+      "author": "Nicolas Bustamante (X, February 2026)",
+      "type": "article",
+      "free": true,
+      "url": "https://x.com/nicbstme/status/2026366805154140494",
+      "note": "Compares how several Excel AI agents work with spreadsheets, including financial models; read it with the lesson on what AI has partly solved."
+    },
+    {
+      "title": "10 Years Building Vertical Software: My Perspective on the Selloff",
+      "author": "Nicolas Bustamante (February 2026)",
+      "type": "article",
+      "free": true,
+      "url": "https://nicolasbustamante.com/blog/10-years-building-vertical-software",
+      "note": "One practitioner's opinion of which advantages of industry-specific software language models weaken and which they leave standing. The author founded Fintool, an AI company in this market, so weigh it as an insider's view."
     }
   ]
 }

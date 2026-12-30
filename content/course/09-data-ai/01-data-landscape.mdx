@@ -1,8 +1,8 @@
 ---
 id: data-landscape
 title: The data landscape
-description: Filings, market data, transcripts, news, alternative data and private-market data, described by what each measures, how often and how fast it arrives, how much of the market it covers, and where it misleads.
-estimatedMinutes: 10
+description: Filings, market data, transcripts, news, economic data, alternative data, private-market data and the spreadsheets inside a firm, described by what each measures, how often and how fast it arrives, how much it covers, and where it misleads.
+estimatedMinutes: 15
 order: 1
 ---
 
@@ -17,7 +17,7 @@ She can't answer from the sales pitch. She needs to know what the data measures 
 3. **What does it cover?** Every listed US company files a 10-K. A card panel sees only consumer-facing businesses, and only the shoppers in its sample.
 4. **What was known when?** A value that was later corrected, or a company that later disappeared, changes what a dataset says about the past. The [next lesson](/learn/data-ai/data-traps) is about this question.
 
-<Figure caption="A qualitative map of financial data by how often it updates and how much of the market it covers. Traditional public data is broad; alternative data is frequent but narrow; private-market data is slow and sparse." alt="Diagram. A map with update frequency across, from quarterly or slower on the left to continuous on the right, and market coverage up, from narrow at the bottom to broad at the top. Public, traditional data sits high: filings (10-K, 10-Q) and earnings call transcripts on the left, daily prices in the middle, trades, quotes and order books on the right, and news and press releases slightly lower toward the right. Alternative data sits lower and toward the middle: web traffic and app data, card spend panels, and satellite and geolocation. Private-market data sits low on the left: private-company data and private fund valuations, drawn with dashed outlines.">
+<Figure caption="A qualitative map of financial data by how often it updates and how much of the market it covers. Traditional public data is broad; alternative data is frequent but narrow; private-market data is slow and sparse. Two kinds covered below are left off: economic data describes the economy rather than companies, and a firm's own spreadsheets cover one firm." alt="Diagram. A map with update frequency across, from quarterly or slower on the left to continuous on the right, and market coverage up, from narrow at the bottom to broad at the top. Public, traditional data sits high: filings (10-K, 10-Q) and earnings call transcripts on the left, daily prices in the middle, trades, quotes and order books on the right, and news and press releases slightly lower toward the right. Alternative data sits lower and toward the middle: web traffic and app data, card spend panels, and satellite and geolocation. Private-market data sits low on the left: private-company data and private fund valuations, drawn with dashed outlines.">
   <DataLandscapeMap />
 </Figure>
 
@@ -47,9 +47,18 @@ Text is the third pillar. On an <Term>earnings call</Term>, management walks thr
 
 News arrives continuously: wire services such as Dow Jones Newswires, Bloomberg News and the Associated Press, company press releases, regulators' announcements, and social media. Machine-readable news feeds tag each story with the companies it mentions and a timestamp. For research, the timestamp you need is when the story became available to you, not when the event happened or when a vendor later archived it. Coverage is broad but skewed: large companies get many stories a day, small ones a few a year.
 
+## Economic data
+
+Economic data describes the whole economy rather than one company: inflation, employment, output and interest rates. [GDP, inflation and employment](/learn/macro-rates/gdp-inflation-employment) explains how the main series are built. In the US, <Verify note="BLS publishes the CPI and the Employment Situation report; BEA publishes GDP; the Federal Reserve Board publishes selected interest rates each business day in its H.15 release; check bls.gov, bea.gov and federalreserve.gov">the Bureau of Labor Statistics publishes the <Term>consumer price index</Term> and the monthly jobs report, the Bureau of Economic Analysis publishes <Term>gross domestic product</Term> (GDP), and the Federal Reserve publishes daily interest rates</Verify>. <Verify note="FRED is free to use; its documentation says all web service requests require an API key, requested from a registered FRED account (fred.stlouisfed.org/docs/api/api_key.html, checked December 30, 2026)">FRED, a free database run by the Federal Reserve Bank of St. Louis, gathers them in one place, with an API that needs a free key</Verify>. The four questions apply here too:
+
+- **What it measures.** Mostly survey estimates of things nobody can count directly, such as the prices every household pays. Market interest rates, which come from actual trades and quotes, are the exception.
+- **How often, and how fast.** <Verify note="The jobs report usually comes out on a Friday early in the following month, CPI around the middle of the following month, and the advance GDP estimate about a month after the quarter ends; check the BLS and BEA release calendars">Interest rates are daily. Jobs and prices are monthly and GDP is quarterly, published about a week to a month after the period ends.</Verify>
+- **What it covers.** The whole economy, and so no company in particular.
+- **What was known when.** Many series are revised, some for years, and FRED shows the latest version. Suppose a month's job growth is first reported as 150,000 and later revised to 90,000 (hypothetical numbers): a backtest that sees 90,000 on the day of the first report uses a figure nobody had. <Verify note="ALFRED (alfred.stlouisfed.org) retrieves the release, or vintage, of a series that was available on a specific date in history">FRED's archive, ALFRED, exists for this: it returns a series as it stood on a past date.</Verify> Labels mislead too. <Verify note="FRED dates a monthly observation by the first day of the month it covers; check series UNRATE and its release dates">FRED dates January's unemployment rate January 1, but it isn't published until February.</Verify>
+
 ## Alternative data
 
-<Term>Alternative data</Term> is anything outside filings, prices and company announcements that helps estimate how a business is doing before it reports. Almost all of it is a proxy, and each proxy has its own way of going wrong. <Verify note="YipitData sells alternative-data research built from sources such as transaction and web data; Sensor Tower sells app download and usage estimates; both are US companies; check each company's site">Specialist vendors sell it, such as YipitData, which builds company estimates from transaction and web data, and Sensor Tower, which estimates app downloads and usage.</Verify>
+<Term>Alternative data</Term> is anything outside filings, prices, official statistics and company announcements that helps estimate how a business is doing before it reports. Almost all of it is a proxy, and each proxy has its own way of going wrong. <Verify note="YipitData sells alternative-data research built from sources such as transaction and web data; Sensor Tower sells app download and usage estimates; both are US companies; check each company's site">Specialist vendors sell it, such as YipitData, which builds company estimates from transaction and web data, and Sensor Tower, which estimates app downloads and usage.</Verify>
 
 | Dataset | What it stands in for | Where it misleads |
 | --- | --- | --- |
@@ -87,13 +96,39 @@ Private companies don't file with the SEC, so most of what investors know about 
 
 For a buyer of a private company, the decisive data arrives only during a deal: the seller's management accounts (its internal monthly figures), customer contracts and everything else in the <Term id="data-room">virtual data room</Term>, a secure website where the seller posts documents for bidders during <Term>due diligence</Term>. That information is rich, confidential and available for weeks. Much of the AI work in private markets, which Lessons 6 and 8 return to, is about reading it faster and more completely.
 
+## Data inside the firm
+
+Much of what an analyst works with never comes from a vendor. It sits in spreadsheets that a company, broker or fund keeps about itself or its clients, mostly of six kinds:
+
+| Spreadsheet | What it is, and who uses it | How it misleads |
+| --- | --- | --- |
+| Budget | Planned revenue, costs and spending, by month and department. Managers and the board measure results against it. | It is a target as well as a forecast, and people judged against it have a reason to set it low |
+| <Term>Three-statement model</Term> | A linked forecast of the income statement, balance sheet and cash flow statement. Analysts, bankers and buyout firms value companies with it. | It can balance and still rest on a bad assumption |
+| Transactions | One row per sale, payment or journal entry. Accountants and deal teams rebuild totals from it. | Refunds, duplicates and transfers between the company's own accounts inflate totals |
+| <Term>Order flow</Term> | A record of the orders that clients or funds place: size, price limit, time and how much was filled. Traders and brokers gauge demand with it. | An order isn't a trade: some are cancelled or partly filled |
+| Portfolio | What a fund or client holds on one date: quantities, prices and weights. Portfolio managers and risk teams read it. | Trades between dates vanish, and a holding that rarely trades may carry an old price |
+| Employee data | Roles, pay, and start and leaving dates. Finance teams forecast payroll with it, and buyers check costs. | A list of current staff leaves out everyone who left |
+
+Most of these files keep only their latest version, so if you'll need to know what the budget said in March, save March's copy. Client orders and employee records are also confidential: check who may see a file before you load it into a tool.
+
+### How a model workbook is laid out
+
+Most model workbooks share a layout, so that someone who didn't build one can find their way around it:
+
+1. **Control tab:** the model's purpose, version and date, the switches that choose a scenario, and a summary of its checks, such as whether the balance sheet balances.
+2. **Assumptions:** every input in one place, with its unit and source.
+3. **Calculations:** formulas only, including the ones that [link the three statements](/learn/accounting/linking-the-statements).
+4. **Outputs:** the forecast statements, a value per share, and a <Term>sensitivity table</Term> like the one in [Discounted cash flow](/learn/valuation/dcf).
+
+<Verify note="The ICAEW Financial Modelling Code asks modelers to separate inputs, calculations and outputs; check the code">Published modeling standards keep inputs apart from calculations</Verify> because that makes a model checkable: a reviewer can read every assumption in one place, change one and watch the outputs respond. Suppose instead that a 3% growth rate is typed into formulas on five sheets, and someone updates four of them to 2%. The model still calculates, and may still balance, but it now holds two growth rates and nothing on the page says so.
+
 <KeyTakeaways>
 
 - Ask four questions of any dataset: what it measures, how often and how fast it arrives, what it covers, and what was known when.
 - Filings are authoritative but slow; market data is fast and broad but needs adjusting for splits and dividends, and tickers are not stable identifiers.
-- Text, from earnings calls and news, is broad and timely; the timestamp that matters is when you could have read it.
-- Alternative data is a set of proxies with narrow coverage, short histories and decaying value. Before using one, work out what share of the company it can see.
-- Private-market data is sparse, self-reported and lagged, so private returns look smoother than the risk underneath them.
+- For text and economic data, timing decides what you can use: news counts from when you could have read it, and economic series get revised, so test with the version published at the time.
+- Alternative data is a set of proxies with narrow coverage, short histories and decaying value: work out what share of the company it can see. Private-market data is sparse, self-reported and lagged, so private returns look smoother than the risk underneath them.
+- Spreadsheets inside a firm hold plans, forecasts and partial records, not audited facts. A model is checkable only if its inputs are kept apart from its calculations.
 
 </KeyTakeaways>
 

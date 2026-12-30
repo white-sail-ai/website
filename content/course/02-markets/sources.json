@@ -19,7 +19,8 @@
     {"author": "Edwin J. Elton, Martin J. Gruber, Deepak Agrawal and Christopher Mann", "year": 2001, "title": "Explaining the Rate Spread on Corporate Bonds", "publisher": "Journal of Finance 56(1)", "for": "why credit spreads exceed expected default losses"},
     {"author": "US Code", "title": "11 U.S.C. 507: Priorities", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/11/507", "for": "the costs of the bankruptcy itself being paid first"},
     {"author": "US Code", "title": "11 U.S.C. 1129: Confirmation of plan", "publisher": "Legal Information Institute, Cornell Law School", "url": "https://www.law.cornell.edu/uscode/text/11/1129", "for": "the absolute priority rule"},
-    {"author": "Lawrence A. Weiss", "year": 1990, "title": "Bankruptcy Resolution: Direct Costs and Violation of Priority of Claims", "publisher": "Journal of Financial Economics 27(2)", "for": "how often bankruptcies depart from strict priority"}
+    {"author": "Lawrence A. Weiss", "year": 1990, "title": "Bankruptcy Resolution: Direct Costs and Violation of Priority of Claims", "publisher": "Journal of Financial Economics 27(2)", "for": "how often bankruptcies depart from strict priority"},
+    {"author": "Michael J. Brennan and Eduardo S. Schwartz", "year": 1977, "title": "Convertible Bonds: Valuation and Optimal Strategies for Call and Conversion", "publisher": "Journal of Finance 32(5)", "url": "https://doi.org/10.1111/j.1540-6261.1977.tb03364.x", "for": "valuing a convertible bond, and when its holder converts"}
   ],
   "cash-fx-commodities": [
     {"author": "US Department of the Treasury", "title": "About Treasury Marketable Securities", "publisher": "TreasuryDirect", "url": "https://www.treasurydirect.gov/marketable-securities/", "for": "Treasury bills and how they are sold"},

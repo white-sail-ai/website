@@ -40,6 +40,8 @@ The trade happens at the resting order's price. The order that was waiting **mad
 
 Every incoming order goes through the same steps. While it can trade against the best resting order on the other side, it fills against that order at the resting order's price, taking the best price first and, within a price, the earliest order first. A market order can always trade; a limit order can trade only while the best opposite price is at or better than its limit. Whatever remains of a limit order then joins the book behind the earlier orders at its price. Because any bid at or above the best ask trades at once, the book is never crossed: after every order, the best bid sits below the best ask. <Verify note="Some futures markets use pro-rata (size-based) allocation at a price level rather than strict time priority; check CME Group's matching algorithm documentation.">Not every market uses time priority: some futures markets split the fills at a price level in proportion to the size of each order.</Verify>
 
+To see what it takes to build a system that does this, watch [How to Build an Exchange](https://www.youtube.com/watch?v=b1e4t2k2KJY), a talk from the trading firm Jane Street on handling heavy order traffic with predictable response times, fairly and reliably.
+
 ## Walking the book: slippage
 
 A market order that is larger than the quantity at the best price keeps going: it takes the next level, then the next, until it is filled. Each level is a worse price, so the average price paid drifts away from the quote. That drift is <Term>slippage</Term>.

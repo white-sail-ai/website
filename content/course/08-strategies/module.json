@@ -64,6 +64,14 @@
       "free": false,
       "url": "https://press.princeton.edu/books/paperback/9780691196091/efficiently-inefficient",
       "note": "Explains the main hedge-fund strategies (discretionary and quant equity, global macro, merger and other arbitrage) with interviews of famous managers, which maps closely onto this module."
+    },
+    {
+      "title": "What Is Statistical Arbitrage?",
+      "author": "Marco Lazzarino, Jenny Berrill and Aleksandar Šević (Theoretical Economics Letters, 2018)",
+      "type": "paper",
+      "free": true,
+      "url": "https://content.scirp.org/pdf/tel_2018040815061406.pdf",
+      "note": "Argues that the term has no common definition, reviews 165 articles from 1995 to 2016, and proposes a definition and a way to classify the strategies; useful background to the quant lesson."
     }
   ]
 }

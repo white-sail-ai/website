@@ -227,6 +227,12 @@ Common equity is the last claim, with no cap: $$\max(V - A, 0)$$, the shareholde
 
 Strict priority is where a real bankruptcy starts, not always where it ends, because the process is a negotiation. $$V$$ isn't observed; it is argued over by appraisers and creditors with opposite incentives. Collateral is valued asset by asset, so a secured lender whose collateral is worth less than its loan is unsecured for the difference. And junior classes often get something they aren't strictly entitled to, because the senior classes would rather give it up than fight a long, costly court case.
 
+## Convertible bonds
+
+One security sits on the line between the lenders and the shareholders in that stack. A <Term>convertible bond</Term> pays coupons and a face value like any other bond, but its holder may exchange it for a set number of the company's shares. Suppose a $1,000 bond with a 2% coupon can be exchanged for 20 shares (hypothetical numbers). If the shares trade at $40 when the bond matures, 20 of them are worth <Calc expr="20 * 40" fmt="usd" />, and the holder takes the $1,000. At $70 they are worth <Calc expr="20 * 70" fmt="usd" />, and the holder converts. The switch comes at <Calc expr="1000 / 20" fmt="usd" /> a share.
+
+So a convertible is a bond plus an option on the stock: a <Term>call option</Term>, the right but not the duty to buy shares at a fixed price, paid for here by handing over the bond. That right is worth something, so investors accept a lower coupon than on the company's ordinary bonds. If the shares never rise, the holder is still a creditor, exposed to the company's credit risk and paid ahead of its shareholders. If they do rise and holders convert, debt turns into new shares, which <Term id="dilution">dilutes</Term> the existing shareholders. Module 7 shows [what an option pays](/learn/derivatives/options-and-payoffs).
+
 <KeyTakeaways>
 
 - A bond's price is the present value of its coupons and face value at one discount rate, the yield to maturity. Price and yield move in opposite directions.

@@ -43,11 +43,39 @@
       "for": "permanent security identifiers and prices adjusted for corporate actions"
     },
     {
+      "author": "US Bureau of Labor Statistics",
+      "title": "The Employment Situation",
+      "publisher": "US Department of Labor",
+      "url": "https://www.bls.gov/news.release/empsit.toc.htm",
+      "for": "the monthly jobs report"
+    },
+    {
+      "author": "Federal Reserve Bank of St. Louis",
+      "title": "St. Louis Fed Web Services: FRED API",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/docs/api/api_key.html",
+      "for": "FRED as a free source of economic series, and its API key"
+    },
+    {
+      "author": "Federal Reserve Bank of St. Louis",
+      "title": "ALFRED: Archival Federal Reserve Economic Data",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "url": "https://alfred.stlouisfed.org/",
+      "for": "economic series as they stood on a past date"
+    },
+    {
       "author": "Mila Getmansky, Andrew W. Lo and Igor Makarov",
       "year": 2004,
       "title": "An Econometric Model of Serial Correlation and Illiquidity in Hedge Fund Returns",
       "publisher": "Journal of Financial Economics 74(3)",
       "for": "why smoothed, appraisal-based returns understate volatility"
+    },
+    {
+      "author": "Institute of Chartered Accountants in England and Wales",
+      "title": "Financial Modelling Code",
+      "publisher": "ICAEW",
+      "url": "https://www.icaew.com/-/media/corporate/files/technical/technology/excel-community/financial-modelling-code.ashx",
+      "for": "keeping a model's inputs, calculations and outputs apart"
     }
   ],
   "data-traps": [
@@ -194,6 +222,14 @@
       "title": "Are ChatGPT and GPT-4 General-Purpose Solvers for Financial Text Analytics? A Study on Several Typical Tasks",
       "publisher": "arXiv",
       "for": "general-purpose models matching finance-specific ones"
+    },
+    {
+      "author": "Aaron Levie",
+      "year": 2026,
+      "title": "Today, software is primarily built for people to use",
+      "publisher": "LinkedIn post",
+      "url": "https://www.linkedin.com/posts/boxaaron_today-software-is-primarily-built-for-people-activity-7431373780792287232-1bar",
+      "for": "the argument that software will increasingly be built for AI agents"
     }
   ],
   "company-landscape": [
@@ -218,6 +254,14 @@
       "publisher": "Legal Information Institute, Cornell Law School",
       "url": "https://www.law.cornell.edu/cfr/text/17/240.10b-5",
       "for": "the rule behind insider-trading liability for material nonpublic information"
+    },
+    {
+      "author": "Nicolas Bustamante",
+      "year": 2026,
+      "title": "10 Years Building Vertical Software: My Perspective on the Selloff",
+      "publisher": "nicolasbustamante.com",
+      "url": "https://nicolasbustamante.com/blog/10-years-building-vertical-software",
+      "for": "one practitioner's opinion on which software advantages last"
     }
   ],
   "largely-solved": [

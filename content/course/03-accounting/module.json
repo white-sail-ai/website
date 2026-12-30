@@ -56,6 +56,14 @@
       "free": false,
       "url": "https://www.mhprofessional.com/financial-shenanigans-fourth-edition-how-to-detect-accounting-gimmicks-fraud-in-financial-9781260117271-usa",
       "note": "The classic catalog of how companies flatter earnings, cash flow and key metrics, with case studies, and the standard deeper read for the red-flags lesson."
+    },
+    {
+      "title": "Complete Financial Accounting Course - 11-Hour Full Tutorial for Beginners",
+      "author": "Tony Bell (YouTube)",
+      "type": "video",
+      "free": true,
+      "url": "https://www.youtube.com/watch?v=eyXKvOrDoqw",
+      "note": "A beginner's course in one long video, split into chapters from recording transactions onward, for readers who would rather watch entries being worked than read about them."
     }
   ]
 }

@@ -24,9 +24,9 @@ marketing site and is built with it as static files, with no server, database or
 | 6 Macro and rates | 6 | 9,839 | 96 | Move the policy rate (interactive) |
 | 7 Derivatives | 5 | 8,654 | 98 | Build an option position on AAPL (interactive) and a Black-Scholes vs Monte Carlo notebook |
 | 8 Investment strategies | 10 | 19,681 | 156 | Same company, five investors (writing) |
-| 9 Financial data and AI | 8 | 13,933 | 126 | Spot the leak (notebook) |
+| 9 Financial data and AI | 8 | 13,982 | 126 | Spot the leak (notebook) |
 | 10 Capstone | 2 | 4,485 | 68 | Write your investment memo (template) |
-| **Total** | **65** | **133,347** | **1,244 (20.7 hours)** | |
+| **Total** | **65** | **133,396** | **1,244 (20.7 hours)** | |
 
 Plus 525 glossary terms, ten quizzes of ten questions (Module 10's is an optional review) and the
 certificate. `npm run course:check` prints this table from the content, so it stays current there.

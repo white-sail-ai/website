@@ -71,7 +71,7 @@
       "type": "article",
       "free": true,
       "url": "https://x.com/nicbstme/status/2026366805154140494",
-      "note": "Compares how several Excel AI agents work with spreadsheets, including financial models; read it with the lesson on what AI has partly solved."
+      "note": "Compares how three Excel AI agents, from Anthropic, Microsoft and Shortcut, worked with spreadsheets in early 2026, down to the errors in the DCF of Apple each one built. The author's own company, Fintool, was bought by Microsoft soon after."
     },
     {
       "title": "10 Years Building Vertical Software: My Perspective on the Selloff",
@@ -79,7 +79,7 @@
       "type": "article",
       "free": true,
       "url": "https://nicolasbustamante.com/blog/10-years-building-vertical-software",
-      "note": "One practitioner's opinion of which advantages of industry-specific software language models weaken and which they leave standing. The author founded Fintool, an AI company in this market, so weigh it as an insider's view."
+      "note": "One practitioner's opinion of which advantages of industry-specific software language models weaken and which they leave standing. The author co-founded Fintool, an AI company in this market that Microsoft has since bought, so weigh it as an insider's view."
     }
   ]
 }
